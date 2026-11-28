@@ -31,6 +31,7 @@ long-term/            YOUR FOLDER
   data/depth.json     water depth layer: tile list, color bands, datum, depths by place (tools/build_depth.py)
   data/depth/         depth map tiles (zoom 11-15), their band tiles (depth/b/) and the tap-for-depth value tiles (depth/v/)
   data/depth-print.png the printed depth map
+  data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map
   data/netting/       netting research notes, key numbers and a copy of the fyke calculator (not used by the site)
   js/geo.js           pure helpers: distances, ring colors, filters, formatting
   js/popup.js         HTML for house popups and list cards
@@ -49,12 +50,14 @@ long-term/            YOUR FOLDER
   tools/fishing_model.py  the seasonal quantity model; rebuilds data/fishing.js
   tools/build_currents.py rebuilds the currents data and pictures from tools/source/
   tools/build_depth.py rebuilds the depth tiles and printed map from NOAA BlueTopo files
+  tools/build_net_depth.py rebuilds data/net-depth/ (3-10 ft detail) from the same BlueTopo files
   tools/source/       NOAA's WebGNOME Passamaquoddy Bay save file (the currents' source)
   test/app.test.js    tests (node:test)
   test/report.test.js tests for the paper copy
   test/currents.test.js tests for the currents and flats
   test/depth.test.js  tests for the depth decoding, tile math, popup lines and report part
   test/ruler.test.js  tests for the ruler's unit math and label text
+  test/net-depth.test.js  checks the generated 3-10 ft net-depth data
   test/salting.test.js tests for the salt math, the Salting page and its paper copy
   README.md           this guide
 package.json          npm test runs both plans' tests
@@ -226,6 +229,26 @@ a ruler across the middle of the view. Brett asked for it on Nov 28, 2026.
   rings and the tap-for-distance popup.
 - The button, its icon and label text live inline in `js/map.js`, like the full-screen and reset
   buttons; `destroy()` removes the ruler. It isn't in the paper copy or the README button's pages.
+
+### Net-depth data (3–10 ft, not on the map)
+
+Brett asked on Nov 28, 2026 for detailed 3–10 ft depth data so another chat can pick where to set a
+net. It is **not** shown on the map. `tools/build_net_depth.py` reads the same BlueTopo files as the
+depth layer (so the depths match exactly) and writes `data/net-depth/`:
+
+- `net-depth.json` — metadata, the area of each 1-ft band, and each band's area within 0.8 km of every
+  named place on the bay (sorted by how much 3–10 ft water each place has nearby).
+- `bands/3-4ft.geojson … bands/9-10ft.geojson` — polygons (lon/lat) of each 1-ft band. Patches under
+  ~300 m² are dropped so the files stay to meaningful spots, not speckle; the band areas in the JSON
+  come from the full cell count, not the trimmed polygons.
+- `grid.csv` — one sampled point about every 18 m: lat, lon, low-tide depth, high-tide depth, distance
+  to shore (mi), and band.
+- `README.md` — the columns and caveats, written for whoever reads the data.
+
+Rebuild with `python3 tools/build_net_depth.py /path/to/BlueTopo_*.tiff` from `long-term/` (needs
+rasterio, numpy, shapely, pyproj, scipy). About 4.6 MB. Same datum and caveats as the map's depth:
+below MLLW at low tide, one offset for the bay, and NOAA rates most shallow cells good to only about
+3–4 ft, so treat a band as a guide, not a survey. Not for navigation.
 
 ## The Fishing view
 
