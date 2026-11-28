@@ -144,9 +144,44 @@
     "drainageSqMi": 3.0,
     "bankfullWidthFt": 14,
     "bankfullDepthFt": 0.9
+   },
+   "Pennamaquan River, at the bay": {
+    "drainageSqMi": 53.5,
+    "bankfullWidthFt": 61,
+    "bankfullDepthFt": 2.3
+   },
+   "Orange River, at the bay": {
+    "drainageSqMi": 35.0,
+    "bankfullWidthFt": 49,
+    "bankfullDepthFt": 2.0
+   },
+   "Little River (Boyden Stream), at Passamaquoddy Bay": {
+    "drainageSqMi": 21.0,
+    "bankfullWidthFt": 37,
+    "bankfullDepthFt": 1.7
+   },
+   "Hobart Stream": {
+    "drainageSqMi": 18.8,
+    "bankfullWidthFt": 35,
+    "bankfullDepthFt": 1.6
+   },
+   "East Stream": {
+    "drainageSqMi": 18.5,
+    "bankfullWidthFt": 35,
+    "bankfullDepthFt": 1.6
+   },
+   "Wilson Stream": {
+    "drainageSqMi": 11.9,
+    "bankfullWidthFt": 28,
+    "bankfullDepthFt": 1.4
+   },
+   "Dennys River, at the bay (with Cathance Stream)": {
+    "drainageSqMi": 109.6,
+    "bankfullWidthFt": 88,
+    "bankfullDepthFt": 2.9
    }
   },
-  "note": "ourArithmetic from USGS drainage areas. The Dennys estimate (81 ft) matches the 77 ft USGS measured in April. No drainage area was found for the Pennamaquan, Orange, Little River or Hobart Stream.",
+  "note": "ourArithmetic. Drainage areas at the gauges are USGS's. Areas 'at the bay' add up the USGS watershed units (HUC12) that drain to each stream: Pennamaquan Lake 40.4 + Pennamaquan River 13.1; Rocky Lake 16.5 + Orange River 18.5; Meddybemps Lake 45.4 + Cathance Stream 13.3 + Dennys River 50.9. The rule gives 61 ft for the Pennamaquan, 49 ft for the Orange River and 37 ft for Little River, close to the 56-93, 48-71 and 30-41 ft measured off the map near their heads of tide. Lakes upstream even out the flow, so real bankfull flows may be smaller.",
   "sources": [
    {
     "title": "USGS SIR 2004-5042, Hydraulic-geometry relations for rivers in coastal and central Maine",
@@ -155,6 +190,10 @@
    {
     "title": "USGS Water Data API, monitoring locations",
     "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations"
+   },
+   {
+    "title": "USGS Watershed Boundary Dataset, 12-digit units",
+    "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/6"
    }
   ]
  },
@@ -251,7 +290,13 @@
    "lat": 44.78969,
    "lon": -67.1757,
    "stream": "Orange River",
-   "note": "The dam nearest the bay, at the Route 189 bridge by Whiting Corner. Almost surely the 'Whiting Corner Dam' of the 2019 report (ourReading)."
+   "note": "The dam nearest the bay, at the Route 189 bridge by Whiting Corner. A federal list calls the lowest Orange River dam 'Whiting Corner Dam (Mill Pond)': an old stacked stone and concrete dam with no fish passage, just upstream of the head of tide, which the town is having rebuilt with a fishway. Taken to be this dam (ourReading).",
+   "sources": [
+    {
+     "title": "NRCS, Bay of Fundy top 50 fish-passage sites",
+     "url": "https://www.nrcs.usda.gov/sites/default/files/2025-03/Bay%20of%20Fundy%20Top%2050%203-6-2025.pdf"
+    }
+   ]
   },
   {
    "name": "Orange River Dam",
@@ -299,7 +344,8 @@
  ],
  "notFound": [
   "The Dennysville fish weir is seasonal and is not on the map. The 2008 article puts it in Dennysville; the gauge and a mapped waterfall are at 44.9003, -67.24629.",
-  "No dam is mapped at the Pennamaquan's head of tide, where the lowest fishway should be."
+  "The Pennamaquan's fishways: a 2008 state list names three Denil fishways there, Upper, Middle and Lower, owned by Maine IF&W; a 2019 report says four. No dam or fishway is mapped at the head of tide. An air photo of the Old County Road bridge shows ledges in the river just above it, in the middle of the village, but no structure can be made out.",
+  "Run counts by year for the Dennys, daily counts for the Pennamaquan and numbers for Little River: searched again, not published."
  ],
  "surveyNetSites": {
   "note": "The Cobscook finfish survey's intertidal sites, named in its March 2013 report. Coordinates are OpenStreetMap's points for those coves, not the survey's own. Where a name is used twice, the pick is ourReading.",
@@ -369,18 +415,6 @@
    }
   ]
  },
- "weirPlaceNames": [
-  {
-   "name": "Weir Cove",
-   "lat": 44.8104,
-   "lon": -67.139
-  },
-  {
-   "name": "Weir Point",
-   "lat": 44.8129,
-   "lon": -67.1387
-  }
- ],
  "sealLedges": {
   "note": "Haul-out ledges from aerial surveys, 1981 to 2001: lat, lon, the most seals counted in one survey, and the survey years. Mostly harbor seals. Old counts; treat as where seals gather.",
   "ledges": [
@@ -848,6 +882,272 @@
    "name": "Outer coast, Trescott (tidal slipway)",
    "lat": 44.77384,
    "lon": -67.05695
+  }
+ ],
+ "herringWeirs": {
+  "note": "Herring weir sites seen from the air in 1990 by the Maine Marine Patrol, checked again against 2008-2010 air photos. 103 in Maine; these 35 are in the Cobscook and Passamaquoddy area. inCobscookBay is our test against the site's bay outline. Most were gone by 2010; the four still active were all on the Perry shore of Passamaquoddy Bay.",
+  "history": "From 1947 the number of weirs fishing in the Cobscook area in a year ran from none to 16 (NOAA). A 1929 federal report counts 35 weirs from Calais to Eastport in 1921 and 7 in 1923.",
+  "sites": [
+   {
+    "lat": 44.93343,
+    "lon": -67.11017,
+    "in2010": "not found",
+    "inCobscookBay": true
+   },
+   {
+    "lat": 44.93764,
+    "lon": -67.10557,
+    "in2010": "not found",
+    "inCobscookBay": true
+   },
+   {
+    "lat": 44.97058,
+    "lon": -67.05037,
+    "in2010": "active",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.90153,
+    "lon": -67.00872,
+    "in2010": "not found",
+    "inCobscookBay": true
+   },
+   {
+    "lat": 44.92628,
+    "lon": -67.00787,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.92971,
+    "lon": -67.01221,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.94121,
+    "lon": -67.0307,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.94743,
+    "lon": -67.03442,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.95418,
+    "lon": -67.03707,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.95978,
+    "lon": -67.03793,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.96318,
+    "lon": -67.04097,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.96662,
+    "lon": -67.04557,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.97589,
+    "lon": -67.04876,
+    "in2010": "active",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.98028,
+    "lon": -67.04905,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.98385,
+    "lon": -67.05129,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.98836,
+    "lon": -67.05323,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.9937,
+    "lon": -67.0604,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.99914,
+    "lon": -67.06285,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.83096,
+    "lon": -66.97228,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 45.0172,
+    "lon": -67.07344,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 45.00758,
+    "lon": -67.07025,
+    "in2010": "active",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 45.01164,
+    "lon": -67.07103,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 45.00241,
+    "lon": -67.06718,
+    "in2010": "active",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 45.01941,
+    "lon": -67.07362,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 45.03167,
+    "lon": -67.08074,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.76237,
+    "lon": -67.06148,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.76934,
+    "lon": -67.05891,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.76813,
+    "lon": -67.05325,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.77317,
+    "lon": -67.02181,
+    "in2010": "remnants",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.77904,
+    "lon": -67.01142,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.7816,
+    "lon": -67.00977,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.78796,
+    "lon": -67.00411,
+    "in2010": "not found",
+    "inCobscookBay": false
+   },
+   {
+    "lat": 44.85209,
+    "lon": -67.01032,
+    "in2010": "remnants",
+    "inCobscookBay": true
+   },
+   {
+    "lat": 44.86455,
+    "lon": -67.01034,
+    "in2010": "not found",
+    "inCobscookBay": true
+   },
+   {
+    "lat": 44.86684,
+    "lon": -67.04074,
+    "in2010": "not found",
+    "inCobscookBay": true
+   }
+  ],
+  "sources": [
+   {
+    "title": "Maine DMR, Herring Weirs 2010 (feature service)",
+    "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MaineDMR_Herring_Weirs_2010/FeatureServer"
+   },
+   {
+    "title": "NOAA SSRF 476",
+    "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/legacy-pdfs/SSRF476.pdf"
+   },
+   {
+    "title": "Fishing Grounds of the Gulf of Maine, 1929 (Bay of Fundy)",
+    "url": "https://penbay.org/wrich/fgbayoffundy.html"
+   },
+   {
+    "title": "Downeast Fisheries Trail, Gleason Cove Park, Perry",
+    "url": "https://www.downeastfisheriestrail.org/sites/gleason-cove-park/"
+   }
+  ],
+  "placeNames": [
+   {
+    "name": "Weir Cove",
+    "lat": 44.8104,
+    "lon": -67.139
+   },
+   {
+    "name": "Weir Point",
+    "lat": 44.8129,
+    "lon": -67.1387
+   }
+  ]
+ },
+ "streamBedAgainstTheTide": {
+  "note": "From the depth map's values (data/depth), where they reach up a stream; in stream-stations.csv as bedFtAboveLowTide, depthAtHighTideFt and tideFtForThreeFtOfWater. NOAA rates these to about 3 to 4 ft. ourArithmetic uses an 18.8 ft rise.",
+  "findings": [
+   "Pennamaquan: from about 1,150 m below the head of tide upward, the bed is 15 to 18.5 ft above average low tide. Tidal water reaches it only near high tide, and is then about 0 to 4 ft deep. The rest of the time it is the river running over the bed.",
+   "Pennamaquan, 1,200 to 1,300 m below the head of tide: the bed is 0.5 to 9 ft above low tide, so 10 to 18 ft deep at high tide.",
+   "Dennys, the narrows 1,300 to 1,650 m below the head of tide: the bed runs from 4 ft under to 2.5 ft above low tide, so 16 to 23 ft deep at high tide. The depth map stops just west of there.",
+   "Crane Mill Brook: bed 6.5 to 13 ft above low tide; 6 to 12 ft deep at high tide.",
+   "Not covered: the Orange River, East Stream, Wilson Stream, Hobart Stream, Little River, and the Dennys near its head of tide."
+  ]
+ },
+ "sourcesMore": [
+  {
+   "title": "Maine legislative report listing fishways, 2008",
+   "url": "https://lldc.mainelegislature.org/Open/Rpts/kf5588_z99m25_2008.pdf"
+  },
+  {
+   "title": "Esri World Imagery (air photo viewed, not saved)",
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   }
  ]
 }

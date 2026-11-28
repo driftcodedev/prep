@@ -63,6 +63,52 @@ STREAMS = {
 }
 
 
+# Heads of tide of the streams with a run (OpenStreetMap's coastline ends), for straight-line distances.
+RUN_HEADS = {"Pennamaquan": (44.95304, -67.16057), "Dennys": (44.90455, -67.22776), "OrangeRiver": (44.79169, -67.17265)}
+
+_tiles = {}
+
+
+def depth_ft(lat, lon, z=14):
+    """Feet below average low tide (MLLW) from the depth map's value tiles; negative where it dries; None off the data."""
+    import numpy as np
+    from PIL import Image
+    n = 2 ** z
+    x = (lon + 180) / 360 * n
+    r = math.radians(lat)
+    y = (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * n
+    key = (int(x), int(y))
+    if key not in _tiles:
+        f = ROOT / "data" / "depth" / "v" / str(key[0]) / f"{key[1]}.png"
+        _tiles[key] = np.array(Image.open(f)) if f.exists() else None
+    t = _tiles[key]
+    if t is None:
+        return None
+    c = int(t[min(255, int((y - key[1]) * 256)), min(255, int((x - key[0]) * 256))])
+    if not c:
+        return None
+    return -c * 0.5 if c <= 40 else (c - 41) * 0.5 if c <= 160 else 60 + (c - 161) * 2 if c <= 230 else 200 + (c - 231) * 10
+
+
+KX, KY = math.cos(math.radians(44.9)) * 111320, 111132
+
+
+def deepest_near(lat, lon, radius=18, step=6):
+    """The deepest reading within `radius` metres: the stream's channel rather than its bank."""
+    vals = [depth_ft(lat + dy / KY, lon + dx / KX) for dx in range(-radius, radius + 1, step) for dy in range(-radius, radius + 1, step)]
+    vals = [v for v in vals if v is not None]
+    return max(vals) if vals else None
+
+
+def line_profile(lat, lon, bearing, to_a, to_b, step=3):
+    """Depths every `step` metres along the line from bank A (toward `bearing`) to bank B."""
+    ux, uy = math.sin(math.radians(bearing)), math.cos(math.radians(bearing))
+    out = []
+    for d in range(-to_b, to_a + 1, step):
+        out.append(depth_ft(lat + uy * d / KY, lon + ux * d / KX))
+    return out
+
+
 def miles(a, b, c, d):
     p = math.pi / 180
     h = math.sin((c - a) * p / 2) ** 2 + math.cos(a * p) * math.cos(c * p) * math.sin((d - b) * p / 2) ** 2
@@ -117,6 +163,14 @@ def common(lat, lon):
                 nearestLaunch=launch, launchMi=lmi, sealLedgeMi=round(miles(lat, lon, seal[0], seal[1]), 2), sealLedgeMostSeals=seal[2])
 
 
+def bed(lat, lon):
+    """Where the depth map covers a stream station: the bed against average low tide, and the water over it at an average high tide."""
+    d = deepest_near(lat, lon)
+    if d is None:
+        return dict(bedFtAboveLowTide="", depthAtHighTideFt="", tideFtForThreeFtOfWater="")
+    return dict(bedFtAboveLowTide=round(-d, 1), depthAtHighTideFt=round(RISE_FT + d, 1), tideFtForThreeFtOfWater=round(max(0, NET_FT - d), 1))
+
+
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     # ---- stream stations ----
@@ -134,7 +188,7 @@ def build():
                              upstreamM=d, fromHeadOfTideM="" if ce is None else d - ce, lat=lat, lon=lon, widthFt=w,
                              water={"c": "tidal", "m": "edge of the mapped coastline", "w": "river above the mapped coastline"}[bank],
                              netSharePct=min(100, round(100 * REACH_FT / w)), houseM=int(nb), houses400m=int(c4), houses800m=int(c8),
-                             roadM=int(road), conservedLand=PROT[int(prot)],
+                             roadM=int(road), conservedLand=PROT[int(prot)], **bed(lat, lon),
                              **{k: v for k, v in common(lat, lon).items() if k not in ("fastestKnots", "averageKnots", "reachByBoat")}))
     with open(OUT / "stream-stations.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -147,13 +201,23 @@ def build():
         lat, lon, low, spring, shore = (float(x) for x in v[:5])
         w, bearing, da, db, nb, c4, c8, c16, road, pa, pb = (int(x) for x in v[5:])
         ia, ib = (float(x) for x in isl[i])
+        if bearing > 90:  # the raw distances and conserved land run the other way for these rows
+            da, db, pa, pb = db, da, pb, pa
+        prof = [v for v in line_profile(lat, lon, bearing, da, db)]
+        seen = [v for v in prof if v is not None]
+        ft_per = 3 * 3.28084
+        wet = lambda lim: round(sum(1 for v in seen if v > lim) * ft_per) if seen else ""
+        heads = {f"to{k}HeadMi": round(miles(lat, lon, *v), 1) for k, v in RUN_HEADS.items()}
         high = low + RISE_FT
         bay.append(dict(id=f"B{i + 1:03d}", lat=lat, lon=lon, lowTideFt=low, springLowFt=spring, highTideFt=round(high, 1), hidden=hidden(low),
                         mainlandShoreMi=shore, channelFt=w, netSharePct=min(100, round(100 * REACH_FT / w)),
                         netHeightShareAtHighTidePct=round(100 * NET_FT / high), lineBearingDeg=bearing, toBankA_m=da, toBankB_m=db,
                         bankA="mainland or a large island" if ia == 0 else f"island of {ia:g} acres", bankB="mainland or a large island" if ib == 0 else f"island of {ib:g} acres",
                         note="both banks are the same island: a notch or cove, not a passage" if ia > 0 and ia == ib else "",
-                        houseM=nb, houses400m=c4, houses800m=c8, houses1600m=c16, roadM=road, conservedLandA=PROT[pa], conservedLandB=PROT[pb], **common(lat, lon)))
+                        wetAtLowTideFt=wet(0), wetAtSpringLowFt=wet(3.5), hiddenStripFt=wet(5), deepestOnLineFt=max(seen) if seen else "",
+                        lineCoveredPct=round(100 * len(seen) / len(prof)) if prof else 0,
+                        houseM=nb, houses400m=c4, houses800m=c8, houses1600m=c16, roadM=road, conservedLandA=PROT[pa], conservedLandB=PROT[pb],
+                        **heads, **common(lat, lon)))
     with open(OUT / "bay-narrows.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(bay[0]))
         wr.writeheader(); wr.writerows(bay)

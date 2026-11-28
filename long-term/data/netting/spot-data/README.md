@@ -20,6 +20,9 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - `netHeightShareAtHighTidePct` (bay): 3 ft divided by the depth at an average high tide.
 - `mainlandShoreMi` (bay): miles from the mainland shore, small islands ignored (from `data/net-depth`).
 - `lineBearingDeg`, `toBankA_m`, `toBankB_m` (bay): the line across the channel through the point, as a compass bearing, and the metres to each bank.
+- `wetAtLowTideFt`, `wetAtSpringLowFt`, `hiddenStripFt`, `deepestOnLineFt` (bay): read off the depth map along the line. How much of the line is under water at an average low tide, how much on the lowest predicted tide, how much is 5 ft or deeper (where the net can sit hidden), and the deepest point.
+- `bedFtAboveLowTide`, `depthAtHighTideFt`, `tideFtForThreeFtOfWater` (streams): where the depth map reaches up a stream. The bed against average low tide, the water over it at an average high tide, and how high the tide must be for 3 ft of water.
+- `toPennamaquanHeadMi`, `toDennysHeadMi`, `toOrangeRiverHeadMi` (bay): straight-line miles to those streams' heads of tide.
 - `houseM`, `houses400m`, `houses800m`, `houses1600m`: metres to the nearest building and buildings within each distance. Buildings include sheds and barns.
 - `reachByBoat` (bay): from the fastest tidal current nearby. Under 1 knot, any time. 1 to 2 knots, around slack water. Over 2 knots, slack water only.
 - `sealLedgeMi`, `sealLedgeMostSeals`: the nearest seal haul-out ledge and the most seals counted there (1981 to 2001).
@@ -41,6 +44,9 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 
 - **Above the tide on the Dennys**, USGS measured the river 110 times. In May and June it is typically 37 ft wide and about 2 ft deep at the gauge, flowing about 0.8 knots. The net spans it.
 - **The Pennamaquan's narrow stretch is in Pembroke village.** The Dennys has far fewer houses close by.
+- **The Pennamaquan's narrow stretch is a river most of the day.** Its bed there is 15 to 18.5 ft above average low tide, so the tide reaches it only near high water, and is then about 0 to 4 ft deep. The depth map is good to about 3 to 4 ft.
+- **The lower Dennys is deep at high tide.** At its narrows, 1,300 to 1,650 m below the head of tide, there is 16 to 23 ft of water at high tide and 0 to 4 ft at low tide. The depth map stops just west of there.
+- **Natural size of the streams** (USGS rule, our arithmetic): at a full flow the Pennamaquan is about 61 ft wide and 2.3 ft deep, the Orange River 49 ft and 2 ft, Little River 37 ft and 1.7 ft. These match the widths measured off the map.
 
 **Bay narrows.**
 
@@ -50,6 +56,10 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - Most are around North Lubec and South Bay (38) and North Trescott (26).
 - By boat: 68 of the 82 hidden ones can be reached any time, 8 around slack water, 6 at slack water only.
 - At high tide these spots are under about 24 to 29 ft, so a 3 ft net covers 10 to 13% of the water (our arithmetic).
+- **At low tide the channels shrink.** For the 72 hidden passages the middle channel is 709 ft across at high tide and 453 ft of it is still wet at low tide. Against the low-tide channel the net takes 10% or more at 28 of them.
+- **Few are near a run.** Only 5 of the 72 are within 3 miles of the Pennamaquan's or the Dennys's head of tide.
+
+**Herring weirs.** The state mapped weirs from the air in 1990. Six sites were inside Cobscook Bay: two in East Bay, one off Eastport, two in Johnson Bay and one at the mouth of South Bay. By 2010 none was active; one in Johnson Bay showed remnants. All 35 sites in the area are in `places.json`.
 
 ## Cautions
 
@@ -69,9 +79,7 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 
 ## Still missing
 
-1. Depth in the streams at high and low tide.
+1. How deep the river itself runs at each head of tide in May. Only the Dennys gauge is measured; the rest are estimates.
 2. Where alewives swim on the flood in a tidal stream. In the open bay most fish are near the bottom (see `places.json`), but that is all species in deep water.
-3. Where the Dennysville weir and the Pennamaquan's lowest fishway stand. Neither is on the map.
-4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River.
-5. Where the herring weirs stood. Weir Cove and Weir Point in Whiting Bay are the only clue found.
-6. Drainage areas for the Pennamaquan, Orange River, Little River and Hobart Stream.
+3. The exact spots of the Dennysville weir and the Pennamaquan's lowest fishway. Neither is on the map, and an air photo didn't show them. This needs a look on the ground or a call to Maine DMR.
+4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River. They aren't published; Maine DMR and the Sipayik Environmental Department hold them.
