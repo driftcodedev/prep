@@ -39,6 +39,7 @@ long-term/            YOUR FOLDER
   js/salting.js       the Salting view: the salt calculator, the by-hand formulas, the guide
   js/currents.js      tidal currents and flats: tide clock, speeds, and the live map layers
   js/depth.js         water depth: the tile layer, tap-for-depth, popup lines
+  js/ruler.js         the distance ruler: unit math (pure) and the draggable ruler
   js/report.js        the paper copy: one list of blocks, and the printout HTML
   js/report-pdf.js    the same blocks as a pdfmake PDF (Download PDF)
   vendor/leaflet/     Leaflet 1.9.4 (minified ESM, CSS scoped to #lt-root, LICENSE)
@@ -52,6 +53,7 @@ long-term/            YOUR FOLDER
   test/report.test.js tests for the paper copy
   test/currents.test.js tests for the currents and flats
   test/depth.test.js  tests for the depth decoding, tile math, popup lines and report part
+  test/ruler.test.js  tests for the ruler's unit math and label text
   test/salting.test.js tests for the salt math, the Salting page and its paper copy
   README.md           this guide
 package.json          npm test runs both plans' tests
@@ -209,6 +211,20 @@ about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter o
   depth.json, worked out at full detail by the build).
 - Words for the control and the report are in `DEPTH` in `data/plan.js`. Not for navigation: BlueTopo
   isn't on a chart datum and NOAA says so in every file.
+
+### Ruler
+
+The **Measure distance** button (the ruler icon in the top-left button bar, next to full screen) drops
+a ruler across the middle of the view. Brett asked for it on Nov 28, 2026.
+
+- Drag the middle handle (✛) to move the whole ruler; drag either red end to resize or turn it; tap
+  the red label to switch units (feet → yards → miles → feet).
+- `js/ruler.js` is the whole feature. `rulerLabel()` and `nextRulerUnit()` are pure (the tests cover
+  them); `createRuler(map, L, { milesBetween })` builds the markers once and `setOn()` shows or hides
+  them. The length is the straight-line (`milesBetween`) distance between the two ends, same as the
+  rings and the tap-for-distance popup.
+- The button, its icon and label text live inline in `js/map.js`, like the full-screen and reset
+  buttons; `destroy()` removes the ruler. It isn't in the paper copy or the README button's pages.
 
 ## The Fishing view
 

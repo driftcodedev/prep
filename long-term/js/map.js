@@ -14,7 +14,10 @@ import {
 import { popupHtml, cardHtml } from "./popup.js";
 import { createCurrents, tideLabel, CURRENT_BANDS, FLATS_COLOR } from "./currents.js";
 import { createDepth, depthChipsHtml } from "./depth.js";
+import { createRuler } from "./ruler.js";
 import { CURRENTS, DEPTH } from "../data/plan.js";
+
+const RULER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="9" rx="1"/><path d="M7 7.5v4M12 7.5v5M17 7.5v4" stroke-width="1.6"/></g></svg>';
 
 const HEIGHT_KEY = "prep-lt-map-height";
 const ICONS = {
@@ -443,16 +446,26 @@ export function createMap(root, { L, geo }) {
   L.control.layers(bases, overlays, { collapsed: true, position: "topright" }).addTo(map);
   L.control.scale({ imperial: true, metric: false, position: "bottomleft" }).addTo(map);
 
-  // Full screen and reset buttons.
+  // The ruler for measuring distances. Built now, shown only when its button is pressed.
+  const ruler = createRuler(map, L, { milesBetween });
+  function toggleRuler() {
+    const nowOn = ruler.toggle();
+    const btn = root.querySelector(".ltm-btn-ruler");
+    if (btn) { btn.setAttribute("aria-pressed", String(nowOn)); btn.classList.toggle("is-on", nowOn); }
+  }
+
+  // Full screen, ruler and reset buttons.
   const Buttons = L.Control.extend({
     options: { position: "topleft" },
     onAdd() {
       const box = L.DomUtil.create("div", "leaflet-bar ltm-mapbtns");
       box.innerHTML = `
         <a href="#" role="button" class="ltm-btn-full" title="Full screen" aria-label="Full screen" aria-pressed="false"><span aria-hidden="true">⤢</span></a>
+        <a href="#" role="button" class="ltm-btn-ruler" title="Measure distance" aria-label="Measure distance" aria-pressed="false">${RULER_ICON}</a>
         <a href="#" role="button" class="ltm-btn-reset" title="Show the whole 10-mile area" aria-label="Show the whole 10-mile area"><span aria-hidden="true">⌂</span></a>`;
       L.DomEvent.disableClickPropagation(box);
       L.DomEvent.on(box.querySelector(".ltm-btn-full"), "click", (e) => { L.DomEvent.preventDefault(e); toggleFull(); });
+      L.DomEvent.on(box.querySelector(".ltm-btn-ruler"), "click", (e) => { L.DomEvent.preventDefault(e); toggleRuler(); });
       L.DomEvent.on(box.querySelector(".ltm-btn-reset"), "click", (e) => { L.DomEvent.preventDefault(e); showWholeArea(); });
       return box;
     },
@@ -521,6 +534,7 @@ export function createMap(root, { L, geo }) {
       currents = null;
       if (depth) depth.destroy();
       depth = null;
+      ruler.destroy();
       setFull(false);
       ro.disconnect();
       for (const off of cleanups) off();

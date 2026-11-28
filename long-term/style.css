@@ -118,6 +118,30 @@
 
 /* Map buttons added next to the zoom buttons. */
 #lt-root .ltm-mapbtns a { font-size: 1.15rem; line-height: 30px; color: var(--ink); }
+#lt-root .ltm-btn-ruler svg { width: 18px; height: 18px; vertical-align: middle; }
+#lt-root .ltm-btn-ruler.is-on { background: #b23b26; color: #fff; }
+
+/* The distance ruler. */
+#lt-root .ltm-ruler-line { stroke: #b23b26; stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; }
+#lt-root .ltm-ruler-end {
+  box-sizing: border-box; border-radius: 50%; background: #fff; border: 3px solid #b23b26;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); cursor: grab; touch-action: none;
+}
+#lt-root .ltm-ruler-mid {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  color: #b23b26; font-size: 17px; font-weight: 700; line-height: 1;
+  background: rgba(255, 255, 255, 0.92); border: 1px solid #b23b26; border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); cursor: move; touch-action: none;
+}
+#lt-root .ltm-ruler-label-wrap { pointer-events: none; }
+#lt-root .ltm-ruler-label {
+  position: absolute; left: 0; bottom: 16px; transform: translateX(-50%);
+  pointer-events: auto; cursor: pointer; white-space: nowrap;
+  font-family: var(--body); font-size: 12px; font-weight: 700; color: #fff;
+  background: #b23b26; border: 0; border-radius: 999px; padding: 3px 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+#lt-root .ltm-ruler-label:hover, #lt-root .ltm-ruler-label:focus-visible { background: #92301e; }
 #lt-root .leaflet-container a.leaflet-popup-close-button { width: 28px; height: 28px; font-size: 22px; }
 
 /* ---------- labels on the map ---------- */
