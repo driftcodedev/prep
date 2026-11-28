@@ -25,6 +25,7 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - `toPennamaquanHeadMi`, `toDennysHeadMi`, `toOrangeRiverHeadMi` (bay): straight-line miles to those streams' heads of tide.
 - `houseM`, `houses400m`, `houses800m`, `houses1600m`: metres to the nearest building and buildings within each distance. Buildings include sheds and barns.
 - `reachByBoat` (bay): from the fastest tidal current nearby. Under 1 knot, any time. 1 to 2 knots, around slack water. Over 2 knots, slack water only.
+- `fishFarmMi`: miles to the nearest active salmon farm lease. Farms have boats and crews most days.
 - `sealLedgeMi`, `sealLedgeMostSeals`: the nearest seal haul-out ledge and the most seals counted there (1981 to 2001).
 
 ## What it shows
@@ -61,6 +62,12 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 
 **Herring weirs.** The state mapped weirs from the air in 1990. Six sites were inside Cobscook Bay: two in East Bay, one off Eastport, two in Johnson Bay and one at the mouth of South Bay. By 2010 none was active; one in Johnson Bay showed remnants. All 35 sites in the area are in `places.json`.
 
+**Also in `places.json`.**
+
+- **Fish farms.** 18 aquaculture leases in the bay, 13 of them active salmon sites, nearly all around Eastport, Johnson Bay and South Bay.
+- **How the fish move.** Young alewives go back down from late August, in pulses after fall rain. They pass through 1 in mesh, but mackerel, striped bass and seals follow them. Birds and seals at a stream mouth in May are the cheapest sign that a run is on.
+- **A measured catch to compare.** North Carolina's pound nets, a much bigger passive net with a leader in a tidal river, averaged about 273 lb of river herring a week for each net from 2009 to 2025. That is roughly 77 fish, or 7,800 calories, a day (our arithmetic).
+
 ## Cautions
 
 - **Widths are at high tide.** OpenStreetMap's coastline is the high-water line. At low tide the wet channel is narrower, often much narrower.
@@ -83,3 +90,4 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 2. Where alewives swim on the flood in a tidal stream. In the open bay most fish are near the bottom (see `places.json`), but that is all species in deep water.
 3. The exact spots of the Dennysville weir and the Pennamaquan's lowest fishway. Neither is on the map, and an air photo didn't show them. This needs a look on the ground or a call to Maine DMR.
 4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River. They aren't published; Maine DMR and the Sipayik Environmental Department hold them.
+5. Which way alewives come through the bay to each stream, and where they wait. Nobody has tagged them in Cobscook.

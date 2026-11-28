@@ -47,6 +47,18 @@ SEALS = [(44.870, -67.060, 1, "2001"), (44.915, -67.116, 45, "1981-2001"), (44.8
          (44.917, -67.044, 18, "1986-1993"), (44.853, -67.114, 9, "1986"), (44.848, -67.109, 23, "1986"), (44.926, -67.052, 9, "1986"),
          (44.912, -67.195, 5, "1981")]
 
+# Aquaculture leases in Cobscook Bay: lat, lon, site, place, status (A active, T ended), what is grown.
+# Maine DMR lease service, last changed 2023-09-22. Salmon sites have pens, boats and crews.
+LEASES = [(44.8985, -67.0093, "COB BC", "Broad Cove, Eastport", "A", "salmon"), (44.9346, -67.1041, "COB EB", "East Bay, southeast of Leach Point, Perry", "T", "shellfish and seaweed"),
+          (44.8744, -66.9869, "COB TE", "southeast of Treat Island, Johnson Bay", "A", "salmon"), (44.8915, -67.0254, "COB CC", "Comstock Point, Lubec", "A", "salmon"),
+          (44.8938, -66.9901, "COB PC", "Prince Cove, Eastport", "A", "salmon"), (44.8977, -67.0165, "COB SH", "off Shackford Head, Eastport", "T", "salmon"),
+          (44.9052, -67.0219, "COB DC", "Deep Cove, Eastport", "A", "salmon"), (44.9054, -67.0474, "COB GS", "off Gove Point, Seward Neck, Lubec", "T", "salmon"),
+          (44.9119, -67.0278, "COB MI2", "south of Matthews Island, Eastport", "A", "salmon"), (44.9149, -67.0526, "COB BS", "between Birch Point and Goose Island", "T", "salmon"),
+          (44.9312, -67.0116, "COB JK", "south of Kendall Head, Johnson Cove, Eastport", "A", "salmon"), (44.8743, -67.0087, "COB RN2", "north of Rodgers Island, Lubec", "A", "salmon"),
+          (44.8646, -66.9936, "COB LU2", "eastern Johnson Bay, Lubec", "A", "salmon"), (44.9189, -66.9955, "COB HP", "Harris Cove, Eastport", "A", "salmon"),
+          (44.896, -67.0618, "COB SB", "South Bay, Lubec", "A", "salmon"), (44.9172, -67.0574, "COB BP", "Birch Point, Perry", "A", "salmon"),
+          (44.876, -66.9948, "COB TW", "southeast of Treat Island", "A", "salmon"), (44.8644, -67.0584, "COB FH", "between Hog and Long Islands, South Bay", "T", "shellfish")]
+
 # Stream notes: where OpenStreetMap's coastline stops (its head of tide) and whether the stream reaches Cobscook Bay.
 STREAMS = {
     "Dennys River": dict(inBay=True, run="large", coastEnd=(3100, 44.90455, -67.22776), end=(44.91022, -67.19651)),
@@ -159,7 +171,8 @@ def common(lat, lon):
     fast, avg, cd = current(lat, lon)
     launch, lmi = nearest(lat, lon, LAUNCHES)
     seal = min(SEALS, key=lambda s: miles(lat, lon, s[0], s[1]))
-    return dict(nearestTown=town, townMi=tmi, fastestKnots=fast, averageKnots=avg, reachByBoat=reach_rule(fast),
+    farm = min((l for l in LEASES if l[4] == "A"), key=lambda l: miles(lat, lon, l[0], l[1]))
+    return dict(nearestTown=town, townMi=tmi, fishFarmMi=round(miles(lat, lon, farm[0], farm[1]), 2), fastestKnots=fast, averageKnots=avg, reachByBoat=reach_rule(fast),
                 nearestLaunch=launch, launchMi=lmi, sealLedgeMi=round(miles(lat, lon, seal[0], seal[1]), 2), sealLedgeMostSeals=seal[2])
 
 

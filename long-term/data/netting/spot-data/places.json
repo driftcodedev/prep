@@ -1149,5 +1149,210 @@
    "title": "Esri World Imagery (air photo viewed, not saved)",
    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   }
- ]
+ ],
+ "fishFarms": {
+  "note": "Aquaculture leases in Cobscook Bay from Maine DMR's lease service (last changed 2023-09-22). A is active, T is ended. Salmon sites have pens, work boats and crews most days, and draw seals. bay-narrows.csv and stream-stations.csv give each spot's miles to the nearest active one (fishFarmMi). In a long grid-down they may stand empty; that is a guess.",
+  "leases": [
+   {
+    "lat": 44.8985,
+    "lon": -67.0093,
+    "site": "COB BC",
+    "where": "Broad Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9346,
+    "lon": -67.1041,
+    "site": "COB EB",
+    "where": "East Bay, southeast of Leach Point, Perry",
+    "status": "T",
+    "grows": "shellfish and seaweed"
+   },
+   {
+    "lat": 44.8744,
+    "lon": -66.9869,
+    "site": "COB TE",
+    "where": "southeast of Treat Island, Johnson Bay",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8915,
+    "lon": -67.0254,
+    "site": "COB CC",
+    "where": "Comstock Point, Lubec",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8938,
+    "lon": -66.9901,
+    "site": "COB PC",
+    "where": "Prince Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8977,
+    "lon": -67.0165,
+    "site": "COB SH",
+    "where": "off Shackford Head, Eastport",
+    "status": "T",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9052,
+    "lon": -67.0219,
+    "site": "COB DC",
+    "where": "Deep Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9054,
+    "lon": -67.0474,
+    "site": "COB GS",
+    "where": "off Gove Point, Seward Neck, Lubec",
+    "status": "T",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9119,
+    "lon": -67.0278,
+    "site": "COB MI2",
+    "where": "south of Matthews Island, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9149,
+    "lon": -67.0526,
+    "site": "COB BS",
+    "where": "between Birch Point and Goose Island",
+    "status": "T",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9312,
+    "lon": -67.0116,
+    "site": "COB JK",
+    "where": "south of Kendall Head, Johnson Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8743,
+    "lon": -67.0087,
+    "site": "COB RN2",
+    "where": "north of Rodgers Island, Lubec",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8646,
+    "lon": -66.9936,
+    "site": "COB LU2",
+    "where": "eastern Johnson Bay, Lubec",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9189,
+    "lon": -66.9955,
+    "site": "COB HP",
+    "where": "Harris Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.896,
+    "lon": -67.0618,
+    "site": "COB SB",
+    "where": "South Bay, Lubec",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9172,
+    "lon": -67.0574,
+    "site": "COB BP",
+    "where": "Birch Point, Perry",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.876,
+    "lon": -66.9948,
+    "site": "COB TW",
+    "where": "southeast of Treat Island",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8644,
+    "lon": -67.0584,
+    "site": "COB FH",
+    "where": "between Hog and Long Islands, South Bay",
+    "status": "T",
+    "grows": "shellfish"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Maine DMR, Aquaculture Leases (feature service)",
+    "url": "https://services1.arcgis.com/0EOqWPtpCmgQr2ay/arcgis/rest/services/MaineDMR_Aquaculture___AQ_Leases/FeatureServer"
+   }
+  ]
+ },
+ "migration": {
+  "note": "What is known about how the fish move, beyond the spring run up the streams. Timing for other fish that run the streams is in findings.md section 9.",
+  "alewives": [
+   "Adults start upstream as early as April. Spawning begins when the water reaches about 55 F and ends near 68 F. Eggs hatch in 3 to 6 days.",
+   "Young alewives go back down to the sea the same year. Some leave at about 1 inch; most begin leaving in late August and September, and fall rainstorms send them down in pulses.",
+   "Blueback herring run with the alewives in spring and are caught with them.",
+   "Fish first come back to spawn at 3 to 5 years old. Fewer than 5 in 100 young survive to age 3.",
+   "Predators mark a run: eagles, herons, mink, otters and raccoons on the streams; seals, terns, cormorants, gulls, mackerel and striped bass in the estuary; eels feed on the young leaving in fall."
+  ],
+  "forTheNet_ourReading": [
+   "The mouth of the net faces downstream for the spring run and upstream for anything coming down.",
+   "Young alewives leaving in late summer are 1 to 4 inches long and pass through 1 inch mesh. They matter because mackerel, striped bass and seals follow them into the stream mouths.",
+   "Birds and seals gathering at a stream mouth in May are the cheapest sign that a run is on."
+  ],
+  "notKnownForCobscook": [
+   "Which way alewives come through the bay to each stream, and where they wait before going up. Nobody has tagged them here.",
+   "How long they hold in the bay. In New Hampshire's Great Bay tagged fish stayed about 15 days (site-selection-additions).",
+   "When spent adults come back down. The state's page doesn't say."
+  ],
+  "sources": [
+   {
+    "title": "Maine DMR, Alewife",
+    "url": "https://www.maine.gov/dmr/fisheries/sea-run-fisheries/sea-run-species/alewife"
+   }
+  ]
+ },
+ "poundNetComparison": {
+  "what": "The nearest measured catch for a passive net with a leader in open tidal water: North Carolina's pound net survey on the Chowan River, 2009 to 2025.",
+  "numbers": {
+   "averageLbPerNetWeek": 272.7,
+   "lowestLbPerNetWeek": 39.0,
+   "lowestYear": 2021,
+   "highestLbPerNetWeek": 594.7,
+   "highestYear": 2017,
+   "seasonWeeks2024": 16,
+   "season": "late January to mid-May"
+  },
+  "ourArithmetic": "272.7 lb a week is about 39 lb a day, or about 77 fish at 230 g, about 7,800 calories a day at 101 calories a fish.",
+  "cautions": [
+   "The table doesn't state its units; pounds for each working net each week is ourReading of the text.",
+   "A pound net is far bigger than the picked hoop net, with a long leader from the bank; the report doesn't give its size.",
+   "The Chowan's fish are mostly smaller blueback herring (about 57% in 2024), and the stock there is closed to harvest and still low."
+  ],
+  "sources": [
+   {
+    "title": "North Carolina DMF, River Herring Fishery Management Plan update, 2026",
+    "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/river-herring/river-herring-fmp-update-2026/open"
+   }
+  ]
+ }
 }
