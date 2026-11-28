@@ -1,0 +1,974 @@
+{
+  "about": "More data for choosing where to set the alewife net on Cobscook Bay, gathered 2026-11-28 by the netting chat after reviewing site-selection.md/.json and data/net-depth. Adds to those files; does not replace them. Plain-language version: site-selection-additions.md. Not used by the site.",
+  "howToReadThis": "Each block says where it comes from. 'ourArithmetic' and 'ourReading' mark things worked out here rather than stated by a source. Confidence is 1 (weak) to 5 (strong). Coordinates are given only where a source gives them; everything else says to confirm on the map.",
+  "scenario": "Grid down for a year or more, so fishing rules don't apply (Brett, 2026-11-28). Rules are mentioned only where they show where people fish and how watched a place is.",
+  "tides": {
+    "why": "The depth data (data/net-depth) uses one offset for the whole bay: Eastport's. NOAA's other stations in the bay show the range differs by about a foot, and low water comes later up the bay.",
+    "eastportDatumsFtAboveChartZero": {
+      "station": "Eastport 8410140",
+      "lat": 44.9046,
+      "lon": -66.9829,
+      "meanLowerLowWater": 0.0,
+      "meanLowWater": 0.45,
+      "meanTideLevel": 9.62,
+      "meanHighWater": 18.8,
+      "meanHigherHighWater": 19.27,
+      "highestObserved": {
+        "ft": 24.22,
+        "date": "1997-01-10"
+      },
+      "lowestObserved": {
+        "ft": -4.68,
+        "date": "1972-08-09"
+      },
+      "note": "NOAA gives these in metres; feet are our conversion. Chart zero (MLLW) is what lowTideFt in data/net-depth is measured from."
+    },
+    "stations": [
+      {
+        "name": "Eastport",
+        "id": "8410140",
+        "lat": 44.9046,
+        "lon": -66.9829,
+        "meanRangeFt": 18.35,
+        "springRangeFt": 21.18,
+        "meanTideLevelFt": 9.6,
+        "avgHighFt_ourArithmetic": 18.77,
+        "avgLowFt_ourArithmetic": 0.42,
+        "avgSpringLowFt_ourArithmetic": -0.99
+      },
+      {
+        "name": "Garnet Point, Pennamaquan River",
+        "id": "8410715",
+        "lat": 44.9233,
+        "lon": -67.13,
+        "meanRangeFt": 19.17,
+        "springRangeFt": 22.05,
+        "meanTideLevelFt": 10.04,
+        "avgHighFt_ourArithmetic": 19.62,
+        "avgLowFt_ourArithmetic": 0.45,
+        "avgSpringLowFt_ourArithmetic": -0.99
+      },
+      {
+        "name": "Coffins Point",
+        "id": "8410714",
+        "lat": 44.87,
+        "lon": -67.1083,
+        "meanRangeFt": 17.3,
+        "springRangeFt": 19.7,
+        "meanTideLevelFt": 9.0,
+        "avgHighFt_ourArithmetic": 17.65,
+        "avgLowFt_ourArithmetic": 0.35,
+        "avgSpringLowFt_ourArithmetic": -0.85
+      },
+      {
+        "name": "Birch Islands, Whiting Bay",
+        "id": "8410875",
+        "lat": 44.875,
+        "lon": -67.1583,
+        "minutesAfterEastport": {
+          "high": 59,
+          "low": 73
+        },
+        "heightFactorVsEastport": {
+          "high": 0.94,
+          "low": 0.75
+        },
+        "meanRangeFt": 17.4,
+        "springRangeFt": 19.8,
+        "meanTideLevelFt": 9.0,
+        "avgHighFt_ourArithmetic": 17.7,
+        "avgLowFt_ourArithmetic": 0.3,
+        "avgSpringLowFt_ourArithmetic": -0.9
+      }
+    ],
+    "howLowIsLowestTide": [
+      {
+        "what": "Average spring low (new and full moon)",
+        "ftBelowChartZero": 1.0,
+        "basis": "ourArithmetic: NOAA mean tide level minus half the spring range, at Eastport and at Garnet Point"
+      },
+      {
+        "what": "Big spring low used for springLowFt in data/net-depth",
+        "ftBelowChartZero": 3.5,
+        "basis": "US Coast Pilot, as recorded in data/net-depth/README.md"
+      },
+      {
+        "what": "Lowest water ever recorded at Eastport",
+        "ftBelowChartZero": 4.68,
+        "basis": "NOAA bench mark sheet, 1972-08-09"
+      }
+    ],
+    "whatItMeans_ourReading": [
+      "highTideFt in data/net-depth (lowTideFt + 18.8) is about 0.8 ft too low near Garnet Point and the Pennamaquan, and about 1.1 ft too high near Coffins Point and Birch Islands.",
+      "Low water at Birch Islands (Whiting Bay) comes about 1 hour 13 minutes after Eastport's, and high water about 59 minutes after.",
+      "An ordinary spring low is about 1 ft below the depth data's zero. 3.5 ft below is a rare big low, and 4.7 ft below is the record."
+    ],
+    "sources": [
+      {
+        "title": "NOAA bench mark sheet, Eastport 8410140 (tidal datums, highest and lowest observed)",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/8410140.html"
+      },
+      {
+        "title": "NOAA tide station table: ranges and mean tide level for Eastport, Garnet Point, Coffins Point, Birch Islands (archived copy)",
+        "url": "https://corpora.tika.apache.org/base/docs/govdocs1/550/550873.html"
+      },
+      {
+        "title": "NOAA tide prediction station list with coordinates (archived copy)",
+        "url": "https://webarchive.library.unt.edu/web/20130303093804/http://tidesandcurrents.noaa.gov/tide_predictions.shtml?gid=17"
+      },
+      {
+        "title": "NOAA tide predictions, Birch Islands 8410875 (time and height offsets from Eastport)",
+        "url": "https://tidesandcurrents.noaa.gov/noaatideannual.html?id=8410875"
+      }
+    ],
+    "confidence": 4
+  },
+  "fishMovement": {
+    "why": "When and how alewives move decides what a net in tidal water can catch.",
+    "findings": [
+      {
+        "id": "tide-and-time",
+        "finding": "In two Massachusetts coastal streams watched with sonar, river herring passed by day and by night, with peaks in the early morning and late afternoon. Daytime passage was large dense schools now and then; night passage was single fish and small groups often. The most fish were seen on flood and high tides. Movement was favored on incoming tides near dawn and dusk and held back at midday low tides.",
+        "sources": [
+          {
+            "title": "Rillahan and He 2023, Waiting for the right time and tide: fine-scale migratory behavior of river herring in two coastal New England streams (Marine and Coastal Fisheries 15(5))",
+            "url": "https://doi.org/10.1002/mcf2.10273"
+          }
+        ],
+        "confidence": 4,
+        "forTheNet_ourReading": "In tidal water the fish pass mostly on the flood and at high tide. That is when a net that stays covered at low tide has the most water over it."
+      },
+      {
+        "id": "temperature",
+        "finding": "Across four Chesapeake rivers over seven years, water temperature drove river herring runs by season, by day and by hour. Flow, moon phase, cloudy water, wind and tide mattered in some years and not others. In 12 Massachusetts streams, water temperature was the most consistent predictor of whether fish ran on a day and how many.",
+        "sources": [
+          {
+            "title": "Legett and others, river herring spawning-run timing in four Chesapeake Bay rivers, 2013-2019 (NOAA Fishery Bulletin)",
+            "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1213legett.pdf"
+          },
+          {
+            "title": "Legett and others 2021, daily patterns of river herring runs in 12 Massachusetts streams (USGS record)",
+            "url": "https://pubs.usgs.gov/publication/70220253"
+          }
+        ],
+        "confidence": 4
+      },
+      {
+        "id": "back-and-forth",
+        "finding": "Tagged alewives on a Long Island river did not just go up once and come down once: 26% (7 fish) did that, while 41% (11 fish) reversed several times and moved on and off the spawning grounds, spending much of their time in the estuary and brackish water.",
+        "sources": [
+          {
+            "title": "McCartin and others 2019, A new paradigm in alewife migration: oscillations between spawning grounds and estuarine habitats",
+            "url": "https://agris.fao.org/search/en/records/65de15810f3e94b9e5ca9586"
+          }
+        ],
+        "confidence": 3,
+        "forTheNet_ourReading": "A fish may pass a spot in tidal water more than once."
+      },
+      {
+        "id": "days-in-tidal-water",
+        "finding": "Tagged river herring in the Bellamy River and Great Bay, New Hampshire, stayed in the study area 15.4 days on average (give or take 1.9), using tidal and estuary water for several weeks.",
+        "sources": [
+          {
+            "title": "Adams 2025, movement patterns of river herring in the Bellamy River and Great Bay, New Hampshire (UNH thesis)",
+            "url": "https://scholars.unh.edu/thesis/2128"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "id": "fundy",
+        "finding": "In Minas Basin at the head of the Bay of Fundy (tides of 5 to 16 m), tagged alewives from the Gaspereau River rode many large tidal excursions. The Gaspereau has a commercial fishery that takes fish in tidal water at the start of their run.",
+        "sources": [
+          {
+            "title": "Alewife tracking from the Gaspereau River into Minas Basin, Bay of Fundy (Animal Biotelemetry, 2022)",
+            "url": "https://link.springer.com/article/10.1186/s40317-022-00277-z"
+          }
+        ],
+        "confidence": 3,
+        "forTheNet_ourReading": "The nearest big-tide example shows alewives being carried back and forth by the tide, and people catching them in tidal water."
+      },
+      {
+        "id": "size",
+        "finding": "Spawning alewives in Maine average 279 to 305 mm (11 to 12 in) and about 230 g.",
+        "sources": [
+          {
+            "title": "Maine DMR, river herring fact sheet (size of spawning alewives)",
+            "url": "https://www.maine.gov/dmr/fisheries/sea-run-fisheries/programs-and-projects/river-herring-alewife-fact-sheet"
+          }
+        ],
+        "confidence": 5
+      },
+      {
+        "id": "cobscook-survey",
+        "finding": "In the 2011-2013 Cobscook survey (all nets together) 3,347 alewives were caught. Large catches (600 or more) came from schools in the intertidal zone; alewives were infrequent in the deep bottom trawls. Biggest months: August 2013 (1,642), June 2012 (735), September 2013 (573). Other totals: Atlantic herring 18,086 (mostly in open water below the tide line), rainbow smelt 567 (most in May 2011: 238), tomcod 274, blueback herring 10.",
+        "sources": [
+          {
+            "title": "Vieser, Zydlewski and McCleave 2018, Finfish diversity and distribution in a boreal, macrotidal bay (Northeastern Naturalist 25(4))",
+            "url": "https://eaglehill.us/NENAonline/articles/NENA-25-4/12-Zydlewski.shtml"
+          }
+        ],
+        "confidence": 4,
+        "forTheNet_ourReading": "In the bay, alewives were found in schools along the shore between the tide lines, not out on the deep bottom. The paper does not say which shores."
+      }
+    ]
+  },
+  "howPeopleCatchThemInMaine": {
+    "why": "Where harvesters put their gear is the best evidence of where the fish can be caught.",
+    "statewide": [
+      "Most towns use a weir and trap, which can take the whole run on a harvest day. Some use box traps. Two fisheries, Orland among them, use tidal weirs; Orland's spans the river at low tide.",
+      "Gear sits at fishways and dams: the top of a fishway, a fishway exit, the end of a fishway at a dam.",
+      "The harvest usually starts in the last week of April, though many runs begin in the first week of May. It ends June 5, sometimes June 15.",
+      "Where closed days let fish through, about 42.8% of a run got past on average.",
+      "River herring were also caught in coastal water with stop seines, gill nets and purse seines until those fisheries closed in 2012."
+    ],
+    "sources": [
+      {
+        "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+        "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+      }
+    ],
+    "confidence": 4
+  },
+  "streams": {
+    "corrections": [
+      {
+        "what": "Little River (Perry) does not run into Cobscook Bay.",
+        "detail": "It runs about 2 miles east from Boyden Stream Reservoir to Passamaquoddy Bay, so its mouth is outside the Cobscook Bay outline on the site's map. site-selection.json has it draining to Cobscook Bay.",
+        "sourceCoordinates": {
+          "what": "Boyden Stream Reservoir, where Little River starts",
+          "lat": 44.9721,
+          "lon": -67.0896
+        },
+        "sources": [
+          {
+            "title": "Wikipedia, Little River (Passamaquoddy Bay), citing the USGS National Hydrography Dataset",
+            "url": "https://en.wikipedia.org/wiki/Little_River_(Passamaquoddy_Bay)"
+          },
+          {
+            "title": "cobscook.org, Spring brings return of alewives (Quoddy Tides, April 27 2001)",
+            "url": "https://cobscook.org/alewive"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "what": "Boyden Stream looks to be between Boyden Lake and Little River, not above the lake.",
+        "detail": "Little River starts at Boyden Stream Reservoir, and the state's harvest plan lists Perry's fishery as Boyden Lake reached by Little River. site-selection.json has Boyden Stream feeding the lake. Confirm on the map.",
+        "sources": [
+          {
+            "title": "Wikipedia, Little River (Passamaquoddy Bay), citing the USGS National Hydrography Dataset",
+            "url": "https://en.wikipedia.org/wiki/Little_River_(Passamaquoddy_Bay)"
+          },
+          {
+            "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+            "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+          }
+        ],
+        "confidence": 2
+      },
+      {
+        "what": "The Dennys run of about a million is confirmed by the state, not only a newspaper.",
+        "detail": "Maine DMR's 2024 management plan says Dennys River returns have passed 1 million adult river herring at least once since 2022.",
+        "sources": [
+          {
+            "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+            "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+          }
+        ],
+        "confidence": 4
+      },
+      {
+        "what": "The Dennys is not set aside.",
+        "detail": "site-selection marks it 'avoid' because of salmon rules. Brett's scenario has no rules, so rate it on fish and note the salmon.",
+        "sources": [],
+        "confidence": 5
+      }
+    ],
+    "additions": [
+      {
+        "name": "Pennamaquan River",
+        "town": "Pembroke",
+        "facts": [
+          "Four fishways; the newest was built in 1958. The lowest and worst was replaced in 2018.",
+          "The commercial harvest took place below the fishways until it closed in 2012. It reopened in 2025.",
+          "Pembroke recorded a harvest of 168,000 lb in 1975.",
+          "The state wants 42,315 fish to get upstream each year (35 a lake acre). The whole run was let through from 2012.",
+          "It is one of seven Maine systems with catchable numbers of both alewives and blueback herring.",
+          "A camera counts the run; the Sipayik Environmental Department bought it in 2021."
+        ],
+        "sources": [
+          {
+            "title": "Hayden, Steinman and Gorich 2019, Up and up: river herring in eastern Maine (Downeast Fisheries Partnership)",
+            "url": "https://www.manomet.org/wp-content/uploads/2019/05/DFP_RiverHerringReport-web.pdf"
+          },
+          {
+            "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+            "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+          },
+          {
+            "title": "Quoddy Tides, June 13 2025, Passamaquoddy celebrate success in restoring alewife populations",
+            "url": "https://www.quoddytides.com/passamaquoddy-celebrate-success-in-restoring-alewife-populations/"
+          }
+        ],
+        "confidence": 4
+      },
+      {
+        "name": "Dennys River",
+        "town": "Dennysville",
+        "facts": [
+          "Returns have passed 1 million adult river herring at least once since 2022.",
+          "Maine DMR has run a fish weir at Dennysville since 1999 to count and release Atlantic salmon; the paper calls it a temporary weir. In the run, alewives show as dark patches in the river through the town.",
+          "People dipped alewives at Dennysville around 1930 (photo).",
+          "The USGS gauge at Dennysville is 54.78 ft above sea level, so it is above the tide."
+        ],
+        "sourceCoordinates": {
+          "what": "USGS gauge 01021200 (above the tide; not the weir)",
+          "lat": 44.90139,
+          "lon": -67.2475
+        },
+        "sources": [
+          {
+            "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+            "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+          },
+          {
+            "title": "Bangor Daily News, alewives and the DMR fish weir on the Dennys at Dennysville",
+            "url": "https://archive.bdnblogs.com/?p=193909"
+          },
+          {
+            "title": "Schmitt 2008, Alewives: feast of the season (photo: dip net harvest, Dennys Stream, Dennysville, about 1930)",
+            "url": "https://core.ac.uk/download/217144955.pdf"
+          },
+          {
+            "title": "USGS 01021200, Dennys River at Dennysville (location and altitude)",
+            "url": "https://waterdata.usgs.gov/monitoring-location/01021200/"
+          }
+        ],
+        "confidence": 4
+      },
+      {
+        "name": "Orange River",
+        "town": "Whiting",
+        "facts": [
+          "Three dams block it: Whiting Corner Dam, the Lubec Water and Electric Light Dam, and Rocky Lake Dam.",
+          "Whiting Corner Dam is the one nearest the outlet into Cobscook Bay. Its fishway fell apart decades ago. It holds a pond in Whiting made in 1830.",
+          "Underwater photos showed river herring schooling at the foot of Whiting Corner Dam. It isn't known whether they are strays or spawn below the dam.",
+          "No run count."
+        ],
+        "forTheNet_ourReading": "Fish that reach the Orange River can't get past the first dam, so they gather below it at the head of the tide. How many is unknown.",
+        "sources": [
+          {
+            "title": "Hayden, Steinman and Gorich 2019, Up and up: river herring in eastern Maine (Downeast Fisheries Partnership)",
+            "url": "https://www.manomet.org/wp-content/uploads/2019/05/DFP_RiverHerringReport-web.pdf"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "name": "Little River and Boyden Lake",
+        "town": "Perry",
+        "facts": [
+          "Outside Cobscook Bay (see corrections).",
+          "The state wants 59,570 fish to reach Boyden Lake each year (35 an acre, 1,702 acres).",
+          "One commercial fisherman harvests for his own use, with a harvest box and sluice pipe at the corner pool of the fishway.",
+          "Beaver dams hold fish back, and low flows may fail to draw fish to the fishway entrance. There is no spawning habitat below the dam.",
+          "The Sipayik Environmental Department had counted the run for three years by June 2025, with a fourth year from Maine Sea Grant. No numbers were published; the trend was down."
+        ],
+        "sources": [
+          {
+            "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+            "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+          },
+          {
+            "title": "Quoddy Tides, June 13 2025, Passamaquoddy celebrate success in restoring alewife populations",
+            "url": "https://www.quoddytides.com/passamaquoddy-celebrate-success-in-restoring-alewife-populations/"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "name": "Hobart Stream",
+        "town": "Edmunds",
+        "facts": [
+          "Runs from Hobart Lake through Hobart Bog and about 6.5 miles on to Dennys Bay.",
+          "About 25 ft wide and about 1 ft deep on average on the refuge.",
+          "Fish named: brook trout, sea-run brook trout, and Atlantic salmon (a 1960s project). No alewife or smelt run is mentioned.",
+          "Mostly inside the Moosehorn refuge's Edmunds Division. The wilderness part is reached on foot only."
+        ],
+        "forTheNet_ourReading": "Few people, but no sign of a run worth netting.",
+        "sources": [
+          {
+            "title": "US Fish and Wildlife Service, Moosehorn refuge, Edmunds Division fishing information (Hobart Stream and its tributaries)",
+            "url": "https://fws.gov/sites/default/files/documents/2024-05/msh_edmunds_fishing_additional_information.pdf"
+          }
+        ],
+        "confidence": 3
+      }
+    ]
+  },
+  "pastNettingSpots": {
+    "why": "Candidates for the purple 'special' lines: places fishermen or studies have netted. Catch, season and net are given only where the source gives them.",
+    "kcalBasis": "Calories use the alewife values in netting-data.json: 69 (cautious), 101 (typical) or 159 (hopeful) calories a fish, 230 g a fish.",
+    "spots": [
+      {
+        "id": "pennamaquan-harvest",
+        "name": "Pennamaquan River alewife harvest",
+        "town": "Pembroke",
+        "inCobscookBay": true,
+        "where": "Below the fishways, at the head of the tide. Coordinates not given by any source found: confirm on the map.",
+        "who": "Town of Pembroke's licensed harvesters",
+        "gear": "Not stated for Pembroke. Most Maine towns use a weir and trap.",
+        "season": "Late April to early June",
+        "catch": "168,000 lb in 1975. No catch figures found for 2025.",
+        "caloriesPerDay_ourArithmetic": {
+          "fish": 331000,
+          "seasonDaysAssumed": 42,
+          "kcalPerDay": {
+            "cautious": 544000,
+            "typical": 796000,
+            "hopeful": 1253000
+          },
+          "how": "168,000 lb at 230 g a fish is about 331,000 fish. Spread over a six-week run."
+        },
+        "sources": [
+          {
+            "title": "Hayden, Steinman and Gorich 2019, Up and up: river herring in eastern Maine (Downeast Fisheries Partnership)",
+            "url": "https://www.manomet.org/wp-content/uploads/2019/05/DFP_RiverHerringReport-web.pdf"
+          },
+          {
+            "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+            "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+          },
+          {
+            "title": "Quoddy Tides, June 13 2025, Passamaquoddy celebrate success in restoring alewife populations",
+            "url": "https://www.quoddytides.com/passamaquoddy-celebrate-success-in-restoring-alewife-populations/"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "id": "pennamaquan-elvers",
+        "name": "Pennamaquan River elver fyke nets",
+        "town": "Pembroke",
+        "inCobscookBay": true,
+        "where": "Along the banks of the tidal river in Pembroke. A bill in the 119th Legislature (1999) would have banned elver fyke nets upstream of a line from Garnet Point running east, which suggests nets were being set above it (ourReading).",
+        "sourceCoordinates": {
+          "what": "NOAA tide station Garnet Point, Pennamaquan River",
+          "lat": 44.9233,
+          "lon": -67.13
+        },
+        "who": "Licensed elver fishermen, many of them Passamaquoddy (236 tribal licenses in 2012)",
+        "gear": "Fine-mesh elver fyke nets. Size not given.",
+        "season": "March 22 to the end of May in 2012, at night",
+        "catch": "From two or three pounds a night (about 5,000 to 7,500 elvers) down to about 20 eels.",
+        "caloriesPerDay_ourArithmetic": null,
+        "notes": "Fishermen guard their own nets and watch each other's, because of the price.",
+        "sources": [
+          {
+            "title": "Quoddy Tides, May 10 2012, Fishing for elvers lures tribal members",
+            "url": "https://www.quoddytides.com/fishing-for-elvers-lures-tribal-members/"
+          },
+          {
+            "title": "Quoddy Tides photo, Elver fyke nets (Pennamaquan River, Pembroke)",
+            "url": "https://www.quoddytides.com/elver-fyke-nets/"
+          },
+          {
+            "title": "Quoddy Tides photo, Working on their fyke net (Pennamaquan River, Pembroke)",
+            "url": "https://www.quoddytides.com/working-on-their-fyke-net/"
+          },
+          {
+            "title": "Maine Legislature, LD 1113 (119th), An Act to Prohibit Elver Fyke Nets on Certain Rivers (a bill; lines on the Pennamaquan and Dennys)",
+            "url": "https://mainelegislature.org/legis/bills/bills_119th/billtexts/LD111301-1.asp"
+          }
+        ],
+        "confidence": 4
+      },
+      {
+        "id": "dennys-dennysville",
+        "name": "Dennys River at Dennysville",
+        "town": "Dennysville",
+        "inCobscookBay": true,
+        "where": "At Dennysville. The same bill's line for elver fyke nets was the Route 1 bridge. Coordinates of the weir not given: confirm on the map.",
+        "who": "Maine DMR (fish weir since 1999); elver fishermen (2012); townspeople with dip nets (about 1930)",
+        "gear": "A temporary fish weir across the river; elver fyke nets; dip nets",
+        "season": "Spring",
+        "catch": "No catch figures. The run has passed 1 million at least once since 2022.",
+        "caloriesPerDay_ourArithmetic": null,
+        "sources": [
+          {
+            "title": "Bangor Daily News, alewives and the DMR fish weir on the Dennys at Dennysville",
+            "url": "https://archive.bdnblogs.com/?p=193909"
+          },
+          {
+            "title": "Quoddy Tides, May 10 2012, Fishing for elvers lures tribal members",
+            "url": "https://www.quoddytides.com/fishing-for-elvers-lures-tribal-members/"
+          },
+          {
+            "title": "Maine Legislature, LD 1113 (119th), An Act to Prohibit Elver Fyke Nets on Certain Rivers (a bill; lines on the Pennamaquan and Dennys)",
+            "url": "https://mainelegislature.org/legis/bills/bills_119th/billtexts/LD111301-1.asp"
+          },
+          {
+            "title": "Schmitt 2008, Alewives: feast of the season (photo: dip net harvest, Dennys Stream, Dennysville, about 1930)",
+            "url": "https://core.ac.uk/download/217144955.pdf"
+          },
+          {
+            "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+            "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "id": "orange-whiting",
+        "name": "Orange River at Whiting",
+        "town": "Whiting",
+        "inCobscookBay": true,
+        "where": "The 2012 article names 'the Whiting' among rivers lined with elver nets; we take that to be the Orange River at Whiting (ourReading). River herring school at the foot of Whiting Corner Dam.",
+        "who": "Elver fishermen (2012)",
+        "gear": "Elver fyke nets. Size not given.",
+        "season": "Late March to May, at night",
+        "catch": "Not given for this river.",
+        "caloriesPerDay_ourArithmetic": null,
+        "sources": [
+          {
+            "title": "Quoddy Tides, May 10 2012, Fishing for elvers lures tribal members",
+            "url": "https://www.quoddytides.com/fishing-for-elvers-lures-tribal-members/"
+          },
+          {
+            "title": "Hayden, Steinman and Gorich 2019, Up and up: river herring in eastern Maine (Downeast Fisheries Partnership)",
+            "url": "https://www.manomet.org/wp-content/uploads/2019/05/DFP_RiverHerringReport-web.pdf"
+          }
+        ],
+        "confidence": 2
+      },
+      {
+        "id": "little-river-perry",
+        "name": "Little River fishway",
+        "town": "Perry",
+        "inCobscookBay": false,
+        "where": "The fishway at the Little River dam. Outside Cobscook Bay.",
+        "who": "One commercial fisherman, for his own use; elver fishermen (2012)",
+        "gear": "A harvest box and sluice pipe at the corner pool of the fishway; elver fyke nets",
+        "season": "Spring",
+        "catch": "Not given. Reported harvest is low because he lets extra fish through.",
+        "caloriesPerDay_ourArithmetic": null,
+        "sources": [
+          {
+            "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+            "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+          },
+          {
+            "title": "Quoddy Tides, May 10 2012, Fishing for elvers lures tribal members",
+            "url": "https://www.quoddytides.com/fishing-for-elvers-lures-tribal-members/"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "id": "survey-fykes",
+        "name": "Cobscook finfish survey fyke sites",
+        "town": "Dennys Bay, East Bay and one outer-bay site",
+        "inCobscookBay": true,
+        "where": "The northern site in each of the bay's three parts, leaving out the Pennamaquan. By the paper's layout that is Dennys Bay (inner), East Bay (central) and the outer bay's one site (ourReading). Coordinates are only on the paper's map (Figure 1).",
+        "who": "University of Maine, with local fishermen, 2012 and 2013",
+        "gear": "Fyke nets 1.2 m (4 ft) high with one 9.1 m (30 ft) and one 18.3 m (60 ft) wing, 2.5 cm (1 in) mesh, three sections with throats 30.5 cm (12 in) across. Two nets set by hand at low tide, fishing from mid-flood to mid-ebb.",
+        "season": "May, June, August and September",
+        "catch": "Tomcod was the most common fish in the fykes (121 over the two years). In 2012: 94 fish in 25 sets (findings.md section 2).",
+        "caloriesPerDay_ourArithmetic": null,
+        "notes": "The throats were 12 in across. That is a useful number for the funnel question to Memphis: this net did catch an alewife, with openings that wide.",
+        "sources": [
+          {
+            "title": "Vieser, Zydlewski and McCleave 2018, Finfish diversity and distribution in a boreal, macrotidal bay (Northeastern Naturalist 25(4))",
+            "url": "https://eaglehill.us/NENAonline/articles/NENA-25-4/12-Zydlewski.shtml"
+          },
+          {
+            "title": "2014 talk on the Cobscook survey's netting (American Fisheries Society)",
+            "url": "https://afs.confex.com/afs/2014/webprogram/Paper16137.html"
+          }
+        ],
+        "confidence": 4
+      },
+      {
+        "id": "east-bay-brook",
+        "name": "East Bay Brook smelt fyke station",
+        "town": "East Bay",
+        "inCobscookBay": true,
+        "where": "East Bay Brook, running into East Bay. See findings.md section 2 and the study section on the Netting tab.",
+        "who": "Maine DMR smelt survey, 2008 to 2011",
+        "gear": "4 x 4 ft frame, six 2.5 ft hoops, 1/4 in mesh, about 75% of the channel",
+        "season": "Spring, in the smelt run (findings.md section 2)",
+        "catch": "13.35 smelt a night on average over the four years.",
+        "caloriesPerDay_ourArithmetic": {
+          "kcalPerNight": 320,
+          "how": "about 13 smelt at about 24 calories each (findings.md)"
+        },
+        "sources": [],
+        "confidence": 4
+      },
+      {
+        "id": "herring-weirs",
+        "name": "Herring weirs",
+        "town": "Cobscook Bay to West Quoddy Head",
+        "inCobscookBay": true,
+        "where": "Not given. From 1947 the number of weirs in this area went from none to 16 in different years. The state's anglers guide says the Perry launch has views of fish weirs; that is on the Passamaquoddy Bay side.",
+        "who": "Weir fishermen",
+        "gear": "Brush and net weirs",
+        "season": "See the Fishing tab's herring months",
+        "catch": "Bay-wide catch is in data/fishing.js (HERRING_CATCH). No catch by weir.",
+        "caloriesPerDay_ourArithmetic": null,
+        "sources": [
+          {
+            "title": "NOAA SSRF 476, herring fishery of the Passamaquoddy region (number of weirs since 1947)",
+            "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/legacy-pdfs/SSRF476.pdf"
+          },
+          {
+            "title": "Maine DMR anglers guide, Ellsworth to Calais (public boat ramps)",
+            "url": "https://www.maine.gov/dmr/fisheries/recreational/anglers-guide/ellsworth-to-calais"
+          }
+        ],
+        "confidence": 2
+      }
+    ]
+  },
+  "beingSeen": {
+    "why": "For the 1-to-5 'spotted' rating. These are the places a source says people gather, launch or watch.",
+    "publicLaunches": [
+      {
+        "name": "Cobscook Bay State Park boat ramp",
+        "town": "Edmunds",
+        "detail": "Paved ramp on Whiting Bay, usable at all tides except an extreme low. The park has 106 campsites, many along Whiting Bay.",
+        "sourceCoordinates": {
+          "what": "Maine DEP sheet D-18-1, Whiting Bay, at the ramp",
+          "lat": 44.8468,
+          "lon": -67.1442
+        }
+      },
+      {
+        "name": "Whiting Bay carry-in site",
+        "town": "Edmunds",
+        "detail": "State carry-in launch (Inland Fisheries and Wildlife)."
+      },
+      {
+        "name": "Dennys River carry-in site",
+        "town": "Edmunds",
+        "detail": "State carry-in launch (Inland Fisheries and Wildlife)."
+      },
+      {
+        "name": "Pennamaquan River Boat Launch",
+        "town": "Pembroke",
+        "detail": "Listed in the Maine Coastal Public Access Guide, with Hersey Point Preserve."
+      },
+      {
+        "name": "Lubec Boat Ramp",
+        "town": "Lubec",
+        "detail": "Water Street. Cement ramp. Currents there run extremely fast."
+      },
+      {
+        "name": "Eastport Breakwater Boat Ramp",
+        "town": "Eastport",
+        "detail": "Water Street, downtown. Shore fishing is common."
+      },
+      {
+        "name": "Washington County Technical College ramp",
+        "town": "Eastport",
+        "detail": "Deep Cove Road, off Route 190."
+      },
+      {
+        "name": "Perry Launch",
+        "town": "Perry",
+        "detail": "Off Route 1, on the Passamaquoddy Bay side. Usable at all but extreme low tides."
+      }
+    ],
+    "busyFishingPlaces": [
+      "The Pennamaquan in Pembroke: the alewife harvest below the fishways, a counting camera, and elver nets along the banks at night from late March through May.",
+      "The Dennys at Dennysville: the river runs through the town, and the state's weir is there each season.",
+      "The Orange River at Whiting and Little River in Perry: elver nets in spring.",
+      "Elver fishermen 'police their own nets' and look out for each other's. Their season overlaps the alewife run in May."
+    ],
+    "quietPlaces": [
+      "Hobart Stream and its side brooks in the Moosehorn refuge's Edmunds Division: the wilderness part is reached on foot only."
+    ],
+    "wildlife": [
+      "Whiting Bay has seal haul-outs and eagle nests (Maine DEP sheet). No list of haul-out ledges for the rest of the bay was found.",
+      "A harbor seal got into one of the Cobscook survey's fyke nets on June 28, 2012, and drowned (findings.md section 2)."
+    ],
+    "sources": [
+      {
+        "title": "Maine DMR anglers guide, Ellsworth to Calais (public boat ramps)",
+        "url": "https://www.maine.gov/dmr/fisheries/recreational/anglers-guide/ellsworth-to-calais"
+      },
+      {
+        "title": "Maine public boat launch site list (Dennys River and Whiting Bay carry-in sites, Edmunds Twp)",
+        "url": "https://apps.web.maine.gov/dacf/parks/docs/maineboatsitelist.pdf"
+      },
+      {
+        "title": "Maine Coastal Public Access Guide (Pennamaquan River Boat Launch and Hersey Point Preserve, Pembroke)",
+        "url": "https://digitalmaine.com/mcp_coastal_public_access_guide/index.6.html"
+      },
+      {
+        "title": "Maine Bureau of Parks and Lands, Cobscook Bay State Park",
+        "url": "https://www.maine.gov/dacf/parks/trail_activities/cobscook_trail_conditions.shtml"
+      },
+      {
+        "title": "Maine DEP spill response sheet D-18-1, Whiting Bay",
+        "url": "https://www.maine.gov/dep/spills/emergspillresp/grp_web/regiond-documents/d-18-1.pdf"
+      },
+      {
+        "title": "Quoddy Tides, May 10 2012, Fishing for elvers lures tribal members",
+        "url": "https://www.quoddytides.com/fishing-for-elvers-lures-tribal-members/"
+      },
+      {
+        "title": "Bangor Daily News, alewives and the DMR fish weir on the Dennys at Dennysville",
+        "url": "https://archive.bdnblogs.com/?p=193909"
+      },
+      {
+        "title": "US Fish and Wildlife Service, Moosehorn refuge, Edmunds Division fishing information (Hobart Stream and its tributaries)",
+        "url": "https://fws.gov/sites/default/files/documents/2024-05/msh_edmunds_fishing_additional_information.pdf"
+      }
+    ],
+    "confidence": 3
+  },
+  "gearAndBoat": {
+    "facts": [
+      {
+        "fact": "Fykes can be fished fully under water at almost any depth. An 1892 federal report says some were dropped from a boat into 20 or 60 ft of water like lobster pots, and others set in a few feet.",
+        "sources": [
+          {
+            "title": "Smith 1892, The fyke nets and fyke-net fisheries of the United States (US Fish Commission Bulletin 12)",
+            "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/fb12.6.pdf"
+          }
+        ],
+        "confidence": 3,
+        "forTheNet_ourReading": "A net kept below the lowest tide is an old, normal way to fish a fyke. The report does not say what such deep sets caught."
+      },
+      {
+        "fact": "Fyke nets are usually set on the bottom in shallow coastal water, estuaries and sheltered bays, in places with strong tidal currents, and checked every day or every tide.",
+        "sources": [
+          {
+            "title": "Seafish (UK) fishing gear database, Fyke net",
+            "url": "https://www.seafish.org/responsible-sourcing/fishing-gear-database/gear/fyke-net/"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "fact": "The Cobscook survey's netting did poorly on large fish and on fish using fast tidal currents, up to 1.8 m/s (3.5 knots).",
+        "sources": [
+          {
+            "title": "2014 talk on the Cobscook survey's netting (American Fisheries Society)",
+            "url": "https://afs.confex.com/afs/2014/webprogram/Paper16137.html"
+          }
+        ],
+        "confidence": 3
+      },
+      {
+        "fact": "In normal times Maine does not allow elver fyke nets to be set or tended from a boat, so local fyke fishing is done from the bank at low water.",
+        "sources": [
+          {
+            "title": "Maine statutes, Title 12 section 6575-B, method of elver fishing (no setting or tending fyke nets from a boat)",
+            "url": "https://legislature.maine.gov/legis/statutes/12/title12sec6575-B.html"
+          }
+        ],
+        "confidence": 4
+      },
+      {
+        "fact": "A canoe averages about 3 mph (2.6 knots), give or take 1 mph, and paddling into a current slows it to a crawl. This is a paddler's rule of thumb, not a study.",
+        "sources": [
+          {
+            "title": "PaddlingLight, Average canoe paddling speed (a rule of thumb, not a study)",
+            "url": "https://www.paddlinglight.com/articles/average-canoe-paddling-speed/"
+          }
+        ],
+        "confidence": 2
+      }
+    ],
+    "proposedCurrentRule_ourProposal": {
+      "note": "For Brett to approve. Uses the bands already in data/currents.json (0.5, 1, 2 and 3 knots).",
+      "rule": [
+        "Under 1 knot at its fastest: reachable at any time.",
+        "1 to 2 knots: plan trips around slack water.",
+        "Over 2 knots: slack water only, and hard on the net."
+      ]
+    }
+  },
+  "mapRules_fromBrett": {
+    "recorded": "2026-11-28",
+    "status": "Not built. Wait for Brett's go-ahead.",
+    "rules": [
+      "Mark every suitable net spot on the map as a line.",
+      "Color is only about how likely the spot is to catch fish: green best, yellow okay, red worst. Purple is special: a spot fishermen or studies have used.",
+      "Tapping a line shows: why it got its color; miles from the shore; miles to the nearest township; river width in feet; what percent of the river the net takes up; and a 1-to-5 'spotted' rating with the reasons for it.",
+      "Spotted rating: 5 is least likely to be seen, 1 is most likely. Raise the risk for nearby houses, popular rivers, fishing hot spots, and places where you can be watched with binoculars while tending. Lower it for parks or private land nobody fishes, concealed spots, and spots far from shore.",
+      "Tapping a purple line also shows: the source link, average calories caught a day, the season, and the size and type of net, where the source gives them.",
+      "No spot more than 0.5 mile from shore. Measure from the mainland shore and ignore small islands, which count as cover.",
+      "The net must stay hidden: under water even at the lowest tide, with room for a row boat's hull to pass over. Brett agreed to at least 5 ft at low tide. Still open: whether spots that fail are left off or shown with a warning.",
+      "Farther from shore is better, and concealed is better.",
+      "Weigh: depth; current (can a canoe or row boat reach it, and fish follow current); river width; river mouths; other people's nets on the same river; houses; how popular the river is.",
+      "Toggles to show or hide each color, and each spotted rating.",
+      "Fishing rules don't apply. Don't set the Dennys aside; mention the salmon when it is tapped."
+    ],
+    "note_ourReading": "In the spring run the fish come in from the bay, so the net nearest the bay gets first pick. A net upstream of yours takes nothing from you; a net below yours does."
+  },
+  "stillMissing": [
+    "Coordinates of the Pennamaquan's lowest fishway, Whiting Corner Dam, the Dennysville weir and the Little River dam. Confirm each on the map or satellite view.",
+    "Stream width and depth at the head of the tide on each run stream (the depth data covers the bay, not the streams).",
+    "Run numbers: Little River's counts (Sipayik Environmental Department), the Pennamaquan camera's daily counts, and the Dennys count by year (Maine DMR).",
+    "Where in the water column alewives swim on the flood and at high tide. This decides how much a 3 ft net on the bottom catches under 20 ft of water. Nothing found.",
+    "The Cobscook survey's site coordinates (on the paper's Figure 1) and its fyke catch by site.",
+    "Where the herring weirs stood.",
+    "Houses, roads and conserved land as map data, for the spotted rating. This chat's workspace can't download map data; it would have to come through a browser or another chat.",
+    "Seal haul-out ledges by name (the University of Maine and NOAA aerial surveys list them).",
+    "Water temperature by date for the Pennamaquan or Dennys."
+  ],
+  "sources": [
+    {
+      "title": "NOAA bench mark sheet, Eastport 8410140 (tidal datums, highest and lowest observed)",
+      "url": "https://tidesandcurrents.noaa.gov/benchmarks/8410140.html"
+    },
+    {
+      "title": "NOAA tide station table: ranges and mean tide level for Eastport, Garnet Point, Coffins Point, Birch Islands (archived copy)",
+      "url": "https://corpora.tika.apache.org/base/docs/govdocs1/550/550873.html"
+    },
+    {
+      "title": "NOAA tide prediction station list with coordinates (archived copy)",
+      "url": "https://webarchive.library.unt.edu/web/20130303093804/http://tidesandcurrents.noaa.gov/tide_predictions.shtml?gid=17"
+    },
+    {
+      "title": "NOAA tide predictions, Birch Islands 8410875 (time and height offsets from Eastport)",
+      "url": "https://tidesandcurrents.noaa.gov/noaatideannual.html?id=8410875"
+    },
+    {
+      "title": "Rillahan and He 2023, Waiting for the right time and tide: fine-scale migratory behavior of river herring in two coastal New England streams (Marine and Coastal Fisheries 15(5))",
+      "url": "https://doi.org/10.1002/mcf2.10273"
+    },
+    {
+      "title": "Legett and others, river herring spawning-run timing in four Chesapeake Bay rivers, 2013-2019 (NOAA Fishery Bulletin)",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1213legett.pdf"
+    },
+    {
+      "title": "Legett and others 2021, daily patterns of river herring runs in 12 Massachusetts streams (USGS record)",
+      "url": "https://pubs.usgs.gov/publication/70220253"
+    },
+    {
+      "title": "McCartin and others 2019, A new paradigm in alewife migration: oscillations between spawning grounds and estuarine habitats",
+      "url": "https://agris.fao.org/search/en/records/65de15810f3e94b9e5ca9586"
+    },
+    {
+      "title": "Adams 2025, movement patterns of river herring in the Bellamy River and Great Bay, New Hampshire (UNH thesis)",
+      "url": "https://scholars.unh.edu/thesis/2128"
+    },
+    {
+      "title": "Alewife tracking from the Gaspereau River into Minas Basin, Bay of Fundy (Animal Biotelemetry, 2022)",
+      "url": "https://link.springer.com/article/10.1186/s40317-022-00277-z"
+    },
+    {
+      "title": "Maine DMR, River Herring Sustainable Fishery Management Plan, 2024 (ASMFC)",
+      "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+    },
+    {
+      "title": "Hayden, Steinman and Gorich 2019, Up and up: river herring in eastern Maine (Downeast Fisheries Partnership)",
+      "url": "https://www.manomet.org/wp-content/uploads/2019/05/DFP_RiverHerringReport-web.pdf"
+    },
+    {
+      "title": "Quoddy Tides, June 13 2025, Passamaquoddy celebrate success in restoring alewife populations",
+      "url": "https://www.quoddytides.com/passamaquoddy-celebrate-success-in-restoring-alewife-populations/"
+    },
+    {
+      "title": "Quoddy Tides, May 10 2012, Fishing for elvers lures tribal members",
+      "url": "https://www.quoddytides.com/fishing-for-elvers-lures-tribal-members/"
+    },
+    {
+      "title": "Quoddy Tides photo, Elver fyke nets (Pennamaquan River, Pembroke)",
+      "url": "https://www.quoddytides.com/elver-fyke-nets/"
+    },
+    {
+      "title": "Quoddy Tides photo, Working on their fyke net (Pennamaquan River, Pembroke)",
+      "url": "https://www.quoddytides.com/working-on-their-fyke-net/"
+    },
+    {
+      "title": "Maine Legislature, LD 1113 (119th), An Act to Prohibit Elver Fyke Nets on Certain Rivers (a bill; lines on the Pennamaquan and Dennys)",
+      "url": "https://mainelegislature.org/legis/bills/bills_119th/billtexts/LD111301-1.asp"
+    },
+    {
+      "title": "Maine statutes, Title 12 section 6575-B, method of elver fishing (no setting or tending fyke nets from a boat)",
+      "url": "https://legislature.maine.gov/legis/statutes/12/title12sec6575-B.html"
+    },
+    {
+      "title": "Maine DMR, The Maine eel and elver fisheries",
+      "url": "https://maine.gov/dmr/fisheries/commercial/fisheries-by-species/eels-and-elvers/the-maine-eel-and-elver-fisheries"
+    },
+    {
+      "title": "Wikipedia, Little River (Passamaquoddy Bay), citing the USGS National Hydrography Dataset",
+      "url": "https://en.wikipedia.org/wiki/Little_River_(Passamaquoddy_Bay)"
+    },
+    {
+      "title": "cobscook.org, Spring brings return of alewives (Quoddy Tides, April 27 2001)",
+      "url": "https://cobscook.org/alewive"
+    },
+    {
+      "title": "Vieser, Zydlewski and McCleave 2018, Finfish diversity and distribution in a boreal, macrotidal bay (Northeastern Naturalist 25(4))",
+      "url": "https://eaglehill.us/NENAonline/articles/NENA-25-4/12-Zydlewski.shtml"
+    },
+    {
+      "title": "2014 talk on the Cobscook survey's netting (American Fisheries Society)",
+      "url": "https://afs.confex.com/afs/2014/webprogram/Paper16137.html"
+    },
+    {
+      "title": "US Fish and Wildlife Service, Moosehorn refuge, Edmunds Division fishing information (Hobart Stream and its tributaries)",
+      "url": "https://fws.gov/sites/default/files/documents/2024-05/msh_edmunds_fishing_additional_information.pdf"
+    },
+    {
+      "title": "USGS 01021200, Dennys River at Dennysville (location and altitude)",
+      "url": "https://waterdata.usgs.gov/monitoring-location/01021200/"
+    },
+    {
+      "title": "Bangor Daily News, alewives and the DMR fish weir on the Dennys at Dennysville",
+      "url": "https://archive.bdnblogs.com/?p=193909"
+    },
+    {
+      "title": "Schmitt 2008, Alewives: feast of the season (photo: dip net harvest, Dennys Stream, Dennysville, about 1930)",
+      "url": "https://core.ac.uk/download/217144955.pdf"
+    },
+    {
+      "title": "Maine DMR anglers guide, Ellsworth to Calais (public boat ramps)",
+      "url": "https://www.maine.gov/dmr/fisheries/recreational/anglers-guide/ellsworth-to-calais"
+    },
+    {
+      "title": "Maine public boat launch site list (Dennys River and Whiting Bay carry-in sites, Edmunds Twp)",
+      "url": "https://apps.web.maine.gov/dacf/parks/docs/maineboatsitelist.pdf"
+    },
+    {
+      "title": "Maine Coastal Public Access Guide (Pennamaquan River Boat Launch and Hersey Point Preserve, Pembroke)",
+      "url": "https://digitalmaine.com/mcp_coastal_public_access_guide/index.6.html"
+    },
+    {
+      "title": "Maine Bureau of Parks and Lands, Cobscook Bay State Park",
+      "url": "https://www.maine.gov/dacf/parks/trail_activities/cobscook_trail_conditions.shtml"
+    },
+    {
+      "title": "Maine DEP spill response sheet D-18-1, Whiting Bay",
+      "url": "https://www.maine.gov/dep/spills/emergspillresp/grp_web/regiond-documents/d-18-1.pdf"
+    },
+    {
+      "title": "NOAA SSRF 476, herring fishery of the Passamaquoddy region (number of weirs since 1947)",
+      "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/legacy-pdfs/SSRF476.pdf"
+    },
+    {
+      "title": "Smith 1892, The fyke nets and fyke-net fisheries of the United States (US Fish Commission Bulletin 12)",
+      "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/fb12.6.pdf"
+    },
+    {
+      "title": "Seafish (UK) fishing gear database, Fyke net",
+      "url": "https://www.seafish.org/responsible-sourcing/fishing-gear-database/gear/fyke-net/"
+    },
+    {
+      "title": "PaddlingLight, Average canoe paddling speed (a rule of thumb, not a study)",
+      "url": "https://www.paddlinglight.com/articles/average-canoe-paddling-speed/"
+    },
+    {
+      "title": "Maine DMR, river herring fact sheet (size of spawning alewives)",
+      "url": "https://www.maine.gov/dmr/fisheries/sea-run-fisheries/programs-and-projects/river-herring-alewife-fact-sheet"
+    }
+  ]
+}
