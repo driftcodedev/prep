@@ -1,0 +1,353 @@
+kind,spot,upstreamM,lat,lon,publicRoadM,publicRoad,publicRoadPerDay,busiestRoad800m,busiestRoad800mPerDay,busiestRoad800mM,roadWithViewM,roadWithViewPerDay,roadWithViewLeafOffM,buildings800m,buildingsWithView,buildingsWithViewLeafOff,buildingsBehindEvergreens,buildingsBehindGround,nearestBuildingWithViewM,nearestBuildingWithViewLeafOffM,bankTreePct,bankEvergreenPct,trackedVessels2024,trackedVessels2025
+bay,B001,,44.855397,-67.053659,2119,"Straight Bay Rd, Lubec",270,,,,,,,3,0,0,0,3,,,81,26,0,0
+bay,B002,,44.857679,-67.054303,2078,"Straight Bay Rd, Lubec",141,,,,,,,5,0,0,0,5,,,96,75,0,0
+bay,B003,,44.844901,-67.05044,1372,"Lead Mine Rd, Lubec",80,,,,,,,5,0,1,0,4,,181,55,20,0,0
+bay,B004,,44.885507,-67.056878,1569,"N Lubec Rd, Lubec",180,,,,,,,0,0,0,0,0,,,,,0,0
+bay,B005,,44.866804,-67.063959,1536,"Straight Bay Rd, Lubec",141,,,,,,,0,0,0,0,0,,,11,11,0,0
+bay,B006,,44.852659,-67.053015,2028,"Doherty Rd, Lubec",40,,,,,,,3,0,1,0,2,,212,67,0,0,0
+bay,B007,,44.84627,-67.044647,1764,"Lead Mine Rd, Lubec",80,,,,,,,3,0,3,0,0,,643,0,0,0,0
+bay,B008,,44.840336,-67.05044,970,"Lead Mine Rd, Lubec",80,,,,,,,5,0,0,0,5,,,56,50,0,0
+bay,B009,,44.849008,-67.046578,1920,"Lead Mine Rd, Lubec",80,,,,,,,2,0,0,0,2,,,46,0,0,0
+bay,B010,,44.852203,-67.049153,2147,"Lead Mine Rd, Lubec",80,,,,,,,1,0,1,0,0,,505,24,4,0,0
+bay,B011,,44.849921,-67.040784,1691,"N Lubec Rd, Lubec",520,,,,,,,1,0,0,1,0,,,43,43,0,0
+bay,B012,,44.847639,-67.05044,1641,"Lead Mine Rd, Lubec",80,,,,,,,6,0,2,2,2,,539,62,5,0,0
+bay,B013,,44.864979,-67.063959,1461,"Straight Bay Rd, Lubec",141,,,,,,,0,0,0,0,0,,,83,83,0,0
+bay,B014,,44.85996,-67.05559,1995,"Straight Bay Rd, Lubec",141,,,,,,,4,0,0,0,4,,,97,62,0,0
+bay,B015,,44.850377,-67.049797,1940,"Lead Mine Rd, Lubec",80,,,,,,,2,0,0,0,2,,,100,65,0,0
+bay,B016,,44.858135,-67.051084,2334,"Straight Bay Rd, Lubec",141,,,,,,,3,0,0,0,3,,,56,0,0,0
+bay,B017,,44.841706,-67.049797,1115,"Lead Mine Rd, Lubec",80,,,,,,,5,0,0,1,4,,,83,73,0,0
+bay,B018,,44.938846,-67.127688,111,"Burby Rd, Perry",44,"Burby Rd, Perry",44,111,111,44,111,1,0,0,0,1,,,15,10,0,0
+bay,B019,,44.849465,-67.044647,1994,"N Lubec Rd, Lubec",520,,,,,,,0,0,0,0,0,,,93,67,0,0
+bay,B020,,44.84627,-67.053015,1422,"Lead Mine Rd, Lubec",80,,,,,,,9,0,2,0,7,,333,54,2,0,0
+bay,B021,,44.850377,-67.047222,2027,"Lead Mine Rd, Lubec",80,,,,,,,1,0,1,0,0,,682,44,44,0,0
+bay,B022,,44.843531,-67.05044,1243,"Lead Mine Rd, Lubec",80,,,,,,,6,0,0,0,6,,,82,0,0,0
+bay,B023,,44.849008,-67.049153,1823,"Lead Mine Rd, Lubec",80,,,,,,,4,0,0,0,4,,,97,68,0,0
+bay,B024,,44.883683,-67.123182,527,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,527,,,,1,1,1,0,0,461,461,82,64,0,0
+bay,B025,,44.837141,-67.134125,850,"Crows Neck Rd, Trescott",60,,,,,,,7,0,2,0,5,,406,13,0,0,0
+bay,B026,,44.838054,-67.1367,1031,"Park Rd, Edmunds",25,,,,,,,7,0,0,1,6,,,24,24,0,0
+bay,B027,,44.85631,-67.049797,2264,"N Lubec Rd, Lubec",520,,,,,,,1,0,0,0,1,,,80,0,0,0
+bay,B028,,44.859504,-67.062027,1485,"Straight Bay Rd, Lubec",141,,,,,,,11,2,6,0,5,313,313,100,0,0,0
+bay,B029,,44.861786,-67.053659,2174,"Straight Bay Rd, Lubec",141,,,,,,,2,0,0,0,2,,,82,0,0,0
+bay,B030,,44.870454,-67.108376,1420,"Straight Bay Rd, Lubec",141,,,,,,,15,4,5,0,10,77,77,100,40,0,0
+bay,B031,,44.895085,-67.127044,1084,"Leighton Point Rd, Pembroke",170,,,,,,,0,0,0,0,0,,,24,12,0,0
+bay,B032,,44.875929,-67.101295,605,"Straight Bay Rd, Lubec",141,"Straight Bay Rd, Lubec",141,605,,,,13,2,3,4,6,699,699,70,65,0,0
+bay,B033,,44.862698,-67.063959,1394,"Straight Bay Rd, Lubec",141,,,,,,,7,2,4,3,0,700,700,44,44,0,0
+bay,B034,,44.875472,-67.106445,956,"Straight Bay Rd, Lubec",141,,,,,,,12,3,4,4,4,671,671,25,17,0,0
+bay,B035,,44.875929,-67.157943,581,"Suffolk Dr, Edmunds",41,"S Edmunds Rd, Edmunds",191,648,581,41,581,25,6,10,1,14,123,123,56,56,0,0
+bay,B036,,44.834859,-67.150218,450,"Park Rd, Edmunds",25,"Park Rd, Edmunds",25,450,520,25,450,8,1,1,1,6,402,402,35,35,0,0
+bay,B037,,44.884595,-67.127044,297,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,297,,,,2,0,0,0,2,,,44,44,0,0
+bay,B038,,44.855854,-67.04529,1908,"N Lubec Rd, Lubec",520,,,,,,,0,0,0,0,0,,,100,31,0,0
+bay,B039,,44.867717,-67.06074,1803,"Straight Bay Rd, Lubec",141,,,,,,,0,0,0,0,0,,,0,0,0,0
+bay,B040,,44.887332,-67.059453,1480,"N Lubec Rd, Lubec",180,,,,,,,0,0,0,0,0,,,,,0,0
+bay,B041,,44.862698,-67.059453,1741,"Straight Bay Rd, Lubec",141,,,,,,,4,0,0,0,4,,,27,27,0,0
+bay,B042,,44.84627,-67.051084,1482,"Lead Mine Rd, Lubec",80,,,,,,,6,0,0,0,6,,,38,25,0,0
+bay,B043,,44.853572,-67.146356,195,"Loop Rd, Edmunds",50,"S Edmunds Rd, Edmunds",191,527,,,195,7,0,0,3,4,,,27,23,0,0
+bay,B044,,44.872279,-67.153437,590,"S Edmunds Rd, Edmunds",191,"S Edmunds Rd, Edmunds",191,590,591,191,591,18,3,15,1,2,578,436,6,0,0,0
+bay,B045,,44.876385,-67.079408,808,"Straight Bay Rd, Lubec",141,,,,,,,13,2,2,1,10,137,137,67,67,0,0
+bay,B046,,44.897365,-67.128975,1039,"Leighton Point Rd, Pembroke",170,,,,,,,0,0,0,0,0,,,25,25,0,0
+bay,B047,,44.916969,-67.082627,314,"Birch Point Rd, Perry",40,"Birch Point Rd, Perry",40,314,335,40,335,0,0,0,0,0,,,9,0,0,0
+bay,B048,,44.887332,-67.1264,566,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,566,,,,1,1,1,0,0,68,68,26,21,0,0
+bay,B049,,44.854028,-67.053015,2098,"Doherty Rd, Lubec",40,,,,,,,3,0,0,0,3,,,81,0,0,0
+bay,B050,,44.859504,-67.053015,2191,"Straight Bay Rd, Lubec",141,,,,,,,2,0,0,0,2,,,33,22,0,0
+bay,B051,,44.878209,-67.164381,192,"Suffolk Dr, Edmunds",41,"S Edmunds Rd, Edmunds",191,526,,,,33,1,6,4,23,638,124,79,0,0,0
+bay,B052,,44.889612,-67.183049,1108,"Hobart Rd, Edmunds",36,,,,,,,0,0,0,0,0,,,5,5,0,0
+bay,B053,,44.852203,-67.115457,936,"Crows Neck Rd, Trescott",60,,,,,,,2,1,1,0,1,218,218,4,0,0,0
+bay,B054,,44.876385,-67.116745,1241,"Crows Neck Rd, Trescott",60,,,,,,,2,1,2,0,0,408,408,71,71,0,0
+bay,B055,,44.856766,-66.994436,184,"Main St, Lubec",2830,"Main St, Lubec",2830,184,186,2810,186,323,113,114,30,179,132,132,0,0,1,0
+bay,B056,,44.908308,-67.019541,90,"Deep Cove Rd, Eastport",260,"Deep Cove Rd, Eastport",260,90,92,260,92,12,2,5,2,5,124,124,43,29,0,0
+bay,B057,,44.877297,-67.132838,649,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,649,654,100,654,0,0,0,0,0,,,0,0,0,0
+bay,B058,,44.866804,-67.06589,1386,"Straight Bay Rd, Lubec",141,,,,,,,1,0,0,0,1,,,75,75,0,0
+bay,B059,,44.90466,-67.172105,1000,"Ox Cove Rd, Pembroke",2,,,,,,,0,0,0,0,0,,,0,0,0,0
+bay,B060,,44.851746,-67.051084,2047,"Lead Mine Rd, Lubec",80,,,,,,,1,0,1,0,0,,354,86,9,0,0
+bay,B061,,44.861329,-67.06074,1614,"Straight Bay Rd, Lubec",141,,,,,,,10,0,7,1,2,,606,17,17,0,0
+bay,B062,,44.931555,-67.156012,420,"Leighton Point Rd, Pembroke",350,"Leighton Point Rd, Pembroke",350,420,564,350,564,0,0,0,0,0,,,0,0,0,0
+bay,B063,,44.910131,-67.17983,647,"Ox Cove Rd, Pembroke",2,"Ox Cove Rd, Pembroke",2,647,,,,0,0,0,0,0,,,9,0,0,0
+bay,B064,,44.881402,-66.996367,1280,"Prime St, Eastport",40,,,,,,,0,0,0,0,0,,,0,0,0,0
+bay,B065,,44.865892,-67.059453,1830,"Straight Bay Rd, Lubec",141,,,,,,,0,0,0,0,0,,,50,50,0,0
+bay,B066,,44.885051,-67.10387,416,"Straight Bay Rd, Lubec",141,"Straight Bay Rd, Lubec",141,416,,,,12,0,0,0,12,,,100,100,0,0
+bay,B067,,44.902836,-67.165024,855,"Youngs Cove Rd, Pembroke",23,,,,,,,0,0,0,0,0,,,0,0,0,0
+bay,B068,,44.937023,-67.125757,294,"Burby Rd, Perry",44,"Burby Rd, Perry",44,294,303,44,303,0,0,0,0,0,,,19,14,0,0
+bay,B069,,44.865892,-67.111595,1286,"Crows Neck Rd, Trescott",60,,,,,,,18,3,3,0,15,209,209,0,0,0,0
+bay,B070,,44.895085,-67.117388,415,"Leighton Point Rd, Pembroke",170,"Leighton Point Rd, Pembroke",170,415,,,,0,0,0,0,0,,,0,0,0,0
+bay,B071,,44.877753,-67.102582,562,"Straight Bay Rd, Lubec",141,"Straight Bay Rd, Lubec",141,562,,,,9,3,4,4,1,473,473,0,0,0,0
+bay,B072,,44.883683,-67.10902,848,"Straight Bay Rd, Lubec",141,,,,,,,5,1,2,1,2,772,772,10,10,0,0
+bay,B073,,44.877297,-67.099364,392,"Straight Bay Rd, Lubec",141,"Straight Bay Rd, Lubec",141,392,,,,15,0,0,0,15,,,0,0,0,0
+bay,B074,,44.893717,-67.1264,1072,"Reversing Falls, Pembroke",100,,,,,,,1,0,0,0,1,,,45,38,0,0
+bay,B075,,44.921983,-67.092283,772,"Birch Point Rd, Perry",40,"Birch Point Rd, Perry",40,772,,,,0,0,0,0,0,,,50,0,0,0
+bay,B076,,44.860873,-67.011173,219,"N Lubec Rd, Lubec",180,"N Lubec Rd, Lubec",520,491,,,221,67,0,8,1,58,,221,67,17,0,0
+bay,B077,,44.932922,-67.153437,670,"Leighton Point Rd, Pembroke",350,"Leighton Point Rd, Pembroke",350,670,749,350,749,0,0,0,0,0,,,0,0,0,0
+bay,B078,,44.861329,-67.110951,1403,"Crows Neck Rd, Trescott",60,,,,,,,19,9,9,0,10,388,388,0,0,0,0
+bay,B079,,44.863154,-67.110307,1412,"Crows Neck Rd, Trescott",60,,,,,,,25,6,6,1,18,309,309,0,0,0,0
+bay,B080,,44.876841,-67.123826,801,"Reversing Falls, Pembroke",100,,,,,,,2,0,1,0,1,,303,21,0,0,0
+bay,B081,,44.875016,-67.119319,991,"Crows Neck Rd, Trescott",60,,,,,,,6,1,1,1,4,165,165,0,0,0,0
+bay,B082,,44.906484,-67.016966,197,"Deep Cove Rd, Eastport",260,"Deep Cove Rd, Eastport",260,197,198,260,198,9,2,2,1,6,395,395,0,0,0,1
+bay,B083,,44.849921,-67.042716,1834,"N Lubec Rd, Lubec",520,,,,,,,1,0,0,1,0,,,64,36,0,0
+bay,B084,,44.885051,-67.125113,447,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,447,,,,1,1,1,0,0,248,248,,,0,0
+bay,B085,,44.94158,-67.128975,277,"Burby Rd, Perry",44,"Burby Rd, Perry",44,277,277,44,277,1,0,1,0,0,,453,0,0,0,0
+bay,B086,,44.859048,-66.993148,194,"Monument St, Lubec",28,"Main St, Lubec",2830,357,194,28,194,410,74,75,30,305,161,161,0,0,0,0
+bay,B087,,44.869542,-67.113526,1141,"Crows Neck Rd, Trescott",60,,,,,,,12,4,6,1,5,306,306,10,10,0,0
+bay,B088,,44.878209,-67.122538,756,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,756,772,100,772,2,0,2,0,0,,396,0,0,0,0
+bay,B089,,44.884595,-67.054303,1422,"N Lubec Rd, Lubec",180,,,,,,,0,0,0,0,0,,,,,0,0
+bay,B090,,44.864979,-67.109663,1441,"Crows Neck Rd, Trescott",60,,,,,,,24,4,4,0,20,113,113,0,0,0,0
+bay,B091,,44.892804,-67.10387,647,"Straight Bay Rd, Lubec",141,"Straight Bay Rd, Lubec",141,647,,,,4,2,3,0,1,322,322,0,0,0,0
+bay,B092,,44.874104,-66.990573,1318,"Johnson St, Lubec",360,,,,,,,0,0,0,0,0,,,0,0,0,0
+bay,B093,,44.91469,-67.025979,599,"Deep Cove Rd, Eastport",260,"Deep Cove Rd, Eastport",260,599,,,753,5,3,3,1,1,322,322,6,0,0,0
+bay,B094,,44.90238,-67.163093,773,"Youngs Cove Rd, Pembroke",23,"Youngs Cove Rd, Pembroke",23,773,789,23,789,0,0,0,0,0,,,0,0,0,0
+bay,B095,,44.847639,-67.045934,1821,"Lead Mine Rd, Lubec",80,,,,,,,3,0,2,1,0,,647,0,0,0,0
+bay,B096,,44.896909,-67.117388,307,"Leighton Point Rd, Pembroke",170,"Leighton Point Rd, Pembroke",170,307,,,649,0,0,0,0,0,,,0,0,0,0
+bay,B097,,44.867261,-67.110951,1336,"Crows Neck Rd, Trescott",60,,,,,,,18,3,3,0,15,101,101,0,0,0,0
+bay,B098,,44.875929,-67.159874,431,"Suffolk Dr, Edmunds",41,"S Edmunds Rd, Edmunds",191,564,448,41,448,31,7,11,3,17,202,202,,,0,0
+bay,B099,,44.854028,-67.05044,2278,"Doherty Rd, Lubec",40,,,,,,,1,0,1,0,0,,461,10,0,0,0
+bay,B100,,44.879578,-66.993792,1487,"Prime St, Eastport",40,,,,,,,0,0,0,0,0,,,15,5,0,0
+bay,B101,,44.875472,-67.011817,480,"N Lubec Rd, Lubec",180,"N Lubec Rd, Lubec",180,480,480,180,480,37,16,28,5,4,318,318,0,0,0,0
+bay,B102,,44.871367,-67.01246,504,"N Lubec Rd, Lubec",180,"N Lubec Rd, Lubec",180,504,515,180,504,70,20,39,2,29,341,277,0,0,0,0
+bay,B103,,44.869086,-67.008598,700,"N Lubec Rd, Lubec",180,"N Lubec Rd, Lubec",180,700,,,,44,0,5,0,39,,265,0,0,0,0
+bay,B104,,44.85129,-67.042716,1785,"N Lubec Rd, Lubec",520,,,,,,,1,1,1,0,0,789,789,100,54,0,0
+bay,B105,,44.89326,-66.993792,126,"Prime St, Eastport",40,"County Rd, Eastport",270,598,126,40,126,76,28,29,0,47,120,120,0,0,0,1
+bay,B106,,44.865436,-67.011817,359,"N Lubec Rd, Lubec",180,"N Lubec Rd, Lubec",180,359,360,180,360,74,14,33,1,40,130,130,0,0,0,0
+bay,B107,,44.87456,-67.096145,371,"Straight Bay Rd, Lubec",141,"Straight Bay Rd, Lubec",141,371,,,547,19,1,2,0,17,491,369,0,0,0,0
+bay,B108,,44.864067,-67.038209,1604,"N Lubec Rd, Lubec",520,,,,,,,0,0,0,0,0,,,,,0,0
+bay,B109,,44.899645,-67.002804,214,"Staniels Rd, Eastport",48,"County Rd, Eastport",860,786,214,48,214,40,6,9,0,31,192,192,0,0,0,0
+bay,B110,,44.873648,-67.156012,540,"S Edmunds Rd, Edmunds",191,"S Edmunds Rd, Edmunds",191,540,,,540,26,0,7,7,12,,195,75,0,0,0
+bay,B111,,44.885963,-67.122538,672,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,672,,,672,1,1,1,0,0,361,361,50,0,0,0
+bay,B112,,44.87456,-67.135413,893,"Crows Neck Rd, Trescott",60,,,,,,,10,0,1,2,7,,524,,,0,0
+bay,B113,,44.894173,-67.123826,895,"Leighton Point Rd, Pembroke",170,,,,,,,0,0,0,0,0,,,0,0,0,0
+bay,B114,,44.884139,-67.148931,852,"Reversing Falls, Pembroke",100,,,,,,,0,0,0,0,0,,,0,0,0,0
+bay,B115,,44.926997,-67.097433,1089,"Leach Point Rd, Perry",9,,,,,,,0,0,0,0,0,,,33,0,0,0
+bay,B116,,44.873648,-67.013104,395,"N Lubec Rd, Lubec",180,"N Lubec Rd, Lubec",180,395,396,180,396,56,23,46,3,7,345,345,0,0,0,0
+bay,B117,,44.861329,-67.057521,1865,"Straight Bay Rd, Lubec",141,,,,,,,4,0,0,0,4,,,98,36,0,0
+bay,B118,,44.876385,-67.015035,238,"N Lubec Rd, Lubec",180,"N Lubec Rd, Lubec",180,238,287,180,270,53,7,26,9,18,64,64,0,0,0,0
+bay,B119,,44.864067,-67.054303,2170,"Straight Bay Rd, Lubec",141,,,,,,,0,0,0,0,0,,,100,0,0,0
+bay,B120,,44.882771,-67.053015,1428,"N Lubec Rd, Lubec",180,,,,,,,0,0,0,0,0,,,0,0,0,0
+bay,B121,,44.873648,-67.139919,1103,"Crows Neck Rd, Trescott",60,,,,,,,7,7,7,0,0,301,301,0,0,0,0
+bay,B122,,44.869086,-67.010529,550,"N Lubec Rd, Lubec",180,"N Lubec Rd, Lubec",180,550,750,180,747,67,5,17,0,50,735,158,38,0,0,0
+bay,B123,,44.814769,-67.158587,341,"US 1, Edmunds",1920,"US 1, Edmunds",1920,341,564,1920,564,1,0,0,0,1,,,0,0,0,0
+stream,Dennys River,1450,44.90832,-67.21344,371,"Foster Ln, Dennysville",50,"US 1, Edmunds",1750,768,619,24,611,1,0,1,0,0,,598,75,75,,
+stream,Dennys River,1500,44.90791,-67.2137,351,"Foster Ln, Dennysville",50,"US 1, Edmunds",1750,722,390,130,390,1,0,1,0,0,,646,71,71,,
+stream,Dennys River,1550,44.90749,-67.21381,341,"Belyea Rd, Edmunds",130,"US 1, Edmunds",1750,684,712,24,703,1,0,1,0,0,,687,68,68,,
+stream,Dennys River,1600,44.90706,-67.21361,291,"Belyea Rd, Edmunds",130,"US 1, Edmunds",1750,667,760,24,735,1,0,1,0,0,,716,61,61,,
+stream,Dennys River,1650,44.90662,-67.21353,243,"Belyea Rd, Edmunds",130,"US 1, Edmunds",1750,645,,,,1,0,0,0,1,,,44,44,,
+stream,Dennys River,1700,44.90621,-67.2137,208,"Belyea Rd, Edmunds",130,"US 1, Edmunds",1750,608,,,,1,0,0,0,1,,,64,64,,
+stream,Dennys River,1750,44.90583,-67.21404,182,"Belyea Rd, Edmunds",130,"US 1, Edmunds",1750,562,,,,0,0,0,0,0,,,58,58,,
+stream,Dennys River,1800,44.9056,-67.21457,183,"Belyea Rd, Edmunds",130,"US 1, Edmunds",1750,513,196,130,196,0,0,0,0,0,,,45,45,,
+stream,Dennys River,1850,44.90539,-67.21513,192,"Belyea Rd, Edmunds",130,"US 1, Edmunds",1750,464,192,130,192,2,0,0,1,1,,,28,28,,
+stream,Dennys River,1900,44.90532,-67.21575,184,"Belyea Rd, Edmunds",130,"US 1, Dennysville",1917,798,186,130,186,2,2,2,0,0,727,727,30,30,,
+stream,Dennys River,1950,44.9053,-67.21638,178,"Belyea Rd, Edmunds",130,"US 1, Dennysville",1917,754,180,130,180,3,3,3,0,0,683,683,22,22,,
+stream,Dennys River,2000,44.90531,-67.217,180,"Belyea Rd, Edmunds",130,"US 1, Dennysville",2330,786,416,1690,387,3,3,3,0,0,640,640,21,21,,
+stream,Dennys River,2050,44.90558,-67.21751,214,"Belyea Rd, Edmunds",130,"US 1, Dennysville",2330,736,355,50,326,3,3,3,0,0,590,590,27,27,,
+stream,Dennys River,2100,44.90584,-67.21802,247,"Belyea Rd, Edmunds",130,"US 1, Dennysville",2330,687,309,50,263,3,3,3,0,0,541,541,50,39,,
+stream,Dennys River,2450,44.90656,-67.22202,87,"US 1, Edmunds",1690,"US 1, Dennysville",2330,387,87,1690,87,3,3,3,0,0,236,236,4,4,,
+stream,Dennys River,2500,44.90643,-67.22263,39,"US 1, Dennysville",1690,"US 1, Dennysville",2330,366,45,1690,45,3,2,2,0,1,217,217,0,0,,
+stream,Dennys River,2550,44.9063,-67.22323,13,"US 1, Dennysville",1690,"US 1, Dennysville",2330,351,18,1690,18,3,0,0,0,3,,,7,0,,
+stream,Dennys River,2600,44.90647,-67.22379,39,"US 1, Dennysville",1690,"US 1, Dennysville",2330,314,39,1690,39,3,3,3,0,0,181,181,5,0,,
+stream,Dennys River,2650,44.90667,-67.22435,65,"US 1, Dennysville",1690,"US 1, Dennysville",2330,277,65,1690,65,3,3,3,0,0,158,158,0,0,,
+stream,Dennys River,2750,44.90693,-67.22557,89,"Main St, Dennysville",650,"US 1, Dennysville",2330,233,89,650,89,3,3,3,0,0,147,147,4,0,,
+stream,Dennys River,2800,44.90689,-67.22618,54,"Main St, Dennysville",650,"US 1, Dennysville",2330,244,54,650,54,3,3,3,0,0,161,161,13,0,,
+stream,Dennys River,2850,44.90655,-67.22659,54,"Main St, Dennysville",650,"US 1, Dennysville",2330,289,54,650,54,3,3,3,0,0,209,209,24,0,,
+stream,Dennys River,2900,44.90616,-67.22691,64,"Main St, Dennysville",650,"US 1, Dennysville",2330,338,64,650,64,3,3,3,0,0,259,259,21,0,,
+stream,Dennys River,2950,44.90575,-67.22717,71,"Main St, Dennysville",650,"US 1, Dennysville",2330,388,72,650,72,3,3,3,0,0,309,309,12,0,,
+stream,Dennys River,3000,44.90539,-67.22752,60,"Main St, Dennysville",650,"US 1, Dennysville",2330,435,61,650,61,3,3,3,0,0,357,357,26,0,,
+stream,Dennys River,3050,44.905,-67.22773,36,"River Rd, Edmunds",80,"US 1, Dennysville",2330,481,50,650,50,3,3,3,0,0,403,403,31,0,,
+stream,Dennys River,3100,44.90455,-67.22776,26,"River Rd, Edmunds",80,"US 1, Dennysville",2330,529,28,80,28,3,2,2,0,1,449,449,20,0,,
+stream,Dennys River,3200,44.90365,-67.22778,35,"River Rd, Edmunds",80,"US 1, Dennysville",2330,625,36,160,36,3,0,0,0,3,,,4,4,,
+stream,Dennys River,3300,44.90276,-67.22764,35,"Main St, Dennysville",160,"US 1, Dennysville",2330,717,35,160,35,3,0,0,0,3,,,8,8,,
+stream,Dennys River,3400,44.90186,-67.2275,37,"Main St, Dennysville",160,"US 1, Dennysville",1917,749,42,160,42,4,0,0,0,4,,,2,0,,
+stream,Dennys River,3500,44.90097,-67.22737,39,"Main St, Dennysville",160,"US 1, Edmunds",1750,615,39,160,39,1,0,0,0,1,,,0,0,,
+stream,Dennys River,3600,44.90007,-67.22723,43,"Mahar Ln, Dennysville",40,"US 1, Edmunds",1750,658,43,40,43,1,0,0,0,1,,,0,0,,
+stream,Dennys River,3700,44.89919,-67.22695,32,"River Rd, Edmunds",80,"US 1, Edmunds",1750,695,32,80,32,1,0,0,0,1,,,2,0,,
+stream,Dennys River,3800,44.8983,-67.22683,37,"River Rd, Edmunds",80,"US 1, Edmunds",1750,742,37,80,37,1,0,0,0,1,,,10,0,,
+stream,Dennys River,3900,44.8974,-67.22681,9,"Bunker Hill Rd, Edmunds",180,"US 1, Edmunds",1750,797,9,180,9,3,0,0,0,3,,,12,4,,
+stream,Dennys River,4000,44.89651,-67.22678,53,"Cemetery Rd, Dennysville",23,"INV 2904009 Rd, Edmunds",192,108,57,23,57,3,0,0,0,3,,,19,15,,
+stream,Dennys River,4100,44.89562,-67.22669,49,"Cemetery Rd, Dennysville",23,"INV 2904009 Rd, Edmunds",192,201,53,23,53,6,0,0,0,6,,,36,2,,
+stream,Cathance Stream,0,44.89344,-67.23439,435,"Cemetery Rd, Dennysville",23,"INV 2904009 Rd, Edmunds",192,780,,,639,11,0,0,3,8,,,90,20,,
+stream,Pennamaquan River,7250,44.9436,-67.16446,225,"Hardy Point Rd, Pembroke",60,"Old County Rd, Pembroke",447,792,,,228,15,0,3,0,12,,416,34,0,,
+stream,Pennamaquan River,7300,44.94404,-67.16433,192,"Hardy Point Rd, Pembroke",60,"Old County Rd, Pembroke",447,761,,,192,16,0,4,0,12,,371,50,4,,
+stream,Pennamaquan River,7350,44.94448,-67.1642,162,"Hardy Point Rd, Pembroke",60,"Old County Rd, Pembroke",454,770,,,163,23,0,2,0,21,,477,50,0,,
+stream,Pennamaquan River,7400,44.94492,-67.16406,133,"Hardy Point Rd, Pembroke",60,"Old County Rd, Pembroke",490,799,155,60,133,25,0,2,0,23,,430,21,0,,
+stream,Pennamaquan River,7450,44.94536,-67.16392,116,"Hardy Point Rd, Pembroke",60,"Old County Rd, Pembroke",490,754,116,60,116,30,0,2,0,28,,383,9,0,,
+stream,Pennamaquan River,7500,44.94579,-67.16376,119,"Hardy Point Rd, Pembroke",60,"Old County Rd, Pembroke",490,712,347,77,227,32,0,2,0,30,,337,3,0,,
+stream,Pennamaquan River,7550,44.94623,-67.16363,135,"Hardy Point Rd, Pembroke",60,"Old County Rd, Pembroke",490,668,171,77,148,40,0,1,0,39,,524,2,0,,
+stream,Pennamaquan River,7600,44.94667,-67.16354,139,"Hersey Rd, Pembroke",77,"Old County Rd, Pembroke",490,624,146,77,139,45,0,1,0,44,,475,14,0,,
+stream,Pennamaquan River,7650,44.94705,-67.1632,114,"Hersey Rd, Pembroke",77,"Old County Rd, Pembroke",490,596,117,77,117,48,0,5,0,43,,431,32,0,,
+stream,Pennamaquan River,7700,44.94748,-67.1631,110,"Hersey Rd, Pembroke",77,"Old County Rd, Pembroke",490,556,132,77,132,53,2,5,0,48,643,207,58,3,,
+stream,Pennamaquan River,7750,44.94792,-67.16313,116,"Hersey Rd, Pembroke",77,"Old County Rd, Pembroke",490,512,119,77,119,56,4,7,0,49,463,203,70,7,,
+stream,Pennamaquan River,7800,44.94836,-67.16327,129,"Hersey Rd, Pembroke",77,"Old County Rd, Pembroke",490,464,135,77,129,59,2,5,0,54,547,202,42,4,,
+stream,Pennamaquan River,7850,44.94881,-67.16337,134,"Hersey Rd, Pembroke",77,"Old County Rd, Pembroke",490,418,166,77,149,60,2,5,0,55,499,216,26,0,,
+stream,Pennamaquan River,7900,44.94923,-67.16353,143,"Hersey Rd, Pembroke",77,"Old County Rd, Pembroke",490,372,212,10,183,64,4,5,0,59,235,235,31,0,,
+stream,Pennamaquan River,7950,44.94961,-67.16387,162,"Crow Brook Rd, Pembroke",10,"Old County Rd, Pembroke",490,322,220,10,220,66,5,6,0,60,249,162,17,0,,
+stream,Pennamaquan River,8000,44.95002,-67.16414,114,"Crow Brook Rd, Pembroke",10,"US 1, Pembroke",2510,756,138,10,138,72,4,4,0,68,278,278,17,0,,
+stream,Pennamaquan River,8050,44.95042,-67.16441,69,"Crow Brook Rd, Pembroke",10,"US 1, Pembroke",2510,709,91,10,91,78,2,2,0,76,302,302,11,0,,
+stream,Pennamaquan River,8100,44.95083,-67.16469,36,"Crow Brook Rd, Pembroke",10,"US 1, Pembroke",2510,660,47,10,47,78,3,3,0,75,251,251,6,0,,
+stream,Pennamaquan River,8150,44.95126,-67.16473,49,"Crow Brook Rd, Pembroke",10,"US 1, Pembroke",2510,623,51,10,51,80,13,13,0,67,207,207,8,0,,
+stream,Pennamaquan River,8200,44.95165,-67.16445,77,"Shore Rd, Pembroke",56,"US 1, Pembroke",2510,607,80,56,80,86,13,13,5,68,184,184,6,0,,
+stream,Pennamaquan River,8250,44.95196,-67.16399,43,"Shore Rd, Pembroke",56,"US 1, Pembroke",2510,607,43,56,43,91,13,14,6,71,136,136,2,0,,
+stream,Pennamaquan River,8300,44.9522,-67.16348,30,"Shore Rd, Pembroke",56,"US 1, Pembroke",2510,615,35,56,35,92,15,17,10,65,94,94,8,0,,
+stream,Pennamaquan River,8350,44.95235,-67.16288,38,"Shore Rd, Pembroke",56,"US 1, Pembroke",2510,634,38,56,38,92,16,20,8,64,66,66,11,0,,
+stream,Pennamaquan River,8400,44.9526,-67.16235,43,"Shore Rd, Pembroke",56,"US 1, Pembroke",2510,642,43,56,43,91,18,26,1,64,58,58,15,7,,
+stream,Pennamaquan River,8450,44.95282,-67.1618,44,"Shore Rd, Pembroke",56,"US 1, Pembroke",2510,655,48,56,48,90,17,25,2,63,61,61,15,3,,
+stream,Pennamaquan River,8500,44.95293,-67.16118,51,"Shore Rd, Pembroke",56,"US 1, Pembroke",2510,681,51,56,51,86,20,26,2,58,63,63,21,5,,
+stream,Pennamaquan River,8550,44.95304,-67.16057,41,"Old County Rd, Pembroke",430,"US 1, Pembroke",2510,706,45,397,45,82,21,25,3,54,65,65,26,0,,
+stream,Pennamaquan River,8600,44.95328,-67.16004,12,"Old County Rd, Pembroke",430,"US 1, Pembroke",2510,714,12,430,12,80,32,36,2,42,29,29,14,5,,
+stream,Pennamaquan River,8700,44.954,-67.15948,61,"Front St, Pembroke",250,"US 1, Pembroke",2510,679,62,250,62,76,42,45,8,23,51,51,15,13,,
+stream,Pennamaquan River,8800,44.95462,-67.15906,97,"Front St, Pembroke",250,"US 1, Pembroke",2510,643,99,250,99,79,11,15,39,25,99,99,53,53,,
+stream,Pennamaquan River,8900,44.9554,-67.15968,57,"Front St, Pembroke",250,"US 1, Pembroke",2510,544,57,250,57,78,25,31,14,33,55,55,51,49,,
+stream,Hardscrabble River,3900,44.88388,-67.12586,331,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,331,,,338,1,0,0,1,0,,,8,8,,
+stream,Hardscrabble River,3950,44.88348,-67.12614,295,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,295,,,304,1,0,0,1,0,,,14,14,,
+stream,Hardscrabble River,4000,44.88323,-67.12667,248,"Reversing Falls, Pembroke",100,"Reversing Falls, Pembroke",100,248,,,257,1,0,0,0,1,,,0,0,,
+stream,Wilson Stream,50,44.9288,-67.21982,258,"Ox Cove Rd, Pembroke",50,"US 1, Dennysville",2200,567,262,50,258,0,0,0,0,0,,,14,0,,
+stream,Wilson Stream,100,44.92924,-67.21995,253,"Ox Cove Rd, Pembroke",50,"US 1, Dennysville",2200,551,258,50,253,0,0,0,0,0,,,17,0,,
+stream,Wilson Stream,150,44.92958,-67.22034,276,"Ox Cove Rd, Pembroke",50,"US 1, Dennysville",2200,518,306,50,277,0,0,0,0,0,,,19,0,,
+stream,Wilson Stream,200,44.92987,-67.22082,310,"Ox Cove Rd, Pembroke",50,"US 1, Dennysville",2200,480,323,89,312,0,0,0,0,0,,,6,0,,
+stream,Wilson Stream,250,44.9302,-67.22126,315,"Shipyard Rd, Dennysville",89,"US 1, Dennysville",2200,448,316,89,316,0,0,0,0,0,,,2,0,,
+stream,Wilson Stream,300,44.93045,-67.22178,296,"Shipyard Rd, Dennysville",89,"US 1, Dennysville",2200,413,297,89,297,0,0,0,0,0,,,0,0,,
+stream,Wilson Stream,350,44.93073,-67.22227,284,"Shipyard Rd, Dennysville",89,"US 1, Dennysville",2200,383,284,89,284,0,0,0,0,0,,,0,0,,
+stream,Wilson Stream,400,44.93105,-67.22272,279,"Shipyard Rd, Dennysville",89,"US 1, Dennysville",2200,362,279,89,279,0,0,0,0,0,,,2,0,,
+stream,Wilson Stream,450,44.93143,-67.22305,271,"Ox Cove Rd, Pembroke",50,"US 1, Dennysville",2200,360,278,2051,278,0,0,0,0,0,,,4,0,,
+stream,Wilson Stream,500,44.93166,-67.22358,233,"US 1, Dennysville",2051,"US 1, Dennysville",2200,341,233,2051,233,0,0,0,0,0,,,2,0,,
+stream,Wilson Stream,550,44.93189,-67.22411,189,"US 1, Dennysville",1860,"US 1, Dennysville",2200,328,189,1860,189,0,0,0,0,0,,,2,0,,
+stream,Wilson Stream,600,44.93224,-67.22449,155,"US 1, Dennysville",1860,"US 1, Dennysville",2200,340,155,1860,155,0,0,0,0,0,,,12,0,,
+stream,Wilson Stream,650,44.93262,-67.22485,122,"US 1, Dennysville",1860,"US 1, Dennysville",2200,363,122,1860,122,0,0,0,0,0,,,14,2,,
+stream,Wilson Stream,700,44.93296,-67.22525,85,"US 1, Dennysville",1860,"US 1, Pembroke",2630,796,85,1860,85,0,0,0,0,0,,,13,4,,
+stream,Wilson Stream,750,44.93336,-67.22552,58,"US 1, Dennysville",1860,"US 1, Pembroke",2630,764,61,1860,61,0,0,0,0,0,,,25,19,,
+stream,Orange River,8050,44.81345,-67.16059,191,"US 1, Edmunds",1920,"US 1, Edmunds",1920,191,191,1920,191,0,0,0,0,0,,,7,7,,
+stream,Orange River,8100,44.81305,-67.1609,172,"US 1, Edmunds",1920,"US 1, Edmunds",1920,172,175,1920,175,0,0,0,0,0,,,35,35,,
+stream,Orange River,8150,44.81265,-67.16119,156,"US 1, Edmunds",1920,"US 1, Edmunds",1920,156,233,1920,233,1,1,1,0,0,774,774,29,29,,
+stream,Orange River,8400,44.81057,-67.1624,97,"US 1, Edmunds",1920,"US 1, Edmunds",1920,97,98,1920,98,1,1,1,0,0,524,524,29,29,,
+stream,Orange River,8450,44.81013,-67.16254,93,"US 1, Edmunds",1920,"US 1, Edmunds",1920,93,93,1920,93,2,1,1,0,1,474,474,14,10,,
+stream,Orange River,8500,44.80969,-67.16267,90,"US 1, Edmunds",1920,"US 1, Edmunds",1920,90,90,1920,90,3,1,1,0,2,425,425,17,13,,
+stream,Orange River,8550,44.80925,-67.16281,87,"US 1, Edmunds",1920,"US 1, Edmunds",1920,87,87,1920,87,7,1,1,2,4,375,375,23,0,,
+stream,Orange River,8600,44.80881,-67.16288,89,"US 1, Edmunds",1920,"US 1, Edmunds",1920,89,89,1920,89,7,1,1,2,4,327,327,25,0,,
+stream,Orange River,8650,44.80836,-67.16295,91,"US 1, Edmunds",1920,"US 1, Edmunds",1920,91,93,1920,93,7,1,1,3,3,279,279,13,0,,
+stream,Orange River,8700,44.80791,-67.16301,94,"US 1, Edmunds",1920,"US 1, Edmunds",1920,94,94,1920,94,7,1,1,3,3,232,232,0,0,,
+stream,Orange River,8750,44.80747,-67.16294,111,"US 1, Edmunds",1920,"US 1, Edmunds",1920,111,111,1920,111,10,1,1,3,6,193,193,0,0,,
+stream,Orange River,9400,44.80191,-67.16456,253,"US 1, Edmunds",1920,"US 1, Edmunds",1920,253,663,1920,609,18,0,2,3,13,,685,45,25,,
+stream,Orange River,9450,44.80165,-67.16508,237,"US 1, Edmunds",1920,"US 1, Edmunds",1920,237,613,1920,239,20,0,7,4,9,,125,67,17,,
+stream,Orange River,9500,44.80143,-67.16564,218,"US 1, Edmunds",1920,"US 1, Edmunds",1920,218,,,218,25,0,8,2,15,,128,81,9,,
+stream,Orange River,9550,44.80121,-67.16619,199,"US 1, Edmunds",1920,"US 1, Edmunds",1920,199,,,208,28,0,8,0,20,,147,81,25,,
+stream,Orange River,9600,44.80097,-67.16673,184,"US 1, Edmunds",1920,"US 1, Edmunds",1920,184,317,1920,317,29,2,8,0,21,477,180,82,38,,
+stream,Orange River,9650,44.80073,-67.16726,169,"US 1, Edmunds",1920,"US 1, Edmunds",1920,169,198,1920,198,30,5,8,0,22,340,340,40,20,,
+stream,Orange River,9700,44.80057,-67.16785,145,"US 1, Edmunds",1920,"US 1, Edmunds",1920,145,157,1920,157,30,10,13,0,17,82,82,32,25,,
+stream,Orange River,9750,44.80041,-67.16845,121,"US 1, Edmunds",1920,"US 1, Edmunds",1920,121,121,1920,121,32,12,16,2,14,91,91,16,16,,
+stream,Orange River,9800,44.80017,-67.16897,106,"US 1, Edmunds",1920,"US 1, Edmunds",1920,106,108,1920,108,35,8,16,2,17,127,127,7,7,,
+stream,Orange River,9850,44.79984,-67.1694,103,"US 1, Edmunds",1920,"US 1, Edmunds",1920,103,103,1920,103,39,8,20,2,17,175,175,0,0,,
+stream,Orange River,9900,44.79946,-67.16974,103,"US 1, Whiting",1920,"US 1, Whiting",1920,103,103,1920,103,40,7,19,2,19,225,181,23,0,,
+stream,Orange River,9950,44.79904,-67.16995,106,"US 1, Whiting",1920,"US 1, Whiting",1920,106,107,1920,107,39,7,18,3,18,274,161,33,0,,
+stream,Orange River,10000,44.7986,-67.17007,111,"US 1, Whiting",1920,"US 1, Whiting",1920,111,225,1920,111,42,9,18,2,22,322,123,27,0,,
+stream,Orange River,10800,44.79256,-67.17047,239,"US 1, Whiting",1920,"US 1, Whiting",2330,449,239,1920,239,114,26,33,6,75,110,110,12,0,,
+stream,Orange River,10850,44.79241,-67.17105,201,"US 1, Whiting",1920,"US 1, Whiting",2330,400,207,1920,207,111,21,24,4,83,92,92,16,0,,
+stream,Orange River,10900,44.79213,-67.17154,176,"US 1, Whiting",1920,"US 1, Whiting",2330,352,200,1920,200,113,13,15,0,98,82,82,19,0,,
+stream,Orange River,10950,44.79188,-67.17207,146,"US 1, Whiting",1920,"US 1, Whiting",2330,302,,,306,113,4,7,0,106,127,104,22,0,,
+stream,Orange River,11000,44.79169,-67.17265,111,"US 1, Whiting",1920,"US 1, Whiting",2330,252,,,268,113,2,5,0,108,79,79,22,0,,
+stream,Orange River,11100,44.79106,-67.17352,75,"US 1, Whiting",1920,"US 1, Whiting",2330,163,153,2140,153,114,3,5,0,109,46,46,33,0,,
+stream,Orange River,11200,44.79043,-67.1744,56,"Lubec Rd, Whiting",2140,"US 1, Whiting",2330,94,59,1070,59,113,4,6,0,107,40,40,24,0,,
+stream,Orange River,11300,44.78996,-67.17548,44,"Lubec Rd, Whiting",2140,"US 1, Whiting",2330,80,44,2140,44,110,19,30,0,80,46,46,3,0,,
+stream,Orange River,11400,44.78953,-67.17659,96,"US 1, Whiting",2330,"US 1, Whiting",2330,96,99,2330,99,108,23,38,3,67,67,67,13,0,,
+stream,Orange River,11500,44.78869,-67.17636,163,"Lubec Rd, Whiting",2140,"US 1, Whiting",2330,190,164,2140,164,106,5,21,2,83,48,48,28,10,,
+stream,Orange River,11600,44.78793,-67.17595,159,"Yellow Birch Rd, Whiting",52,"US 1, Whiting",2330,281,,,213,105,0,5,9,91,,87,49,8,,
+stream,Orange River,11700,44.78729,-67.17653,211,"Yellow Birch Rd, Whiting",52,"US 1, Whiting",2330,332,,,212,107,0,8,1,98,,146,51,5,,
+stream,Orange River,11800,44.78647,-67.17687,241,"Yellow Birch Rd, Whiting",52,"US 1, Whiting",2330,409,,,,106,2,7,1,98,226,181,63,0,,
+stream,Orange River,11900,44.78617,-67.17806,301,"Yellow Birch Rd, Whiting",52,"US 1, Whiting",2369,761,,,367,101,0,8,1,92,,220,79,11,,
+stream,Orange River,12000,44.78582,-67.17923,371,"Yellow Birch Rd, Whiting",52,"US 1, Whiting",2369,667,,,452,95,0,5,0,90,,391,81,22,,
+stream,East Stream,900,44.79659,-67.16063,565,"County Rd, Trescott",2080,"County Rd, Trescott",2115,579,,,,25,0,1,1,23,,520,14,0,,
+stream,East Stream,950,44.7962,-67.16031,516,"County Rd, Trescott",2080,"County Rd, Trescott",2115,533,,,,22,0,1,2,19,,476,8,0,,
+stream,East Stream,1000,44.79606,-67.15974,475,"County Rd, Trescott",2080,"County Rd, Trescott",2115,487,,,,26,0,1,1,24,,464,14,0,,
+stream,East Stream,1050,44.79608,-67.15913,446,"County Rd, Trescott",2080,"County Rd, Trescott",2115,452,,,,28,0,0,1,27,,,29,6,,
+stream,East Stream,1100,44.7962,-67.15852,426,"County Rd, Trescott",2080,"County Rd, Trescott",2115,427,,,,28,0,0,1,27,,,49,23,,
+stream,East Stream,1150,44.79633,-67.15791,407,"County Rd, Trescott",2115,"County Rd, Trescott",2115,407,,,,28,0,0,1,27,,,43,31,,
+stream,East Stream,1200,44.79647,-67.1573,388,"County Rd, Trescott",2115,"County Rd, Trescott",2115,388,,,,28,0,0,1,27,,,61,46,,
+stream,East Stream,1250,44.79668,-67.15675,378,"County Rd, Trescott",2115,"County Rd, Trescott",2115,378,,,,28,0,0,1,27,,,52,48,,
+stream,East Stream,1300,44.7969,-67.15619,370,"County Rd, Trescott",2115,"County Rd, Trescott",2115,370,,,,29,0,0,1,28,,,50,48,,
+stream,East Stream,1350,44.79712,-67.15564,363,"County Rd, Trescott",2115,"County Rd, Trescott",2115,363,425,2115,425,33,3,7,2,24,132,132,50,48,,
+stream,East Stream,1400,44.79708,-67.15502,330,"County Rd, Trescott",2115,"County Rd, Trescott",2115,330,354,2115,354,33,4,5,3,25,114,114,43,38,,
+stream,East Stream,1450,44.79685,-67.15451,285,"County Rd, Trescott",2115,"County Rd, Trescott",2115,285,318,2115,318,32,5,7,0,25,93,93,12,7,,
+stream,East Stream,1500,44.7965,-67.15411,235,"County Rd, Trescott",2115,"County Rd, Trescott",2115,235,303,2115,271,32,4,6,0,26,369,369,18,2,,
+stream,East Stream,1550,44.79635,-67.15352,197,"County Rd, Trescott",2115,"County Rd, Trescott",2150,772,210,2115,210,31,5,6,0,25,320,320,13,0,,
+stream,East Stream,1600,44.79624,-67.15291,162,"County Rd, Trescott",2115,"County Rd, Trescott",2150,730,167,2115,163,30,6,11,0,19,270,158,27,4,,
+stream,East Stream,1650,44.79614,-67.15229,128,"County Rd, Trescott",2115,"County Rd, Trescott",2150,689,130,2115,130,31,6,10,0,21,221,160,29,2,,
+stream,East Stream,1700,44.79599,-67.15169,89,"County Rd, Trescott",2115,"County Rd, Trescott",2150,652,89,2115,89,29,8,8,0,21,140,140,27,0,,
+stream,East Stream,1750,44.79586,-67.15108,55,"County Rd, Trescott",2115,"County Rd, Trescott",2150,616,59,2115,59,29,8,9,0,20,121,121,14,0,,
+stream,East Stream,1800,44.79591,-67.15048,40,"County Rd, Trescott",2115,"County Rd, Trescott",2150,572,46,2115,46,30,8,9,0,21,83,83,14,2,,
+stream,East Stream,1850,44.7961,-67.14991,41,"County Rd, Trescott",2115,"County Rd, Trescott",2150,523,45,2115,45,30,8,9,0,21,71,71,22,8,,
+stream,East Stream,1900,44.79624,-67.14931,38,"County Rd, Trescott",2115,"County Rd, Trescott",2150,475,38,2115,38,30,6,7,0,23,70,70,45,16,,
+stream,Hobart Stream,1400,44.88838,-67.19662,125,"Hobart Rd, Edmunds",36,"US 1, Edmunds",1870,588,,,366,6,0,0,0,6,,,44,0,,
+stream,Hobart Stream,1500,44.88803,-67.19779,121,"Hobart Rd, Edmunds",36,"US 1, Edmunds",1870,516,265,1801,265,6,0,0,0,6,,,16,3,,
+stream,Hobart Stream,1600,44.88768,-67.19895,166,"US 1, Edmunds",1801,"US 1, Edmunds",1870,456,166,1801,166,6,0,0,0,6,,,9,9,,
+stream,Hobart Stream,1700,44.88704,-67.19982,72,"US 1, Edmunds",1801,"US 1, Edmunds",1870,451,72,1801,72,6,1,1,0,5,173,173,3,3,,
+stream,Hobart Stream,1800,44.88634,-67.20058,16,"US 1, Edmunds",1801,"US 1, Edmunds",1870,478,16,1801,16,6,1,1,0,5,172,172,0,0,,
+stream,Hobart Stream,1900,44.88588,-67.20165,115,"US 1, Edmunds",1801,"US 1, Edmunds",1870,488,115,1801,115,6,1,2,0,4,244,244,5,3,,
+stream,Little River (Boyden Stream),2000,44.97125,-67.05741,400,"Gleason Cove Rd, Perry",91,"Koluskap Rd, Pleasant Point",299,750,403,91,403,3,0,1,0,2,,742,35,0,,
+stream,Little River (Boyden Stream),2200,44.97193,-67.05956,388,"Gleason Cove Rd, Perry",91,"Thunder Rd, Pleasant Point",371,769,567,33,392,3,0,0,0,3,,,6,0,,
+stream,Little River (Boyden Stream),2250,44.97183,-67.06018,376,"Koluskap Rd, Pleasant Point",248,"Thunder Rd, Pleasant Point",371,719,389,248,378,4,0,0,0,4,,,17,0,,
+stream,Little River (Boyden Stream),2300,44.97173,-67.06079,333,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,772,341,248,333,6,0,0,0,6,,,28,6,,
+stream,Little River (Boyden Stream),2350,44.97163,-67.06141,289,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,733,300,248,290,6,0,0,0,6,,,37,11,,
+stream,Little River (Boyden Stream),2400,44.97157,-67.06204,249,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,698,249,248,249,6,0,0,0,6,,,33,5,,
+stream,Little River (Boyden Stream),2450,44.9715,-67.06267,207,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,663,207,248,207,8,1,1,0,7,777,777,22,2,,
+stream,Little River (Boyden Stream),2500,44.97152,-67.0633,173,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,637,199,248,173,9,1,1,0,8,728,728,18,0,,
+stream,Little River (Boyden Stream),2550,44.97153,-67.06393,138,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,610,285,248,138,9,1,1,0,8,678,678,22,0,,
+stream,Little River (Boyden Stream),2600,44.97165,-67.06454,117,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,593,560,66,120,9,1,1,0,8,629,629,36,0,,
+stream,Little River (Boyden Stream),2650,44.9718,-67.06514,113,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,580,511,66,113,9,1,1,0,8,580,580,37,0,,
+stream,Little River (Boyden Stream),2700,44.97198,-67.06572,122,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,570,434,130,124,8,1,1,0,7,532,532,37,7,,
+stream,Little River (Boyden Stream),2750,44.97219,-67.06628,145,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,563,349,130,147,7,1,1,0,6,486,486,29,10,,
+stream,Little River (Boyden Stream),2800,44.97241,-67.06683,174,"Koluskap Rd, Pleasant Point",248,"County Rd, Perry",3059,560,328,130,174,6,1,1,0,5,442,442,25,2,,
+stream,Little River (Boyden Stream),2850,44.97259,-67.06741,202,"Koluskap Rd, Pleasant Point",299,"County Rd, Perry",3059,555,287,130,204,6,1,1,0,5,396,396,11,0,,
+stream,Little River (Boyden Stream),2900,44.97268,-67.06803,221,"Koluskap Rd, Pleasant Point",299,"County Rd, Perry",3059,545,259,130,233,6,1,1,0,5,348,348,0,0,,
+stream,Little River (Boyden Stream),3000,44.9725,-67.06924,183,"Thunder Rd, Pleasant Point",130,"County Rd, Perry",3059,499,188,66,188,6,1,1,0,5,252,252,0,0,,
+stream,Little River (Boyden Stream),3100,44.97276,-67.07045,107,"Little River Dr, Pleasant Point",66,"County Rd, Perry",3059,518,107,66,107,8,1,1,0,7,159,159,0,0,,
+stream,Little River (Boyden Stream),3150,44.97295,-67.07098,90,"Little River Dr, Pleasant Point",66,"County Rd, Perry",3059,540,90,66,90,9,1,1,0,8,126,126,0,0,,
+stream,Little River (Boyden Stream),3250,44.97381,-67.07092,178,"Little River Dr, Pleasant Point",66,"County Rd, Perry",3059,635,180,66,180,5,1,1,0,4,191,191,12,0,,
+stream,Little River (Boyden Stream),3300,44.97414,-67.07126,195,"Shore Rd, Perry",380,"County Rd, Perry",3059,674,207,66,207,5,1,1,0,4,207,207,14,0,,
+stream,Little River (Boyden Stream),3350,44.97419,-67.07189,162,"Shore Rd, Perry",380,"County Rd, Perry",3059,685,179,2060,179,5,1,1,0,4,196,196,6,0,,
+stream,Little River (Boyden Stream),3400,44.97409,-67.0725,134,"US 1, Perry",2060,"County Rd, Perry",3059,684,136,2060,136,5,1,1,0,4,180,180,0,0,,
+stream,Little River (Boyden Stream),3450,44.97375,-67.07291,110,"US 1, Perry",2060,"County Rd, Perry",3059,656,111,2060,111,8,1,1,0,7,147,147,0,0,,
+stream,Little River (Boyden Stream),3500,44.97368,-67.07349,66,"US 1, Perry",2060,"County Rd, Perry",3059,663,66,2060,66,8,1,1,0,7,159,159,0,0,,
+stream,Little River (Boyden Stream),3550,44.97396,-67.07399,22,"US 1, Perry",2060,"County Rd, Perry",3059,707,33,2060,33,8,1,2,0,6,206,206,0,0,,
+stream,Little River (Boyden Stream),3600,44.9742,-67.07452,27,"US 1, Perry",2060,"County Rd, Perry",3059,748,29,2060,29,8,1,1,0,7,253,253,0,0,,
+stream,Little River (Boyden Stream),3650,44.97447,-67.07503,70,"US 1, Perry",2060,"County Rd, Perry",3059,793,70,2060,70,6,1,3,0,3,303,303,2,2,,
+stream,Little River (Boyden Stream),3700,44.97456,-67.07563,107,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,502,107,490,107,6,1,1,0,5,343,343,0,0,,
+stream,Little River (Boyden Stream),3750,44.97473,-67.0762,105,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,530,105,490,105,6,1,2,0,4,389,389,0,0,,
+stream,Little River (Boyden Stream),3800,44.97487,-67.0768,109,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,559,109,490,109,3,1,3,0,0,436,436,0,0,,
+stream,Little River (Boyden Stream),3900,44.97442,-67.07778,64,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,544,64,490,64,6,0,0,0,6,,,0,0,,
+stream,Little River (Boyden Stream),4000,44.97514,-67.07794,145,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,621,145,490,145,1,1,1,0,0,526,526,0,0,,
+stream,Little River (Boyden Stream),4100,44.9748,-67.07903,141,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,631,141,490,141,2,0,0,0,2,,,0,0,,
+stream,Little River (Boyden Stream),4200,44.97398,-67.07953,85,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,584,86,490,86,4,0,0,0,4,,,6,0,,
+stream,Little River (Boyden Stream),4300,44.97322,-67.07981,25,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,542,31,490,31,4,0,0,0,4,,,22,0,,
+stream,Little River (Boyden Stream),4400,44.9732,-67.081,58,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,616,58,490,58,4,0,0,0,4,,,37,0,,
+stream,Little River (Boyden Stream),4500,44.97313,-67.08219,66,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,692,66,490,66,4,0,0,0,4,,,16,2,,
+stream,Little River (Boyden Stream),4600,44.97316,-67.08327,71,"S Meadow Rd, Perry",490,"County Rd, Perry",2860,769,71,490,71,1,0,0,0,1,,,8,0,,
+stream,Burnt Cove Stream,600,44.83484,-67.14987,452,"Park Rd, Edmunds",25,"Park Rd, Edmunds",25,452,,,452,8,1,1,1,6,396,396,29,29,,
+stream,Burnt Cove Stream,650,44.83482,-67.1505,457,"Park Rd, Edmunds",25,"Park Rd, Edmunds",25,457,495,25,457,8,1,1,1,6,414,414,67,67,,
+stream,Burnt Cove Stream,700,44.83487,-67.15113,457,"Park Rd, Edmunds",25,"Park Rd, Edmunds",25,457,464,25,464,9,0,1,1,7,,429,33,33,,
+stream,Burnt Cove Stream,1900,44.84153,-67.16024,278,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,645,303,25,303,3,0,0,1,2,,,44,44,,
+stream,Burnt Cove Stream,1950,44.8419,-67.16059,314,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,636,314,25,314,3,0,0,0,3,,,61,55,,
+stream,Burnt Cove Stream,2000,44.84229,-67.16092,345,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,630,352,25,352,3,0,0,0,3,,,51,32,,
+stream,Burnt Cove Stream,2050,44.84271,-67.1611,362,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,635,393,25,393,5,0,0,0,5,,,48,6,,
+stream,Burnt Cove Stream,2100,44.84316,-67.16115,368,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,652,436,25,436,7,0,0,1,6,,,43,2,,
+stream,Burnt Cove Stream,2150,44.84353,-67.16139,388,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,651,494,25,494,8,0,0,1,7,,,36,0,,
+stream,Burnt Cove Stream,2200,44.84375,-67.16194,432,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,621,,,512,8,0,0,1,7,,,60,0,,
+stream,Burnt Cove Stream,2250,44.84413,-67.16221,456,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,619,,,569,9,0,0,1,8,,,69,0,,
+stream,Burnt Cove Stream,2300,44.84458,-67.16223,456,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,637,,,,8,0,0,0,8,,,63,2,,
+stream,Burnt Cove Stream,2350,44.84502,-67.1623,454,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,648,,,,8,0,0,0,8,,,67,12,,
+stream,Burnt Cove Stream,2400,44.84544,-67.1625,461,"Park Rd, Edmunds",25,"US 1, Edmunds",1900,635,,,,7,0,0,0,7,,,73,22,,
+stream,Burnt Cove Stream,2450,44.84588,-67.16263,440,"S Edmunds Rd, Edmunds",240,"US 1, Edmunds",1900,631,,,,7,0,0,0,7,,,90,43,,
+stream,Crane Mill Brook,450,44.82216,-67.15464,115,"Tide Mill Rd, Edmunds",40,"US 1, Edmunds",1920,534,116,40,116,5,4,4,0,1,143,143,0,0,,
+stream,Crane Mill Brook,500,44.82242,-67.15515,66,"Tide Mill Rd, Edmunds",40,"US 1, Edmunds",1920,514,69,40,69,5,4,4,0,1,98,98,0,0,,
+stream,Crane Mill Brook,550,44.82265,-67.15569,21,"Tide Mill Rd, Edmunds",40,"US 1, Edmunds",1920,493,22,40,22,7,2,2,0,5,63,63,0,0,,
+stream,Crane Mill Brook,600,44.82292,-67.1562,36,"Tide Mill Rd, Edmunds",40,"US 1, Edmunds",1920,481,36,40,36,7,1,1,0,6,54,54,0,0,,
+stream,Crane Mill Brook,650,44.82302,-67.1568,76,"Tide Mill Rd, Edmunds",40,"US 1, Edmunds",1920,456,77,40,77,7,3,3,0,4,92,92,20,13,,
+stream,Crane Mill Brook,700,44.82302,-67.15744,109,"Tide Mill Rd, Edmunds",40,"US 1, Edmunds",1920,424,109,40,109,8,4,4,0,4,142,142,55,18,,
+stream,Crane Mill Brook,750,44.82319,-67.158,154,"Tide Mill Rd, Edmunds",40,"US 1, Edmunds",1920,415,154,40,154,9,4,4,1,4,184,184,67,17,,
+stream,Crane Mill Brook,800,44.82343,-67.15854,177,"US 1, Edmunds",1900,"US 1, Edmunds",1920,419,187,1900,177,10,5,5,2,3,228,228,44,9,,
+stream,Crane Mill Brook,850,44.82368,-67.15907,138,"US 1, Edmunds",1900,"US 1, Edmunds",1920,430,141,1900,141,10,4,4,3,3,274,274,29,7,,
+stream,Crane Mill Brook,900,44.82392,-67.1596,100,"US 1, Edmunds",1900,"US 1, Edmunds",1920,446,100,1900,100,11,3,4,4,3,316,316,14,2,,
+stream,Crane Mill Brook,950,44.8243,-67.15979,91,"US 1, Edmunds",1900,"US 1, Edmunds",1920,485,93,1900,93,11,3,4,5,2,334,334,0,0,,
+stream,Crane Mill Brook,1000,44.82475,-67.15968,106,"US 1, Edmunds",1900,"US 1, Edmunds",1920,536,108,1900,108,11,2,3,3,5,360,360,0,0,,
+stream,Crane Mill Brook,1050,44.82519,-67.15959,120,"US 1, Edmunds",1900,"US 1, Edmunds",1920,585,121,1900,121,11,1,1,3,7,462,462,0,0,,
+stream,Crane Mill Brook,1100,44.82564,-67.15955,129,"US 1, Edmunds",1900,"US 1, Edmunds",1920,635,130,1900,130,13,1,1,5,7,503,503,13,0,,
+stream,Crane Mill Brook,1150,44.82609,-67.15952,137,"US 1, Edmunds",1900,"US 1, Edmunds",1920,685,152,1900,137,13,0,0,3,10,,,21,0,,
+stream,Crane Mill Brook,1200,44.82654,-67.15952,142,"US 1, Edmunds",1900,"US 1, Edmunds",1920,735,168,1900,148,13,0,0,3,10,,,21,2,,
+stream,Crane Mill Brook,1250,44.82699,-67.15961,141,"US 1, Edmunds",1900,"US 1, Edmunds",1920,784,141,1900,141,13,0,0,3,10,,,22,7,,
+stream,Crane Mill Brook,1300,44.8274,-67.15986,127,"US 1, Edmunds",1900,"US 1, Edmunds",1900,127,127,1900,127,13,0,0,1,12,,,16,13,,
+stream,Crane Mill Brook,1350,44.82781,-67.16008,115,"US 1, Edmunds",1900,"US 1, Edmunds",1900,115,122,1900,122,13,0,0,1,12,,,13,13,,
+stream,Crane Mill Brook,1400,44.82825,-67.16001,128,"US 1, Edmunds",1900,"US 1, Edmunds",1900,128,128,1900,128,13,0,0,1,12,,,16,16,,
+stream,Crane Mill Brook,1450,44.82868,-67.16006,132,"US 1, Edmunds",1900,"US 1, Edmunds",1900,132,135,1900,135,12,0,0,1,11,,,24,24,,
+stream,Crane Mill Brook,1500,44.82901,-67.16044,109,"US 1, Edmunds",1900,"US 1, Edmunds",1900,109,,,,11,0,0,1,10,,,33,33,,

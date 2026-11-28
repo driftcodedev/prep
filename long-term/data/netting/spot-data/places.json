@@ -1785,5 +1785,81 @@
    "nearBothARunHeadAndAHiddenBayPassage": 0
   },
   "whatItMeans_ourReading": "The houses split two ways. A few in Pembroke, Dennysville and Edmunds are close to a run. Many in Eastport and Lubec are close to hidden bay passages but far from a run. None is close to both."
+ },
+ "beingSeen": {
+  "note": "spot-visibility.csv gives, for all 352 spots, the public road beside it and its traffic, how many buildings have a clear line of sight to it, the tree cover on its banks, and for bay spots the count of tracked vessels. Measured 2026-11-28. This block says how it was done and what it shows.",
+  "roadTraffic": {
+   "how": "From the state's public roads map. Each of the 1,057 road pieces in the map box carries the state's figure for vehicles a day: 426 are from counts and 631 are estimates. Private roads and woods roads are not on it, so publicRoadM can be much farther than roadM in the other tables.",
+   "busiestRoads": [
+    "County Road (Route 190) in Perry: about 2,900 to 3,100 a day.",
+    "Main Street, Lubec: about 2,800.",
+    "US 1: about 2,500 to 2,600 in Pembroke, 1,900 to 2,300 in Dennysville and Whiting, 1,700 to 1,900 in Edmunds.",
+    "Route 189 (County Road and Lubec Road) in Trescott and Whiting: about 2,100."
+   ],
+   "whatItShows": [
+    "Every one of the 40 narrow tidal stream stations in Cobscook (120 ft wide or less) has a road carrying over 1,000 vehicles a day within 800 m. Twenty have a public road within 100 m. US 1 or Route 189 crosses or follows nearly every head of tide.",
+    "Wilson Stream's narrow stretch has no building within 800 m, but US 1 passes 58 m away with about 1,860 vehicles a day and a clear view of the water.",
+    "East Stream's narrowest point is 41 m from Route 189 (about 2,100 a day). Crane Mill Brook's is 132 m from US 1 (1,900). The Orange River's is 176 m from US 1 (1,900).",
+    "The Dennys at its head of tide is 26 m from River Road (80 a day) and 529 m from US 1 (2,330). The Pennamaquan's narrowest point is 43 m from Shore Road (56 a day) and 607 m from US 1 (2,510).",
+    "The bay is the opposite. Of the 72 hidden passages, 46 have no public road within 800 m, and only 2 have a road carrying over 1,000 a day that close."
+   ]
+  },
+  "sightLines": {
+   "how": [
+    "For each spot, a straight line was drawn to every building within 800 m and to points along every public road within 800 m.",
+    "A line is blocked by ground if the land between rises above it. The land heights are from a public elevation grid with cells of about 13 m.",
+    "A line is screened by trees if it runs through 30 m or more of forest and passes below treetop height, taken as 12 m. Forest is from the national land-cover map for 2021, with cells of 30 m. Evergreen forest screens all year. Leafy and mixed forest is counted as a screen only when in leaf.",
+    "The viewer's eye is 1.7 m above the ground at a building and 1.5 m on a road. The target is 1 m above the water at the spot, about a person sitting in a boat.",
+    "bankTreePct is the share of land within 100 m of the spot that is forest."
+   ],
+   "totals": "Of 7,252 lines from buildings, 5,296 are blocked by ground, 366 by evergreens and 519 by other trees. 1,071 are clear.",
+   "whatItShows": [
+    "Of the 72 hidden passages, 17 have no building within 800 m, 45 have none with a clear line of sight, and 32 have none even when the leaves are down.",
+    "28 of the 72 can't be seen from any building or public road within 800 m, leaves or no leaves: B013, B014, B015, B017, B022, B023, B026, B031, B037, B039, B042, B049, B050, B052, B058, B059, B064, B067, B070, B073, B074, B083, B100, B113, B114, B117, B119 and B120.",
+    "Of the five hidden passages within 3 miles of a run: B052 and B059 have nothing within 800 m. B062 has no building but is in view of Leighton Point Road at 564 m (350 a day). B068 is in view of Burby Road at 303 m (44 a day). B085 is in view of Burby Road at 277 m and has one building at 453 m, hidden by trees in leaf.",
+    "Of the 40 narrow tidal stream stations, 13 have no building with a clear line of sight, but only 3 are out of sight of both buildings and roads.",
+    "The Pennamaquan's narrowest point has 91 buildings within 800 m; 13 have a clear line, the nearest 136 m away. The Dennys at its head of tide has 3 buildings within 800 m; 2 have a clear line, the nearest 449 m away."
+   ],
+   "cautions": [
+    "This is a first sort, not a survey. Cells of 13 and 30 m miss a single row of trees on a bank, a hedge, a cleared view from a house, and small banks and bluffs.",
+    "Buildings include sheds and barns, and a building is not always lived in.",
+    "It covers buildings and public roads only. Boats on the water, people on the shore, private roads and trails are not counted.",
+    "It says nothing about the night, when a light on the water shows much farther than 800 m.",
+    "The water level is taken from the elevation grid, which is close to high tide. At low tide the spot sits lower and banks hide more."
+   ]
+  },
+  "boatTraffic": {
+   "how": "NOAA's maps of vessel-tracking signals for 2024 and 2025 were read at each of the 123 bay spots. Each map counts the tracked vessels that crossed each cell in the year.",
+   "whatItShows": [
+    "A tracked vessel crossed 1 of the 123 spots in 2024 (B055) and 2 in 2025 (B082 and B105), once each. The other spots had none in either year.",
+    "For scale, a cell in the channel off the Eastport breakwater had 1 crossing in 2024 and 15 in 2025."
+   ],
+   "cautions": [
+    "Only vessels that carry a tracking transponder show: ships and some larger fishing and work boats. Skiffs, canoes and most small fishing boats don't, so this says nothing about them.",
+    "One cell at each spot was read, not the water around it."
+   ]
+  },
+  "sources": [
+   {
+    "title": "MaineDOT Public Roads (open data map layer)",
+    "url": "https://gis.maine.gov/mapservices/rest/services/dot/MaineDOT_OpenData/MapServer/52"
+   },
+   {
+    "title": "Terrain tiles (elevation grid, from USGS elevation data in the US)",
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/"
+   },
+   {
+    "title": "National Land Cover Database 2021 (MRLC map service)",
+    "url": "https://www.mrlc.gov/geoserver/mrlc_display/NLCD_2021_Land_Cover_L48/wms"
+   },
+   {
+    "title": "OpenStreetMap buildings, through Overpass, as of 2026-11-28",
+    "url": "https://www.openstreetmap.org/copyright"
+   },
+   {
+    "title": "NOAA Marine Cadastre, AIS Vessel Transit Counts 2024 and 2025",
+    "url": "https://coast.noaa.gov/arcgis/rest/services/MarineCadastre/AISVesselTransitCounts2024/MapServer"
+   }
+  ]
  }
 }

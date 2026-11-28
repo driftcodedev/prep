@@ -11,8 +11,12 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - `houses-to-spots.csv`: the 100 houses for sale in `data/houses.js`, each with straight-line miles to the three run streams' heads of tide, to the nearest narrow tidal stream spot, and to the nearest hidden bay passage.
 - `stream-summary.csv`: one row a stream. The narrowest tidal width we measured, next to its alewife pond acres, the run those acres could carry, the smelt rating, the fish on the state's maps, and the lowest dam and fishway.
 - `fish-and-fishing.json`: which fish use which stream and when. Alewife ponds, dams and fishways from the state's survey, smelt streams and dated smelt and tomcod sightings, tagged alewives, anglers, shellfish areas, and the state's limits on eating fish. Written by `tools/build_fish_and_fishing.py`.
+- `spot-visibility.csv`: one row for each of the 352 spots. The public road beside it and its traffic, how many buildings have a clear line of sight, tree cover on the banks, and for bay spots the count of tracked vessels.
+- `tide-dark-2027.csv`: every night from April 20 to June 30, 2027. When it is dark at Eastport, any high or low tide in the dark, and the moon. Written by `tools/build_tide_dark.py`.
+- `timing-and-conditions.json`: wind by month, when the Dennys warms in spring, river flow, the tide-and-dark rule, and measured currents. Written by `tools/build_conditions.py`.
+- `old-records-1880.json`: how the bay was fished before engines, from the 1880 federal survey: alewife dip nets on the Dennys, herring weirs, torching, and what they caught. Also written by `tools/build_conditions.py`.
 - `places.json`: dams and fishways, heads of tide, bridges, launches, seal ledges, the fish survey's net sites, conserved land and parks, the lowest tides, the Dennys River's measured width and depth, where fish swim in the water, run counts, fish farms, how the fish move, low visibility by month, bottom types, who else works the water, and the decisions Brett left to us.
-- `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the four tables. How they were measured is in `tools/net_spot_browser.js`.
+- `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the five tables. How they were measured is in `tools/net_spot_browser.js`.
 
 Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 2026.
 
@@ -35,6 +39,13 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - `channelSpeedOnMap`: for tidal channels, the shore map's guess at the fastest current, in knots. Compare with `fastestKnots`, which is from the current model.
 - `clamFlatM`, `musselBedM`, `scallopGroundM`: metres to the nearest soft-shell clam area, mussel bed and scallop ground on the state's 2010 shellfish map. 0 means inside one. Streams have `clamFlatM` only.
 - `stream-summary.csv`: `runAt235PerAcre` is pond acres times the state's planning figure of 235 alewives an acre (our arithmetic). It is not a count.
+- `spot-visibility.csv`:
+  - `publicRoadM`, `publicRoad`, `publicRoadPerDay`: the nearest public road on the state's map, and the state's figure for vehicles a day. Private and woods roads are not on that map.
+  - `busiestRoad800m…`: the busiest public road within 800 m.
+  - `roadWithViewM`: metres to the nearest point on a public road with a clear line of sight to the spot. Blank if none within 800 m. `…LeafOff` counts leafy trees as no screen.
+  - `buildingsWithView`: buildings within 800 m with a clear line of sight. `buildingsWithViewLeafOff` adds those hidden only by leafy trees.
+  - `bankTreePct`, `bankEvergreenPct`: share of the land within 100 m that is forest, and evergreen forest.
+  - `trackedVessels2024`, `…2025`: vessels with a tracking transponder that crossed the spot's map cell in the year.
 - `houses-to-spots.csv`: `nearestStreamSpot` is the nearest tidal stream station 120 ft wide or less. `nearestHiddenBaySpot` is the nearest bay passage where the net stays hidden.
 
 ## What it shows
@@ -76,7 +87,7 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **The Orange River's lowest dam** is 22 ft high with no fishway, at 44.78987, -67.17577.
 - **Crane Mill Brook** has an 18 ft dam right at the head of the tide.
 - **Smelt run in May here.** The state map gives late April to mid June. Volunteers saw a few hundred smelt at Smelt Brook in Perry on May 19, 2019, at a midnight high tide on a full moon, and 10 to 20 at Mitchell Brook the night before. Both are small brooks on East Bay. No smelt were found at 11 streams around Lubec and Trescott in May 2012.
-- **Wilson Stream** is the narrowest tidal stream we measured, has no houses close by, and is rated High for smelt.
+- **Wilson Stream** is the narrowest tidal stream we measured, has no houses close by, and is rated High for smelt. But US 1 passes 58 m from its narrowest point (see Being seen).
 - **Tomcod:** about 100 were recorded at Smelt Brook, Perry, on December 19, 2019.
 - **The Dennys had shad** on the state's 1990 map, with salmon, smelt, eels and alewives.
 - **An elver net was seen stretched across** an unnamed stream into South Bay, Lubec (44.8158, -67.0714) on May 8, 2012. Smelt were found there in May 2019.
@@ -93,6 +104,39 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Anglers.** In 2007 the Eastport breakwater had 2,690 angler-days from late May through September, with 63 anglers on an average August weekend day. Mackerel is the main catch, from mid July.
 - **Clam diggers.** 107 of the 123 bay narrows are in or within 100 m of a clam area on the state's 2010 map. Diggers work at low tide, which is also when a shallow net shows.
 - **Scallop draggers.** 6 of the 72 hidden passages sit on a mapped scallop ground and 21 are within 200 m of one.
+
+**Being seen.** From `spot-visibility.csv`; the method is in `places.json` under `beingSeen`.
+
+- **Every narrow stream spot is near a busy road.** All 40 tidal stream stations in Cobscook that are 120 ft wide or less have a road carrying over 1,000 vehicles a day within 800 m. US 1 or Route 189 crosses or follows nearly every head of tide.
+- **Wilson Stream:** no building within 800 m, but US 1 is 58 m away with about 1,860 vehicles a day and a clear view.
+- **The Dennys at its head of tide:** River Road at 26 m (80 a day), US 1 at 529 m, and 3 buildings within 800 m.
+- **The Pennamaquan's narrowest point:** Shore Road at 43 m (56 a day), 91 buildings within 800 m, 13 of them with a clear line of sight.
+- **The bay is the opposite.** Of the 72 hidden passages, 46 have no public road within 800 m, and 28 can't be seen from any building or public road within 800 m. Those include B052 and B059, two of the five near a run.
+- **Tracked vessels** crossed 3 of the 123 bay spots in two years, once each. Small boats don't carry trackers, so this only rules out ships and larger boats.
+
+**Wind and when to go.** From `timing-and-conditions.json`.
+
+- **Mornings are calm.** From June to September the wind at Eastport averages 3 to 4 knots at dawn and 8 by afternoon.
+- **May is windy.** The wind stays under 10 knots all day on only about 4 days, though about 11 mornings are calm.
+- **The Dennys warms to 50 F around May 16** (May 2 to May 29 over nine springs in the 1960s), to 55 F around May 23, and to 68 F around June 22. Alewives run between those temperatures.
+- **May flow on the Dennys** has a middle value of 229 cubic feet a second and has ranged from 96 to 732.
+- **High tide in the dark comes in two blocks a month,** each about ten nights long, centred a day or two after new moon and full moon. Around the half moons there is none. In May 2027 that gives 21 nights of 31; 10 of them are in the dark of the moon.
+
+**Measured currents.**
+
+- NOAA has four current stations near the mouth of the bay and none inside. Its strongest peaks there are 2.3 to 3.8 knots.
+- **Our current model reads low.** NOAA's strongest peaks are 1.4 to 2.3 times the model's fastest speed at the same places.
+- The pilot book puts the bay's fast narrows at 5 to 8 knots and Lubec Narrows at 6 to 8, with 5 to 15 minutes of slack water.
+- Ice blocks the water near Whiting and Dennysville in winter.
+
+**How it was fished in 1880.** From `old-records-1880.json`.
+
+- **Alewives on the Dennys were taken with dip nets** at a narrow place by a dam: about 125,000 fish in 1867 and 75,000 in 1880. Salmon were taken in set nets in tidewater at the river's mouth.
+- **The Pennamaquan and the Orange were already dammed out** and gave almost nothing.
+- **Herring weirs** were the main gear. In 1880 there were 10 at North Lubec and 17 around Eastport. An average one took about 75 hogsheads a year, roughly 75,000 lb (our arithmetic), mostly from September to December.
+- **Weirs that nearly closed the passage at Lubec shut the herring out of Cobscook Bay** after 1865, by the report's account. Lubec's weirs fell from 300 hogsheads a year each to about 60.
+- **Torching:** a rowing boat with a fire on the bow and a dip net took three or four hogsheads of herring in a night near Eastport. No gear is left in the water.
+- **Herring came best at night around new moon.** The fishermen called it the darks.
 
 **Eating the catch.** The state limits fish from the Dennys between Meddybemps Lake and Dead Stream to 1 or 2 meals a month, for PCBs, dioxins or DDT. That reach is the top of the river, about 9 miles in a straight line above the tide. The state's pages say nothing about alewives, smelt or eels from salt water.
 
@@ -152,13 +196,19 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Tagged fish were not Cobscook's.** They were from the St. Croix and the Saint John, and no receiver was inside the bay.
 - **Shellfish areas are harvesters' sketches from 2010,** drawn around whole coves. Being inside a clam area does not mean the spot dries out.
 - **Sightings are few.** One smelt night or one tomcod count shows the fish use a stream, not how many.
+- **Sight lines are a first sort.** The ground and tree maps have cells of 13 and 30 m. They miss a row of trees on a bank, a hedge, or a cleared view from a house. They cover buildings and public roads within 800 m only, by day.
+- **Traffic figures are the state's,** and most are estimates rather than counts.
+- **Wind is from the airport,** not the water, and the record is 2001 to 2010.
+- **The river temperatures are from the 1960s.**
+- **The tide-and-dark calendar is for 2027.** The rule holds every year; the dates don't.
+- **The 1880 records are what fishermen told a surveyor,** and the fish and the dams have changed since.
 
 ## Decisions Brett left to us
 
 - **Spots that fail the 5 ft rule** are left off the map by default. A toggle shows them, dashed, with a warning. Past netting spots (purple) always show, with the same warning.
 - **Truly always hidden needs 6.5 ft**, not 5: NOAA's lowest predicted tide is 3.46 ft below the depth data's zero.
 - **Current rule:** as under `reachByBoat` above.
-- **Where the shore map shows a faster channel than the current model,** the map will show both and go by the more careful one.
+- **Where the shore map shows a faster channel than the current model,** the map will show both and go by the more careful one. NOAA's stations back this: the model reads low.
 
 ## Still missing
 
@@ -167,8 +217,10 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 3. The exact spot of the Dennysville weir. It is not on any map, and an air photo didn't show it. The Pennamaquan's lowest fishway is now placed (see above).
 4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River. They aren't published; Maine DMR and the Sipayik Environmental Department hold them.
 5. Which way alewives come through the bay to each stream, and where they wait. Nobody has tagged Cobscook's own fish, and the Canadian receivers stop outside the bay.
-6. The current at each narrows, measured. The shore map and the current model disagree at 19 hidden passages.
+6. The current at each narrows, measured. The shore map and the current model disagree at 19 hidden passages, and NOAA has no station inside the bay.
 7. What the bottom is at each spot, seen at low tide. The maps are broad and one is from 1976.
 8. Lobster boats and trap lines inside the bay, and worm digging by town. A search found nothing for Cobscook.
 9. Whether alewives can get past Hobart Bog Dam, and whether Little River's fishway works. The sources disagree.
 10. Catch reports for striped bass, eels and flounder inside the bay. None was found with a place and a number.
+11. Small-boat traffic. The vessel-tracking maps don't show skiffs or canoes.
+12. Where the old weir sites at Rogers Island and Flye's Island were. Neither name is on today's map.

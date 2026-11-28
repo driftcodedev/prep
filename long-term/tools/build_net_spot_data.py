@@ -351,8 +351,41 @@ def build_summary(rows):
     return out
 
 
+def road_name(code):
+    name, _, town = code.partition("|")
+    name = " ".join(w if w in ("US", "INV") or w.isdigit() else w.capitalize() for w in name.split())
+    return f"{name}, {town.replace('PASSAMAQUODDY(PL PT)', 'Pleasant Point').replace(' Twp', '')}"
+
+
+def build_visibility(rows, bay):
+    """spot-visibility.csv: for every spot, the public road beside it and its traffic, how many buildings have a clear line of sight,
+    the tree cover on the banks, and (bay spots) the vessel-tracking count. Measured in the browser on 2026-11-28; see the README."""
+    raw = [[int(v) for v in e.split(",")] for e in (RAW / "sightlines_raw.txt").read_text().strip().split(";")]
+    names = dict(e.split("=", 1) for e in (RAW / "road_names_raw.txt").read_text().strip().split(";"))
+    ais = {2024: {54: 1}, 2025: {81: 1, 104: 1}}     # bay rows (counting from 0) where a tracked vessel crossed; every other row had none
+    blank = lambda v: "" if v < 0 else v
+    out = []
+    spots = [("bay", b["id"], "", b["lat"], b["lon"]) for b in bay] + [("stream", r["stream"], r["upstreamM"], r["lat"], r["lon"]) for r in rows]
+    for i, (kind, sid, up, lat, lon) in enumerate(spots):
+        (n_b, n_open, n_leafy, n_ever, n_ground, near_open, near_leafoff, road_m, road_aadt, road_i, busy_aadt, busy_i, busy_m,
+         view_m, view_aadt, view_i, view_leafoff, land, tree, ever, _tz) = raw[i]
+        out.append(dict(kind=kind, spot=sid, upstreamM=up, lat=lat, lon=lon,
+                        publicRoadM=road_m, publicRoad=road_name(names[str(road_i)]), publicRoadPerDay=road_aadt,
+                        busiestRoad800m=road_name(names[str(busy_i)]) if busy_m >= 0 else "", busiestRoad800mPerDay=busy_aadt if busy_m >= 0 else "",
+                        busiestRoad800mM=blank(busy_m), roadWithViewM=blank(view_m), roadWithViewPerDay=view_aadt if view_m >= 0 else "",
+                        roadWithViewLeafOffM=blank(view_leafoff), buildings800m=n_b, buildingsWithView=n_open, buildingsWithViewLeafOff=n_open + n_leafy,
+                        buildingsBehindEvergreens=n_ever, buildingsBehindGround=n_ground, nearestBuildingWithViewM=blank(near_open),
+                        nearestBuildingWithViewLeafOffM=blank(near_leafoff), bankTreePct=blank(tree), bankEvergreenPct=blank(ever),
+                        trackedVessels2024=ais[2024].get(i, 0) if kind == "bay" else "", trackedVessels2025=ais[2025].get(i, 0) if kind == "bay" else ""))
+    with open(OUT / "spot-visibility.csv", "w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=list(out[0]))
+        wr.writeheader(); wr.writerows(out)
+    return out
+
+
 if __name__ == "__main__":
     rows, bay = build()
+    print("visibility:", len(build_visibility(rows, bay)))
     hs = build_houses(rows, bay)
     print("streams:", len(build_summary(rows)))
     print("houses:", len(hs))
