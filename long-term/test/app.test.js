@@ -263,12 +263,13 @@ test("the weekly change record matches the house list", () => {
 
 import { VIEWS } from "../app.js";
 import { SEASONS, SPECIES, ADULT_KCAL_YEAR, HERRING_CATCH } from "../data/fishing.js";
-import { SPECIES_COLORS, PROFILES, CONFIDENCE, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_GEAR, NET_PAGE, NET_FINDINGS, NET_STUDIES } from "../data/fishing-notes.js";
+import { SPECIES_COLORS, PROFILES, CONFIDENCE, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_GEAR, NET_PAGE, NET_FINDINGS, NET_KIT, NET_STUDIES } from "../data/fishing-notes.js";
+import { NET_ART } from "../js/net-art.js";
 import {
   counted, seasonTotal, adultsFed, fedText, seasonRanking, sortRows, bestOf, cellText, rankingText, donutSlices, herringCatch,
   meatText, round2, millions, thousands, caloriesText, poundsText, pct, drawTable, renderFishing, seasonOfDate,
   photoSrc, photoPage, photosHtml, cleanPicks, isPicked, togglePick, pickCount, pickText,
-  netRows, targetTotal, renderNetting, drawFindings, drawStudies, videoHtml,
+  netRows, targetTotal, renderNetting, drawFindings, kitHtml, drawStudies, videoHtml,
 } from "../js/fishing.js";
 
 test("the tab has Map, Fishing, Netting and Salting views, Map first", () => {
@@ -594,13 +595,15 @@ test("netting findings: a collapsed section per species in the table, titled wit
   const rows = netRows({ herring: [3], mackerel: [3], alewives: [2], lobster: [3] });
   const html = drawFindings(rows);
   assert.equal((html.match(/<details class="ltm-notes ltn-findings"/g) || []).length, 3);
-  assert.ok(!html.includes(" open"), "sections start closed");
+  assert.ok(!/<details[^>]*\sopen/.test(html), "sections start closed");
   assert.match(html, /<summary>Atlantic herring netting<\/summary>/);
   assert.match(html, /<summary>Atlantic mackerel netting<\/summary>/);
   assert.match(html, /<summary>Alewives netting<\/summary>/);
   assert.ok(html.indexOf("Atlantic herring netting") < html.indexOf("Alewives netting"), "in the species list's order");
-  // Empty for now: each says so. Findings, once added, are escaped paragraphs.
-  assert.equal((html.match(/No findings yet\./g) || []).length, 3);
+  // Empty for now: each says so, except alewives, which shows its gear instead. Findings, once
+  // added, are escaped paragraphs.
+  assert.equal((html.match(/No findings yet\./g) || []).length, 2);
+  assert.equal((drawFindings(rows, NET_FINDINGS, NET_PAGE, {}).match(/No findings yet\./g) || []).length, 3);
   const filled = drawFindings(rows.slice(0, 1), { herring: ["Cast net <b>"] });
   assert.match(filled, /<p>Cast net &lt;b&gt;<\/p>/);
   assert.ok(!filled.includes("No findings yet"));
@@ -608,6 +611,85 @@ test("netting findings: a collapsed section per species in the table, titled wit
   // The page has a place for them under the table, before the notes.
   const page = renderNetting();
   assert.ok(page.indexOf("data-table") < page.indexOf("data-findings") && page.indexOf("data-findings") < page.indexOf("Not shown here"));
+});
+
+test("netting gear: the alewives section shows the net we picked, two pictures side by side with the details under each", () => {
+  // Gear is only for species you can net, and every piece has what the page shows.
+  for (const [id, kit] of Object.entries(NET_KIT)) {
+    assert.ok(id in NET_GEAR, `${id} is a netting species`);
+    assert.ok(kit.title && kit.intro && kit.artNote && kit.openTitle);
+    assert.match(kit.picked, /^\d{4}-\d\d-\d\d$/);
+    assert.equal(new Set(kit.items.map((it) => it.id)).size, kit.items.length);
+    for (const it of kit.items) {
+      assert.equal(typeof NET_ART[it.art], "function", `${it.id} has a drawing`);
+      for (const k of ["id", "alt", "name", "maker", "product", "qty", "price"]) assert.ok(it[k] && it[k].trim(), `${it.id}.${k}`);
+      assert.ok(it.facts.length >= 3);
+      for (const row of [...it.facts]) assert.ok(row.length === 2 && row[0].trim() && row[1].trim());
+      assert.match(it.link[1], /^https:\/\//);
+      assert.ok(it.link[0].trim());
+    }
+    for (const row of kit.together) assert.ok(row.length === 2 && row[0].trim() && row[1].trim());
+    assert.ok(kit.open.every((t) => t.trim()));
+  }
+
+  const kit = NET_KIT.alewives;
+  assert.deepEqual(kit.items.map((it) => it.id), ["hoop-net", "wings"]);
+  const html = drawFindings(netRows({ alewives: [2] }));
+  assert.match(html, /<details class="ltm-notes ltn-findings" data-findings-for="alewives">\s*<summary>Alewives netting<\/summary>\s*<div class="ltn-kit">/);
+  assert.ok(!/<details[^>]*\sopen/.test(html), "the section starts closed");
+  assert.ok(!html.includes("No findings yet"));
+  // Two pieces in one side-by-side grid, the hoop net first, each a picture with its details under it.
+  assert.equal((html.match(/<div class="ltn-kit-grid">/g) || []).length, 1);
+  assert.equal((html.match(/<figure class="ltn-kit-item"/g) || []).length, 2);
+  assert.ok(html.indexOf('data-kit-item="hoop-net"') < html.indexOf('data-kit-item="wings"'));
+  const figures = html.split('<figure class="ltn-kit-item"').slice(1).map((f) => f.slice(0, f.indexOf("</figure>")));
+  for (const [i, fig] of figures.entries()) {
+    const it = kit.items[i];
+    assert.equal((fig.match(/<svg class="ltn-art"[^>]*role="img"[^>]*aria-label="[^"]+"/g) || []).length, 1, "one labeled drawing");
+    assert.ok(fig.indexOf("</svg>") < fig.indexOf("<figcaption>"), "details are under the picture");
+    assert.ok(fig.includes(`<h3 class="ltn-kit-name">${it.name}</h3>`));
+    for (const [k] of it.facts) assert.ok(fig.includes(`<dt>${k}</dt>`));
+    for (const k of ["Quantity", "Price", "Link", "Contact"]) assert.ok(fig.includes(`<dt>${k}</dt>`), `${it.id} shows ${k}`);
+    assert.ok(fig.includes(`<a href="${it.link[1]}" target="_blank" rel="noopener">`));
+  }
+  // What was chosen.
+  assert.match(figures[0], /Memphis Net &amp; Twine/);
+  assert.match(figures[0], /<dt>Net number<\/dt><dd>H9F<\/dd>/);
+  assert.match(figures[0], /3 ft across, 12 ft long/);
+  assert.match(figures[0], /<dt>Quantity<\/dt><dd>1<\/dd>/);
+  assert.match(figures[1], /Duluth Fish Nets/);
+  assert.match(figures[1], /3 ft deep, 25 ft long/);
+  assert.match(figures[1], /<dt>Quantity<\/dt><dd>2,/);
+  assert.match(figures[1], /no floats/);
+  // The pictures are our own drawings: nothing is loaded from the makers' sites.
+  assert.ok(!html.includes("<img") && !/\ssrc=/.test(html));
+  assert.match(html, /Our drawings, not to scale/);
+  const ids = [...html.matchAll(/<pattern id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, 2);
+  assert.equal(new Set(ids).size, 2, "each drawing has its own mesh pattern");
+  for (const id of ids) assert.ok(html.includes(`url(#${id})`));
+  // Our sums: the net plus two wings, and the reach of a 3 ft mouth with two 25 ft wings at 45°.
+  const dollars = (text) => Number(text.match(/\$([\d.]+)/)[1]);
+  const total = dollars(kit.items[0].price) + 2 * dollars(kit.items[1].price);
+  assert.equal(Math.round(total), 463);
+  const row = (label) => kit.together.find(([k]) => k === label)[1];
+  assert.match(row("Cost"), /About \$463 .*before shipping \(our sum\)/);
+  assert.match(kit.items[1].price, /\$237\.50 for two/);
+  assert.equal(Math.round(3 + 2 * 25 * Math.cos(Math.PI / 4)), 38);
+  assert.match(row("Reach"), /About 38 ft .*45°.*our arithmetic/);
+  // What's still to confirm is listed, starting with the funnels.
+  assert.match(html, /<h3 class="ltn-kit-name">Still to confirm<\/h3>\s*<ul class="ltn-kit-open"><li>Funnels: /);
+  assert.equal((html.match(/<ul class="ltn-kit-open">.*<\/ul>/s)[0].match(/<li>/g) || []).length, kit.open.length);
+
+  // Text is escaped, a missing drawing or link leaves a gap rather than breaking, and no gear draws nothing.
+  const odd = kitHtml({ title: "T<i>", intro: "I", artNote: "N", items: [{ id: "x", art: "none", name: "A<b>", maker: "M", product: "P&Q", facts: [["K<", "V>"]], qty: "1", price: "$1" }], together: [] });
+  assert.match(odd, /T&lt;i&gt;/);
+  assert.match(odd, /A&lt;b&gt;/);
+  assert.match(odd, /M: P&amp;Q/);
+  assert.match(odd, /<dt>K&lt;<\/dt><dd>V&gt;<\/dd>/);
+  assert.ok(!odd.includes("<svg") && !odd.includes("<dt>Link</dt>") && !odd.includes("ltn-kit-open"));
+  assert.equal(kitHtml(undefined), "");
+  assert.equal(kitHtml({ items: [] }), "");
 });
 
 test("netting studies: a collapsed section per fyke net study, under the species sections", () => {

@@ -50,7 +50,52 @@
     },
     "total": 94
   },
+  "chosenGear": {
+    "picked": "2026-11-28",
+    "ordered": false,
+    "hoopNet": {
+      "maker": "Memphis Net & Twine",
+      "product": "Knotted Hoop Net, 7 Fiberglass Hoops, Treated - 3 ft. dia., 12 ft. long",
+      "netNumber": "H9F",
+      "diameterFt": 3,
+      "lengthFt": 12,
+      "hoops": "7, fiberglass",
+      "meshIn": "1 square (2 stretched), front and back, #15 knotted nylon",
+      "funnels": "finger throats on the 2nd and 4th hoops",
+      "color": "black net coat",
+      "quantity": 1,
+      "priceUsd": 225.23,
+      "priceSource": "Memphis's chat agent, Nov 28, 2026; $213.96 each for 3 or more; page shows $221.51 to $339.27; confirm in cart",
+      "link": "https://www.memphisnet.net/product/Knotted-Hoop-Net-7-Fiberglass-Hoops-Treated--3ft-dia-12ft-long",
+      "phone": "888-674-7638"
+    },
+    "wings": {
+      "maker": "Duluth Fish Nets",
+      "product": "Leads/Wings - Knotted",
+      "depthFt": 3,
+      "lengthFt": 25,
+      "meshIn": "3/4, #15 knotted nylon",
+      "top": "1/4 in polypropylene rope, SB-2 float every 48 in (ask for no floats, or cut them off)",
+      "bottom": "50 lb lead-core rope",
+      "color": "UV net coat, black or green, chosen in the order comments",
+      "quantity": 2,
+      "priceUsdEach": 118.75,
+      "priceSource": "Duluth's page, Nov 28, 2026",
+      "link": "https://duluthfishnets.com/store/trap-nets/leads-wings-knotted/",
+      "contact": "(800) 372-1142, sales@duluthnets.com"
+    },
+    "totalUsd": { "atChatPrice": 462.73, "atTopPagePrice": 576.77, "note": "my arithmetic, before shipping" },
+    "reachFt": { "wingsAt45Deg": 38, "wingsAt30Deg": 46, "note": "my arithmetic: 3 ft mouth plus two 25 ft wings" },
+    "spot": { "depthFt": "about 3 (2.5-3.5)", "streamWidthFt": "up to about 50-60", "minRunCautious": 40000 },
+    "toConfirm": [
+      "funnels: will a fish about 3.5 in deep, not following bait, pass the finger throats; ask for a 5 in or wider opening or looser finger lines, and the cost (Memphis specialist, Monday Nov 30, 2026)",
+      "net price in the cart with 1 in mesh front and back",
+      "shipping for both"
+    ],
+    "fallbacks": ["Duluth 3 ft hoop net with square funnels, steel hoops, about $427", "Duluth 3 x 4 ft fyke net, $879"]
+  },
   "suggestedPurchase": {
+    "supersededBy": "chosenGear",
     "nets": 2,
     "reachFt": "25-30 (mouth plus wings)",
     "heightFt": "at least the high-tide water depth, about 4",

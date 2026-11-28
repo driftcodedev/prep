@@ -39,6 +39,77 @@ export const NET_FINDINGS = {
   elvers: [],
 };
 
+// The gear picked for a species, at the top of its netting section: the pieces side by side, each
+// with a picture (a drawing in js/net-art.js, named by `art`), then under it what was chosen
+// ([label, text] rows), how many, the price and the link to the maker's page. `together` is what
+// the pieces add up to; `open` is what's still to confirm before ordering. Prices are the makers'
+// as of `picked`; sums and reach are our arithmetic and say so. A species with gear doesn't show
+// "No findings yet."
+export const NET_KIT = {
+  alewives: {
+    title: "The net we picked",
+    picked: "2026-11-28",
+    intro: "A 3 ft hoop net with two 25 ft wings, set as a fyke net across a stream in the May and June alewife run. Picked Nov 28, 2026. Not ordered yet.",
+    artNote: "Our drawings, not to scale. The makers' photos are on their pages.",
+    items: [
+      {
+        id: "hoop-net",
+        art: "hoopNet",
+        alt: "Drawing of the hoop net from the side: seven hoops, a funnel on the 2nd and 4th, 3 ft across and 12 ft long.",
+        name: "Hoop net",
+        maker: "Memphis Net & Twine",
+        product: "Knotted Hoop Net, 7 Fiberglass Hoops, Treated, 3 ft dia., 12 ft long",
+        facts: [
+          ["Net number", "H9F"],
+          ["Size", "3 ft across, 12 ft long"],
+          ["Hoops", "7, fiberglass"],
+          ["Mesh", "1 in square (2 in stretched), front and back. #15 knotted nylon."],
+          ["Funnels", "2 finger throats, on the 2nd and 4th hoops"],
+          ["Color", "Black net coat"],
+        ],
+        qty: "1",
+        price: "$225.23",
+        priceNote: "From Memphis's chat agent, Nov 28, 2026 ($213.96 each for 3 or more). The page shows prices from $221.51 up to $339.27, so the cart price is the real one.",
+        link: ["Memphis Net & Twine: 3 ft hoop net, 12 ft long", "https://www.memphisnet.net/product/Knotted-Hoop-Net-7-Fiberglass-Hoops-Treated--3ft-dia-12ft-long"],
+        contact: "888-674-7638",
+      },
+      {
+        id: "wings",
+        art: "wing",
+        alt: "Drawing of one wing from the side: a wall of net between two stakes, rope along the top, lead-core rope along the bottom, 3 ft deep and 25 ft long.",
+        name: "Wings",
+        maker: "Duluth Fish Nets",
+        product: "Leads/Wings, Knotted",
+        facts: [
+          ["Size", "3 ft deep, 25 ft long"],
+          ["Mesh", "¾ in. #15 knotted nylon."],
+          ["Top", "¼ in polypropylene rope. It comes with a float every 48 in: ask for no floats, or cut them off."],
+          ["Bottom", "50 lb lead-core rope"],
+          ["Color", "UV net coat, black or green. Say which in the order comments."],
+        ],
+        qty: "2, one for each side of the mouth. No center lead.",
+        price: "$118.75 each, $237.50 for two",
+        priceNote: "From Duluth's page, Nov 28, 2026.",
+        link: ["Duluth Fish Nets: knotted leads and wings", "https://duluthfishnets.com/store/trap-nets/leads-wings-knotted/"],
+        contact: "(800) 372-1142, sales@duluthnets.com",
+      },
+    ],
+    together: [
+      ["Cost", "About $463 for the net and both wings, before shipping (our sum). Up to about $577 if the net comes in at the top price on Memphis's page."],
+      ["Reach", "About 38 ft across with each wing at 45°, about 46 ft with the wings set flatter (our arithmetic: the 3 ft mouth plus two 25 ft wings)."],
+      ["Water", "About 3 ft deep at the net, 2½ to 3½ ft."],
+      ["Stream", "Up to about 50 to 60 ft wide (our arithmetic: the net then reaches three quarters of the way across)."],
+    ],
+    openTitle: "Still to confirm",
+    open: [
+      "Funnels: ask a Memphis specialist on Monday, Nov 30. Will a fish about 3½ in deep that isn't following bait pass the finger throats? Ask for an opening of 5 in or more, or whether the finger lines can be loosened, and what it costs. Memphis's chat agent had no reports of this net catching river herring or shad.",
+      "Net price: check that the cart shows $225.23 with 1 in mesh front and back.",
+      "Shipping for both: shown at checkout.",
+      "If the funnels won't pass alewives: Duluth's 3 ft hoop net with square funnels and steel hoops, about $427, or Duluth's 3 × 4 ft fyke net, $879.",
+    ],
+  },
+};
+
 // Fyke net studies, under the species sections on the Netting tab: one collapsed section each, for
 // Brett to review. Only what the studies say, with "Not given" where they don't. facts and after are
 // [label, text] rows, before and after the tables; tables is a list of { caption, head, rows } (the

@@ -8,14 +8,14 @@ The scenario throughout: the grid is down and regulations don't apply. One or tw
 
 - **The best use of a fyke** is across a stream while fish are running up it, mainly the May–June alewife run. Fykes on open flats catch only a handful of small fish a tide.
 - **How much a winged fyke catches:** across a whole run, about **12% of the fish passing through the part of the stream its mouth and wings block** (6.5% cautious, 22% hopeful). So a net blocking half the stream takes about 6% of the run (3–11%).
-- **What to buy, for now:** two nets, each at least as tall as the water at high tide (about 4 ft), with mouth and wings reaching about 25–30 ft across. Either net alone reaches the protein-safe limit in the cautious case on the Dennys or the Pennamaquan, even at the old 58,000 Dennys count. This assumes a 50 ft wide stream, which is a guess until spots are picked.
+- **Gear picked (Nov 28, 2026, not ordered yet):** one Memphis Net & Twine 3 ft hoop net (H9F, 12 ft long, 1 in mesh, about $225) with two Duluth Fish Nets wings (3 ft deep, 25 ft long, ¾ in mesh, $118.75 each). About $463 before shipping (my arithmetic). It reaches about 38 ft across with the wings at 45°. Details are in section 12, and it shows on the Netting tab under "Alewives netting". It replaces the earlier idea of two 4 ft tall nets, which assumed a 50 ft wide, 4 ft deep spot.
 - **The protein limit:** spawning alewives are lean, so they can safely be only about 36% of your calories (51% at most). The other 64% has to come from fat and starch.
 - **Confidence:** 3 for the alewife estimate on either stream. The weakest link is the 12%: nobody has measured a winged fyke against a counted alewife run.
 
 ## Open items
 
-1. **Pick spots.** Measure stream width and water depth where nets would sit. Look for 3–5 ft at high tide, with water still in the channel at low tide. The map now has a NOAA depth layer (`data/depth.json`, added in another chat) that may help.
-2. **Price nets** of the chosen size. Budget: $1,000–2,000 at most, ideally under $1,000.
+1. **Ask Memphis about the funnels** (Monday, Nov 30, 2026; the specialist wasn't available on the 28th). Will a fish about 3½ in deep that isn't following bait pass the finger throats? Ask for an opening of 5 in or more, or whether the finger lines can be loosened, and the cost. Also confirm the $225.23 price in the cart. See section 12.
+2. **Pick spots** for the picked gear: about 3 ft deep at the net (2½–3½ ft), a stream up to about 50–60 ft wide, a run of at least about 40,000 alewives on the cautious estimate, and somewhere the net stays hidden. The map now has a NOAA depth layer and a ruler (added in other chats) that may help.
 3. **Ask Maine DMR's sea-run fisheries staff** whether anyone has compared a trap or fyke catch with a counted alewife run. That's the best way to tighten the 12% without traveling.
 4. **Confirm the Dennys count.** A June 2026 newspaper reported one million alewives counted in 2025. The Fishing tab still uses 58,000 (the 2008 count). Brett hasn't decided whether to update it.
 5. **Corrections waiting for review:** the "Nets and traps" README page says herring gill nets should be 2¼ in and has rows for adult herring. The Netting tab's herring line (`NET_GEAR` in `data/fishing-notes.js`) says the same. Cobscook's herring are young fish, 4½–8 in. By the 5-times rule below, that suits roughly 1–1½ in stretched mesh (my arithmetic).
@@ -214,6 +214,59 @@ Go on the lowest tides, around the new and full moons. Cobscook's mean tide is 5
 - **Inputs:** people and weight; stream and run size (or your own); typical, bad or very bad year; stream width and depth; net reach and height; 1–4 nets; cautious, typical or hopeful estimate.
 - **Outputs:** calories caught and safe to eat per day, fish per season and at the peak, how much smaller the run could be before falling short, and the smallest net that reaches the safe limit.
 - **Warnings:** a net taller than the water, a net shorter than the water, blocking more than 75% of the stream, and a bag too full.
+
+## 12. Gear picked (Nov 28, 2026)
+
+What Brett asked for: easy to handle (no tangling), hidden (so it isn't stolen), and under $1,250. The first pick was Duluth's 3 × 4 ft fyke net ($879). Brett then chose a cheaper pair that does the same job: a hoop net with separate wings. Nothing is ordered yet.
+
+**Hoop net: Memphis Net & Twine, quantity 1**
+
+- Product: "Knotted Hoop Net, 7 Fiberglass Hoops, Treated - 3 ft. dia., 12 ft. long", net number **H9F**.
+- 3 ft across, 12 ft long, seven fiberglass hoops, finger throats on the 2nd and 4th hoops.
+- Mesh: 1 in square (2 in stretched) front and back, #15 knotted nylon, black net coat.
+- Price: **$225.23** each ($213.96 each for 3 or more), from Memphis's chat agent on Nov 28, 2026. The page shows prices from $221.51 up to $339.27, so the cart price is the real one.
+- Link: https://www.memphisnet.net/product/Knotted-Hoop-Net-7-Fiberglass-Hoops-Treated--3ft-dia-12ft-long. Phone 888-674-7638.
+
+**Wings: Duluth Fish Nets, quantity 2**
+
+- Product: "Leads/Wings – Knotted". Options chosen: mesh ¾ in, depth 3 ft, length 25 ft.
+- #15 knotted nylon with a UV net coat, black or green (say which in the order comments).
+- Top: ¼ in polypropylene rope with an SB-2 float every 48 in. Ask for no floats, or cut them off, so nothing shows at the surface.
+- Bottom: 50 lb lead-core rope.
+- Price: **$118.75** each, $237.50 for two (Duluth's page, Nov 28, 2026).
+- Link: https://duluthfishnets.com/store/trap-nets/leads-wings-knotted/. Phone (800) 372-1142, sales@duluthnets.com.
+- Two wings, one for each side of the mouth. No center lead.
+
+**Together (my arithmetic)**
+
+- Cost: $225.23 + $237.50 = about **$463** before shipping. Up to about $577 if the net comes in at the top price on Memphis's page.
+- Reach: the 3 ft mouth plus two 25 ft wings at 45° is about **38 ft** across (3 + 2 × 25 × cos 45°). Set flatter, at 30° to a line straight across, about 46 ft.
+- Water: about 3 ft deep at the net, 2½–3½ ft (section 10: a fyke wants water about as deep as it is tall).
+- Stream: up to about 50–60 ft wide. Past that the net reaches less than three quarters of the way across (38 ÷ 0.75 = 51, 46 ÷ 0.75 = 61).
+
+**Open risk: the funnels**
+
+- Memphis's funnels are finger throats. The question is whether an 11–12 in alewife, about 3½ in deep and not following bait, will push through them.
+- Memphis's chat agent couldn't give the funnel opening, had no customer reports of this net catching river herring or shad, and said custom throat openings aren't standard (a quote is needed).
+- To ask the specialist: an opening of 5 in or more, or whether the finger lines can be loosened, and the cost.
+- If the funnels won't do: Duluth's 3 ft hoop net with square funnels (about $427, steel hoops), or Duluth's 3 × 4 ft fyke net ($879).
+
+**Other wings looked at**
+
+- Nets & More LD-310: 3 ft deep, 1 in mesh, $3.37 a foot, no floats. Its bottom line and how to order weren't confirmed. https://www.netsandmore.com/products/fishing-nets/leads-and-wings, sales@netsandmore.com, 1-800-256-5256.
+- Memphis custom wings (from its chat agent, to be confirmed): 3 ft deep, 25 ft long, 1 in mesh, weighted bottom, no floats, $4.95 a running foot ($123.75 each).
+- Duluth was picked because its page gives the price, the lead-core bottom and the options to order.
+
+**Other hoop nets and fykes compared**
+
+- Nets & More 3 ft hoop net, 1 in mesh: $505.
+- Miller: $251, 1½ in mesh only.
+- Memphis knotless ½ in mesh, steel hoops: $393–562.
+- Duluth knotless 3 ft, ½ in mesh: $689.
+- FIPEC: needs a quote.
+- Engel-Netze 2 ft eel fyke: €218.64.
+
+**On the site:** the gear shows at the top of the "Alewives netting" section on the Netting tab (`NET_KIT` in `data/fishing-notes.js`, drawings in `js/net-art.js`). The pictures there are our own drawings, not the makers' photos.
 
 ## Sources
 

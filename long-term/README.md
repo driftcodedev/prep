@@ -36,6 +36,7 @@ long-term/            YOUR FOLDER
   js/popup.js         HTML for house popups and list cards
   js/map.js           the live Leaflet map (browser only)
   js/fishing.js       the Fishing and Netting views: one sortable table of species by season
+  js/net-art.js       drawings of the picked netting gear (inline SVG, ours)
   js/salting.js       the Salting view: the salt calculator, the by-hand formulas, the guide
   js/currents.js      tidal currents and flats: tide clock, speeds, and the live map layers
   js/depth.js         water depth: the tile layer, tap-for-depth, popup lines
@@ -287,6 +288,14 @@ is shown, so opening straight to Fishing doesn't download it.
   (`drawFindings()`). What goes in each is `NET_FINDINGS` in `data/fishing-notes.js`: a list of
   paragraphs per species, empty for now, which shows "No findings yet." The sections are drawn only
   when the rows are picked, so sorting or tapping targets doesn't close one you've opened.
+- **Netting gear:** a species with picked gear (`NET_KIT` in `data/fishing-notes.js`, alewives so far)
+  shows it at the top of its section in place of "No findings yet." (`kitHtml()`): the pieces side by
+  side (stacked on a phone), each a picture with what was chosen, the quantity, the price, the
+  maker's link and contact under it, then what they add up to (cost, reach, water depth, stream
+  width) and what's still to confirm. The pictures are our own drawings (`js/net-art.js`, inline SVG
+  named by each piece's `art`), not the makers' photos, so nothing loads from their sites. Prices
+  are the makers' on the `picked` date; sums and reach are our arithmetic and say so, and a test
+  re-adds them. Update `open` as things are confirmed.
 - **Netting studies:** under the species sections, one collapsed section per fyke net study, for
   Brett's review (`drawStudies()`): the 2008–2011 Gulf of Maine smelt fyke survey (with East Bay
   Brook, the Cobscook stream) and the 2011–2013 Cobscook Bay finfish survey (Vieser's thesis). Each

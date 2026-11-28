@@ -17,9 +17,10 @@
 import { SEASONS, SPECIES, ADULT_KCAL_YEAR, HERRING_CATCH } from "../data/fishing.js";
 import {
   FISH_PAGE, SPECIES_COLORS, OTHER_COLOR, MEASURES, NUMBER_VIEWS, CONFIDENCE, PROFILES, HERRING_METHODS, HERRING_CATCH_NOTE,
-  METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_PAGE, NET_GEAR, NET_FINDINGS, NET_STUDIES,
+  METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_PAGE, NET_GEAR, NET_FINDINGS, NET_KIT, NET_STUDIES,
 } from "../data/fishing-notes.js";
 import { esc } from "./geo.js";
+import { NET_ART } from "./net-art.js";
 
 export const DEFAULT_STATE = { measure: "kcal", view: "amount", picks: {} };
 
@@ -405,15 +406,59 @@ export function renderFishing(page = FISH_PAGE) {
     </section>`;
 }
 
+// [label, text] rows for a facts list (dl.ltn-facts), shared by the gear and the studies.
+const factRows = (facts) => (facts || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
+// The gear picked for a species (NET_KIT): the pieces side by side, each a picture with what was
+// chosen, how many, the price and the maker's link under it; then what they add up to and what's
+// still to confirm. The pictures are our own drawings (js/net-art.js).
+export function kitHtml(kit, art = NET_ART) {
+  if (!kit || !kit.items || !kit.items.length) return "";
+  const piece = (it) => {
+    const draw = art[it.art];
+    const [linkTitle, url] = it.link || [];
+    const price = it.priceNote ? `${esc(it.price)}<span class="ltn-kit-small">${esc(it.priceNote)}</span>` : esc(it.price);
+    const rows = factRows(it.facts)
+      + `<div><dt>Quantity</dt><dd>${esc(it.qty)}</dd></div>`
+      + `<div><dt>Price</dt><dd>${price}</dd></div>`
+      + (url ? `<div><dt>Link</dt><dd><a href="${esc(url)}" target="_blank" rel="noopener">${esc(linkTitle)}</a></dd></div>` : "")
+      + (it.contact ? `<div><dt>Contact</dt><dd>${esc(it.contact)}</dd></div>` : "");
+    return `
+          <figure class="ltn-kit-item" data-kit-item="${esc(it.id)}">
+            <div class="ltn-kit-art">${draw ? draw(esc(it.alt || it.name)) : ""}</div>
+            <figcaption>
+              <h3 class="ltn-kit-name">${esc(it.name)}</h3>
+              <p class="ltn-kit-maker">${esc(`${it.maker}: ${it.product}`)}</p>
+              <dl class="ltn-facts">${rows}</dl>
+            </figcaption>
+          </figure>`;
+  };
+  const open = kit.open && kit.open.length
+    ? `
+          <h3 class="ltn-kit-name">${esc(kit.openTitle)}</h3>
+          <ul class="ltn-kit-open">${kit.open.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
+    : "";
+  return `
+        <div class="ltn-kit">
+          <h3 class="ltn-kit-title">${esc(kit.title)}</h3>
+          <p>${esc(kit.intro)}</p>
+          <div class="ltn-kit-grid">${kit.items.map(piece).join("")}
+          </div>
+          <p class="ltn-kit-small">${esc(kit.artNote)}</p>
+          <dl class="ltn-facts">${factRows(kit.together)}</dl>${open}
+        </div>`;
+}
+
 // Under the Netting table: one collapsed section per species in it, "Atlantic herring netting",
-// holding what we've found out about netting it (NET_FINDINGS).
-export function drawFindings(rows, findings = NET_FINDINGS, page = NET_PAGE) {
+// holding the gear picked for it (NET_KIT), then what we've found out about netting it (NET_FINDINGS).
+export function drawFindings(rows, findings = NET_FINDINGS, page = NET_PAGE, kits = NET_KIT) {
   return rows.map((sp) => {
     const items = findings[sp.id] || [];
-    const body = items.length ? items.map((p) => `<p>${esc(p)}</p>`).join("") : `<p class="muted">${esc(page.noFindings)}</p>`;
+    const kit = kitHtml(kits[sp.id]);
+    const body = items.length ? items.map((p) => `<p>${esc(p)}</p>`).join("") : kit ? "" : `<p class="muted">${esc(page.noFindings)}</p>`;
     return `
       <details class="ltm-notes ltn-findings" data-findings-for="${esc(sp.id)}">
-        <summary>${esc(`${sp.name} netting`)}</summary>
+        <summary>${esc(`${sp.name} netting`)}</summary>${kit}
         ${body}
       </details>`;
   }).join("");
@@ -422,7 +467,6 @@ export function drawFindings(rows, findings = NET_FINDINGS, page = NET_PAGE) {
 // Under the species sections: one collapsed section per fyke net study (NET_STUDIES), with its facts
 // as label and text rows, its catch tables and its links. These don't depend on your targets, so
 // they're drawn once with the page and stay open while you work the table.
-const factRows = (facts) => (facts || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 export function drawStudies(studies = NET_STUDIES) {
   return studies.map((s) => {
     const table = (s.tables || []).map((t) => `

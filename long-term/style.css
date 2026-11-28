@@ -407,6 +407,22 @@
 #lt-root .ltn-study-tbl th:first-child { text-align: left; padding-left: 0; }
 #lt-root .ltn-study-tbl tbody th { font-weight: 600; }
 @media (max-width: 36rem) { #lt-root .ltn-facts > div { grid-template-columns: 1fr; gap: 0.1rem; } }
+/* the gear picked for a species, at the top of its netting section: two pictures side by side,
+   what was chosen under each */
+#lt-root .ltn-kit .ltn-kit-title, #lt-root .ltn-kit .ltn-kit-name { margin: 0.9rem 0 0; font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+#lt-root .ltn-findings .ltn-kit > p { max-width: 70ch; }
+#lt-root .ltn-kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; margin-top: 0.75rem; }
+#lt-root .ltn-kit-item { margin: 0; min-width: 0; }
+#lt-root .ltn-kit-art { padding: 0.5rem 0.6rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+#lt-root .ltn-art { display: block; width: 100%; height: auto; font-family: inherit; }
+#lt-root .ltn-findings .ltn-kit .ltn-kit-maker { margin-top: 0.15rem; font-size: 0.85rem; color: var(--ink-2); }
+#lt-root .ltn-kit-item .ltn-facts > div { grid-template-columns: 5.5rem 1fr; }
+#lt-root .ltn-kit-item .ltn-facts a { overflow-wrap: anywhere; }
+#lt-root .ltn-findings .ltn-kit .ltn-kit-small { display: block; margin-top: 0.3rem; font-size: 0.78rem; color: var(--ink-2); }
+#lt-root .ltn-kit > .ltn-facts { margin-top: 0.75rem; }
+#lt-root .ltn-kit .ltn-kit-open li { max-width: 70ch; }
+@media (max-width: 40rem) { #lt-root .ltn-kit-grid { grid-template-columns: 1fr; } }
+@media (max-width: 36rem) { #lt-root .ltn-kit-item .ltn-facts > div { grid-template-columns: 1fr; } }
 #lt-root .ltf-sp:focus-visible { outline: 2px solid var(--lid); outline-offset: 2px; border-radius: 3px; }
 #lt-root .ltf-tbl-row.is-open > th, #lt-root .ltf-tbl-row.is-open > td { border-bottom: 0; background: color-mix(in srgb, var(--lid) 6%, var(--card)); }
 #lt-root .ltf-tbl-detail > td { text-align: left; white-space: normal; padding: 0.3rem 0.6rem 0.7rem; background: color-mix(in srgb, var(--lid) 6%, var(--card)); }
