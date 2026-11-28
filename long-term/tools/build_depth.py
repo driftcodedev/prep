@@ -60,7 +60,8 @@ CHECKED = "2026-11-28"
 # these from depth.json. The first band is ground that dries at low tide (above MLLW, below MHHW).
 BANDS = [
     (0, "#d8c28f", "Dries at low tide", "Dries"),
-    (6, "#e2f2f5", "0–6 ft", "0–6"),
+    (3, "#eef8fa", "0–3 ft", "0–3"),
+    (6, "#d9eef3", "3–6 ft", "3–6"),
     (12, "#c2e3ec", "6–12 ft", "6–12"),
     (20, "#9bcfe2", "12–20 ft", "12–20"),
     (30, "#72b8d6", "20–30 ft", "20–30"),

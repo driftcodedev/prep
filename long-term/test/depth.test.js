@@ -1,12 +1,22 @@
 // Water depth: js/depth.js (decoding, tile math, popup lines), the control in app.js and the report part.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { decodeDepth, tileAt, depthLines, bandFor, depthTileUrl, bandTileUrl, maskPixels, depthChipsHtml } from "../js/depth.js";
 import { depthBlocks } from "../js/report.js";
 import { renderDepthControls } from "../app.js";
 import { DEPTH } from "../data/plan.js";
 
 const DATUM = { name: "MLLW", mhwFt: 18.8, mhhwFt: 19.3, station: "Eastport 8410140", navd88AboveMllwM: 3.029 };
+
+test("the published bands start with dries, 0–3 and 3–6 ft and get deeper in order", () => {
+  const data = JSON.parse(readFileSync(new URL("../data/depth.json", import.meta.url), "utf8"));
+  assert.deepEqual(data.bands.slice(0, 3).map((b) => b.short), ["Dries", "0–3", "3–6"]);
+  assert.deepEqual(data.bands.slice(0, 3).map((b) => b.maxFt), [0, 3, 6]);
+  data.bands.slice(1).forEach((b, i) => assert.ok(b.maxFt > data.bands[i].maxFt, `${b.label} is deeper than the band before`));
+  assert.ok(data.bands.length < data.noBand, "band numbers fit in a band tile");
+  assert.equal(new Set(data.bands.map((b) => b.color)).size, data.bands.length, "every band has its own color");
+});
 
 test("depth codes decode the same way tools/build_depth.py writes them", () => {
   assert.equal(decodeDepth(0), null, "no data");

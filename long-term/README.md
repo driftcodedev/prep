@@ -165,10 +165,12 @@ and a **Flats that dry at low tide** checkbox. Nothing loads until one is used.
 ### Water depth
 
 The **Water depth** control above the map has a **Depth at low tide** box. Nothing loads until it's
-ticked. Then a toggle shows for each depth band (Dries, 0–6, 6–12 … 100+ ft) with All and Clear,
-like the distance rings; the key under the map lists only the bands that show. Brett asked for the
-layer on Nov 27, 2026 (detailed depths for Cobscook Bay that show more as you zoom in), then for the
-toggles. He doesn't want it in the README button's pages.
+ticked. Then a toggle shows for each depth band (Dries, 0–3, 3–6, 6–12 … 100+ ft) with All and
+Clear, like the distance rings; the key under the map lists only the bands that show. Brett asked for
+the layer on Nov 27, 2026 (detailed depths for Cobscook Bay that show more as you zoom in), then for
+the toggles, then on Nov 28 for a 0–3 ft band. He doesn't want it in the README button's pages.
+Don't make the bands much finer than 3 ft: NOAA rates most of the shallow water and flats as good to
+about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter of it much rougher.
 
 - **Source:** NOAA Office of Coast Survey **BlueTopo**, the National Bathymetric Source's compilation
   of the best depth data it has: NOAA's 2010 multibeam surveys of the bay (H12258, H12259, H12270),
@@ -186,8 +188,9 @@ toggles. He doesn't want it in the README button's pages.
   matplotlib).
 - **What the build makes:** colored tiles at zoom 11-15 (the finest is about 3.4 m a pixel, so 4 m
   cells show at full detail), with depth lines at the band edges and light shading so channels and
-  ledges show. Bands: dries at low tide, 0-6, 6-12, 12-20, 20-30, 30-50, 50-75, 75-100 and over 100
-  ft (`BANDS` in the build; the map reads them from depth.json). Ground above MHHW is land and left
+  ledges show. Bands: dries at low tide, 0-3, 3-6, 6-12, 12-20, 20-30, 30-50, 50-75, 75-100 and over
+  100 ft (`BANDS` in the build; the map reads them from depth.json, and a test checks the first
+  three). Ground above MHHW is land and left
   clear. The area is the bay's outline widened 900 m (the outline is rough and the flats run past
   it), cut 300 m past the mouth line and kept off the Passamaquoddy side of Eastport.
 - **Toggles:** each colored tile has a matching band tile (`depth/b/{z}/{x}/{y}.png`, one byte per
