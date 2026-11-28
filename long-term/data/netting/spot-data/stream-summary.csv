@@ -1,0 +1,15 @@
+stream,town,inCobscookBay,narrowestTidalFt,housesWithin400mThere,alewifePondAcres,pondsReachable,runAt235PerAcre,counted,smeltOnStateMap,smeltSeen,tomcodSeen,fishOn1990Map,lowestDam,lowestDamLat,lowestDamLon,lowestFishway,note
+Pennamaquan River,Pembroke,yes,56,26,1733,yes,407000,"nearly 400,000 (2018); almost 500,000 (2023)",none mapped,,,"American eel, alewife",Lower River Dam,44.96108,-67.16126,"Denil, new",
+Dennys River,Dennysville,yes,96,0,10163,yes,2390000,over 1 million at least once since 2022,High,,"Dec 19, 2019 (two entries disagree)","Atlantic salmon, rainbow smelt, American eel, alewife, American shad",none listed below Meddybemps Lake,,,Denil at Meddybemps,A third of the pond acres are up Cathance Stream. The eating limit covers only the top of the river.
+Orange River,Whiting,yes,101,51,1524,no,358000,none,none mapped,,,"American eel, alewife",Orange River Lower Dam,44.78987,-67.17577,none,The run figure is what the ponds could hold if the dams were opened.
+Hobart Stream,Edmunds,yes,,,117,sources disagree,27000,none,Uncertain,,,"Atlantic salmon, rainbow smelt, American eel",Hobart Bog Dam,44.84656,-67.25852,none recorded,
+East Stream,Whiting and Trescott,yes,69,14,0,,,,Limited,"Aug 26, 2018 (an odd date)",,"sea-run brook trout, rainbow smelt, American eel",none listed,,,,
+Wilson Stream,Dennysville,yes,30,0,0,,,,High,,,,none listed,,,,The smelt map notes a perched and undersized culvert.
+Hardscrabble River,Dennysville and Pembroke,yes,463,1,0,,,,access route only,,,,none listed,,,,
+Crane Mill Brook,Edmunds,yes,43,6,0,,,,none mapped,,,,Whiting Bay Dam,44.82916,-67.16084,none recorded,
+Burnt Cove Stream,Edmunds,yes,13,1,0,,,,none mapped,,,,none listed,,,,
+Little River (Boyden Stream),Perry,no,40,0,1788,yes,420000,none published,Limited,,,"alewife, rainbow smelt, American eel",unnamed dam at the reservoir,44.97205,-67.08979,sources disagree,
+Smelt Brook,Perry,yes,,,,,,,High,"May 19, 2019: a few hundred","Dec 19, 2019: about 100",,,,,,"Too small to be in the stations table. Runs into East Bay at about 44.9547, -67.1030."
+Mitchell Brook,Perry,yes,,,,,,,High,"May 18, 2019: 10 to 20 in 40 minutes",,,,,,,"Too small to be in the stations table. Runs into East Bay at about 44.9500, -67.1072."
+Willow Brook,Pembroke,yes,,,,,,,High,,,,,,,,"Not measured. Mapped at about 44.9483, -67.1767."
+unnamed stream into South Bay,Lubec,yes,,,,,,,not on the map,"May 8, 2019",,American eel (a point nearby),,,,,"An elver net was seen stretched across it on May 8, 2012. About 44.8158, -67.0714."

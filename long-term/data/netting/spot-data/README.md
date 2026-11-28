@@ -9,8 +9,10 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - `stream-stations.csv`: 229 places on 11 streams, 50 to 100 m apart, wherever the stream is 500 ft wide or less. Each has the width, the share of it the net would span, how close houses and roads are, and any park or reserve on the bank.
 - `bay-narrows.csv`: 123 narrow places in the bay, each a line across a channel 1,000 ft wide or less, in water 3 to 10 ft deep at low tide and within half a mile of the mainland shore. Each has the depth at three tides, whether the net stays hidden, the channel width, the net's share, both banks, houses, roads, conserved land, and the tidal current.
 - `houses-to-spots.csv`: the 100 houses for sale in `data/houses.js`, each with straight-line miles to the three run streams' heads of tide, to the nearest narrow tidal stream spot, and to the nearest hidden bay passage.
+- `stream-summary.csv`: one row a stream. The narrowest tidal width we measured, next to its alewife pond acres, the run those acres could carry, the smelt rating, the fish on the state's maps, and the lowest dam and fishway.
+- `fish-and-fishing.json`: which fish use which stream and when. Alewife ponds, dams and fishways from the state's survey, smelt streams and dated smelt and tomcod sightings, tagged alewives, anglers, shellfish areas, and the state's limits on eating fish. Written by `tools/build_fish_and_fishing.py`.
 - `places.json`: dams and fishways, heads of tide, bridges, launches, seal ledges, the fish survey's net sites, conserved land and parks, the lowest tides, the Dennys River's measured width and depth, where fish swim in the water, run counts, fish farms, how the fish move, low visibility by month, bottom types, who else works the water, and the decisions Brett left to us.
-- `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the three tables. How they were measured is in `tools/net_spot_browser.js`.
+- `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the four tables. How they were measured is in `tools/net_spot_browser.js`.
 
 Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 2026.
 
@@ -31,6 +33,8 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - `bottom`, `mappedBetweenTideLines`: what the state's shore map (1976) shows at the point, and whether it files that ground between the tide lines.
 - `seafloor`: rock, gravel, sand or mud from the state's seafloor map (1:100,000). Broad-brush.
 - `channelSpeedOnMap`: for tidal channels, the shore map's guess at the fastest current, in knots. Compare with `fastestKnots`, which is from the current model.
+- `clamFlatM`, `musselBedM`, `scallopGroundM`: metres to the nearest soft-shell clam area, mussel bed and scallop ground on the state's 2010 shellfish map. 0 means inside one. Streams have `clamFlatM` only.
+- `stream-summary.csv`: `runAt235PerAcre` is pond acres times the state's planning figure of 235 alewives an acre (our arithmetic). It is not a count.
 - `houses-to-spots.csv`: `nearestStreamSpot` is the nearest tidal stream station 120 ft wide or less. `nearestHiddenBaySpot` is the nearest bay passage where the net stays hidden.
 
 ## What it shows
@@ -53,6 +57,44 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **The Pennamaquan's narrow stretch is a river most of the day.** Its bed there is 15 to 18.5 ft above average low tide, so the tide reaches it only near high water, and is then about 0 to 4 ft deep. The depth map is good to about 3 to 4 ft.
 - **The lower Dennys is deep at high tide.** At its narrows, 1,300 to 1,650 m below the head of tide, there is 16 to 23 ft of water at high tide and 0 to 4 ft at low tide. The depth map stops just west of there.
 - **Natural size of the streams** (USGS rule, our arithmetic): at a full flow the Pennamaquan is about 61 ft wide and 2.3 ft deep, the Orange River 49 ft and 2 ft, Little River 37 ft and 1.7 ft. These match the widths measured off the map.
+
+**Fish by stream.** From `stream-summary.csv`. Alewives spawn in ponds, so pond acres set the size of a run.
+
+| Stream | Narrowest tidal width | Alewife pond acres | Run by the state's rule | Smelt on the state map |
+|---|---|---|---|---|
+| Dennys | 96 ft | 10,163 | about 2.4 million | High |
+| Pennamaquan | 56 ft | 1,733 | about 407,000 | none mapped |
+| Little River, Perry (outside the bay) | 40 ft | 1,788 | about 420,000 | Limited |
+| Orange River | 101 ft | 1,524, all cut off by dams | none now (about 358,000 if opened) | none mapped |
+| Hobart Stream | not measured in the tide | 117; sources disagree on whether fish can reach them | about 27,000 | Uncertain |
+| Wilson Stream | 30 ft | none | none | High |
+| East Stream | 69 ft | none | none | Limited |
+| Crane Mill Brook | 43 ft | none | none | none mapped |
+| Burnt Cove Stream | 13 ft | none | none | none mapped |
+
+- **The Pennamaquan's lowest fishway is placed.** The state's dam survey puts it at Lower River Dam, 44.96108, -67.16126, a Denil fishway rated new. That is about 0.6 mile above the head of tide. Two more structures sit within 200 m upstream.
+- **The Orange River's lowest dam** is 22 ft high with no fishway, at 44.78987, -67.17577.
+- **Crane Mill Brook** has an 18 ft dam right at the head of the tide.
+- **Smelt run in May here.** The state map gives late April to mid June. Volunteers saw a few hundred smelt at Smelt Brook in Perry on May 19, 2019, at a midnight high tide on a full moon, and 10 to 20 at Mitchell Brook the night before. Both are small brooks on East Bay. No smelt were found at 11 streams around Lubec and Trescott in May 2012.
+- **Wilson Stream** is the narrowest tidal stream we measured, has no houses close by, and is rated High for smelt.
+- **Tomcod:** about 100 were recorded at Smelt Brook, Perry, on December 19, 2019.
+- **The Dennys had shad** on the state's 1990 map, with salmon, smelt, eels and alewives.
+- **An elver net was seen stretched across** an unnamed stream into South Bay, Lubec (44.8158, -67.0714) on May 8, 2012. Smelt were found there in May 2019.
+
+**Tagged alewives.** Canada's fisheries department tags alewives and listens for them on receivers in the passages. None of the receivers is inside Cobscook Bay.
+
+- Of 32 alewives tagged at the St. Croix's lowest dam on June 17, 2021, 20 were heard crossing Western Passage between Perry and Deer Island: 1 in June, 18 in July, 2 in August. Half got there within 23 days.
+- They left by several passages, and 6 were heard off West Quoddy Head from July 22 to August 17.
+- Of 75 tagged in the Saint John River on June 3, 2025, 48 were heard out in the Bay of Fundy, mostly in July and August. Fourteen were heard in the Gulf of Maine: off Cutler in June, as far south as 42.7 N by November, and two at 41.9 N in March 2026.
+- So adult alewives are unlikely in Cobscook from late fall to April (our reading).
+
+**People on the shore.**
+
+- **Anglers.** In 2007 the Eastport breakwater had 2,690 angler-days from late May through September, with 63 anglers on an average August weekend day. Mackerel is the main catch, from mid July.
+- **Clam diggers.** 107 of the 123 bay narrows are in or within 100 m of a clam area on the state's 2010 map. Diggers work at low tide, which is also when a shallow net shows.
+- **Scallop draggers.** 6 of the 72 hidden passages sit on a mapped scallop ground and 21 are within 200 m of one.
+
+**Eating the catch.** The state limits fish from the Dennys between Meddybemps Lake and Dead Stream to 1 or 2 meals a month, for PCBs, dioxins or DDT. That reach is the top of the river, about 9 miles in a straight line above the tide. The state's pages say nothing about alewives, smelt or eels from salt water.
 
 **Bay narrows.**
 
@@ -105,6 +147,11 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Bottom type is read at one point.** A spot near the edge of a map unit may read as its neighbour.
 - **House distances are straight lines**, not road miles or miles by water.
 - **Low visibility is from one station**, at Eastport, and the record ends in 2011.
+- **The run figures are a rule of thumb.** 235 alewives an acre is the state's planning number, not a count.
+- **The state's dam survey is patchy.** Dates run from 2014 to 2022 and some rows disagree with other sources. At Little River it records no fishway where the state plan and the map both show one.
+- **Tagged fish were not Cobscook's.** They were from the St. Croix and the Saint John, and no receiver was inside the bay.
+- **Shellfish areas are harvesters' sketches from 2010,** drawn around whole coves. Being inside a clam area does not mean the spot dries out.
+- **Sightings are few.** One smelt night or one tomcod count shows the fish use a stream, not how many.
 
 ## Decisions Brett left to us
 
@@ -117,9 +164,11 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 
 1. How deep the river itself runs at each head of tide in May. Only the Dennys gauge is measured; the rest are estimates.
 2. Where alewives swim on the flood in a tidal stream. In the open bay most fish are near the bottom (see `places.json`), but that is all species in deep water.
-3. The exact spots of the Dennysville weir and the Pennamaquan's lowest fishway. Neither is on the map, and an air photo didn't show them. This needs a look on the ground or a call to Maine DMR.
+3. The exact spot of the Dennysville weir. It is not on any map, and an air photo didn't show it. The Pennamaquan's lowest fishway is now placed (see above).
 4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River. They aren't published; Maine DMR and the Sipayik Environmental Department hold them.
-5. Which way alewives come through the bay to each stream, and where they wait. Nobody has tagged them in Cobscook.
+5. Which way alewives come through the bay to each stream, and where they wait. Nobody has tagged Cobscook's own fish, and the Canadian receivers stop outside the bay.
 6. The current at each narrows, measured. The shore map and the current model disagree at 19 hidden passages.
 7. What the bottom is at each spot, seen at low tide. The maps are broad and one is from 1976.
 8. Lobster boats and trap lines inside the bay, and worm digging by town. A search found nothing for Cobscook.
+9. Whether alewives can get past Hobart Bog Dam, and whether Little River's fishway works. The sources disagree.
+10. Catch reports for striped bass, eels and flounder inside the bay. None was found with a place and a number.

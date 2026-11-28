@@ -33,7 +33,7 @@ long-term/            YOUR FOLDER
   data/depth-print.png the printed depth map
   data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map
   data/netting/       netting research notes, key numbers and a copy of the fyke calculator (not used by the site)
-  data/netting/spot-data/  measured net spots: stream widths, bay narrows, bottom type, dams, launches, houses (not used by the site)
+  data/netting/spot-data/  measured net spots: stream widths, bay narrows, bottom type, fish by stream, dams, launches, houses (not used by the site)
   js/geo.js           pure helpers: distances, ring colors, filters, formatting
   js/popup.js         HTML for house popups and list cards
   js/map.js           the live Leaflet map (browser only)

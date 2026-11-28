@@ -210,6 +210,9 @@ def build():
     OUT.mkdir(parents=True, exist_ok=True)
     raw_bottom = dict(l.split(" ", 1) for l in (RAW / "bottom_raw.txt").read_text().strip().splitlines())
     bay_bottom, st_bottom = raw_bottom["BAY"].split(","), raw_bottom["ST"].split(",")
+    # Metres to the nearest mapped soft-shell clam area, mussel bed and scallop ground (Maine DMR, 2010); 0 means inside one.
+    # One "clam,mussel,scallop" entry per spot: the 123 bay rows first, then the stream stations.
+    shell = [tuple(int(v) for v in e.split(",")) for e in (RAW / "shellfish_raw.txt").read_text().strip().split(";")]
     # ---- stream stations ----
     rows = []
     for line in (RAW / "stream_rows_raw.txt").read_text(encoding="utf-8").splitlines():
@@ -225,7 +228,7 @@ def build():
                              upstreamM=d, fromHeadOfTideM="" if ce is None else d - ce, lat=lat, lon=lon, widthFt=w,
                              water={"c": "tidal", "m": "edge of the mapped coastline", "w": "river above the mapped coastline"}[bank],
                              netSharePct=min(100, round(100 * REACH_FT / w)), houseM=int(nb), houses400m=int(c4), houses800m=int(c8),
-                             roadM=int(road), conservedLand=PROT[int(prot)], **bed(lat, lon), **bottom(st_bottom[len(rows)]),
+                             roadM=int(road), conservedLand=PROT[int(prot)], **bed(lat, lon), **bottom(st_bottom[len(rows)]), clamFlatM=shell[123 + len(rows)][0],
                              **{k: v for k, v in common(lat, lon).items() if k not in ("fastestKnots", "averageKnots", "reachByBoat")}))
     with open(OUT / "stream-stations.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -252,7 +255,7 @@ def build():
                         bankA="mainland or a large island" if ia == 0 else f"island of {ia:g} acres", bankB="mainland or a large island" if ib == 0 else f"island of {ib:g} acres",
                         note="both banks are the same island: a notch or cove, not a passage" if ia > 0 and ia == ib else "",
                         wetAtLowTideFt=wet(0), wetAtSpringLowFt=wet(3.5), hiddenStripFt=wet(5), deepestOnLineFt=max(seen) if seen else "",
-                        lineCoveredPct=round(100 * len(seen) / len(prof)) if prof else 0, **bottom(bay_bottom[i]),
+                        lineCoveredPct=round(100 * len(seen) / len(prof)) if prof else 0, **bottom(bay_bottom[i]), clamFlatM=shell[i][0], musselBedM=shell[i][1], scallopGroundM=shell[i][2],
                         houseM=nb, houses400m=c4, houses800m=c8, houses1600m=c16, roadM=road, conservedLandA=PROT[pa], conservedLandB=PROT[pb],
                         **heads, **common(lat, lon)))
     with open(OUT / "bay-narrows.csv", "w", newline="", encoding="utf-8") as f:
@@ -296,9 +299,62 @@ def build_houses(rows, bay):
     return out
 
 
+# One row a stream: what the measurements and fish-and-fishing.json say, side by side. Keys match the "stream" column of the stations table
+# where the stream was measured. Facts and their sources are in fish-and-fishing.json.
+SUMMARY = [
+    dict(stream="Pennamaquan River", town="Pembroke", inCobscookBay="yes", alewifePondAcres=1733, pondsReachable="yes", runAt235PerAcre=407000,
+         counted="nearly 400,000 (2018); almost 500,000 (2023)", smeltOnStateMap="none mapped", fishOn1990Map="American eel, alewife",
+         lowestDam="Lower River Dam", lowestDamLat=44.96108, lowestDamLon=-67.16126, lowestFishway="Denil, new"),
+    dict(stream="Dennys River", town="Dennysville", inCobscookBay="yes", alewifePondAcres=10163, pondsReachable="yes", runAt235PerAcre=2390000,
+         counted="over 1 million at least once since 2022", smeltOnStateMap="High", tomcodSeen="Dec 19, 2019 (two entries disagree)",
+         fishOn1990Map="Atlantic salmon, rainbow smelt, American eel, alewife, American shad", lowestDam="none listed below Meddybemps Lake",
+         lowestFishway="Denil at Meddybemps", note="A third of the pond acres are up Cathance Stream. The eating limit covers only the top of the river."),
+    dict(stream="Orange River", town="Whiting", inCobscookBay="yes", alewifePondAcres=1524, pondsReachable="no", runAt235PerAcre=358000,
+         counted="none", smeltOnStateMap="none mapped", fishOn1990Map="American eel, alewife", lowestDam="Orange River Lower Dam",
+         lowestDamLat=44.78987, lowestDamLon=-67.17577, lowestFishway="none", note="The run figure is what the ponds could hold if the dams were opened."),
+    dict(stream="Hobart Stream", town="Edmunds", inCobscookBay="yes", alewifePondAcres=117, pondsReachable="sources disagree", runAt235PerAcre=27000,
+         counted="none", smeltOnStateMap="Uncertain", fishOn1990Map="Atlantic salmon, rainbow smelt, American eel", lowestDam="Hobart Bog Dam",
+         lowestDamLat=44.84656, lowestDamLon=-67.25852, lowestFishway="none recorded"),
+    dict(stream="East Stream", town="Whiting and Trescott", inCobscookBay="yes", alewifePondAcres=0, smeltOnStateMap="Limited",
+         smeltSeen="Aug 26, 2018 (an odd date)", fishOn1990Map="sea-run brook trout, rainbow smelt, American eel", lowestDam="none listed"),
+    dict(stream="Wilson Stream", town="Dennysville", inCobscookBay="yes", alewifePondAcres=0, smeltOnStateMap="High", lowestDam="none listed",
+         note="The smelt map notes a perched and undersized culvert."),
+    dict(stream="Hardscrabble River", town="Dennysville and Pembroke", inCobscookBay="yes", alewifePondAcres=0, smeltOnStateMap="access route only", lowestDam="none listed"),
+    dict(stream="Crane Mill Brook", town="Edmunds", inCobscookBay="yes", alewifePondAcres=0, smeltOnStateMap="none mapped", lowestDam="Whiting Bay Dam",
+         lowestDamLat=44.82916, lowestDamLon=-67.16084, lowestFishway="none recorded"),
+    dict(stream="Burnt Cove Stream", town="Edmunds", inCobscookBay="yes", alewifePondAcres=0, smeltOnStateMap="none mapped", lowestDam="none listed"),
+    dict(stream="Little River (Boyden Stream)", town="Perry", inCobscookBay="no", alewifePondAcres=1788, pondsReachable="yes", runAt235PerAcre=420000,
+         counted="none published", smeltOnStateMap="Limited", fishOn1990Map="alewife, rainbow smelt, American eel", lowestDam="unnamed dam at the reservoir",
+         lowestDamLat=44.97205, lowestDamLon=-67.08979, lowestFishway="sources disagree"),
+    dict(stream="Smelt Brook", town="Perry", inCobscookBay="yes", smeltOnStateMap="High", smeltSeen="May 19, 2019: a few hundred",
+         tomcodSeen="Dec 19, 2019: about 100", note="Too small to be in the stations table. Runs into East Bay at about 44.9547, -67.1030."),
+    dict(stream="Mitchell Brook", town="Perry", inCobscookBay="yes", smeltOnStateMap="High", smeltSeen="May 18, 2019: 10 to 20 in 40 minutes",
+         note="Too small to be in the stations table. Runs into East Bay at about 44.9500, -67.1072."),
+    dict(stream="Willow Brook", town="Pembroke", inCobscookBay="yes", smeltOnStateMap="High", note="Not measured. Mapped at about 44.9483, -67.1767."),
+    dict(stream="unnamed stream into South Bay", town="Lubec", inCobscookBay="yes", smeltOnStateMap="not on the map", smeltSeen="May 8, 2019",
+         fishOn1990Map="American eel (a point nearby)", note="An elver net was seen stretched across it on May 8, 2012. About 44.8158, -67.0714."),
+]
+SUMMARY_COLS = ["stream", "town", "inCobscookBay", "narrowestTidalFt", "housesWithin400mThere", "alewifePondAcres", "pondsReachable", "runAt235PerAcre", "counted",
+                "smeltOnStateMap", "smeltSeen", "tomcodSeen", "fishOn1990Map", "lowestDam", "lowestDamLat", "lowestDamLon", "lowestFishway", "note"]
+
+
+def build_summary(rows):
+    """stream-summary.csv: the narrowest tidal width we measured on each stream, next to what is known about its fish."""
+    out = []
+    for srow in SUMMARY:
+        tidal = [r for r in rows if r["stream"] == srow["stream"] and r["water"] == "tidal"]
+        n = min(tidal, key=lambda r: r["widthFt"]) if tidal else None
+        out.append({c: "" for c in SUMMARY_COLS} | srow | (dict(narrowestTidalFt=n["widthFt"], housesWithin400mThere=n["houses400m"]) if n else {}))
+    with open(OUT / "stream-summary.csv", "w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=SUMMARY_COLS)
+        wr.writeheader(); wr.writerows(out)
+    return out
+
+
 if __name__ == "__main__":
     rows, bay = build()
     hs = build_houses(rows, bay)
+    print("streams:", len(build_summary(rows)))
     print("houses:", len(hs))
     print("stream stations:", len(rows), "| bay narrows:", len(bay))
     from collections import Counter
