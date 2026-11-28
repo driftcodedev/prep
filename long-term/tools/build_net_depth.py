@@ -28,6 +28,8 @@ import build_depth as bd  # noqa: E402  (reuse read_sources, clip_area, bay_mask
 
 FT = bd.FT
 MHW_FT = bd.MHW * FT                 # mean high water above MLLW, in feet (~18.8)
+SPRING_LOW_DROP_FT = 3.5             # a big spring (new/full-moon) low runs this far below MLLW here
+                                     # (US Coast Pilot 1, Quoddy area: "3 or 4 feet below the average")
 LO_FT, HI_FT = 3.0, 10.0             # the depth range we keep, feet below MLLW at low tide
 EDGES = [3, 4, 5, 6, 7, 8, 9, 10]    # 1-ft band edges -> bands 3-4, 4-5, … 9-10
 ZMAX = 15                            # finest zoom; ~3.4 m mercator pixels for 4 m source cells
@@ -125,8 +127,10 @@ def main():
         "files": [os.path.basename(p) for p in paths],
         "datum": {"name": "MLLW", "navd88AboveMllwM": bd.NAVD88_ABOVE_MLLW,
                   "mhwFt": round(MHW_FT, 1), "mhhwFt": round(bd.MHHW * FT, 1), "station": "Eastport 8410140"},
-        "lowTide": "Depths are below mean lower low water (chart datum), i.e. at an average lowest tide.",
-        "highTide": f"Add about {MHW_FT:.1f} ft for the depth at an average high tide (the grid's highTideFt column).",
+        "lowTide": "lowTideFt is depth below mean lower low water (the chart datum) - the 19-year average of each day's lower low tide, NOT the lowest tide.",
+        "springLow": f"springLowFt subtracts {SPRING_LOW_DROP_FT} ft for a big spring (new/full-moon) low; a value at or below 0 means the spot is likely exposed or awash then. US Coast Pilot gives spring lows 3-4 ft below average for this area.",
+        "springLowDropFt": SPRING_LOW_DROP_FT,
+        "highTide": f"highTideFt adds about {MHW_FT:.1f} ft (mean high water) for the depth at an average high tide.",
         "depthRangeFt": [LO_FT, HI_FT],
         "bandEdgesFt": EDGES,
         "sourceCellM": round(bd.res_at(ZMAX) * math.cos(math.radians(lat_mid)), 1),
@@ -191,14 +195,14 @@ def write_grid(sel, bi, depth_ft, shore_m, tfm, to_ll, stride):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "grid.csv"), "w", newline="") as f:
         wr = csv.writer(f, lineterminator="\n")
-        wr.writerow(["lat", "lon", "lowTideFt", "highTideFt", "shoreMi", "bandFt"])
+        wr.writerow(["lat", "lon", "springLowFt", "lowTideFt", "highTideFt", "shoreMi", "bandFt"])
         for r, c in zip(ys.tolist(), xs.tolist()):
             mx = tfm.c + (c + 0.5) * tfm.a
             my = tfm.f + (r + 0.5) * tfm.e
             lon, lat = to_ll(mx, my)
             d = float(depth_ft[r, c])
-            wr.writerow([round(lat, 6), round(lon, 6), round(d, 1), round(d + MHW_FT, 1),
-                         round(float(shore_m[r, c]) / MILE_M, 3), band_label(int(bi[r, c]))])
+            wr.writerow([round(lat, 6), round(lon, 6), round(d - SPRING_LOW_DROP_FT, 1), round(d, 1),
+                         round(d + MHW_FT, 1), round(float(shore_m[r, c]) / MILE_M, 3), band_label(int(bi[r, c]))])
     return int(ys.size)
 
 
@@ -219,16 +223,21 @@ shown on the map and is **not for navigation**. Source checked {meta['checked']}
 ## grid.csv columns
 
 - `lat`, `lon` — WGS84 degrees, the centre of the spot.
-- `lowTideFt` — water depth at an average **low** tide (below mean lower low water, the chart datum).
+- `springLowFt` — estimated depth at a big **spring low** (new/full moon): `lowTideFt` minus
+  {meta['springLowDropFt']} ft. At or below 0 means the spot is likely exposed or awash then.
+- `lowTideFt` — depth at an average **low** tide (below mean lower low water, the chart datum).
 - `highTideFt` — depth at an average **high** tide (lowTideFt + {meta['datum']['mhwFt']} ft).
 - `shoreMi` — straight-line distance to the nearest shore (the bay outline), in miles.
-- `bandFt` — which 1-ft band the spot is in (e.g. `4-5`).
+- `bandFt` — which 1-ft band the spot is in by `lowTideFt` (e.g. `4-5`).
 
 ## Datum and caveats
 
 - Depths are below **{meta['datum']['name']}** at Eastport (NOAA station {meta['datum']['station']}):
-  one offset for the whole bay. The tide here swings about {meta['datum']['mhwFt']} ft from low to an
-  average high.
+  one offset for the whole bay. MLLW is the 19-year average of each day's lower low tide, **not** the
+  lowest tide. The tide here swings about {meta['datum']['mhwFt']} ft from low to an average high.
+- **Spring lows go below MLLW.** On the biggest new/full-moon tides the water drops about
+  {meta['springLowDropFt']} ft below MLLW here (US Coast Pilot), so the `springLowFt` column is the
+  rough worst case: a spot reading 3 ft at low tide may be nearly dry on a spring low.
 - {meta['accuracyNote']}
 - Source: {meta['source']} Built by `tools/build_net_depth.py` from the BlueTopo files
   ({', '.join(meta['files'])}).

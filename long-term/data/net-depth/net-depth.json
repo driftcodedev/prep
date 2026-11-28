@@ -21,8 +21,10 @@
 "mhhwFt":19.3,
 "station":"Eastport 8410140"
 },
-"lowTide":"Depths are below mean lower low water (chart datum), i.e. at an average lowest tide.",
-"highTide":"Add about 18.8 ft for the depth at an average high tide (the grid's highTideFt column).",
+"lowTide":"lowTideFt is depth below mean lower low water (the chart datum) - the 19-year average of each day's lower low tide, NOT the lowest tide.",
+"springLow":"springLowFt subtracts 3.5 ft for a big spring (new/full-moon) low; a value at or below 0 means the spot is likely exposed or awash then. US Coast Pilot gives spring lows 3-4 ft below average for this area.",
+"springLowDropFt":3.5,
+"highTide":"highTideFt adds about 18.8 ft (mean high water) for the depth at an average high tide.",
 "depthRangeFt":[
 3.0,
 10.0

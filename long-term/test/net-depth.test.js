@@ -38,15 +38,18 @@ test("per-place areas are sorted and use only real band labels", () => {
   }
 });
 
-test("grid.csv rows sit in their band, with the high-tide and shore columns", () => {
+test("grid.csv rows sit in their band, with spring-low, high-tide and shore columns", () => {
   const mhw = meta.datum.mhwFt;
+  const drop = meta.springLowDropFt;
+  assert.ok(drop > 0, "a spring-low drop is set");
   const lines = readFileSync(new URL("grid.csv", dir), "utf8").trim().split(/\r?\n/);
-  assert.equal(lines[0], "lat,lon,lowTideFt,highTideFt,shoreMi,bandFt");
+  assert.equal(lines[0], "lat,lon,springLowFt,lowTideFt,highTideFt,shoreMi,bandFt");
   assert.equal(lines.length - 1, meta.gridRows);
   for (const line of lines.slice(1)) {
-    const [lat, lon, low, high, shore, band] = line.split(",");
+    const [lat, lon, springLow, low, high, shore, band] = line.split(",");
     const lo = Number(low);
     assert.ok(lo >= 3 && lo <= 10, `depth ${low} in range`);
+    assert.ok(Math.abs(Number(springLow) - (lo - drop)) < 0.11, `spring low = low - ${drop}`);
     assert.ok(Math.abs(Number(high) - (lo + mhw)) < 0.11, `high tide = low + ${mhw}`);
     assert.ok(Number(shore) >= 0, "shore distance is not negative");
     assert.ok(LABELS.includes(band), `band ${band} is real`);
