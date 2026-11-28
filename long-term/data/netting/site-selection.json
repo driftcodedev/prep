@@ -1,0 +1,138 @@
+{
+  "about": "Data for choosing where to set an alewife fyke on Cobscook Bay. Saved 2026-11-28 from the netting research chat. Pairs with site-selection.md (context and sources) and the earlier findings.md / netting-data.json. Not used by the site.",
+  "framing": "Alewife (river herring) dipping is a legal, traditional Maine food/bait fishery; Cobscook towns run licensed harvests with escapement rules. These numbers are from public fisheries data and are meant to pick a legal, sustainable spot, not to evade the rules.",
+  "decisionLogic": [
+    "A winged fyke works across a stream during the run, not on open flats (see findings.md).",
+    "So the pick is really: which run stream, then which pinch point on it.",
+    "Rank streams by: confirmed run size, a natural choke point (fishway/dam/narrows at head of tide), a channel about 2.5-3.5 ft deep and up to ~50-60 ft wide at the net, cover to stay out of sight, and NO endangered Atlantic salmon.",
+    "The Pennamaquan is the strongest candidate on every count except that it already has a town harvest and a counting camera (lots of eyes). The Dennys has the biggest reported run but is endangered-salmon critical habitat. The Orange River has little usable habitat above its dam."
+  ],
+  "runTiming": {
+    "window": "Adults enter rivers from late April to early June; peak often around mid-May (Mother's Day week).",
+    "trigger": "Water temperature is the main cue: migration picks up as water reaches the low 50s F; spawning itself runs about 12.8-15.5 C (55-60 F). Higher stream flow also pushes fish up.",
+    "concentration": "About 80% of a run passes within roughly two weeks once it starts (Margaree data, findings.md).",
+    "practicalNote": "Watch water temperature and the shadbush bloom locally; the Pennamaquan camera going busy is a live signal the run is on."
+  },
+  "streams": [
+    {
+      "name": "Pennamaquan River",
+      "town": "Pembroke",
+      "drainsTo": "Pennamaquan Bay / Cobscook Bay",
+      "mouthApprox": [44.956, -67.167],
+      "coordsConfidence": "low - confirm on the map; the dam and fishway are in Pembroke near Route 1 at the head of tide",
+      "runCounts": {"2014": 71680, "2018": 400000, "2023": 500000, "2024": 500000},
+      "runCountsNote": "2014 was with poor passage; 2018-2024 are rounded ('nearly'/'almost'). A Passamaquoddy biologist said in 2025 the trend is down.",
+      "runSize": "large (hundreds of thousands)",
+      "legalHarvest": "Reopened 2025 after 15 years; ASMFC approved it as a commercial site in Oct 2024. Town of Pembroke awards the fishing rights (2025: Jamey/Zachary Gower). A counting camera runs on the river.",
+      "chokePoint": "Fishway over the Pennamaquan Dam at the head of tide - fish stack up below it. This is the obvious pinch point.",
+      "salmonRisk": "none noted",
+      "habitatAboveBarrier": "Good - spawning lakes upstream (Pennamaquan Lake), which is why the run is large and growing.",
+      "suitabilityForNet": "Best overall: biggest confirmed run, a clear choke point, a proven harvest spot. Downside: it is watched (town harvest, camera, festival), so it is the hardest place to be discreet.",
+      "confidence": 4
+    },
+    {
+      "name": "Dennys River",
+      "town": "Dennysville / Edmunds",
+      "drainsTo": "Dennys Bay / Cobscook Bay",
+      "mouthApprox": [44.904, -67.233],
+      "coordsConfidence": "low - confirm on the map; mouth at Dennysville near the Route 1 bridge",
+      "runCounts": {"2008": 58000, "2025": 1000000},
+      "runCountsNote": "2025 is a newspaper figure after fishway work at Meddybemps; unconfirmed. The Fishing tab still uses 58,000.",
+      "runSize": "possibly very large but unconfirmed",
+      "legalHarvest": "DMR has run a weir/count here since 1999; no town dip harvest like the Pennamaquan.",
+      "chokePoint": "Flow is regulated by Meddybemps Lake Dam ~14 mi upstream; a DMR weir sits on the lower river.",
+      "salmonRisk": "HIGH - the Dennys is designated critical habitat for endangered wild Atlantic salmon, which must be released. A fyke here risks catching protected fish. Streams with salmon runs also carry extra harvest rules.",
+      "habitatAboveBarrier": "Large (Meddybemps Lake).",
+      "suitabilityForNet": "Avoid, despite the big reported run, because of the endangered salmon. If ever considered, the salmon make it both the riskiest and the most scrutinized.",
+      "confidence": 3
+    },
+    {
+      "name": "Little River",
+      "town": "Perry",
+      "drainsTo": "Boyden Lake -> Cobscook Bay",
+      "mouthApprox": null,
+      "coordsConfidence": "unknown - confirm on the map; outlet of Boyden Lake at Perry",
+      "runCounts": {},
+      "runCountsNote": "No count found. A 2018 commercial harvest site; restoration stocking has happened here.",
+      "runSize": "unknown (has a run)",
+      "legalHarvest": "Listed as a harvest site; Boyden Lake Association has dipped and trucked fish over the dam in the past.",
+      "chokePoint": "Dam and 1972 fishway at the Little River / Boyden Lake outlet.",
+      "salmonRisk": "none noted",
+      "habitatAboveBarrier": "Boyden Lake (a large pond).",
+      "suitabilityForNet": "Possible backup: a real run and a choke point, but no count to judge size, and the fishway has been in poor repair. Needs a count.",
+      "confidence": 2
+    },
+    {
+      "name": "Boyden Stream",
+      "town": "Perry",
+      "drainsTo": "Boyden Lake (above Little River)",
+      "mouthApprox": null,
+      "coordsConfidence": "unknown",
+      "runCounts": {},
+      "runCountsNote": "Has a run; no count. It feeds Boyden Lake rather than the bay directly.",
+      "runSize": "unknown",
+      "legalHarvest": "Part of the Boyden Lake system restoration.",
+      "chokePoint": "Stream into Boyden Lake.",
+      "salmonRisk": "none noted",
+      "habitatAboveBarrier": "n/a (tributary into the lake)",
+      "suitabilityForNet": "Low priority: it is above the lake, not a tidewater stream mouth, so it is not a bay-shore net spot.",
+      "confidence": 1
+    },
+    {
+      "name": "Orange River",
+      "town": "Whiting",
+      "drainsTo": "Whiting Bay / Cobscook Bay",
+      "mouthApprox": [44.792, -67.171],
+      "coordsConfidence": "medium - GNIS stream mouth point",
+      "runCounts": {},
+      "runCountsNote": "No usable count; few fish reach the upper spawning grounds.",
+      "runSize": "small",
+      "legalHarvest": "Part of a restoration initiative (Orange River), not a harvest site.",
+      "chokePoint": "Rocky Lake Dam upstream has NO fish passage (a nature-like fishway is only proposed), so the spawning lakes are largely cut off.",
+      "salmonRisk": "none noted",
+      "habitatAboveBarrier": "Blocked - Rocky Lake and Orange Lake are above barriers with poor/no passage.",
+      "suitabilityForNet": "Low: without passage above the dam the run stays small. The lower river is pretty (water trail) but thin on fish.",
+      "confidence": 2
+    }
+  ],
+  "flowGauge": {
+    "nearest": "USGS 01021200 Dennys River at Dennysville",
+    "record": "1955-present (with a gap 1998-2001)",
+    "use": "The only live streamflow gauge on a Cobscook stream. Use it as a proxy for how wet the season is and to time high-flow pushes; there is no Pennamaquan gauge.",
+    "note": "Dennys flow is regulated by Meddybemps Lake Dam, so it is a rough proxy for the unregulated Pennamaquan.",
+    "url": "https://waterdata.usgs.gov/monitoring-location/01021200/"
+  },
+  "legalAndSustainability": {
+    "closedPeriod": "State law protects river-herring passage from 6 AM Thursday to 6 AM Sunday (the weekly escapement window) on runs not under a town plan.",
+    "townManaged": "Towns run one weir at one spot per stream under a DMR-approved plan; harvesting elsewhere on a managed stream is prohibited in normal times.",
+    "salmonStreams": "Streams with Atlantic salmon runs (e.g., the Dennys) carry additional rules and protected-species obligations.",
+    "sustainabilityPlanning": "Plan a bad year at about half the typical run (findings.md); a hand-tended fyke taking ~6% of a run leaves the bulk of the escapement intact."
+  },
+  "dataWeHave": [
+    "Run counts: Pennamaquan (2014, 2018, 2023, 2024) and Dennys (2008, 2025 unconfirmed).",
+    "Run timing and the temperature/flow triggers.",
+    "The choke point on each stream (fishway/dam at or near head of tide).",
+    "The salmon flag on the Dennys.",
+    "A live flow gauge (Dennys at Dennysville) as a season-wetness proxy.",
+    "Bay depth 3-10 ft (data/net-depth/) and tidal currents (data/currents.json) for the approach water, plus the map ruler for measuring stream width."
+  ],
+  "dataStillNeeded": [
+    "Counts for Little River and Boyden; confirm the Dennys 2025 number.",
+    "The exact fishway/dam coordinates on each stream (confirm on the map).",
+    "Stream cross-section at the candidate net site: width and depth at low and high tide. BlueTopo (the net-depth data) covers the bay, not the narrow streams - this needs Maine lidar or a tape-and-pole visit.",
+    "Local water-temperature records for the target stream to time the set.",
+    "Sightlines / cover and access at the chosen pinch point (use the map's parks/ownership layers and satellite view)."
+  ],
+  "sources": [
+    {"title": "Maine DMR - Alewife (biology, timing, spawning temperature)", "url": "https://www.maine.gov/dmr/fisheries/sea-run-fisheries/sea-run-species/alewife"},
+    {"title": "Maine DMR - River herring counter (Pennamaquan camera)", "url": "https://www.maine.gov/dmr/fisheries/sea-run-fisheries/river-herring-counter"},
+    {"title": "Maine DMR - Trap count statistics (2015-2025)", "url": "https://www.maine.gov/dmr/fisheries/sea-run-fisheries/programs-environmental-review/trap-count-statistics"},
+    {"title": "Maine DMR - River herring management (town plans, escapement)", "url": "https://www.maine.gov/dmr/fisheries/commercial/fisheries-by-species/river-herring"},
+    {"title": "Quoddy Tides - Harvesting of alewives returns to Pennamaquan after 15 years (counts)", "url": "https://www.quoddytides.com/harvesting-of-alewives-returns-to-pennamaquan-after-15-years/"},
+    {"title": "WCCOG - Downeast river herring restoration (Pennamaquan fishway/counter)", "url": "https://www.maine.gov/DACF/municipalplanning/casestudies/docs/Washington County Council of Governments Downeast Sustainability River Herring Restoration.pdf"},
+    {"title": "cobscook.org - Alewives return (Pennamaquan, Little River, Boyden Stream)", "url": "https://cobscook.org/alewive"},
+    {"title": "USGS - Dennys River at Dennysville gauge 01021200", "url": "https://waterdata.usgs.gov/monitoring-location/01021200/"},
+    {"title": "NRCS - Bay of Fundy top 50 fish-passage sites (Meddybemps/Dennys, Rocky Lake/Orange River)", "url": "https://www.nrcs.usda.gov/sites/default/files/2025-03/Bay%20of%20Fundy%20Top%2050%203-6-2025.pdf"},
+    {"title": "USFWS - Maine fish & wildlife (Dennys as Atlantic salmon critical habitat)", "url": "https://www.fws.gov/office/maine-fish-and-wildlife-conservation/what-we-do"}
+  ]
+}
