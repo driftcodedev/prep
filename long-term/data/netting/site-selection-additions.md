@@ -161,6 +161,9 @@ The map is not built. Wait for Brett's go-ahead.
 
 ## Still missing
 
+Later on Nov 28, 2026, several of these were filled in: see `spot-data/README.md`. Dams, fishways and heads of tide now have coordinates from OpenStreetMap (1), stream widths are measured (2, width only), the survey's net sites are named and placed (5), houses, roads and conserved land are measured at each candidate spot (7), and seal ledges are listed (8). Its own list of what is still missing is the current one.
+
+
 1. Coordinates of the Pennamaquan's lowest fishway, Whiting Corner Dam, the Dennysville weir and the Little River dam.
 2. Stream width and depth at the head of the tide on each run stream.
 3. Run numbers: Little River's counts, the Pennamaquan camera's daily counts, and the Dennys by year.

@@ -1,0 +1,853 @@
+{
+ "about": "Places, measurements and decisions for picking net spots on Cobscook Bay, gathered 2026-11-28. Goes with stream-stations.csv and bay-narrows.csv in this folder. Not used by the site. 'ourReading' and 'ourArithmetic' mark what was worked out here.",
+ "decisionsBrettLeftToUs": {
+  "hiddenRule": {
+   "netHeightFt": 3,
+   "tiers": [
+    {
+     "lowTideFt": "6.5 or more",
+     "label": "always",
+     "why": "Still 3 ft of water on the lowest predicted tide (3.5 ft below the depth data's zero), so the net top stays covered."
+    },
+    {
+     "lowTideFt": "5 to 6.5",
+     "label": "all but the biggest spring lows",
+     "why": "2 ft or more over the net on an ordinary low and 1 ft or more on an average spring low, but the net top can show on the few lowest tides of the year."
+    },
+    {
+     "lowTideFt": "under 5",
+     "label": "shows at low tide",
+     "why": "Fails the rule."
+    }
+   ],
+   "onTheMap": "Spots that fail are left off by default. A toggle shows them, drawn dashed, with a warning when tapped. Purple (past netting) spots always show, with the same warning."
+  },
+  "currentRule": [
+   "Under 1 knot at its fastest: reach it any time.",
+   "1 to 2 knots: plan trips around slack water.",
+   "Over 2 knots: slack water only, and hard on the net."
+  ],
+  "gearAssumed": {
+   "net": "Memphis H9F hoop net, 3 ft across, 12 ft long",
+   "wings": "two Duluth wings, 25 ft long, 3 ft deep",
+   "reachFt": 38,
+   "reachFlatterFt": 46,
+   "footprint_ourArithmetic": "about 38 ft across and 30 ft along the current (12 ft of net plus about 18 ft of wing)"
+  }
+ },
+ "lowestTides": {
+  "station": "Eastport 8410140",
+  "ftRelativeToDepthZero": {
+   "meanLowWater": 0.44,
+   "meanHighWater": 18.79,
+   "lowestPredictedTide": -3.46,
+   "highestPredictedTide": 22.76,
+   "lowestObserved": -4.68
+  },
+  "note": "NOAA's lowest astronomical tide is 3.46 ft below the depth data's zero (it falls on 2033-04-01), which matches the 3.5 ft used for springLowFt in data/net-depth. The record low was 4.68 ft below, in 1972.",
+  "sources": [
+   {
+    "title": "NOAA CO-OPS datums for Eastport 8410140 (API)",
+    "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410140/datums.json?units=english"
+   },
+   {
+    "title": "NOAA bench mark sheet, Eastport",
+    "url": "https://tidesandcurrents.noaa.gov/benchmarks/8410140.html"
+   }
+  ]
+ },
+ "bayWaterTemperatureF": {
+  "station": "Eastport 8410140 (bay water, not stream water)",
+  "2024": {
+   "early Apr": 39.4,
+   "mid Apr": 40.7,
+   "late Apr": 41.7,
+   "early May": 43.1,
+   "mid May": 44.6,
+   "late May": 46.0,
+   "early Jun": 47.1,
+   "mid Jun": 48.4,
+   "late Jun": 49.5
+  },
+  "2025": {
+   "early Apr": 38.5,
+   "mid Apr": 39.0,
+   "late Apr": 40.3,
+   "early May": 41.2,
+   "early Jun": 44.9,
+   "mid Jun": 46.3,
+   "late Jun": 47.5
+  },
+  "note": "Averages of NOAA's hourly readings (ourArithmetic). Mid and late May 2025 are missing. The bay stays under 50 F through June, so the 'low 50s' trigger for the run is about the streams, which warm sooner. No stream temperature record was found.",
+  "sources": [
+   {
+    "title": "NOAA CO-OPS data API, water temperature, Eastport",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/"
+   }
+  ]
+ },
+ "dennysRiverAtTheGauge": {
+  "where": "USGS 01021200, Dennysville, above the tide (44.90139, -67.2475)",
+  "measurements": "110 channel measurements with a width, 1992 to 2013",
+  "mayJune": {
+   "n": 23,
+   "flowCfs": 109,
+   "widthFt": 37,
+   "meanDepthFt": 2.18,
+   "speedFtPerSec": 1.36,
+   "widthRangeFt": [
+    31.6,
+    78.8
+   ]
+  },
+  "april": {
+   "n": 19,
+   "flowCfs": 468,
+   "widthFt": 77,
+   "meanDepthFt": 5.55,
+   "speedFtPerSec": 1.14
+  },
+  "julySeptember": {
+   "n": 28,
+   "flowCfs": 58.5,
+   "widthFt": 34.5,
+   "meanDepthFt": 1.81,
+   "speedFtPerSec": 0.95
+  },
+  "note": "Medians (ourArithmetic). Mean depth is area divided by width. In May and June the wading section is about 37 ft wide and 2 ft deep, so the picked net (38 ft reach, 3 ft high) spans it. 1.36 ft a second is about 0.8 knots. OpenStreetMap draws the river 92 to 136 ft wide just downstream, bank to bank.",
+  "sources": [
+   {
+    "title": "USGS Water Data API, channel measurements, site 01021200",
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/items?monitoring_location_id=USGS-01021200"
+   }
+  ]
+ },
+ "bankfullSize_estimates": {
+  "rule": "USGS regional curves for coastal and central Maine (Dudley 2004): width ft = 7.67 x area^0.52 (plus 38% / minus 28%); mean depth ft = 0.594 x area^0.34 (plus 29% / minus 23%); area in square miles, built from sites of 2.92 to 298 sq mi. Bankfull flow is passed about 30 days a year.",
+  "streams": {
+   "Dennys River at Dennysville": {
+    "drainageSqMi": 92.9,
+    "bankfullWidthFt": 81,
+    "bankfullDepthFt": 2.8
+   },
+   "Cathance Stream at Edmunds": {
+    "drainageSqMi": 32.7,
+    "bankfullWidthFt": 47,
+    "bankfullDepthFt": 1.9
+   },
+   "Curry Brook near Dennysville": {
+    "drainageSqMi": 3.65,
+    "bankfullWidthFt": 15,
+    "bankfullDepthFt": 0.9
+   },
+   "Venture Brook near Dennysville": {
+    "drainageSqMi": 3.0,
+    "bankfullWidthFt": 14,
+    "bankfullDepthFt": 0.9
+   }
+  },
+  "note": "ourArithmetic from USGS drainage areas. The Dennys estimate (81 ft) matches the 77 ft USGS measured in April. No drainage area was found for the Pennamaquan, Orange, Little River or Hobart Stream.",
+  "sources": [
+   {
+    "title": "USGS SIR 2004-5042, Hydraulic-geometry relations for rivers in coastal and central Maine",
+    "url": "https://pubs.water.usgs.gov/sir2004-5042/pdf/sir2004-5042.pdf"
+   },
+   {
+    "title": "USGS Water Data API, monitoring locations",
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations"
+   }
+  ]
+ },
+ "headsOfTide_fromOpenStreetMap": {
+  "note": "Where OpenStreetMap's coastline stops on each stream. A good guide, not a survey.",
+  "points": [
+   {
+    "stream": "Pennamaquan River",
+    "lat": 44.95304,
+    "lon": -67.16057,
+    "note": "At the Old County Road bridge in Pembroke (44.95323, -67.16006), by a tidal slipway. The river is 56 to 93 ft wide for the last 500 m below it."
+   },
+   {
+    "stream": "Dennys River",
+    "lat": 44.90455,
+    "lon": -67.22776,
+    "note": "About 500 m upstream of the US 1 bridge (44.90632, -67.22305), where the river is 96 ft wide. The Old Route 1 bridge is 800 m farther up (44.89738, -67.22674)."
+   },
+   {
+    "stream": "Orange River",
+    "lat": 44.79169,
+    "lon": -67.17265,
+    "note": "About 300 m below Crane Dam and the Route 189 bridge at Whiting."
+   },
+   {
+    "stream": "East Stream",
+    "lat": 44.79624,
+    "lon": -67.14931,
+    "note": "Just below the Route 189 bridge (44.79658, -67.14702). 69 to 106 ft wide for the last 350 m."
+   },
+   {
+    "stream": "Little River (Boyden Stream)",
+    "lat": 44.97487,
+    "lon": -67.0768,
+    "note": "Outside Cobscook Bay. The US 1 bridge is at 44.97411, -67.07429."
+   },
+   {
+    "stream": "Hobart Stream",
+    "lat": 44.89069,
+    "lon": -67.19237,
+    "note": "The US 1 bridge is at 44.88644, -67.20046."
+   },
+   {
+    "stream": "Wilson Stream",
+    "lat": 44.93336,
+    "lon": -67.22552
+   },
+   {
+    "stream": "Burnt Cove Stream",
+    "lat": 44.84588,
+    "lon": -67.16263
+   },
+   {
+    "stream": "Crane Mill Brook",
+    "lat": 44.82901,
+    "lon": -67.16044,
+    "note": "The Tide Mill Road bridge (44.82273, -67.15585) pinches it to about 60 ft lower down."
+   }
+  ]
+ },
+ "damsAndFishways_fromOpenStreetMap": [
+  {
+   "name": "Perry Station Dam",
+   "nid": "ME00290",
+   "lat": 44.97201,
+   "lon": -67.08984,
+   "stream": "Little River",
+   "note": "A fishway is mapped beside it (44.97206, -67.08971). This is the Little River dam and fishway (ourReading)."
+  },
+  {
+   "name": "Boyden Lake Dam",
+   "lat": 44.99508,
+   "lon": -67.12276,
+   "stream": "Boyden Stream"
+  },
+  {
+   "name": "Pembroke Cottage Dam",
+   "lat": 44.96243,
+   "lon": -67.16144,
+   "stream": "Pennamaquan River",
+   "note": "About 1 km above the head of tide, by the East River Road bridge. One of the four fishway sites (ourReading)."
+  },
+  {
+   "name": "Pennamaquan River Dam (Upper Little Falls Dam)",
+   "nid": "ME00396",
+   "lat": 44.98508,
+   "lon": -67.19742,
+   "stream": "Pennamaquan River",
+   "note": "By the Ridge Road bridge, with a boat launch beside it."
+  },
+  {
+   "name": "Crane Dam",
+   "nid": "ME00291",
+   "lat": 44.78969,
+   "lon": -67.1757,
+   "stream": "Orange River",
+   "note": "The dam nearest the bay, at the Route 189 bridge by Whiting Corner. Almost surely the 'Whiting Corner Dam' of the 2019 report (ourReading)."
+  },
+  {
+   "name": "Orange River Dam",
+   "nid": "ME00301",
+   "lat": 44.78418,
+   "lon": -67.19153,
+   "stream": "Orange River",
+   "note": "At the US 1 bridge; a waterfall is mapped beside it."
+  },
+  {
+   "name": "Mill Dam",
+   "nid": "ME00293",
+   "lat": 44.77379,
+   "lon": -67.22126,
+   "stream": "Orange River"
+  },
+  {
+   "name": "Rocky Lake Dam",
+   "nid": "ME00399",
+   "lat": 44.77131,
+   "lon": -67.26358,
+   "stream": "Orange River"
+  },
+  {
+   "name": "Great Works Dam",
+   "nid": "ME00240",
+   "lat": 44.88362,
+   "lon": -67.27769,
+   "stream": "Great Works Pond, Edmunds"
+  },
+  {
+   "name": "Hobart Bog Dam",
+   "nid": "ME00717",
+   "lat": 44.84841,
+   "lon": -67.25443,
+   "stream": "Hobart Stream"
+  },
+  {
+   "name": "Whiting Bay Dam",
+   "nid": "ME00722",
+   "lat": 44.82949,
+   "lon": -67.16122,
+   "stream": "a flowage by Whiting Bay"
+  }
+ ],
+ "notFound": [
+  "The Dennysville fish weir is seasonal and is not on the map. The 2008 article puts it in Dennysville; the gauge and a mapped waterfall are at 44.9003, -67.24629.",
+  "No dam is mapped at the Pennamaquan's head of tide, where the lowest fishway should be."
+ ],
+ "surveyNetSites": {
+  "note": "The Cobscook finfish survey's intertidal sites, named in its March 2013 report. Coordinates are OpenStreetMap's points for those coves, not the survey's own. Where a name is used twice, the pick is ourReading.",
+  "sites": [
+   {
+    "cove": "Youngs Cove",
+    "part": "Dennys Bay (inner)",
+    "fyke": true,
+    "lat": 44.8995,
+    "lon": -67.1564
+   },
+   {
+    "cove": "Sipp Bay (Sipp Cove)",
+    "part": "East Bay (central)",
+    "fyke": true,
+    "lat": 44.9432,
+    "lon": -67.1301
+   },
+   {
+    "cove": "Carrying Place Cove",
+    "part": "outer bay",
+    "fyke": true,
+    "lat": 44.9198,
+    "lon": -67.0212,
+    "note": "Three coves share the name; this is the one at Eastport."
+   },
+   {
+    "cove": "Hersey Cove",
+    "part": "Pennamaquan",
+    "fyke": false,
+    "lat": 44.9348,
+    "lon": -67.1467
+   },
+   {
+    "cove": "Burnt Cove",
+    "part": "Whiting Bay",
+    "fyke": false,
+    "lat": 44.8385,
+    "lon": -67.1561
+   },
+   {
+    "cove": "Case Cove",
+    "part": "South Bay",
+    "fyke": false,
+    "lat": 44.8364,
+    "lon": -67.0458
+   },
+   {
+    "cove": "Broad Cove",
+    "part": "outer bay",
+    "fyke": false,
+    "lat": 44.8993,
+    "lon": -67.0066
+   },
+   {
+    "cove": "Deep Cove",
+    "part": "outer bay",
+    "fyke": false,
+    "lat": 44.9051,
+    "lon": -67.0193
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Maine, Fisheries and Marine Life Interaction Monitoring Plans annual report, March 2013 (Table 3)",
+    "url": "https://repository.library.noaa.gov/view/noaa/36331/noaa_36331_DS1.pdf"
+   }
+  ]
+ },
+ "weirPlaceNames": [
+  {
+   "name": "Weir Cove",
+   "lat": 44.8104,
+   "lon": -67.139
+  },
+  {
+   "name": "Weir Point",
+   "lat": 44.8129,
+   "lon": -67.1387
+  }
+ ],
+ "sealLedges": {
+  "note": "Haul-out ledges from aerial surveys, 1981 to 2001: lat, lon, the most seals counted in one survey, and the survey years. Mostly harbor seals. Old counts; treat as where seals gather.",
+  "ledges": [
+   [
+    44.87,
+    -67.06,
+    1,
+    "2001"
+   ],
+   [
+    44.915,
+    -67.116,
+    45,
+    "1981-2001"
+   ],
+   [
+    44.887,
+    -67.059,
+    35,
+    "1981-2001"
+   ],
+   [
+    44.816,
+    -67.153,
+    43,
+    "1997-2001"
+   ],
+   [
+    44.878,
+    -67.076,
+    27,
+    "2001"
+   ],
+   [
+    44.882,
+    -67.144,
+    6,
+    "1986-2001"
+   ],
+   [
+    44.864,
+    -67.052,
+    23,
+    "1993-2001"
+   ],
+   [
+    44.848,
+    -67.043,
+    12,
+    "1981-2001"
+   ],
+   [
+    44.864,
+    -67.118,
+    123,
+    "1993-2001"
+   ],
+   [
+    44.873,
+    -67.113,
+    34,
+    "1997-2001"
+   ],
+   [
+    44.844,
+    -67.147,
+    14,
+    "1981-1997"
+   ],
+   [
+    44.824,
+    -67.143,
+    42,
+    "1981-1997"
+   ],
+   [
+    44.905,
+    -67.173,
+    19,
+    "1986-1997"
+   ],
+   [
+    44.892,
+    -67.168,
+    60,
+    "1981-1997"
+   ],
+   [
+    44.86,
+    -67.117,
+    2,
+    "1997"
+   ],
+   [
+    44.86,
+    -67.111,
+    5,
+    "1993-1997"
+   ],
+   [
+    44.839,
+    -66.975,
+    18,
+    "1997"
+   ],
+   [
+    44.827,
+    -66.975,
+    19,
+    "1997"
+   ],
+   [
+    44.864,
+    -67.115,
+    15,
+    "1993"
+   ],
+   [
+    44.867,
+    -67.112,
+    48,
+    "1993"
+   ],
+   [
+    44.931,
+    -67.149,
+    8,
+    "1993"
+   ],
+   [
+    44.914,
+    -67.119,
+    1,
+    "1993"
+   ],
+   [
+    44.915,
+    -67.067,
+    2,
+    "1993"
+   ],
+   [
+    44.873,
+    -67.15,
+    78,
+    "1986-1993"
+   ],
+   [
+    44.879,
+    -67.127,
+    2,
+    "1993"
+   ],
+   [
+    44.846,
+    -67.045,
+    2,
+    "1993"
+   ],
+   [
+    44.896,
+    -67.12,
+    1,
+    "1993"
+   ],
+   [
+    44.904,
+    -67.102,
+    37,
+    "1981-1993"
+   ],
+   [
+    44.917,
+    -67.044,
+    18,
+    "1986-1993"
+   ],
+   [
+    44.853,
+    -67.114,
+    9,
+    "1986"
+   ],
+   [
+    44.848,
+    -67.109,
+    23,
+    "1986"
+   ],
+   [
+    44.926,
+    -67.052,
+    9,
+    "1986"
+   ],
+   [
+    44.912,
+    -67.195,
+    5,
+    "1981"
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Gilbert, Maine harbor and gray seals time series (OBIS-SEAMAP, through GBIF)",
+    "url": "https://gbif.org/dataset/ba383cae-b440-4a69-a606-a669d6a7638e"
+   }
+  ]
+ },
+ "bridges": [
+  [
+   "US 1 over the Dennys, Dennysville",
+   44.90632,
+   -67.22305
+  ],
+  [
+   "Old Route 1 over the Dennys",
+   44.89738,
+   -67.22674
+  ],
+  [
+   "Route 86 (King Street) over the Dennys",
+   44.90083,
+   -67.24711
+  ],
+  [
+   "US 1 over Hobart Stream",
+   44.88644,
+   -67.20046
+  ],
+  [
+   "Old County Road over the Pennamaquan, Pembroke",
+   44.95323,
+   -67.16006
+  ],
+  [
+   "US 1 over the Pennamaquan, Pembroke",
+   44.9612,
+   -67.1601
+  ],
+  [
+   "East River Road over the Pennamaquan",
+   44.9626,
+   -67.16184
+  ],
+  [
+   "Ridge Road over the Pennamaquan",
+   44.98564,
+   -67.19761
+  ],
+  [
+   "US 1 over Little River, Perry",
+   44.97411,
+   -67.07429
+  ],
+  [
+   "Route 189 over the Orange River, Whiting",
+   44.79016,
+   -67.175
+  ],
+  [
+   "US 1 over the Orange River, Whiting",
+   44.78432,
+   -67.18957
+  ],
+  [
+   "Route 189 over East Stream",
+   44.79658,
+   -67.14702
+  ],
+  [
+   "Tide Mill Road over Crane Mill Brook",
+   44.82273,
+   -67.15585
+  ],
+  [
+   "US 1 by Whiting Bay Dam",
+   44.83004,
+   -67.16224
+  ],
+  [
+   "Crows Neck Road",
+   44.83303,
+   -67.0959
+  ],
+  [
+   "Route 189, Trescott",
+   44.81391,
+   -67.07399
+  ],
+  [
+   "Lubec bridge to Campobello",
+   44.85935,
+   -66.98017
+  ]
+ ],
+ "conservedLandAndParks": {
+  "note": "From OpenStreetMap. Parks with trails bring visitors; wildlife management areas and refuges see few people.",
+  "fewPeople": [
+   "Cobscook Bay Wildlife Management Area (Maine IF&W): Horan Head, Race Point, Commissary Point, Dennison Point, Morong Cove, Lily Lake, Bar Island, Leighton Point and Fred's Islands units",
+   "Pennamaquan, Orange River and Great Works Wildlife Management Areas",
+   "Moosehorn National Wildlife Refuge, Edmunds Unit",
+   "Maine Coastal Islands National Wildlife Refuge",
+   "The Nature Conservancy: Hersey Cove Preserve, Hog Island, Long Island Preserve",
+   "Rodgers Island (Town of Lubec)"
+  ],
+  "visitors": [
+   "Cobscook Bay State Park",
+   "Cobscook Shores parks: Old Farm Point, Reynold's Brook, Mays Brook Cove, South Bay Narrows, Black Duck Cove, Morong Cove, Island Coves, Morrison Cove, Huckins Beach, Denbow Bluffs, Pike Lands Cove, Whiting Bay Beach, Race Point, Birch Islands, Clark Point, Hardscrabble River Preserve, Riverside Fields",
+   "Downeast Coastal Conservancy: Reversing Falls, Klondike Mountain, Pike Lands, Mowry Beach, Denbow Point, Orange River Conservation Area",
+   "Maine Coast Heritage Trust: Sipp Bay, Lincoln Cove, Loring Cove, Treat Island, Mathews Island, Boot Head, Hamilton Cove",
+   "Downeast Salmon Federation: Dennys River Sportsman's Club Preserve"
+  ]
+ },
+ "whereFishSwim": [
+  {
+   "finding": "At two deep, fast sites in outer Cobscook Bay, fish density was generally highest near the sea floor over 24-hour sonar surveys in 2010 and 2011. Day and night shifts were common; shifts with the tide were not consistent. Fish were most plentiful in spring and late fall. All species together, not alewives alone.",
+   "sources": [
+    {
+     "title": "Viehman, Zydlewski, McCleave and Staines 2015, Estuaries and Coasts 38",
+     "url": "https://tethys.pnnl.gov/publications/using-hydroacoustics-understand-fish-presence-vertical-distribution-tidally-dynamic"
+    }
+   ],
+   "confidence": 3
+  },
+  {
+   "finding": "The same team's 2012 surveys looked at the bottom 15 m in 1 m layers. The share of fish in the bottom 1 m: about a third in January, 0.15 in March, 0.11 in June, 0.28 in August and 0.19 in September at the control site. May was mixed: bottom-heavy at one site, top-heavy at another.",
+   "sources": [
+    {
+     "title": "University of Maine annual report, March 2013",
+     "url": "https://repository.library.noaa.gov/view/noaa/36331/noaa_36331_DS1.pdf"
+    }
+   ],
+   "confidence": 3
+  },
+  {
+   "finding": "In the Dennys at Dennysville, a 2008 article says alewives gather in the upper water column.",
+   "sources": [
+    {
+     "title": "Bangor Daily News, Humble alewives gaining biologists' attention (2008)",
+     "url": "https://archive.bdnblogs.com/?p=193909"
+    }
+   ],
+   "confidence": 2
+  },
+  {
+   "finding": "Below a tide gate on Cape Cod, river herring moved upstream mostly in daytime on incoming tides. At peak outflow they milled in a pool below the dam. Striped bass waited there, most active at night and on ebb tides.",
+   "sources": [
+    {
+     "title": "Rillahan, Alcott, Castro-Santos and He 2021, Marine and Coastal Fisheries 13(3)",
+     "url": "https://doi.org/10.1002/mcf2.10149"
+    }
+   ],
+   "confidence": 4
+  },
+  {
+   "finding": "On the Choptank River, upstream movement was mainly in the afternoon and evening as the water warmed.",
+   "sources": [
+    {
+     "title": "Ogburn and others 2017, Transactions of the American Fisheries Society 146",
+     "url": "https://repository.library.noaa.gov/view/noaa/55928"
+    }
+   ],
+   "confidence": 3
+  }
+ ],
+ "whatItMeans_ourReading": "In the open bay most fish are near the bottom, which is where a net on the bottom fishes. That is the best support found for a net kept under the lowest tide. It is for all fish in deep fast water, so it does not settle where alewives swim on their way to a stream.",
+ "runCounts": {
+  "Pennamaquan": {
+   "2014": 71680,
+   "2018": "nearly 400,000",
+   "2023": "almost 500,000",
+   "2024": "nearly 500,000",
+   "capacity": "about 500,000",
+   "harvest": "Sunday through Wednesday, first week of May to June 5; no catch limit"
+  },
+  "Dennys": {
+   "2008": "58,000 and more (the first year it was counted)",
+   "since 2022": "over 1 million at least once"
+  },
+  "notFound": [
+   "Dennys counts for other years",
+   "Pennamaquan daily counts (the state's counter page has only instructions for counting video)",
+   "Little River's numbers"
+  ],
+  "sources": [
+   {
+    "title": "Quoddy Tides, May 23 2025, Harvesting of alewives returns to Pennamaquan after 15 years",
+    "url": "https://www.quoddytides.com/harvesting-of-alewives-returns-to-pennamaquan-after-15-years/"
+   },
+   {
+    "title": "Bangor Daily News (2008)",
+    "url": "https://archive.bdnblogs.com/?p=193909"
+   },
+   {
+    "title": "Maine DMR River Herring plan 2024",
+    "url": "https://asmfc.org/wp-content/uploads/2025/01/ME_RiverHerringSFMP_2024.pdf"
+   }
+  ]
+ },
+ "mapData": {
+  "source": "OpenStreetMap through the Overpass API (maps.mail.ru mirror), data as of 2026-11-28, box 44.76 to 45.03 north, 67.32 to 66.92 west",
+  "counts": {
+   "buildings": 5669,
+   "coastlineWays": 375,
+   "coastlinePoints": 20292,
+   "publicRoadWays": 1002,
+   "namedStreams": 31,
+   "parksAndConservedAreas": 67
+  },
+  "license": "Map data (c) OpenStreetMap contributors, Open Database License. The two CSV files here are measurements made from it."
+ },
+ "publicLaunches": [
+  {
+   "name": "Pennamaquan River Boat Launch, Pembroke",
+   "lat": 44.92428,
+   "lon": -67.12816
+  },
+  {
+   "name": "Pembroke, head of tide (tidal slipway)",
+   "lat": 44.95324,
+   "lon": -67.16043
+  },
+  {
+   "name": "Whiting Bay carry-in (tidal canoe launch)",
+   "lat": 44.85734,
+   "lon": -67.14794
+  },
+  {
+   "name": "Johnson Bay Boat Launch, Lubec",
+   "lat": 44.86246,
+   "lon": -66.98384
+  },
+  {
+   "name": "Bucknam Place, Eastport",
+   "lat": 44.91029,
+   "lon": -66.98463
+  },
+  {
+   "name": "Eastport (tidal slipway)",
+   "lat": 44.90623,
+   "lon": -66.98447
+  },
+  {
+   "name": "Eastport, Deep Cove side (tidal slipway)",
+   "lat": 44.90714,
+   "lon": -67.01613
+  },
+  {
+   "name": "Perry (slipway)",
+   "lat": 44.94955,
+   "lon": -67.03834
+  },
+  {
+   "name": "Perry, Passamaquoddy Bay side (tidal slipway)",
+   "lat": 44.9728,
+   "lon": -67.0535
+  },
+  {
+   "name": "Leighton Neck, Pembroke (slipway)",
+   "lat": 44.89752,
+   "lon": -67.11277
+  },
+  {
+   "name": "Outer coast, Trescott (tidal slipway)",
+   "lat": 44.77384,
+   "lon": -67.05695
+  }
+ ]
+}
