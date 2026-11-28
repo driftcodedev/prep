@@ -156,6 +156,7 @@ The map is not built. Wait for Brett's go-ahead.
 - Farther from shore is better. Concealed is better.
 - Weigh depth, current, river width, river mouths, other people's nets, houses and how popular the river is.
 - Toggles for each color and each spotted rating.
+- **Air photos** (later on Nov 28, 2026): wait for the build. Each line's popup shows an air photo of the spot.
 - Fishing rules don't apply. Don't set the Dennys aside.
 - **Our reading on other nets:** in the spring run the fish come in from the bay, so the net nearest the bay gets first pick. A net upstream of yours takes nothing from you. A net below yours does.
 

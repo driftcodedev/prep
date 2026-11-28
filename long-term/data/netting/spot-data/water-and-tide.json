@@ -1,0 +1,513 @@
+{
+ "what": "How far each net spot is by water, how long each tide covers it, and the ground to cross at low tide. Read it with spot-water.csv.",
+ "checked": "2026-11-28",
+ "ourArithmetic": "Every figure here and in spot-water.csv is our arithmetic on the depth map, the two spot tables and NOAA's tide figures. None was measured at the spot.",
+ "byWater": {
+  "start": {
+   "what": "The bay mouth: mid-channel off Estes Head, Eastport. Miles are counted from here.",
+   "lat": 44.88793,
+   "lon": -66.99565
+  },
+  "method": [
+   "The shortest way through water the depth map shows as covered at an average high tide (bed below 18.8 ft), stepping between cells about 7 m across.",
+   "Above the point where a stream line meets the depth map, distance is counted along OpenStreetMap's stream line (upstreamM in stream-stations.csv).",
+   "Where the depth map stops short of a stream's lowest station, the gap is a straight line (straightGapM)."
+  ],
+  "streams": {
+   "Burnt Cove Stream": {
+    "meetsTheDepthMapMi": 11.5,
+    "straightGapM": 0,
+    "headOfTideFromBayMouthMi": 12.6,
+    "alongStreamLineM": 1850
+   },
+   "Crane Mill Brook": {
+    "meetsTheDepthMapMi": 12.5,
+    "straightGapM": 0,
+    "headOfTideFromBayMouthMi": 13.2,
+    "alongStreamLineM": 1050
+   },
+   "Dennys River": {
+    "meetsTheDepthMapMi": 12.7,
+    "straightGapM": 0,
+    "headOfTideFromBayMouthMi": 13.7,
+    "alongStreamLineM": 1650
+   },
+   "East Stream": {
+    "meetsTheDepthMapMi": 13.4,
+    "straightGapM": 1523,
+    "headOfTideFromBayMouthMi": 15.0,
+    "alongStreamLineM": 1000
+   },
+   "Hardscrabble River": {
+    "meetsTheDepthMapMi": 7.6,
+    "straightGapM": 0
+   },
+   "Hobart Stream": {
+    "meetsTheDepthMapMi": 11.3,
+    "straightGapM": 151
+   },
+   "Orange River": {
+    "meetsTheDepthMapMi": 13.2,
+    "straightGapM": 34,
+    "headOfTideFromBayMouthMi": 15.0,
+    "alongStreamLineM": 2950
+   },
+   "Pennamaquan River": {
+    "meetsTheDepthMapMi": 10.1,
+    "straightGapM": 0,
+    "headOfTideFromBayMouthMi": 10.9,
+    "alongStreamLineM": 1300
+   },
+   "Wilson Stream": {
+    "meetsTheDepthMapMi": 12.8,
+    "straightGapM": 1299,
+    "headOfTideFromBayMouthMi": 14.1,
+    "alongStreamLineM": 700
+   }
+  },
+  "onTheWayRule": "A bay spot is on the way to a stream when passing through it adds 0.1 mile or less to the shortest way from the bay mouth to that stream. extraMilesVia...Route gives the added miles for the three run streams.",
+  "onTheWay": {
+   "Burnt Cove Stream": [
+    {
+     "spot": "B111",
+     "fromBayMouthMi": 7.4
+    },
+    {
+     "spot": "B084",
+     "fromBayMouthMi": 7.51
+    },
+    {
+     "spot": "B037",
+     "fromBayMouthMi": 7.59
+    },
+    {
+     "spot": "B057",
+     "fromBayMouthMi": 8.19
+    },
+    {
+     "spot": "B112",
+     "fromBayMouthMi": 8.44
+    },
+    {
+     "spot": "B043",
+     "fromBayMouthMi": 10.12
+    }
+   ],
+   "Crane Mill Brook": [
+    {
+     "spot": "B111",
+     "fromBayMouthMi": 7.4
+    },
+    {
+     "spot": "B084",
+     "fromBayMouthMi": 7.51
+    },
+    {
+     "spot": "B037",
+     "fromBayMouthMi": 7.59
+    },
+    {
+     "spot": "B057",
+     "fromBayMouthMi": 8.19
+    },
+    {
+     "spot": "B112",
+     "fromBayMouthMi": 8.44
+    },
+    {
+     "spot": "B043",
+     "fromBayMouthMi": 10.12
+    },
+    {
+     "spot": "B036",
+     "fromBayMouthMi": 11.5
+    }
+   ],
+   "Dennys River": [
+    {
+     "spot": "B111",
+     "fromBayMouthMi": 7.4
+    },
+    {
+     "spot": "B084",
+     "fromBayMouthMi": 7.51
+    },
+    {
+     "spot": "B037",
+     "fromBayMouthMi": 7.59
+    },
+    {
+     "spot": "B114",
+     "fromBayMouthMi": 8.86
+    },
+    {
+     "spot": "B094",
+     "fromBayMouthMi": 10.14
+    },
+    {
+     "spot": "B067",
+     "fromBayMouthMi": 10.24
+    },
+    {
+     "spot": "B059",
+     "fromBayMouthMi": 10.65
+    }
+   ],
+   "East Stream": [
+    {
+     "spot": "B111",
+     "fromBayMouthMi": 7.4
+    },
+    {
+     "spot": "B084",
+     "fromBayMouthMi": 7.51
+    },
+    {
+     "spot": "B037",
+     "fromBayMouthMi": 7.59
+    },
+    {
+     "spot": "B057",
+     "fromBayMouthMi": 8.19
+    },
+    {
+     "spot": "B112",
+     "fromBayMouthMi": 8.44
+    },
+    {
+     "spot": "B043",
+     "fromBayMouthMi": 10.12
+    },
+    {
+     "spot": "B036",
+     "fromBayMouthMi": 11.5
+    },
+    {
+     "spot": "B123",
+     "fromBayMouthMi": 13.07
+    }
+   ],
+   "Hardscrabble River": [
+    {
+     "spot": "B111",
+     "fromBayMouthMi": 7.4
+    },
+    {
+     "spot": "B084",
+     "fromBayMouthMi": 7.51
+    },
+    {
+     "spot": "B037",
+     "fromBayMouthMi": 7.59
+    }
+   ],
+   "Hobart Stream": [
+    {
+     "spot": "B111",
+     "fromBayMouthMi": 7.4
+    },
+    {
+     "spot": "B084",
+     "fromBayMouthMi": 7.51
+    },
+    {
+     "spot": "B037",
+     "fromBayMouthMi": 7.59
+    },
+    {
+     "spot": "B114",
+     "fromBayMouthMi": 8.86
+    },
+    {
+     "spot": "B052",
+     "fromBayMouthMi": 10.68
+    }
+   ],
+   "Orange River": [
+    {
+     "spot": "B111",
+     "fromBayMouthMi": 7.4
+    },
+    {
+     "spot": "B084",
+     "fromBayMouthMi": 7.51
+    },
+    {
+     "spot": "B037",
+     "fromBayMouthMi": 7.59
+    },
+    {
+     "spot": "B057",
+     "fromBayMouthMi": 8.19
+    },
+    {
+     "spot": "B112",
+     "fromBayMouthMi": 8.44
+    },
+    {
+     "spot": "B043",
+     "fromBayMouthMi": 10.12
+    },
+    {
+     "spot": "B036",
+     "fromBayMouthMi": 11.5
+    },
+    {
+     "spot": "B123",
+     "fromBayMouthMi": 13.07
+    }
+   ],
+   "Pennamaquan River": [
+    {
+     "spot": "B047",
+     "fromBayMouthMi": 5.1
+    },
+    {
+     "spot": "B075",
+     "fromBayMouthMi": 5.76
+    },
+    {
+     "spot": "B077",
+     "fromBayMouthMi": 9.02
+    },
+    {
+     "spot": "B062",
+     "fromBayMouthMi": 9.11
+    }
+   ],
+   "Wilson Stream": [
+    {
+     "spot": "B111",
+     "fromBayMouthMi": 7.4
+    },
+    {
+     "spot": "B084",
+     "fromBayMouthMi": 7.51
+    },
+    {
+     "spot": "B037",
+     "fromBayMouthMi": 7.59
+    },
+    {
+     "spot": "B114",
+     "fromBayMouthMi": 8.86
+    },
+    {
+     "spot": "B094",
+     "fromBayMouthMi": 10.14
+    },
+    {
+     "spot": "B067",
+     "fromBayMouthMi": 10.24
+    },
+    {
+     "spot": "B059",
+     "fromBayMouthMi": 10.65
+    }
+   ]
+  },
+  "cutOffAtLowTide": {
+   "what": "cutOffBelowTideFt is the tide height, to half a foot, at which water first joins the spot to the bay mouth. -4 means it stays joined at any predicted tide (Eastport's lowest predicted is 3.46 ft below zero).",
+   "baySpotsNotAlwaysJoined": [
+    {
+     "spot": "B018",
+     "cutOffBelowTideFt": -1.0
+    },
+    {
+     "spot": "B025",
+     "cutOffBelowTideFt": -3.0
+    },
+    {
+     "spot": "B028",
+     "cutOffBelowTideFt": -3.5
+    },
+    {
+     "spot": "B033",
+     "cutOffBelowTideFt": -3.0
+    },
+    {
+     "spot": "B046",
+     "cutOffBelowTideFt": -3.5
+    },
+    {
+     "spot": "B051",
+     "cutOffBelowTideFt": -2.5
+    },
+    {
+     "spot": "B063",
+     "cutOffBelowTideFt": -3.0
+    },
+    {
+     "spot": "B079",
+     "cutOffBelowTideFt": -1.0
+    },
+    {
+     "spot": "B085",
+     "cutOffBelowTideFt": 3.5
+    },
+    {
+     "spot": "B107",
+     "cutOffBelowTideFt": -3.0
+    },
+    {
+     "spot": "B112",
+     "cutOffBelowTideFt": -3.5
+    },
+    {
+     "spot": "B123",
+     "cutOffBelowTideFt": -2.5
+    }
+   ]
+  },
+  "launchesUsed": [
+   {
+    "name": "Pennamaquan River Boat Launch, Pembroke",
+    "straightGapToMappedWaterM": 0,
+    "onStreamLine": null
+   },
+   {
+    "name": "Pembroke, head of tide (tidal slipway)",
+    "straightGapToMappedWaterM": 0,
+    "onStreamLine": "Pennamaquan River, 8550 m up its line"
+   },
+   {
+    "name": "Whiting Bay carry-in (tidal canoe launch)",
+    "straightGapToMappedWaterM": 0,
+    "onStreamLine": null
+   },
+   {
+    "name": "Johnson Bay Boat Launch, Lubec",
+    "straightGapToMappedWaterM": 126,
+    "onStreamLine": null
+   },
+   {
+    "name": "Eastport, Deep Cove side (tidal slipway)",
+    "straightGapToMappedWaterM": 0,
+    "onStreamLine": null
+   },
+   {
+    "name": "Perry (slipway)",
+    "straightGapToMappedWaterM": 104,
+    "onStreamLine": null
+   },
+   {
+    "name": "Leighton Neck, Pembroke (slipway)",
+    "straightGapToMappedWaterM": 0,
+    "onStreamLine": null
+   }
+  ],
+  "launchesOffTheDepthMap": [
+   "Bucknam Place, Eastport",
+   "Eastport (tidal slipway)",
+   "Perry, Passamaquoddy Bay side (tidal slipway)",
+   "Outer coast, Trescott (tidal slipway)"
+  ]
+ },
+ "tide": {
+  "stations": [
+   {
+    "name": "Eastport",
+    "id": "8410140",
+    "lat": 44.9046,
+    "lon": -66.9829,
+    "meanHighFt": 18.79,
+    "meanLowFt": 0.44,
+    "meanRangeFt": 18.35,
+    "highLaterMin": 0,
+    "lowLaterMin": 0,
+    "lowestPredictedFt": -3.46,
+    "highestPredictedFt": 22.76,
+    "measured": "1983 to 2001"
+   },
+   {
+    "name": "Garnet Point, Pennamaquan River",
+    "id": "8410715",
+    "lat": 44.9233,
+    "lon": -67.13,
+    "meanHighFt": 19.62,
+    "meanLowFt": 0.45,
+    "meanRangeFt": 19.17,
+    "highLaterMin": 11,
+    "lowLaterMin": 14,
+    "lowestPredictedFt": -3.75,
+    "highestPredictedFt": 23.89,
+    "measured": "August to October 1985"
+   },
+   {
+    "name": "Coffins Point",
+    "id": "8410714",
+    "lat": 44.87,
+    "lon": -67.1083,
+    "meanHighFt": 17.61,
+    "meanLowFt": 0.35,
+    "meanRangeFt": 17.27,
+    "highLaterMin": 31,
+    "lowLaterMin": 34,
+    "lowestPredictedFt": -3.06,
+    "highestPredictedFt": 21.26,
+    "measured": "August to October 1985"
+   },
+   {
+    "name": "Birch Islands",
+    "id": "8410875",
+    "lat": 44.875,
+    "lon": -67.1583,
+    "highFactor": 0.94,
+    "lowFactor": 0.75,
+    "highLaterMin": 59,
+    "lowLaterMin": 73,
+    "measured": "a short record; NOAA predicts it from Eastport with these factors"
+   },
+   {
+    "name": "Gravelly Point, Whiting Bay",
+    "id": "8410864",
+    "lat": 44.8233,
+    "lon": -67.1517,
+    "meanHighFt": 18.22,
+    "meanLowFt": 0.32,
+    "meanRangeFt": 17.9,
+    "highLaterMin": 67,
+    "lowLaterMin": 77,
+    "lowestPredictedFt": -2.17,
+    "highestPredictedFt": 21.06,
+    "measured": "May to October 2010"
+   }
+  ],
+  "stationsSource": "NOAA CO-OPS station datums and prediction offsets, read 2026-11-28: https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410715/datums.json?units=english (and 8410140, 8410714, 8410864), https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410875/tidepredoffsets.json. Station positions are from NOAA's station list.",
+  "stationsNote": "Heights are feet above each station's own average lower low water: NOAA's datum values minus its MLLW value (our arithmetic). highLaterMin and lowLaterMin are NOAA's high and low water intervals minus Eastport's, in minutes (our arithmetic), except Birch Islands, where they are NOAA's own offsets.",
+  "method": [
+   "Start from NOAA's predicted highs and lows at Eastport, April 20 to June 30, 2027 (raw/tides_eastport_2027_raw.txt).",
+   "Each spot uses the NOAA station nearest by water (tideStation). Eastport's gauge is off the depth map, so the bay mouth stands in for it.",
+   "Birch Islands: each high times 0.94 and each low times 0.75, as NOAA does. Garnet Point, Coffins Point and Gravelly Point: a straight line through Eastport's average low and high water and the station's own.",
+   "Between a high and the next low the water follows half a cosine wave.",
+   "A tide here is 12.43 hours: the 139 high tides in the period, evenly shared.",
+   "bedFt is the bed against average low tide: the depth map's lowTideFt for a bay spot (as a negative number), bedFtAboveLowTide for a stream station.",
+   "hoursPerTideAtLeast3Ft: hours with 3 ft or more over the bed, enough to cover the net. hoursPerTideAtLeast5Ft: 5 ft or more, the net hidden by 2 ft. tidesGiving...Pct: share of high tides that reach that depth at all. hoursDryPerTide: hours the tide is below the bed."
+  ]
+ },
+ "counts": {
+  "baySpots": 123,
+  "streamStations": 229,
+  "streamStationsWithABedHeight": 44,
+  "ofThoseWith3FtOnEveryTide": 36,
+  "ofThoseWith3FtOnHalfTheTidesOrFewer": 3,
+  "ofThoseThatDryEachTide": 36
+ },
+ "cautions": [
+  "The depth map's cells are about 7 m across. A narrow channel through a flat can be missed, so cutOffBelowTideFt can read too high and the dry-ground figures are good to about 10 ft.",
+  "The way by water is the shortest one at high tide. It cuts across flats that are bare at low tide, and neither fish nor boats have to take the shortest way.",
+  "Wilson Stream and East Stream lie beyond the depth map: 1.3 km and 1.5 km of their figures are straight lines over water the map does not cover. Treat them as rough.",
+  "The tide figures are predictions for spring 2027. Wind, pressure and river flow move the real water. In the upper tidal streams the river keeps some water in the channel at low tide, which a bed height against the tide does not show.",
+  "The inner-bay records are short: three months in 1985 at Garnet Point and Coffins Point, six months in 2010 at Gravelly Point.",
+  "The depth map's zero and each station's zero are both average lower low water, but they were worked out separately and may not match exactly (our reading).",
+  "Only 44 of the 229 stream stations have a bed height. The rest have no hours until the elevation survey is read.",
+  "Four launches are off the depth map and left out of launchByWater: both on the east side of Eastport, Perry's Passamaquoddy Bay side, and the outer coast at Trescott.",
+  "Just below the Pembroke slipway at the head of tide, the depth map puts the river bed 15 to 18.5 ft above low tide. Expect that slipway to float a boat only near high water (our reading).",
+  "Bank A and bank B are the ones in bay-narrows.csv: bank A is toward lineBearingDeg."
+ ],
+ "notCollectedYet": [
+  "Bed shape at the stream spots, and the first riffle or falls above each head of tide (USGS elevation survey). These need the browser on Brett's computer, which went offline before they were read.",
+  "Charted weirs, rocks and tide rips (NOAA electronic charts). Same reason.",
+  "Air photos of each spot. Brett: wait for the build; they go in the popup when a line is clicked."
+ ]
+}
