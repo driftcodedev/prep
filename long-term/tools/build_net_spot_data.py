@@ -59,6 +59,28 @@ LEASES = [(44.8985, -67.0093, "COB BC", "Broad Cove, Eastport", "A", "salmon"), 
           (44.896, -67.0618, "COB SB", "South Bay, Lubec", "A", "salmon"), (44.9172, -67.0574, "COB BP", "Birch Point, Perry", "A", "salmon"),
           (44.876, -66.9948, "COB TW", "southeast of Treat Island", "A", "salmon"), (44.8644, -67.0584, "COB FH", "between Hog and Long Islands, South Bay", "T", "shellfish")]
 
+# Bottom type, read at each spot from two Maine Geological Survey maps (raw/bottom_raw.txt, "shore unit/seafloor unit").
+# Shore units are the Coastal Marine Geologic Environments map (1976 series). Each is (name, the map files it between the tide lines,
+# the map's guess at the fastest current). The map gives speeds in metres a second; 1 m/s is about 2 knots.
+SHORE = {"F": ("mud flat", True, ""), "M": ("ledge", True, ""), "B5": ("low-energy beach", True, ""), "Mp": ("point or lateral bar", True, ""),
+         "F1": ("coarse-grained flat", True, ""), "F5": ("algal flat", True, ""), "F6": ("veneered ramp", True, ""), "Br": ("boulder ramp", True, ""),
+         "B3": ("gravel beach", True, ""), "Mc": ("river channel between the tide lines", True, ""), "M1": ("high salt marsh", True, ""),
+         "M2": ("low salt marsh", True, ""), "Fe": ("eelgrass flat", False, ""), "Fm": ("mud flat below low tide", False, ""),
+         "Fc": ("coarse-grained flat below low tide", False, ""), "C1": ("tidal channel", False, "over 4 knots"),
+         "C2": ("tidal channel", False, "2 to 4 knots"), "C3": ("tidal channel", False, "under 2 knots"),
+         "C4": ("estuarine channel", False, ""), "C5": ("estuarine flood channel", False, ""), "C7": ("inlet channel", False, ""),
+         "Sz": ("man-made land", False, ""), "-": ("not mapped", False, "")}
+# Seafloor units are the Inner Continental Shelf map (1:100,000): R rock, G gravel, S sand, M mud.
+SEAFLOOR = {"Rr": "rock", "Mm": "mud", "Ss": "sand", "Gg": "gravel", "LAND": "mapped as land", "unmapped": "not mapped", "?": "not mapped", "": "not mapped"}
+
+
+def bottom(code):
+    shore, _, sea = code.partition("/")
+    units = [SHORE.get(u, (u, False, "")) for u in shore.split("+")]
+    return dict(bottom=" and ".join(dict.fromkeys(u[0] for u in units)), mappedBetweenTideLines="yes" if any(u[1] for u in units) else "no",
+                seafloor=SEAFLOOR.get(sea, sea), channelSpeedOnMap=next((u[2] for u in units if u[2]), ""))
+
+
 # Stream notes: where OpenStreetMap's coastline stops (its head of tide) and whether the stream reaches Cobscook Bay.
 STREAMS = {
     "Dennys River": dict(inBay=True, run="large", coastEnd=(3100, 44.90455, -67.22776), end=(44.91022, -67.19651)),
@@ -186,6 +208,8 @@ def bed(lat, lon):
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
+    raw_bottom = dict(l.split(" ", 1) for l in (RAW / "bottom_raw.txt").read_text().strip().splitlines())
+    bay_bottom, st_bottom = raw_bottom["BAY"].split(","), raw_bottom["ST"].split(",")
     # ---- stream stations ----
     rows = []
     for line in (RAW / "stream_rows_raw.txt").read_text(encoding="utf-8").splitlines():
@@ -201,7 +225,7 @@ def build():
                              upstreamM=d, fromHeadOfTideM="" if ce is None else d - ce, lat=lat, lon=lon, widthFt=w,
                              water={"c": "tidal", "m": "edge of the mapped coastline", "w": "river above the mapped coastline"}[bank],
                              netSharePct=min(100, round(100 * REACH_FT / w)), houseM=int(nb), houses400m=int(c4), houses800m=int(c8),
-                             roadM=int(road), conservedLand=PROT[int(prot)], **bed(lat, lon),
+                             roadM=int(road), conservedLand=PROT[int(prot)], **bed(lat, lon), **bottom(st_bottom[len(rows)]),
                              **{k: v for k, v in common(lat, lon).items() if k not in ("fastestKnots", "averageKnots", "reachByBoat")}))
     with open(OUT / "stream-stations.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -228,7 +252,7 @@ def build():
                         bankA="mainland or a large island" if ia == 0 else f"island of {ia:g} acres", bankB="mainland or a large island" if ib == 0 else f"island of {ib:g} acres",
                         note="both banks are the same island: a notch or cove, not a passage" if ia > 0 and ia == ib else "",
                         wetAtLowTideFt=wet(0), wetAtSpringLowFt=wet(3.5), hiddenStripFt=wet(5), deepestOnLineFt=max(seen) if seen else "",
-                        lineCoveredPct=round(100 * len(seen) / len(prof)) if prof else 0,
+                        lineCoveredPct=round(100 * len(seen) / len(prof)) if prof else 0, **bottom(bay_bottom[i]),
                         houseM=nb, houses400m=c4, houses800m=c8, houses1600m=c16, roadM=road, conservedLandA=PROT[pa], conservedLandB=PROT[pb],
                         **heads, **common(lat, lon)))
     with open(OUT / "bay-narrows.csv", "w", newline="", encoding="utf-8") as f:
@@ -237,8 +261,45 @@ def build():
     return rows, bay
 
 
+def houses():
+    """Each house for sale: id, address, town, price, status, lat, lon (from data/houses.js)."""
+    s = (ROOT / "data" / "houses.js").read_text(encoding="utf-8")
+    s = s[s.index("export const HOUSES"):]
+    out = []
+    for block in re.split(r"\n  \{\n    id: ", s)[1:]:
+        g = lambda k, pat: (re.search(rf"\n    {k}: {pat}", block) or [None, ""])[1]
+        lat, lon = g("lat", r"([\d.-]+)"), g("lon", r"([\d.-]+)")
+        if lat and lon:
+            out.append(dict(id=block[1:block.index('"', 1)], address=g("address", r'"([^"]*)"'), town=g("town", r'"([^"]*)"'),
+                            price=g("price", r"(\d+)"), status=g("status", r'"([^"]*)"'), lat=float(lat), lon=float(lon)))
+    return out
+
+
+def build_houses(rows, bay):
+    """houses-to-spots.csv: straight-line miles from each house for sale to the run streams and the net spots."""
+    good_bay = [b for b in bay if b["hidden"] != "shows at low tide" and not b["note"]]
+    narrow = [r for r in rows if r["water"] == "tidal" and r["widthFt"] <= 120]
+    out = []
+    for h in houses():
+        d = lambda b: miles(h["lat"], h["lon"], b["lat"], b["lon"])
+        nb = min(good_bay, key=d)
+        ns = min(narrow, key=d)
+        out.append(dict(**h, pennamaquanHeadMi=round(miles(h["lat"], h["lon"], *RUN_HEADS["Pennamaquan"]), 1),
+                        dennysHeadMi=round(miles(h["lat"], h["lon"], *RUN_HEADS["Dennys"]), 1),
+                        orangeRiverHeadMi=round(miles(h["lat"], h["lon"], *RUN_HEADS["OrangeRiver"]), 1),
+                        nearestStreamSpot=ns["stream"], streamSpotWidthFt=ns["widthFt"], streamSpotMi=round(d(ns), 1),
+                        nearestHiddenBaySpot=nb["id"], hiddenBaySpotMi=round(d(nb), 1),
+                        hiddenBaySpotsWithin1Mi=sum(1 for b in good_bay if d(b) <= 1), hiddenBaySpotsWithin2Mi=sum(1 for b in good_bay if d(b) <= 2)))
+    with open(OUT / "houses-to-spots.csv", "w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=list(out[0]))
+        wr.writeheader(); wr.writerows(out)
+    return out
+
+
 if __name__ == "__main__":
     rows, bay = build()
+    hs = build_houses(rows, bay)
+    print("houses:", len(hs))
     print("stream stations:", len(rows), "| bay narrows:", len(bay))
     from collections import Counter
     print(Counter(b["hidden"] for b in bay))

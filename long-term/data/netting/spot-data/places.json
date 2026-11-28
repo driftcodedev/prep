@@ -1354,5 +1354,436 @@
     "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/river-herring/river-herring-fmp-update-2026/open"
    }
   ]
+ },
+ "lowVisibilityAtEastport": {
+  "note": "How often you can't see far at Eastport, by month. Worked out here from the airport's hourly weather readings (ourArithmetic). It counts low visibility from any cause: fog, snow or heavy rain.",
+  "station": "Eastport Municipal Airport (EPM)",
+  "years": "2001 to 2010",
+  "readings": 252519,
+  "daysUsed": 3610,
+  "columns": {
+   "daysUsed": "days with readings in that month over the ten years",
+   "daysAMonthHalfMileOrLess": "average days a month when visibility dropped to half a mile or less at some point",
+   "daysAMonthQuarterMileOrLess": "the same for a quarter mile or less",
+   "pctOfReadingsUnderOneMile": "percent of all readings with visibility under 1 mile",
+   "pctOfNightReadingsUnderOneMile": "the same for readings from 9 pm to 4 am"
+  },
+  "byMonth": [
+   {
+    "month": "Jan",
+    "daysUsed": 310,
+    "daysAMonthHalfMileOrLess": 4.5,
+    "daysAMonthQuarterMileOrLess": 2.6,
+    "pctOfReadingsUnderOneMile": 2.2,
+    "pctOfNightReadingsUnderOneMile": 1.6
+   },
+   {
+    "month": "Feb",
+    "daysUsed": 280,
+    "daysAMonthHalfMileOrLess": 4,
+    "daysAMonthQuarterMileOrLess": 2.6,
+    "pctOfReadingsUnderOneMile": 2.1,
+    "pctOfNightReadingsUnderOneMile": 2
+   },
+   {
+    "month": "Mar",
+    "daysUsed": 310,
+    "daysAMonthHalfMileOrLess": 4.3,
+    "daysAMonthQuarterMileOrLess": 3.3,
+    "pctOfReadingsUnderOneMile": 2.8,
+    "pctOfNightReadingsUnderOneMile": 2.3
+   },
+   {
+    "month": "Apr",
+    "daysUsed": 300,
+    "daysAMonthHalfMileOrLess": 4.9,
+    "daysAMonthQuarterMileOrLess": 3.3,
+    "pctOfReadingsUnderOneMile": 3,
+    "pctOfNightReadingsUnderOneMile": 3.8
+   },
+   {
+    "month": "May",
+    "daysUsed": 308,
+    "daysAMonthHalfMileOrLess": 6.1,
+    "daysAMonthQuarterMileOrLess": 4.5,
+    "pctOfReadingsUnderOneMile": 3.7,
+    "pctOfNightReadingsUnderOneMile": 5.2
+   },
+   {
+    "month": "Jun",
+    "daysUsed": 293,
+    "daysAMonthHalfMileOrLess": 9.8,
+    "daysAMonthQuarterMileOrLess": 7.1,
+    "pctOfReadingsUnderOneMile": 6.4,
+    "pctOfNightReadingsUnderOneMile": 10.1
+   },
+   {
+    "month": "Jul",
+    "daysUsed": 307,
+    "daysAMonthHalfMileOrLess": 13.9,
+    "daysAMonthQuarterMileOrLess": 11.3,
+    "pctOfReadingsUnderOneMile": 9.2,
+    "pctOfNightReadingsUnderOneMile": 14.3
+   },
+   {
+    "month": "Aug",
+    "daysUsed": 308,
+    "daysAMonthHalfMileOrLess": 9.2,
+    "daysAMonthQuarterMileOrLess": 8.1,
+    "pctOfReadingsUnderOneMile": 5.8,
+    "pctOfNightReadingsUnderOneMile": 8.3
+   },
+   {
+    "month": "Sep",
+    "daysUsed": 299,
+    "daysAMonthHalfMileOrLess": 8.1,
+    "daysAMonthQuarterMileOrLess": 6,
+    "pctOfReadingsUnderOneMile": 4.7,
+    "pctOfNightReadingsUnderOneMile": 6.2
+   },
+   {
+    "month": "Oct",
+    "daysUsed": 302,
+    "daysAMonthHalfMileOrLess": 4.3,
+    "daysAMonthQuarterMileOrLess": 3.5,
+    "pctOfReadingsUnderOneMile": 2.7,
+    "pctOfNightReadingsUnderOneMile": 3
+   },
+   {
+    "month": "Nov",
+    "daysUsed": 287,
+    "daysAMonthHalfMileOrLess": 4.2,
+    "daysAMonthQuarterMileOrLess": 3,
+    "pctOfReadingsUnderOneMile": 1.9,
+    "pctOfNightReadingsUnderOneMile": 2.7
+   },
+   {
+    "month": "Dec",
+    "daysUsed": 306,
+    "daysAMonthHalfMileOrLess": 4.4,
+    "daysAMonthQuarterMileOrLess": 3.1,
+    "pctOfReadingsUnderOneMile": 2.5,
+    "pctOfNightReadingsUnderOneMile": 2.3
+   }
+  ],
+  "aYear_ourArithmetic": "About 78 days a year drop to half a mile or less, and about 58 to a quarter mile or less.",
+  "whatItMeans_ourReading": [
+   "July is the thickest month: about 14 days, and 1 night reading in 7 under a mile. June, August and September have 8 to 10 days.",
+   "May, when the alewives run, has about 6 such days. On the other 25 a boat at a net can be seen from shore.",
+   "October to April has 4 to 5 such days a month.",
+   "Low visibility hides a boat tending a net. It is also when a small boat is hardest to steer by sight in the tide."
+  ],
+  "cautions": [
+   "One station, at Eastport. The inner bays and the streams may differ.",
+   "The archive for this station ends in 2011, so these are 2001 to 2010.",
+   "A day counts if any reading that day was low, even for an hour."
+  ],
+  "source": {
+   "title": "Iowa Environmental Mesonet, ASOS archive, station EPM",
+   "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
+  }
+ },
+ "bottomTypes": {
+  "note": "What the bottom is at each spot, read off two Maine Geological Survey maps on Nov 28, 2026. In both tables as bottom, mappedBetweenTideLines, seafloor and channelSpeedOnMap. The raw readings are in raw/bottom_raw.txt.",
+  "shoreMap": {
+   "name": "Coastal Marine Geologic Environments (the 1:24,000 layer)",
+   "made": "A 1976 map series.",
+   "covers": "From the edge of the upland down to about 25 to 30 ft below low tide.",
+   "currentSpeeds": "The map sorts tidal channels by its guess at the fastest current: over 2 m/s, 1 to 2 m/s, or under 1 m/s. The tables give these in knots (1 m/s is about 2 knots, ourArithmetic).",
+   "units": {
+    "C1": [
+     "tidal channel, over 4 knots",
+     "below low tide",
+     "High-velocity tidal channel: fastest flow probably over 2 m/s"
+    ],
+    "C2": [
+     "tidal channel, 2 to 4 knots",
+     "below low tide",
+     "Medium-velocity tidal channel: fastest flow probably 1 to 2 m/s"
+    ],
+    "C3": [
+     "tidal channel, under 2 knots",
+     "below low tide",
+     "Low-velocity tidal channel: fastest flow probably not over 1 m/s"
+    ],
+    "C4": [
+     "estuarine channel",
+     "below low tide",
+     "A tidal channel where sea and river water mix"
+    ],
+    "C5": [
+     "estuarine flood channel",
+     "below low tide",
+     "An estuarine channel where the flood runs much harder than the ebb"
+    ],
+    "C7": [
+     "inlet channel",
+     "below low tide",
+     "Inlet channel"
+    ],
+    "Fm": [
+     "mud flat below low tide",
+     "below low tide",
+     "A fine-grained flat below low tide"
+    ],
+    "Fe": [
+     "eelgrass flat",
+     "below low tide",
+     "A shallow flat with dense eelgrass"
+    ],
+    "Fc": [
+     "coarse-grained flat below low tide",
+     "below low tide",
+     "A coarse-grained flat below low tide"
+    ],
+    "M": [
+     "ledge",
+     "between the tide lines",
+     "Exposed bedrock, above water or below it"
+    ],
+    "F": [
+     "mud flat",
+     "between the tide lines",
+     "A flat of sediment finer than sand"
+    ],
+    "F1": [
+     "coarse-grained flat",
+     "between the tide lines",
+     "Coarse-grained flat"
+    ],
+    "F5": [
+     "algal flat",
+     "between the tide lines",
+     "Algal flat"
+    ],
+    "F6": [
+     "veneered ramp",
+     "between the tide lines",
+     "A boulder ramp now covered by fine sediment"
+    ],
+    "Br": [
+     "boulder ramp",
+     "between the tide lines",
+     "A sloping surface low on the shore covered with large boulders"
+    ],
+    "B3": [
+     "gravel beach",
+     "between the tide lines",
+     "Gravel beach"
+    ],
+    "B5": [
+     "low-energy beach",
+     "between the tide lines",
+     "Low-energy beach"
+    ],
+    "Mp": [
+     "point or lateral bar",
+     "between the tide lines",
+     "Point or lateral bars"
+    ],
+    "Mc": [
+     "river channel between the tide lines",
+     "between the tide lines",
+     "Fluvial-estuarine channel: the stretch between a river channel and an estuarine channel"
+    ],
+    "M1": [
+     "high salt marsh",
+     "between the tide lines",
+     "High salt marsh"
+    ],
+    "M2": [
+     "low salt marsh",
+     "between the tide lines",
+     "Low salt marsh"
+    ],
+    "Sz": [
+     "man-made land",
+     "above the tide",
+     "Man-made land"
+    ]
+   },
+   "unitsNote": "Each unit is [name used in the tables, where the map files it, the map's own meaning]. For tidal channels the tables put the speed in channelSpeedOnMap."
+  },
+  "seafloorMap": {
+   "name": "Surficial Geology of the Maine Inner Continental Shelf",
+   "scale": "1:100,000",
+   "letters": "R rock, G gravel, S sand, M mud. A capital is the main material and a small letter a lesser one.",
+   "inCobscook_ourReading": "Every spot here reads Rr, Mm, Ss or Gg. We take these as the four broad units the survey used where it had no sonar, with edges drawn from charts. So the seafloor column is a broad-brush reading."
+  },
+  "counts": {
+   "bayNarrows123": {
+    "shoreMap": "tidal channel 40 (3 over 4 knots, 32 at 2 to 4 knots, 5 under 2 knots), ledge or part ledge 27, eelgrass flat 17, mud flat below low tide 15, mud flat 7, boulder ramp 4, coarse-grained flat below low tide 4, other 9",
+    "betweenTheTideLines": 44,
+    "seafloor": "rock 62, mud 28, sand 20, gravel 2, mapped as land 11"
+   },
+   "hiddenPassages72": {
+    "shoreMap": "tidal channel 33 (2 over 4 knots, 26 at 2 to 4 knots, 5 under 2 knots), ledge or part ledge 12, mud flat below low tide 9, eelgrass flat 7, other 11",
+    "betweenTheTideLines": 18,
+    "seafloor": "rock 39, mud 18, sand 8, mapped as land 7",
+    "belowLowTideOnMudOrSand": 20,
+    "ofThoseNetTakesTenPctOfLowTideChannel": [
+     "B026",
+     "B032",
+     "B036",
+     "B039",
+     "B052",
+     "B053",
+     "B068",
+     "B078",
+     "B085"
+    ]
+   },
+   "streamStations229": {
+    "shoreMap": "river channel between the tide lines 63, estuarine channel 50, mud flat 25, tidal channel 24, not mapped 16, low salt marsh 15, algal flat 12, other 24",
+    "seafloor": "mud 146, mapped as land 53, not mapped 27, rock 3"
+   }
+  },
+  "whatItMeans_ourReading": [
+   "Mud and sand take a stake or an anchor. Ledge and boulders don't take a stake, and they snag a net.",
+   "20 of the 72 hidden passages are below low tide on mud or sand. At 9 of them the net also takes 10% or more of the low-tide channel.",
+   "Of the 5 hidden passages within 3 miles of a run, 4 are on mud (B052, B062, B068, B085) and 1 is on rock (B059).",
+   "The narrow stretches of the Pennamaquan and the Dennys read as river channel between the tide lines, mostly over mud.",
+   "The two maps and the depth map don't always agree. 44 of the 123 narrows sit where the shore map shows ground between the tide lines, yet the depth map gives 3 to 10 ft of water there at low tide. Check those on the water.",
+   "The shore map and the current model disagree on speed. The shore map files 28 of the 72 hidden passages as channels that reach 2 knots or more. The current model calls 19 of those reachable any time."
+  ],
+  "cautions": [
+   "The shore map is from 1976. Its current speeds are the mapmakers' judgement, not measurements.",
+   "The seafloor map is drawn at 1:100,000 and puts some narrow channels on land.",
+   "Each reading is the map unit at one point. A spot near an edge may read as its neighbour."
+  ],
+  "sources": [
+   {
+    "title": "Maine Geological Survey, Coastal Marine Geologic Environments: digital data (layer MGS_Coastal_Marine_Geologic_Environment_24K_Map_Data)",
+    "url": "https://www.maine.gov/dacf/mgs/pubs/digital/cmge.htm"
+   },
+   {
+    "title": "Maine Geological Survey, explanation of the Coastal Marine Geologic Environments units",
+    "url": "https://www.maine.gov/dacf/mgs/pubs/mapuse/series/cmge/cmge-exp.htm"
+   },
+   {
+    "title": "Maine Geological Survey, Coastal Marine Geologic Environments maps: description",
+    "url": "https://www.maine.gov/dacf/mgs/pubs/mapuse/series/descrip-cmge.htm"
+   },
+   {
+    "title": "Maine Geological Survey, Surficial Geology of the Maine Inner Continental Shelf: digital data (layer MGS_Surficial_ICS_Map_Data)",
+    "url": "https://www.maine.gov/dacf/mgs/pubs/digital/ics.htm"
+   },
+   {
+    "title": "Maine Geological Survey, explanation of the Inner Continental Shelf map units",
+    "url": "https://maine.gov/dacf/mgs/pubs/mapuse/series/ics/ics-exp.htm"
+   }
+  ]
+ },
+ "othersOnTheWater": {
+  "note": "Who else works Cobscook Bay and when, from today's seasons and landings. With the grid down the rules would not hold, but the same people know the same grounds. Fish farms are under fishFarms; past netting spots are in site-selection-additions.md.",
+  "scallops": [
+   "Cobscook Bay and the St. Croix River are the state's scallop Zone 3.",
+   "2026-27 season: draggers work 50 set days from Dec 1, 2026 to Feb 28, 2027. Divers work from Dec 2, 2026 to Feb 26, 2027.",
+   "The daily limit in Zone 3 is 10 gallons (2025-26 rule).",
+   "Whiting and Dennys Bays are a limited access area in the rule.",
+   "In the 2025-26 season the state closed Cobscook, Whiting and Dennys Bays early, from Jan 11, 2026."
+  ],
+  "urchins": [
+   "Cobscook Bay is in urchin Zone 2 (eastern Maine).",
+   "2026-27 season: Zone 2 has 40 open days and each harvester may fish up to 30 of them. Dragger days late in the season run from December 2026 through March 2027.",
+   "Whiting and Dennys Bays are a limited access area with a 12-day season."
+  ],
+  "softClams": {
+   "note": "Pounds landed by town. Clams are dug on the flats at low tide. A town is listed only when it has at least three harvesters and three dealers.",
+   "Lubec": {
+    "2024": 426107,
+    "2025": 403088
+   },
+   "Perry": {
+    "2025": 183619
+   },
+   "Whiting": {
+    "2025": 48871
+   },
+   "Pembroke": {
+    "2024": 27446
+   },
+   "WashingtonCounty": {
+    "2024": 2305143,
+    "2025": 2937061
+   }
+  },
+  "marineWorms": [
+   "Worm diggers work the mudflats at low tide, like clam diggers. Maine had about 800 active worm harvesters in 2019.",
+   "State rule: no more than 50 worms may be dug on a Sunday.",
+   "No figures for the Cobscook towns were found."
+  ],
+  "elvers": [
+   "Elver fishermen set fyke nets on the stream banks at night, from Mar 22 to the end of May (2012 season). The Pennamaquan and the Dennys had them, and by our reading the Orange River too. See site-selection-additions.md."
+  ],
+  "alewifeHarvest": [
+   "The Pennamaquan's harvest came back in 2025: from the first week of May to about June 5, Sunday through Wednesday. See runCounts."
+  ],
+  "bySeason_ourReading": {
+   "December to February": "Scallop draggers and divers, and urchin boats. A net on the bottom in open water could be in a dragger's path.",
+   "March": "Urchin dragger days. Elver nets go in on the stream banks late in the month.",
+   "April and May": "Elver nets on the stream banks, tended at night. From early May, the alewife harvest on the Pennamaquan. No scallop or urchin season.",
+   "June to November": "No scallop or urchin season.",
+   "All year": "Fish farm crews. At low tide, clam and worm diggers on the flats; of the bay's listed towns Lubec lands the most clams. Low tide is also when a shallow net shows."
+  },
+  "notCovered": [
+   "Lobster boats and their trap lines. A search found nothing on when or where traps are set inside Cobscook Bay.",
+   "Worm digging by town."
+  ],
+  "sources": [
+   {
+    "title": "Maine DMR, Chapter 11 scallop rule for the 2026-27 season (July 29, 2026)",
+    "url": "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/regulations-2026-08/CH11%20MAPA3-7.29.26%20Season%20Final%20Web.pdf"
+   },
+   {
+    "title": "Maine DMR, Chapter 11 scallop rule for the 2025-26 season (Zone 3 and its daily limit)",
+    "url": "https://www1.maine.gov/dmr/sites/maine.gov.dmr/files/regulations-2025-11/CH11%20MAPA-4%2010.23.25%20season%2025_26%20web_Melissa%20Smith.pdf"
+   },
+   {
+    "title": "Maine DMR, Chapter 26 urchin rule for the 2026-27 season",
+    "url": "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/regulations-2026-08/MAPA4_Ch26%20Urchin%2026-27%20Harvest%20Season_08192026_FINAL%20Web.pdf"
+   },
+   {
+    "title": "Maine DMR, soft clam landings report",
+    "url": "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/2026-03/Soft%20Clam%20Landings%20Report.pdf"
+   },
+   {
+    "title": "Downeast Fisheries Trail, marine worms",
+    "url": "https://www.downeastfisheriestrail.org/fisheries-now/marine-worms/"
+   },
+   {
+    "title": "Maine DMR, Chapter 28 marine worms",
+    "url": "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/28.pdf"
+   }
+  ]
+ },
+ "housesForSale": {
+  "note": "houses-to-spots.csv gives straight-line miles from each of the 100 houses in data/houses.js to the run streams' heads of tide, to the nearest narrow tidal stream spot (120 ft wide or less), and to the nearest hidden bay passage. Our arithmetic. Not road miles and not miles by water.",
+  "nearestToThePennamaquanHead": [
+   "265 US Route 1, Pembroke: 0.5 mi",
+   "31 Hardy Point Road, Pembroke: 0.7 mi",
+   "498 Old County Road, Pembroke: 1.0 mi"
+  ],
+  "nearestToTheDennysHead": [
+   "130 Shipyard Road, Dennysville: 0.6 mi",
+   "241 Ox Cove Road, Pembroke: 1.5 mi",
+   "2769 Route One, Edmunds Twp: 1.5 mi",
+   "144 Harrison Road, Edmunds Twp: 1.5 mi"
+  ],
+  "nearestToTheOrangeRiverHead": [
+   "19 Lubec Road, Whiting: under 0.1 mi",
+   "32 Rabbit Lane, Whiting: 0.1 mi",
+   "212 US Route 1, Whiting: 0.2 mi",
+   "957 US Route 1, Whiting: 0.2 mi"
+  ],
+  "counts": {
+   "within2MiOfThePennamaquanOrDennysHead": 7,
+   "within2MiOfTheOrangeRiverHead": 8,
+   "within1MiOfAHiddenBayPassage": 38,
+   "ofThoseInEastport": 23,
+   "ofThoseInLubec": 15,
+   "nearBothARunHeadAndAHiddenBayPassage": 0
+  },
+  "whatItMeans_ourReading": "The houses split two ways. A few in Pembroke, Dennysville and Edmunds are close to a run. Many in Eastport and Lubec are close to hidden bay passages but far from a run. None is close to both."
  }
 }

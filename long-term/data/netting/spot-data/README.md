@@ -8,8 +8,9 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 
 - `stream-stations.csv`: 229 places on 11 streams, 50 to 100 m apart, wherever the stream is 500 ft wide or less. Each has the width, the share of it the net would span, how close houses and roads are, and any park or reserve on the bank.
 - `bay-narrows.csv`: 123 narrow places in the bay, each a line across a channel 1,000 ft wide or less, in water 3 to 10 ft deep at low tide and within half a mile of the mainland shore. Each has the depth at three tides, whether the net stays hidden, the channel width, the net's share, both banks, houses, roads, conserved land, and the tidal current.
-- `places.json`: dams and fishways, heads of tide, bridges, launches, seal ledges, the fish survey's net sites, conserved land and parks, the lowest tides, the Dennys River's measured width and depth, where fish swim in the water, run counts, and the decisions Brett left to us.
-- `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the two tables. How they were measured is in `tools/net_spot_browser.js`.
+- `houses-to-spots.csv`: the 100 houses for sale in `data/houses.js`, each with straight-line miles to the three run streams' heads of tide, to the nearest narrow tidal stream spot, and to the nearest hidden bay passage.
+- `places.json`: dams and fishways, heads of tide, bridges, launches, seal ledges, the fish survey's net sites, conserved land and parks, the lowest tides, the Dennys River's measured width and depth, where fish swim in the water, run counts, fish farms, how the fish move, low visibility by month, bottom types, who else works the water, and the decisions Brett left to us.
+- `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the three tables. How they were measured is in `tools/net_spot_browser.js`.
 
 Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 2026.
 
@@ -27,6 +28,10 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - `reachByBoat` (bay): from the fastest tidal current nearby. Under 1 knot, any time. 1 to 2 knots, around slack water. Over 2 knots, slack water only.
 - `fishFarmMi`: miles to the nearest active salmon farm lease. Farms have boats and crews most days.
 - `sealLedgeMi`, `sealLedgeMostSeals`: the nearest seal haul-out ledge and the most seals counted there (1981 to 2001).
+- `bottom`, `mappedBetweenTideLines`: what the state's shore map (1976) shows at the point, and whether it files that ground between the tide lines.
+- `seafloor`: rock, gravel, sand or mud from the state's seafloor map (1:100,000). Broad-brush.
+- `channelSpeedOnMap`: for tidal channels, the shore map's guess at the fastest current, in knots. Compare with `fastestKnots`, which is from the current model.
+- `houses-to-spots.csv`: `nearestStreamSpot` is the nearest tidal stream station 120 ft wide or less. `nearestHiddenBaySpot` is the nearest bay passage where the net stays hidden.
 
 ## What it shows
 
@@ -60,12 +65,30 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **At low tide the channels shrink.** For the 72 hidden passages the middle channel is 709 ft across at high tide and 453 ft of it is still wet at low tide. Against the low-tide channel the net takes 10% or more at 28 of them.
 - **Few are near a run.** Only 5 of the 72 are within 3 miles of the Pennamaquan's or the Dennys's head of tide.
 
+**Bottom.** From two Maine Geological Survey maps. Mud and sand take a stake or an anchor; ledge and boulders don't, and they snag a net (our reading).
+
+- Of the 123 narrows the seafloor map shows rock at 62, mud at 28, sand at 20 and gravel at 2. Eleven fall off its edge.
+- Of the 72 hidden passages, 20 are below low tide on mud or sand. At 9 of those the net also takes 10% or more of the low-tide channel: B026, B032, B036, B039, B052, B053, B068, B078 and B085.
+- Of the 5 hidden passages within 3 miles of a run, 4 are on mud (B052, B062, B068, B085) and 1 is on rock (B059).
+- 12 of the 72 hidden passages are on or beside ledge.
+- The Pennamaquan's and the Dennys's narrow stretches read as river channel between the tide lines, mostly over mud.
+
 **Herring weirs.** The state mapped weirs from the air in 1990. Six sites were inside Cobscook Bay: two in East Bay, one off Eastport, two in Johnson Bay and one at the mouth of South Bay. By 2010 none was active; one in Johnson Bay showed remnants. All 35 sites in the area are in `places.json`.
+
+**Houses for sale.** Straight-line miles, our arithmetic.
+
+- Nearest the Pennamaquan's head of tide: 265 US Route 1 (0.5 mi), 31 Hardy Point Road (0.7) and 498 Old County Road (1.0), all in Pembroke.
+- Nearest the Dennys's: 130 Shipyard Road, Dennysville (0.6 mi). Three more are 1.5 mi away.
+- 7 of the 100 are within 2 miles of one of those two heads of tide.
+- 38 are within a mile of a hidden bay passage: 23 in Eastport and 15 in Lubec. 255 and 254 Coffins Neck Road, Lubec, have 14 within a mile.
+- None is close to both a run and a hidden bay passage.
 
 **Also in `places.json`.**
 
 - **Fish farms.** 18 aquaculture leases in the bay, 13 of them active salmon sites, nearly all around Eastport, Johnson Bay and South Bay.
 - **How the fish move.** Young alewives go back down from late August, in pulses after fall rain. They pass through 1 in mesh, but mackerel, striped bass and seals follow them. Birds and seals at a stream mouth in May are the cheapest sign that a run is on.
+- **Low visibility at Eastport** (2001 to 2010, our arithmetic). July has about 14 days when you can't see half a mile at some point; June, August and September 8 to 10; May about 6; October to April 4 to 5. That is fog, snow or heavy rain.
+- **Who else works the water.** Scallop draggers and divers from December through February. Urchin boats from December through March. Elver nets on the stream banks at night from late March to the end of May. The Pennamaquan's alewife harvest from early May to early June. Clam and worm diggers on the flats at low tide all year; Lubec lands the most clams.
 - **A measured catch to compare.** North Carolina's pound nets, a much bigger passive net with a leader in a tidal river, averaged about 273 lb of river herring a week for each net from 2009 to 2025. That is roughly 77 fish, or 7,800 calories, a day (our arithmetic).
 
 ## Cautions
@@ -77,12 +100,18 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **No current for streams.** The tidal model doesn't reach into them, so `stream-stations.csv` has no current columns.
 - **Seal counts are old** (1981 to 2001). Read them as where seals gather.
 - **Heads of tide** are where OpenStreetMap's coastline stops, not surveyed points.
+- **The maps disagree on depth.** 44 of the 123 narrows sit where the shore map shows ground between the tide lines, yet the depth map gives 3 to 10 ft of water there at low tide. The shore map is from 1976 and the depth map is rough. Check those on the water.
+- **The maps disagree on current.** The shore map files 28 of the 72 hidden passages as channels that reach 2 knots or more. The current model calls 19 of those reachable any time. The shore map's speeds are a judgement, not measurements.
+- **Bottom type is read at one point.** A spot near the edge of a map unit may read as its neighbour.
+- **House distances are straight lines**, not road miles or miles by water.
+- **Low visibility is from one station**, at Eastport, and the record ends in 2011.
 
 ## Decisions Brett left to us
 
 - **Spots that fail the 5 ft rule** are left off the map by default. A toggle shows them, dashed, with a warning. Past netting spots (purple) always show, with the same warning.
 - **Truly always hidden needs 6.5 ft**, not 5: NOAA's lowest predicted tide is 3.46 ft below the depth data's zero.
 - **Current rule:** as under `reachByBoat` above.
+- **Where the shore map shows a faster channel than the current model,** the map will show both and go by the more careful one.
 
 ## Still missing
 
@@ -91,3 +120,6 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 3. The exact spots of the Dennysville weir and the Pennamaquan's lowest fishway. Neither is on the map, and an air photo didn't show them. This needs a look on the ground or a call to Maine DMR.
 4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River. They aren't published; Maine DMR and the Sipayik Environmental Department hold them.
 5. Which way alewives come through the bay to each stream, and where they wait. Nobody has tagged them in Cobscook.
+6. The current at each narrows, measured. The shore map and the current model disagree at 19 hidden passages.
+7. What the bottom is at each spot, seen at low tide. The maps are broad and one is from 1976.
+8. Lobster boats and trap lines inside the bay, and worm digging by town. A search found nothing for Cobscook.

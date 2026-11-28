@@ -1,0 +1,101 @@
+id,address,town,price,status,lat,lon,pennamaquanHeadMi,dennysHeadMi,orangeRiverHeadMi,nearestStreamSpot,streamSpotWidthFt,streamSpotMi,nearestHiddenBaySpot,hiddenBaySpotMi,hiddenBaySpotsWithin1Mi,hiddenBaySpotsWithin2Mi
+perry-44-cobscook-drive,44 Cobscook Drive,Perry,590000,expired,44.922089,-67.091172,4.0,6.8,9.9,Little River (Boyden Stream),83,3.7,B068,2.0,0,1
+charlotte-1235-ayers-junction-road,1235 Ayers Junction Road,Charlotte,525000,active,45.026512,-67.28,7.7,8.8,17.1,Wilson Stream,30,7.0,B062,8.9,0,0
+pembroke-72-fifth-avenue,72 Fifth Avenue,Pembroke,159000,active,44.940348,-67.2,2.1,2.8,10.4,Wilson Stream,95,1.3,B062,2.2,0,0
+lubec-439-south-lubec-road,439 South Lubec Road,Lubec,275000,active,44.819879,-66.99,12.4,13.0,9.2,East Stream,81,8.0,B055,2.6,0,0
+lubec-15-south-street,15 South Street,Lubec,110000,pending,44.86,-66.986,10.7,12.2,10.3,Crane Mill Brook,60,8.7,B086,0.4,2,10
+lubec-39-boot-cove-road,39 Boot Cove Road,Lubec,399000,active,44.809937,-66.99,12.9,13.4,9.0,East Stream,81,7.9,B055,3.2,0,0
+lubec-253-county-road,253 County Road,Lubec,535000,active,44.842442,-67.02,10.3,11.0,8.3,Crane Mill Brook,60,6.8,B083,1.2,0,20
+trescott-twp-34-jones-road,34 Jones Road,Trescott Twp,245000,active,44.771646,-67.08,13.1,11.7,4.8,East Stream,81,3.8,B017,5.1,0,0
+trescott-twp-128-havenhurst-road,128 Havenhurst Road,Trescott Twp,799900,active,44.756057,-67.07,14.3,12.8,5.6,East Stream,81,4.8,B017,6.0,0,0
+lubec-476-county-road,476 County Road,Lubec,110000,active,44.832067,-67.03,10.5,10.9,7.5,Crane Mill Brook,60,6.2,B017,1.2,0,15
+lubec-46-lyons-road,46 Lyons Road,Lubec,472900,active,44.855555,-67.09,7.6,7.5,6.0,Burnt Cove Stream,56,3.6,B078,1.1,0,25
+lubec-855-county-road,855 County Road,Lubec,299000,active,44.817646,-67.06,10.6,10.2,5.8,East Stream,81,4.6,B017,1.7,0,3
+lubec-255-coffins-neck-road,255 Coffins Neck Road,Lubec,617868,active,44.869534,-67.11,6.3,6.3,6.2,Burnt Cove Stream,13,3.1,B030,0.1,14,24
+lubec-254-coffins-neck-road,254 Coffins Neck Road,Lubec,349000,under-contract,44.86925,-67.11,6.3,6.3,6.2,Burnt Cove Stream,13,3.0,B030,0.1,14,24
+lubec-8-pleasant-street,8 Pleasant Street,Lubec,370000,active,44.85948,-66.98533,10.7,12.3,10.3,Crane Mill Brook,60,8.7,B086,0.4,2,10
+lubec-879-county-road,879 County Road,Lubec,650000,active,44.817,-67.064,10.5,10.0,5.6,East Stream,81,4.4,B017,1.8,0,2
+lubec-6-pumping-station-road,6 Pumping Station Road,Lubec,310000,active,44.86009,-66.98739,10.6,12.2,10.2,Crane Mill Brook,60,8.6,B086,0.3,2,10
+lubec-125-coffins-neck-road,125 Coffins Neck Road,Lubec,529000,active,44.863318,-67.1,6.9,6.9,6.1,Burnt Cove Stream,13,3.3,B090,0.5,9,21
+lubec-328-south-lubec-road,328 South Lubec Road,Lubec,570000,under-contract,44.8285,-66.9905,12.0,12.8,9.3,Crane Mill Brook,60,8.1,B055,2.0,0,1
+lubec-62-carrying-place-cove-road,62 Carrying Place Cove Road,Lubec,529000,active,44.806,-66.979,13.5,14.0,9.5,East Stream,81,8.4,B055,3.6,0,0
+trescott-twp-1246-county-road,1246 County Road,Trescott Twp,264900,active,44.806259,-67.1,10.6,9.2,3.7,East Stream,81,2.5,B026,2.8,0,0
+lubec-24-water-street,24 Water Street,Lubec,578000,under-contract,44.86074,-66.98464,10.7,12.3,10.4,Crane Mill Brook,60,8.8,B086,0.4,2,10
+trescott-twp-1280-county-road,1280 County Road,Trescott Twp,180000,under-contract,44.8055,-67.1045,10.6,9.1,3.5,East Stream,81,2.3,B026,2.7,0,0
+lubec-7-townsend-lane,7 Townsend Lane,Lubec,219900,active,44.85862,-66.98634,10.7,12.2,10.2,Crane Mill Brook,60,8.6,B086,0.3,2,10
+lubec-225-county-road,225 County Road,Lubec,350000,active,44.8436,-67.0165,10.3,11.2,8.5,Crane Mill Brook,60,6.9,B076,1.2,0,21
+lubec-53-pleasant-street,53 Pleasant Street,Lubec,349900,active,44.86132,-66.98719,10.6,12.2,10.3,Crane Mill Brook,60,8.7,B086,0.3,2,10
+lubec-6-cecelias-way,6 Cecelias Way,Lubec,249900,active,44.81059,-66.983,13.1,13.6,9.4,East Stream,81,8.2,B055,3.2,0,0
+lubec-11-sardine-way,11 Sardine Way,Lubec,304900,active,44.872595,-67.02027,8.8,10.4,9.3,Burnt Cove Stream,13,7.2,B116,0.4,6,19
+lubec-6-case-drive,6 Case Drive,Lubec,175000,active,44.826545,-67.04476,10.4,10.5,6.7,Crane Mill Brook,60,5.4,B017,1.1,0,15
+lubec-53-washington-street,53 Washington Street,Lubec,349000,active,44.85956,-66.98366,10.8,12.3,10.4,Crane Mill Brook,60,8.8,B086,0.5,2,10
+trescott-twp-92-wilcox-road,92 Wilcox Road,Trescott Twp,45000,under-contract,44.7985,-67.0905,11.2,9.9,4.1,East Stream,81,2.9,B026,3.5,0,0
+trescott-twp-14-frog-lane,14 Frog Lane,Trescott Twp,74000,pending,44.795,-67.11,11.2,9.5,3.1,East Stream,81,1.9,B026,3.2,0,0
+lubec-560-south-lubec-road,560 South Lubec Road,Lubec,1295000,active,44.8125,-66.987,12.9,13.4,9.2,East Stream,81,8.0,B055,3.1,0,0
+lubec-799-north-lubec-road,799 North Lubec Road,Lubec,875000,active,44.869,-67.019,9.0,10.5,9.2,Burnt Cove Stream,13,7.2,B102,0.4,6,22
+lubec-55-diamond-point-road,55 Diamond Point Road,Lubec,1395000,active,44.8529,-66.9933,10.7,12.0,9.8,Crane Mill Brook,60,8.2,B055,0.3,2,10
+lubec-6-school-street,6 School Street,Lubec,634900,active,44.85914,-66.98832,10.6,12.1,10.2,Crane Mill Brook,60,8.6,B086,0.2,2,10
+lubec-52-water-street,52 Water Street,Lubec,190000,pending,44.86186,-66.98504,10.7,12.2,10.4,Burnt Cove Stream,56,8.8,B086,0.4,2,10
+lubec-117-denbow-road,117 Denbow Road,Lubec,675000,active,44.81424,-67.04,11.3,11.1,6.7,East Stream,81,5.5,B017,2.0,0,1
+eastport-5-chapel-street,5 Chapel Street,Eastport,185000,active,44.905224,-66.99,9.0,11.6,11.9,Little River (Boyden Stream),83,6.3,B105,0.8,1,3
+eastport-54-toll-bridge-road,54 Toll Bridge Road,Eastport,2750000,active,44.926626,-67.03,6.6,9.8,11.7,Little River (Boyden Stream),83,3.9,B105,2.9,0,0
+eastport-5-snyder-road,5 Snyder Road,Eastport,269000,active,44.928479,-67.03,6.6,9.8,11.8,Little River (Boyden Stream),83,3.8,B105,3.0,0,0
+eastport-3-stevens-avenue,3 Stevens Avenue,Eastport,205000,active,44.905483,-66.99,9.0,11.6,11.9,Little River (Boyden Stream),83,6.3,B105,0.9,1,3
+eastport-19-shackford-street,19 Shackford Street,Eastport,629000,active,44.903538,-66.99,9.0,11.6,11.8,Little River (Boyden Stream),83,6.4,B105,0.7,1,3
+eastport-8-michenor-street,8 Michenor Street,Eastport,215000,active,44.91232,-66.99,8.8,11.6,12.2,Little River (Boyden Stream),83,5.9,B105,1.3,0,1
+eastport-19-lincoln-street,19 Lincoln Street,Eastport,205000,active,44.900622,-66.99,9.1,11.6,11.7,Little River (Boyden Stream),83,6.5,B105,0.5,1,3
+eastport-8-boynton-street,8 Boynton Street,Eastport,425000,active,44.90492,-66.99,9.0,11.6,11.9,Little River (Boyden Stream),83,6.3,B105,0.8,1,3
+eastport-10-dresner-street,10 Dresner Street,Eastport,150000,active,44.929716,-67.03,6.6,9.8,11.8,Little River (Boyden Stream),83,3.7,B105,3.1,0,0
+eastport-31-shackford-street,31 Shackford Street,Eastport,199000,active,44.903669,-66.99,9.0,11.6,11.8,Little River (Boyden Stream),83,6.4,B105,0.7,1,3
+eastport-3-willow-street,3 Willow Street,Eastport,108500,active,44.903999,-66.99,9.0,11.6,11.8,Little River (Boyden Stream),83,6.3,B105,0.8,1,3
+eastport-19-sullivan-street,19 Sullivan Street,Eastport,279000,active,44.906614,-66.99,8.9,11.6,12.0,Little River (Boyden Stream),83,6.2,B105,0.9,1,3
+eastport-6-meyer-street,6 Meyer Street,Eastport,122000,active,44.93004,-67.03,6.6,9.8,11.8,Little River (Boyden Stream),83,3.7,B105,3.1,0,0
+eastport-26-washington-street,26 Washington Street,Eastport,330000,active,44.905584,-66.99,9.0,11.6,11.9,Little River (Boyden Stream),83,6.3,B105,0.9,1,3
+eastport-52-washington-street,52 Washington Street,Eastport,217000,active,44.905971,-66.99,9.0,11.6,11.9,Little River (Boyden Stream),83,6.2,B105,0.9,1,3
+eastport-40-shackford-street,40 Shackford Street,Eastport,183000,active,44.903609,-66.99,9.0,11.6,11.8,Little River (Boyden Stream),83,6.4,B105,0.7,1,3
+eastport-2-clark-street,2 Clark Street,Eastport,774900,active,44.91371,-66.99,8.8,11.7,12.3,Little River (Boyden Stream),83,5.8,B105,1.4,0,1
+eastport-36-high-street,36 High Street,Eastport,87500,active,44.901178,-66.99,9.1,11.6,11.7,Little River (Boyden Stream),83,6.5,B105,0.6,1,3
+eastport-49-key-street,49 Key Street,Eastport,179000,under-contract,44.90455,-66.99,9.0,11.6,11.9,Little River (Boyden Stream),83,6.3,B105,0.8,1,3
+eastport-73-water-street,73 Water Street,Eastport,1100000,under-contract,44.904971,-66.98,9.4,12.1,12.3,Little River (Boyden Stream),83,6.6,B105,1.1,0,3
+eastport-5-burns-place,5 Burns Place,Eastport,194900,active,44.907141,-66.990683,8.9,11.6,12.0,Little River (Boyden Stream),83,6.2,B105,1.0,1,3
+eastport-17-water-street,17 Water Street,Eastport,259000,pending,44.905,-66.9905,9.0,11.6,11.9,Little River (Boyden Stream),83,6.3,B105,0.8,1,3
+eastport-14-mitchell-street,14 Mitchell Street,Eastport,298500,pending,44.90448,-66.98983,9.0,11.6,11.9,Little River (Boyden Stream),83,6.3,B105,0.8,1,3
+eastport-45-high-street,45 High Street,Eastport,219900,under-contract,44.90509,-66.99189,8.9,11.5,11.8,Little River (Boyden Stream),83,6.2,B105,0.8,1,3
+eastport-17-key-street,17 Key Street,Eastport,399900,pending,44.90574,-66.98914,9.0,11.7,12.0,Little River (Boyden Stream),83,6.3,B105,0.9,1,3
+eastport-3-deeks-street,3 Deeks Street,Eastport,80000,pending,44.90362,-66.99084,9.0,11.6,11.8,Little River (Boyden Stream),83,6.3,B105,0.7,1,3
+eastport-62-high-street,62 High Street,Eastport,299975,under-contract,44.90632,-66.99169,8.9,11.6,11.9,Little River (Boyden Stream),83,6.2,B105,0.9,1,3
+eastport-33-third-street,33 Third Street,Eastport,195000,under-contract,44.90456,-66.98816,9.1,11.7,11.9,Little River (Boyden Stream),83,6.4,B105,0.8,1,3
+eastport-5-water-street,5 Water Street,Eastport,225000,under-contract,44.90414,-66.99282,8.9,11.5,11.7,Little River (Boyden Stream),83,6.2,B105,0.8,1,3
+eastport-14-hawkes-avenue,14 Hawkes Avenue,Eastport,259000,pending,44.90686,-66.98954,9.0,11.7,12.0,Little River (Boyden Stream),83,6.2,B105,1.0,1,3
+perry-815-shore-road,815 Shore Road,Perry,334900,active,45.016028,-67.09,5.6,10.2,16.0,Little River (Boyden Stream),40,2.9,B085,5.5,0,0
+perry-20-roy-s-way,20 Roy's Way,Perry,395000,active,45.00278,-67.14,3.6,8.0,14.7,Pennamaquan River,90,3.6,B085,4.3,0,0
+perry-47-tranquility-lane,47 Tranquility Lane,Perry,329000,active,45.017522,-67.13,4.7,9.2,15.7,Little River (Boyden Stream),40,3.9,B085,5.2,0,0
+perry-22-gleason-cove-road,22 Gleason Cove Road,Perry,405000,active,44.977115,-67.07,4.7,9.2,13.8,Little River (Boyden Stream),83,0.3,B085,3.8,0,0
+perry-159-devereaux-road,159 Devereaux Road,Perry,2950000,active,45.04132,-67.1,6.8,11.3,17.6,Little River (Boyden Stream),40,4.7,B085,7.0,0,0
+perry-149-old-eastport-road,149 Old Eastport Road,Perry,189000,active,44.958102,-67.08,4.0,8.1,12.4,Little River (Boyden Stream),83,1.1,B085,2.7,0,0
+perry-38-kingsbury-lane,38 Kingsbury Lane,Perry,894900,active,45.014864,-67.08,5.8,10.5,16.1,Little River (Boyden Stream),40,2.8,B085,5.6,0,0
+pembroke-241-ox-cove-road,241 Ox Cove Road,Pembroke,569000,active,44.921361,-67.21,3.3,1.5,9.1,Wilson Stream,95,1.1,B059,2.2,0,0
+pembroke-89-upper-cross-road,89 Upper Cross Road,Pembroke,437000,active,44.972966,-67.2,2.4,4.9,12.6,Pennamaquan River,73,2.3,B062,3.6,0,0
+pembroke-498-old-county-road,498 Old County Road,Pembroke,120000,active,44.956653,-67.14,1.0,5.6,11.5,Pennamaquan River,90,1.0,B085,1.2,0,3
+pembroke-736-leighton-point-road,736 Leighton Point Road,Pembroke,375000,active,44.912407,-67.13,3.2,4.8,8.6,Pennamaquan River,83,3.1,B031,1.2,0,12
+pembroke-31-hardy-point-road,31 Hardy Point Road,Pembroke,249900,active,44.945161,-67.17,0.7,4.0,10.6,Pennamaquan River,83,0.5,B062,1.2,0,1
+pembroke-265-us-route-1,265 US Route 1,Pembroke,269900,pending,44.95,-67.17,0.5,4.2,10.9,Pennamaquan River,67,0.3,B062,1.4,0,1
+charlotte-20-charlotte-road,20 Charlotte Road,Charlotte,324000,active,45.015,-67.252,6.2,7.7,15.9,Wilson Stream,30,5.8,B062,7.4,0,0
+charlotte-176-charlotte-road,176 Charlotte Road,Charlotte,369000,active,45.021302,-67.26,6.8,8.2,16.4,Wilson Stream,30,6.3,B062,8.0,0,0
+edmunds-twp-2769-route-one,2769 Route One,Edmunds Twp,390000,active,44.885112,-67.24,6.1,1.5,7.2,Dennys River,96,1.5,B052,2.8,0,0
+edmunds-twp-1099-us-route-1,1099 US Route 1,Edmunds Twp,245000,active,44.806059,-67.16,10.2,7.6,1.2,East Stream,82,0.7,B036,2.0,0,0
+edmunds-twp-144-harrison-road,144 Harrison Road,Edmunds Twp,225000,under-contract,44.882654,-67.23,5.9,1.5,6.9,Dennys River,96,1.5,B052,2.3,0,0
+dennysville-130-shipyard-road,130 Shipyard Road,Dennysville,410000,active,44.912,-67.235,4.6,0.6,8.9,Dennys River,96,0.6,B052,3.0,0,0
+marion-twp-615-king-street,615 King Street,Marion Twp,124900,pending,44.96,-67.27,5.4,4.4,12.6,Wilson Stream,30,2.8,B062,5.9,0,0
+marion-twp-539-king-street,539 King Street,Marion Twp,179900,under-contract,44.95,-67.26,4.9,3.5,11.7,Wilson Stream,30,2.0,B062,5.2,0,0
+whiting-212-us-route-1,212 US Route 1,Whiting,285000,active,44.7909,-67.176,11.2,8.3,0.2,Orange River,117,0.2,B036,3.3,0,0
+whiting-957-us-route-1,957 US Route 1,Whiting,65000,active,44.79038,-67.17533,11.3,8.3,0.2,Orange River,117,0.2,B036,3.3,0,0
+whiting-35-spruce-point-lane,35 Spruce Point Lane,Whiting,210000,under-contract,44.79099,-67.17739,11.2,8.2,0.2,Orange River,117,0.2,B036,3.3,0,0
+whiting-32-rabbit-lane,32 Rabbit Lane,Whiting,655500,active,44.79164,-67.17464,11.2,8.2,0.1,Orange River,117,0.1,B036,3.2,0,0
+whiting-180-184-orange-lake-road,180-184 Orange Lake Road,Whiting,429000,active,44.783,-67.198,11.9,8.5,1.4,Orange River,117,1.4,B036,4.3,0,0
+whiting-293-yellow-birch-road,293 Yellow Birch Road,Whiting,419900,active,44.776,-67.172,12.2,9.3,1.1,Orange River,117,1.1,B036,4.2,0,0
+whiting-19-lubec-road,19 Lubec Road,Whiting,75000,active,44.7915,-67.172,11.2,8.3,0.0,Orange River,106,0.0,B036,3.2,0,0
+robbinston-167-sweeney-road,167 Sweeney Road,Robbinston,200000,active,45.065667,-67.128446,7.9,12.1,19.1,Little River (Boyden Stream),40,6.8,B085,8.6,0,0
+robbinston-24-deer-point-road-w,24 Deer Point Road W,Robbinston,474900,active,45.067,-67.105,8.3,12.7,19.3,Little River (Boyden Stream),40,6.5,B085,8.7,0,0
+robbinston-68-robbins-street,68 Robbins Street,Robbinston,559000,pending,45.06648,-67.10433,8.3,12.7,19.3,Little River (Boyden Stream),40,6.5,B085,8.7,0,0
+robbinston-27-us-route-1,27 US Route 1,Robbinston,429000,active,45.06709,-67.10639,8.3,12.7,19.3,Little River (Boyden Stream),40,6.5,B085,8.7,0,0
