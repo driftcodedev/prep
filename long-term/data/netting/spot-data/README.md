@@ -10,6 +10,10 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - **The first house counts missed Dennysville and Wilson Stream.** They counted OpenStreetMap's buildings, and few are drawn there. `spot-people.csv` counts the state's address points and the census instead.
 - **A tenth of the depth map is filled in, not measured,** and that is where it goes wrong. NOAA's own files say which cells. `spot-depth-source.csv` gives it for every spot and `depth-map-trust.csv` for the whole bay.
 - **The bay search has been run again on the elevation survey itself.** `survey-narrows.csv` has 114 narrow places in the water the survey saw; 71 are new.
+- **NOAA's 2022 laser survey has now been read at full detail, 1 m cells, along the line across every spot** (`lidar-lines.csv`). It gives the bed itself. Where it and the depth map can both be read they agree, and where the depth map is filled in the laser shows it wrong. Go by `lidar-lines.csv` for depth from now on.
+- **The 114 narrow places now have the same layers as the first spots:** people, roads, lines of sight, bottom, charts, eelgrass, weirs, current and wind (`survey-narrows-people.csv`, `survey-narrows-bottom.csv`, `survey-narrows-current-wind.csv`).
+- **Lines of sight are now counted from the state's address points for every spot** (`spot-address-views.csv`), not only from the buildings someone has drawn.
+- **78 air photos are saved** (`photos/`, `spot-photos.csv`), with what each shows. One of them shows white water in a gap the current model calls slow.
 
 ## Files
 
@@ -34,6 +38,12 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - `survey-narrows-water.csv`: the same 114, with miles by water, the streams each is on the way to, the launch, the tide station and the hours each tide covers it. Written by `tools/build_spot_water.py`.
 - `depth-map-trust.csv`: the bay in 2,760 blocks about 217 m across. For each, whether most of its depths are measured or filled in, and whether a tenth or more of it is water the survey shows as ground.
 - `survey-check.json`: how the narrow places were found, the tide each flight caught, and the depth map checked against the survey over the whole bay. Also written by `tools/build_survey_narrows.py`.
+- `lidar-lines.csv`: one row for each of the 466 lines: the 114 narrow places, the 123 bay spots and the 229 stream stations. The bed along the line from NOAA's 2022 laser survey at 1 m: the lowest point, how much of the line is wet at low tide and how much of it holds 3, 5 and 6.5 ft, whether the net stays hidden, the tide that puts 3 ft over the lowest point and the width of the water then, the hours each tide gives, and the same line on the depth map and the elevation survey. Written by `tools/build_lidar_lines.py`.
+- `survey-narrows-people.csv`: the 114 narrow places. Census residents, addresses, roads and tracks as in `spot-people.csv`; lines of sight from addresses and public roads, tree cover and tracked vessels as in `spot-visibility.csv`; drawn buildings; conserved land at each end of the line.
+- `survey-narrows-bottom.csv`: the 114. Bottom type, shellfish areas, eelgrass, rockweed sector, the state's weir points, the chart's rocks, ledges and depth band, and how far each end of the line is from the mapped shore.
+- `survey-narrows-current-wind.csv`: the 114. Which way the flood and ebb run and the open water upwind, as in `bay-current-wind.csv`. All three are written by `tools/build_narrows_layers.py`.
+- `spot-address-views.csv`: one row for each of the 352 first spots. How many address points within 800 m have a clear line of sight, how many are hidden by trees or ground, and the nearest one with a view. Written by the same script.
+- `spot-photos.csv` and `photos/`: 78 air photos from the state's 2009 coastal set, each 480 by 353 pixels with the line drawn on it, and what each shows by eye. Written by `tools/build_spot_photos.py`, which also builds the link to the same view of any other spot.
 - `spot-people.csv`: one row for each of the 352 spots. Census residents and homes within 800 m and 1,600 m, addresses within 400, 800 and 1,600 m, the share of seasonal homes in the census block group, the nearest road of any kind, and the nearest track and path.
 - `spot-weed-weirs.csv`: one row for each of the 352 spots. Eelgrass in 2010 and in 1997, the rockweed harvest sector, and the nearest point on the state's 2010 weir layer.
 - `bay-current-wind.csv`: one row for each of the 123 bay spots. Which way the flood and the ebb run, whether that is through the passage, when the tide turns there, and the open water lying upwind in eight directions, set against the spring wind.
@@ -42,9 +52,9 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - `places.json`: dams and fishways, heads of tide, bridges, launches, seal ledges, the fish survey's net sites, conserved land and parks, the lowest tides, the Dennys River's measured width and depth, where fish swim in the water, run counts, fish farms, how the fish move, low visibility by month, bottom types, who else works the water, and the decisions Brett left to us.
 - `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the five tables. How they were measured is in `tools/net_spot_browser.js`, and for the elevation survey and the charts in `tools/net_spot_browser_survey.js`.
 
-To build it all again, in order: `build_net_spot_data.py`, `build_stream_beds.py`, `build_bay_lines.py`, `build_depth_source.py`, `build_survey_narrows.py`, `build_spot_water.py`, `build_chart_data.py`, `build_spot_extras.py`, then `build_net_spot_data.py` once more so `houses-to-spots.csv` leaves out the bay spots that fail the survey check.
+To build it all again, in order: `build_net_spot_data.py`, `build_stream_beds.py`, `build_bay_lines.py`, `build_depth_source.py`, `build_survey_narrows.py`, `build_spot_water.py`, `build_chart_data.py`, `build_spot_extras.py`, `build_lidar_lines.py`, `build_narrows_layers.py`, `build_spot_photos.py`, then `build_net_spot_data.py` once more so `houses-to-spots.csv` leaves out the bay spots that fail the survey check.
 
-How the browser readings were taken is in `tools/net_spot_browser.js`, `tools/net_spot_browser_survey.js` and, for the bay search and the depth sources, `tools/net_spot_bay_search.js`.
+How the browser readings were taken is in `tools/net_spot_browser.js`, `tools/net_spot_browser_survey.js` and, for the bay search and the depth sources, `tools/net_spot_bay_search.js`. The laser lines, the narrow places' layers, the address sight lines and the photos are sections 7 to 10 of `tools/net_spot_browser_survey.js`.
 
 Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 2026.
 
@@ -127,6 +137,18 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
   - `windyOverOpenWaterAprJunPct`: share of April to June wind readings at 10 knots or more from a direction with half a mile or more of open water.
 - `spot-chart.csv`: the columns are explained in `chart-features.json`. A blank distance means farther than the cap, or off the charts when `onChart` is no.
 - `houses-to-spots.csv`: `nearestStreamSpot` is the nearest tidal stream station 120 ft wide or less. `nearestHiddenBaySpot` is the nearest bay passage where the net stays hidden. Bay spots that fail the survey check are left out.
+
+- `lidar-lines.csv`:
+  - `lineReadPct`: the share of the line with a bottom reading. The laser leaves a cell empty where it got nothing back off the bottom, in deep or cloudy water.
+  - `bedFt`: the lowest reading on the line, in feet above the low-tide zero. Negative means under water at low tide. For a stream it is looked for within 40 m of the station.
+  - `wetAtLowTideFt`, `threeFtDeepAtLowTideFt`, `fiveFtDeepAtLowTideFt`, `sixAndAHalfFtDeepAtLowTideFt`: how much of the line, around its lowest point, is under water at low tide, and under 3, 5 and 6.5 ft of it. `noReadingInThatFt` is the part of the wet stretch with no reading.
+  - `netHiddenByLaser`: the same words as `hidden`, but a depth counts only if 13 ft of the line holds it, room for the net. `netAndWingsHiddenByLaser` asks for 38 ft. "Or better" is added where part of the channel gave no reading, so it may be deeper.
+  - `tideForThreeFtFt`: the tide that puts 3 ft over the lowest point. `widthAtThatTideFt` is the water on the line then, and `netShareAtThatTidePct` is 38 ft over that.
+  - `surveyLowestFt`, `surveyLowestIs`, `laserAboveSurveyFt`: the lowest thing the elevation survey saw on the same line, whether that was water or ground, and how the laser's bed sits against it. Where the survey saw water the bed is under that water, so `bedAtOrBelowFt` takes the lower of the two.
+  - `hoursPerTideAtLeast3Ft` and the columns beside it: as in `spot-water.csv`, worked from `bedAtOrBelowFt`. `earlierBedFt` and `earlierHoursPerTideAtLeast3Ft` are that table's figures.
+- `survey-narrows-people.csv`: `addressesWithView` and the columns beside it are lines of sight from address points; `drawnBuildings…` are OpenStreetMap's buildings. `conservedLandA` is at the end of the line toward `lineBearingDeg`.
+- `survey-narrows-bottom.csv`: `mappedShoreFromEndA_M` is how far the end of the line (the water's edge when flown) is from OpenStreetMap's shoreline, which is the high-water line. `bankA` is that shore: mainland, or an island with its acres. `chartAgreesWithLaser` sets the chart's depth band against the laser's deepest reading.
+- `spot-photos.csv`: `whatThePhotoShows` and `flag` are our reading by eye. `sameViewFromTheState` is the link to the photo on the state's server.
 
 ## What it shows
 
@@ -291,7 +313,7 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **About half the bay was flown near low tide.** 54% of its water was flown with the tide at 0.8 to 2.2 ft, 32% at 3.7 ft, and 14% at 4.4 to 8.3 ft. The high ones are in the south-west of the bay, around Whiting Bay. There the low-tide channel is narrower than the survey shows.
 - **114 narrow places.** 67 are the widest way between two bodies of water. 15 are a way past an island. 32 are gaps past a small island or ledge, which matter least: the water joins again within 300 m.
 - **71 are new;** 43 are within 200 m of one of the first bay spots. 65 were flown near low tide.
-- **Depth is the catch.** The survey can't see under water, so depth is still the depth map's. 72 have a measured depth, 16 partly, 23 filled in and 3 none.
+- **Depth is the catch.** (Written before the laser lines were read: see "NOAA's laser survey at full detail" below, which now gives the depth.) The survey can't see under water, so depth is still the depth map's. 72 have a measured depth, 16 partly, 23 filled in and 3 none.
 - **40 have a measured depth of 3 ft or more at low tide; 17 of those are new.** Of the 40, the net stays hidden always at 30, on all but the biggest spring lows at 3, and shows at low tide at 7.
 - **17 of the 40 are narrow enough for the net to take a tenth or more.** Six are new:
 
@@ -311,8 +333,62 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **On the way to the Dennys:** S038, by B059, is 121 ft across at a 0.8 ft tide, so the net takes 31%. It is a way past an island; the other way round is 459 ft. S050, by B067, is 233 ft. Both have depths only partly measured. S110, by B114, is 784 ft.
 - **On the way to the Pennamaquan:** S095, by B062, is 577 ft across at a 0.8 ft tide and 17.5 ft deep, partly measured. S113 is 942 ft.
 - **South Bay does have narrow water:** 11 of the 114 are there. But at 7 the depth is filled in and at 1 only partly measured, so nothing says whether a net stays covered. The three with measured depths are S058 (by B039), S099 and S103 (by B119).
-- **Small low-tide creeks.** 32 of the 114 are under 100 ft across when flown. None has a measured 3 ft at low tide: the depth map puts them at or above low water, or has no measured depth there. Its cells are about 22 ft across, so it can't show a creek much narrower than 50 ft in any case.
+- **Small low-tide creeks.** (The laser has since read 29 of them: see below.) 32 of the 114 are under 100 ft across when flown. None has a measured 3 ft at low tide: the depth map puts them at or above low water, or has no measured depth there. Its cells are about 22 ft across, so it can't show a creek much narrower than 50 ft in any case.
 - A channel that narrows steadily toward its head has no narrow place of this kind and is not listed. The stream stations cover those.
+
+**NOAA's laser survey at full detail** (`lidar-lines.csv`). The depth map is NOAA's own blend, in cells about 22 ft across. The laser flight behind most of it is also published by itself in 1 m cells: the 2022-2023 NOAA NGS Topobathy Lidar DEM for coastal Maine. Cobscook is in its block 01_01, flown October 8 to 23, 2022. It is built from the laser's readings off the ground and off the bottom. Where an area over 9 m² gave no bottom reading the cells are left empty, not filled in. NOAA gives 0.066 m for its accuracy on open ground in this block, from 5 check points, and no figure for under water.
+
+A reading was taken every 1 m along the line across each spot: 466 lines and 107,966 readings, 8,500 of them empty.
+
+- **Nearly every line has readings.** 111 of the 114 narrow places, all 123 bay spots and 228 of the 229 stream stations. 272 lines are read end to end.
+- **It agrees with the elevation survey.** Where that survey saw bare ground at the lowest point, the two differ by a middle value of 0.1 ft on 21 bay lines and 0.2 ft at 21 stream stations. Where it saw water, the bed must be under that water, and the laser's bed is: on all 102 such bay lines it is below the water or within half a foot of it.
+- **It agrees with the depth map where the depth map was measured, and not where it was filled in.** Of the 72 bay spots with a measured depth, the laser's deepest reading is within 2 ft of the depth map's at 63. Of the 38 with a filled-in depth it is within 2 ft at 6, and the bed is a middle 9.4 ft higher than the depth map says.
+- **The 36 bay spots that fail the survey check.** At the 22 where the survey has ground, the laser has it too: the bed is a middle 12.8 ft above the depth map's, and none holds 3 ft at low tide. At the other 14 the survey saw far less water than the depth map draws. The laser finds 6.5 ft or more at low tide at 8 of those: B050, B058, B060, B061, B083, B095, B099 and B104. They are real water, deep enough, and narrower than the depth map drew them. `survey-narrows.csv` has the true width for four: S076, S092, S108 and S099. See "For Brett to decide" below.
+- **The 87 that pass: 67 keep the net hidden, up from 54.** By the laser, with 13 ft of the line holding the depth: always at 53, on all but the biggest spring lows at 14, shows at low tide at 17, under 3 ft at 3. The depth map had 32, 22 and 33. A 1 m cell finds the deep thread a 22 ft cell averages away. 53 are hidden on both.
+  - Fourteen the depth map had as showing are hidden by the laser: B018, B024, B025, B034, B041, B043, B048, B065, B081, B092, B110, B112, B115 and B118.
+  - Three hold under 3 ft where read: B028 (1.4 ft at its deepest, read end to end), and B079 and B123, where part of the channel gave no reading.
+  - At 8 of the 87 the verdict could be better than shown, because part of the channel gave no reading: B059, B063, B075, B078, B079, B082, B120 and B123.
+  - Net and wings together, 38 ft of the line at the depth: 62 of the 87.
+- **The 114 narrow places.** Always hidden at 45, on all but the biggest spring lows at 7, shows at low tide at 6, under 3 ft at low tide at 53, no reading at 3 (S013, S025, S030). Of the 71 that are new: 17, 3, 4, 44 and 3.
+  - 52 keep the net hidden. 20 of those take a tenth or more of the water when flown. Five of the 20 are new: S043, S048, S049, S061 and S071. S036, listed above from the depth map, has only 10 ft of its line at 5 ft or more, and 43 ft of its channel gave no reading.
+  - At 11 part of the channel gave no reading: S019, S020, S034, S036, S054, S064, S065, S082, S085, S101 and S104.
+- **The small low-tide creeks are half-tide places.** 29 of the 32 under 100 ft across now have a bed. None holds 3 ft at low tide. At 22 the bed is above the low-tide zero, by up to 7.4 ft. The tide that puts 3 ft over the bed runs from 0.8 to 10.4 ft, and the water is then 26 to 420 ft wide.
+  - At 15 places that don't keep the net hidden, the net takes half or more of the water at the moment it has 3 ft: S002, S004, S008, S009, S011, S012, S014, S015, S016, S019, S024, S031, S032, S035 and S079. Every tide reaches 3 ft at all 15, for 6.6 to 12.4 hours a tide. The net would sit in the open, or dry, at low tide.
+- **Stream beds.** Where the elevation survey saw water (207 stations), the laser's bed is a middle 1.0 ft lower, 1 ft or more lower at 104 and 3 ft or more at 73. Most of those are on Little River and the Orange River.
+  - At 43 stations the laser's bed sits half a foot or more above the water the survey saw. It can't be: the laser's map joins across a gap of a few metres with no bottom reading, and a small stream is such a gap. `bedAtOrBelowFt` takes the lower figure.
+  - Of the 40 narrow tidal stations in the bay, the bed is lower by 1 ft or more at 4, and the hours with 3 ft go up by half an hour or more at 7. The Dennys at its head of tide: bed 10.0 ft, not 11.6, so 4.5 hours a tide, not 3.6. The Pennamaquan at 8,250 m: 13.1 ft, not 14.3, so 2.9 hours, not 1.9. Crane Mill Brook at 500 m: 2.1 ft, not 5.7.
+
+**The 114 narrow places: people, bottom and current** (`survey-narrows-people.csv`, `survey-narrows-bottom.csv`, `survey-narrows-current-wind.csv`). The same sources and rules as the first spots. Each reading was first run on the 352 first spots and matched their stored figures.
+
+- **People.** 25 have no address within 800 m. The middle one has 4 or 5 residents within 800 m and its nearest address 522 m off. 53 have no public road within 800 m. For 18 the nearest road of any kind is private.
+- **Out of sight.** 61 have no address with a clear line of sight within 800 m, and 49 have none even with the leaves down. 42 are out of sight of every address and every public road within 800 m, leaves or no leaves.
+- **Hidden and out of sight.** Of the 52 where the laser keeps the net hidden, 25 are also out of sight of every address and public road within 800 m: S038, S043, S044, S054, S058, S062, S071, S074, S076, S077, S080, S081, S083, S084, S087, S091, S092, S098, S099, S103, S106, S109, S110, S112 and S113.
+- **Tracked vessels:** none crossed any of the 114 in 2024. Two crossed S068 in 2025.
+- **Conserved land** lies at one or both ends of 61 lines: most often the Moosehorn refuge's Edmunds Unit, Cobscook Bay State Park and Sipp Bay Preserve. The address count leaves out park buildings; `drawnBuildings800m` has them (S001 has four within 800 m, in the state park).
+- **Bottom.** The shore map files 55 as tidal channel, 6 as estuarine channel, 11 as mud flat below low tide, 10 each as ledge, algal flat and eelgrass flat, and 6 as mud flat. The seafloor map has mud at 57, rock at 43, gravel at 8 and sand at 5.
+- **Charts.** 111 are on the harbour charts (S019, S039 and S046 are off them). The line crosses charted ledge at 73 and passes within 25 m of a charted rock at 10. The chart's depth band agrees with the laser at 69. At 20 the chart is shallower, at 12 it draws ground that dries where the laser has water at low tide, and at 7 it is deeper.
+- **Eelgrass** lay on the line at 28 in the 1990s survey and at 3 in 2009. 48 are inside a mapped clam area.
+- **Current.** 98 have a model point within half a mile. The current runs through the passage at 59, at a slant at 20, and along the line at 19. Only 2 reach 2 knots on the model. One photo shows the model can be badly low in a small gap: see S008 below.
+
+**Lines of sight from addresses** (`spot-address-views.csv`, and the same columns in `survey-narrows-people.csv`). The first pass drew its lines from OpenStreetMap's buildings, which are missing in places. This one uses the state's address points for all 466 spots. The rules are the same: ground from the 13 m grid, trees from the 2021 land-cover map, 800 m.
+
+- **The streams change most.** Addresses find a view at 58 of the 184 first spots where drawn buildings found none. At 93 of the 229 stream stations more addresses have a view than drawn buildings did.
+- **The Dennys at its head of tide:** 65 addresses within 800 m, 9 with a clear line, 11 with the leaves down, the nearest 64 m away. The first pass had 3 buildings and 2 with a view.
+- **Wilson Stream's narrow stretch:** 9 addresses, 1 with a view at 101 m. The first pass had none.
+- **The Pennamaquan's narrowest point** goes the other way: 57 addresses, 2 with a view, the nearest 171 m off. The first pass had 91 buildings and 13 with a view. Drawn buildings include sheds and barns.
+- **The bay barely changes.** Of the 87 that pass, 46 have no address with a view, the same count as with drawn buildings. 34 are out of sight of every address and public road, leaves or no leaves.
+- The code is new, not the first pass's (which was not kept). On drawn buildings it agrees with the first pass at 326 of the 352 spots on whether anything has a view.
+
+**Air photos** (`photos/`, `spot-photos.csv`). The state's 2009 coastal set: 0.5 m cells, flown in late summer 2009 for the eelgrass survey. The state's server dates the whole set August 25, 2009, and gives no time, so the tide in each photo is not known. 78 are saved: the narrow places and bay spots the laser keeps hidden and that are 400 ft across or less, the half-tide creeks, the spots on the way to a stream, and six stream stations. What follows is our reading by eye.
+
+- **S008** (Pembroke, by the Sipp Bay Preserve): white, broken water pours through the gap. The current model gives 0.2 knots there. A net would not hold in what the photo shows.
+- **Not passages.** B004 is a gap between two rocks in open water. S004, S005 and S018 are notches in ledges with water passing on both sides. B068 runs across the mouth of a cove. S113 lies between shoals in open water.
+- **Clear pinches:** S034 (105 ft, wooded on both sides, by B036 on the way to the Orange River and East Stream; most of its channel gave the laser no reading), S038 (121 ft, on the way to the Dennys) and S029 (89 ft).
+- **Buildings or a road at the bank:** B030, B047 and B075 have buildings by the line's end. S009 is a creek beside Tide Mill Road with a building in view. B094's north end is at cleared ground with what looks like a causeway.
+- **The tide in the photo was higher than when the survey flew** at S030, S031, S036, S037 and S065: the line lies in open water. Those narrow places only form lower in the tide.
+- **Bare or nearly bare in the photo:** S001, S002, S012, S024 and S025.
+- **The six stream stations** (Dennys 3,100 m, Pennamaquan 8,250 and 8,550 m, Wilson Stream 750 m, Orange River 10,900 m, East Stream 1,850 m): five show a road within about 80 m, and four show buildings.
+- Any other spot's photo comes from the same link with its own position: `photo_url()` in `tools/build_spot_photos.py`.
 
 **Bay narrows.** Counts are for the 87 that pass the survey check. The first counts, over all 123, are in this file's history.
 
@@ -487,6 +563,12 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **The depth map is wrong in South Bay.** It shows 3 to 10 ft of water at low tide over islands, ledges and flats there. 36 bay spots fail the elevation survey's check for that reason (`bay-lines.csv`). Their rows are still in every table, with the depth map's figures. Leave them out.
 - **The depth map has now been checked everywhere against the survey** (see above). A tenth of it is filled in with no survey, and more than a third of that is wrong. The depth layer on the site's map uses the same data and shows no sign of which parts are filled in.
 - **A laser depth is good to about 3 ft,** by NOAA's own figure, and the laser was flown in October 2022. Mud and sand move.
+- **The 1 m laser map has holes and bridges.** A cell is empty where the laser got nothing off the bottom, which is where the water was deep or cloudy, so the deepest part of a channel can be missing. Gaps of a few metres are joined across from the edges, so the bed of a creek a few metres wide can read too high. `lineReadPct`, `noReadingInThatFt` and `laserAboveSurveyFt` show where.
+- **A laser line is one cut,** drawn where the water was narrowest on the day the elevation survey flew. The narrowest place at another tide can be a little way off.
+- **Low tide is Eastport's zero everywhere.** Inside the bay the real low water differs and comes later, and a pool behind a bar stays full.
+- **The address sight lines use new code.** Their counts are not the first pass's counts and should not be mixed with them.
+- **An address point is not always the building.** Some sit on the driveway or the lot.
+- **The photos are from 2009** and the tide in each is not known. Weed, ledge, mud and shallow water can look alike from above. The notes are one reading by eye.
 - **The survey's narrow places are widths, not net spots.** Many are far too deep or too fast, and where the flight caught the tide above 2.5 ft the low-tide channel is narrower than shown. The thresholds behind the search are ours.
 - **Small bits of ground in the water** can be rockweed, floats or boats. The search fills in the smallest, but a gap of a few metres past a ledge means little.
 - **The survey sees the top of the water at the bay spots too.** At the 87 that pass it caught water, so it checks how wide the depth map's water is, not how deep.
@@ -532,13 +614,18 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Where the shore map shows a faster channel than the current model,** the map will show both and go by the more careful one. NOAA's stations back this: the model reads low.
 - **Bay spots that fail the survey check** are treated like those that fail the 5 ft rule: off the map by default, shown dashed with a warning by the same toggle. Brett, Nov 28, 2026: whatever we think is best.
 
+## For Brett to decide
+
+- **Eight bay spots that failed the survey check are real, deep water by the laser:** B050, B058, B060, B061, B083, B095, B099 and B104. They failed because the depth map drew them much too wide, not because they are dry. As things stand they stay off the map by default with the other 28. They could come back with the width the survey saw (`waterWidthSeenM` in `bay-lines.csv`), or the map could show the matching narrow place instead where there is one (S076, S092, S108, S099).
+- **Which depth the map's colours go by.** `hidden` is the depth map's. `netHiddenByLaser` is the laser's and is better wherever the line was read. They differ at 32 of the 87 passing bay spots.
+
 ## Not collected yet
 
-- **Air photos.** Brett, Nov 28, 2026: wait for the build. They go in the popup when a line is clicked.
+- **Air photos for every spot.** 78 are saved (see above). The rest can be linked from the state's server when the map is built, or saved the same way.
 
 ## Still missing
 
-1. How deep the river itself runs at each head of tide in May. The elevation survey gives the top of the water on the day of the flight, not the depth under it. Only the Dennys gauge is measured.
+1. How deep the river itself runs at each head of tide in May. The laser now gives a bed at 228 of the 229 stations (`lidar-lines.csv`), but not the river's own level in May. Only the Dennys gauge is measured.
 2. Where alewives swim on the flood in a tidal stream. In the open bay most fish are near the bottom (see `places.json`), but that is all species in deep water.
 3. The exact spot of the Dennysville weir. It is not on any map, and an air photo didn't show it. The Pennamaquan's lowest fishway is now placed (see above).
 4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River. They aren't published; Maine DMR and the Sipayik Environmental Department hold them.
@@ -551,5 +638,5 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 11. Small-boat traffic. The vessel-tracking maps don't show skiffs or canoes.
 12. Where the old weir sites at Rogers Island and Flye's Island were. Neither name is on today's map. NOAA's charts place four other old weirs inside the bay (see above).
 13. Old weir sites from old charts. Not looked at. The state's mosaic of charts from 1858 to 1909 was not found online, and the charts would have to be read by eye.
-14. Depths under the filled-in parts of the depth map: a tenth of the bay, and most of the upper tidal streams. No survey lies under them. (The check of the whole depth map against the elevation survey is done: see above.)
+14. Depths where the laser got no reading: the deep or cloudy middle of some channels (`noReadingInThatFt` in `lidar-lines.csv`), and creeks a few metres wide. The laser now covers the lines across the spots, filled-in parts of the depth map included, but only those lines: the rest of the bay has not been read at 1 m.
 15. Fyke catches by place. The 2011 to 2013 survey's paper gives none, and the thesis behind it was not found online.

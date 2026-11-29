@@ -33,7 +33,7 @@ long-term/            YOUR FOLDER
   data/depth-print.png the printed depth map
   data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map
   data/netting/       netting research notes, key numbers and a copy of the fyke calculator (not used by the site)
-  data/netting/spot-data/  measured net spots: stream widths, bay narrows, bottom type, fish by stream, sight lines, wind, tides, 1880 records, miles by water, stream beds, chart features, the survey check of the bay spots, where each depth came from, narrow places found on the survey, people, eelgrass, current direction and wind reach (not used by the site)
+  data/netting/spot-data/  measured net spots: stream widths, bay narrows, bottom type, fish by stream, sight lines, wind, tides, 1880 records, miles by water, stream beds, chart features, the survey check of the bay spots, where each depth came from, narrow places found on the survey, people, eelgrass, current direction and wind reach, NOAA's laser survey at 1 m along every spot's line, the same layers for the new narrow places, sight lines from addresses, 78 air photos (not used by the site)
   js/geo.js           pure helpers: distances, ring colors, filters, formatting
   js/popup.js         HTML for house popups and list cards
   js/map.js           the live Leaflet map (browser only)

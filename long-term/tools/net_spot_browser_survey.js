@@ -202,3 +202,96 @@ function summarise(z, sp, n) {       // z: the heights along one line
 //
 // The current direction and the open water upwind of each bay spot need no browser: they come from
 // data/currents.json and the depth map's tiles, in tools/build_spot_extras.py.
+
+// ---------------------------------------------------------------------------------------------
+// 7. The same layers for the 114 narrow places of survey-narrows.csv, and sight lines from
+//    address points for every spot (raw/narrows_layers_raw.txt, raw/address_views_raw.txt),
+//    2026-11-28, in Chrome.
+// ---------------------------------------------------------------------------------------------
+// NS is the 114 rows of survey-narrows.csv in order. The line across each runs through its point
+// along lineBearingDeg, from toWaterEdgeB_m behind it to toWaterEdgeA_m ahead.
+// Flat grid as in tools/net_spot_browser.js: x = (lon + 67.32) * cos(44.895 deg) * 111320,
+// y = (lat - 44.76) * 111132. All layers asked for the box lon -67.32 to -66.92, lat 44.74 to 45.04
+// (the charts for -67.25,44.78 to -66.96,44.99, as before).
+//
+// Every reading below was first run on the 352 first spots and compared with their stored rows.
+// What matched: block groups 352 of 352; addresses within 400, 800 and 1,600 m all but 9 spots
+// (off by one address); nearest road, eelgrass, rockweed, weirs, tracks, chart features, chart depth
+// and shellfish to within 1 m of rounding; bottom type all but the order of two units at 3 spots;
+// island sizes 123 of 123.
+//
+// Census: as section 6, but the share of each block inside the circle is counted on one fixed grid
+//   of points 20 m apart (2,273,549 points in the 492 blocks), not 80 m. Run on the first spots,
+//   the 20 m count differs from their stored 80 m figures by a middle value of 0 to 1 and by 3 to 6
+//   at one spot in ten; the largest gaps (50 to 65 residents) are in the towns, where blocks are small.
+//   A spot's block group is the first twelve digits of the block that holds its point.
+// Addresses: 4,719 points in the box; 258 dropped by place type as before (4,461 kept).
+// Bottom: MGS_Coastal_Marine_Geologic_Environment_24K_Map_Data/FeatureServer/1 (field UNIT) and
+//   MGS_Surficial_ICS_Map_Data/FeatureServer/10 (field POLYTYPE), both under the Maine services
+//   address in section 6. The unit holding the point; if none holds it, every unit within 15 m.
+// Shellfish: MolluscanShellfish/FeatureServer/1 (field SPECIES: Softshell Clam, Blue Mussel,
+//   Sea Scallop). Distance to the nearest polygon's edge of each, 0 inside.
+// Conserved land: OpenStreetMap (the "conserved" query of tools/net_spot_browser.js). For each end of
+//   the line: the nearest area whose edge is within 150 m, or that holds the end.
+// Mapped shore: OpenStreetMap coastline ways. For each end of the line, the nearest way and the
+//   distance to it; a closed way is an island and its area is given.
+// Drawn buildings and roads: OpenStreetMap buildings (5,819 in the box) and public roads (1,049 ways).
+// Tracked vessels: https://coast.noaa.gov/arcgis/rest/services/MarineCadastre/AISVesselTransitCounts2024/MapServer
+//   and ...2025, identify at the point (layers=all, tolerance=0); the pixel value, 0 where there is none.
+//
+// Lines of sight. Ground: terrain tiles (https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/x/y.png,
+//   x 2564 to 2573, y 2945 to 2955; height = red * 256 + green + blue / 256 - 32768), read at the
+//   nearest cell. Land cover: NLCD 2021 from the MRLC map service (GetMap, EPSG:3857, the box above,
+//   1500 by 1588 pixels), classes told apart by colour: 41 leafy forest, 42 evergreen, 43 mixed, 11 water.
+//   Target: the ground value at the spot plus 1 m. Viewer: the ground value at the address plus 1.7 m,
+//   or at the road point plus 1.5 m. Along the straight line between them, a step every 10 m or less:
+//   if the ground is above the line at any step, "hidden by ground". Otherwise add up the steps that
+//   fall in forest (41, 42, 43) where the line is under 12 m above the ground: 30 m or more of that in
+//   evergreen is "hidden by evergreens"; 30 m or more in any forest is "hidden by leafy trees only";
+//   otherwise "with view". Viewers: every kept address point within 800 m, and a point every 25 m
+//   along every MaineDOT public road (layer 52 of section 2's service: 967 pieces, 18,929 points)
+//   within 800 m. The road with a view is the nearest such point with a view.
+//   Bank cover: points 10 m apart within 100 m of the spot; land is anything but open water;
+//   trees are classes 41 to 43.
+//   This is new code, not the code of the first pass (which was not kept). Run on the first spots
+//   with OpenStreetMap buildings, it agrees with the first pass on whether any building has a view
+//   at 326 of the 352 spots. It counts more buildings than the first pass did (9,552 lines against
+//   7,252), so the two passes' counts are not the same thing.
+//
+// ---------------------------------------------------------------------------------------------
+// 8. NOAA's 2022 laser survey at 1 m (raw/lidar_profiles_raw.txt, raw/lidar_browser_sums.txt).
+// ---------------------------------------------------------------------------------------------
+// Files: https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/NGS_CoastalMaine_Topobathy_2022_10422/
+//   urllist10422.txt lists them. Each is a 5 km tile named for its north-west corner,
+//   block01_01/2022_{east}e_{north}n_dem.tif: 5000 by 5000 cells of 1 m, NAD83(2011) UTM zone 19N,
+//   32-bit floats in metres above NAVD88, -999999 where there is no reading, held in 64 by 64 cell
+//   tiles packed with deflate. The page reads a file's header and tile table, then only the tiles a
+//   line crosses, by byte range, and unpacks them with DecompressionStream("deflate").
+//   The cell holding a point: column floor(E - tieE), row floor(tieN - N), tie point from the header
+//   (tieE = east + 0.5, tieN = north - 0.5).
+// Longitude and latitude to UTM: the Krueger series for GRS80, central meridian -69, scale 0.9996.
+// For each line a reading every 1 m:
+//   narrow places (N) and bay spots (B): from 60 m behind edge or bank B to 60 m past A;
+//   stream stations (T): 100 m each way along lineBearingDeg of stream-sections.csv.
+// 466 lines, 107,966 readings, 8,500 of them empty; 2,077 tiles read from 16 files, 13 MB in all.
+// Nothing was saved on the computer.
+//
+// ---------------------------------------------------------------------------------------------
+// 9. Air photos (photos/, spot-photos.csv).
+// ---------------------------------------------------------------------------------------------
+// Service: https://gis.maine.gov/image/rest/services/Coastal/orthoCoastalDownEastCoast2009/ImageServer
+//   exportImage with bbox (UTM zone 19N metres) centred on the spot, bboxSR=26919, imageSR=26919,
+//   size=480,353, format=jpg, bandIds=0,1,2. The box is 200 m wide or 1.6 times the line plus 80 m,
+//   whichever is more (240 m for the six stream photos). identify on the service gives one date for
+//   the whole set: August 25, 2009.
+// Six photos at a time were laid out on the page with the line drawn on top, and the page was
+// captured. tools/build_spot_photos.py holds what each shows and builds the same link for any spot.
+//
+// ---------------------------------------------------------------------------------------------
+// 10. How the tables left the browser.
+// ---------------------------------------------------------------------------------------------
+// Earlier tables were copied out by hand. These were too long for that, so the page packed the text
+// with CompressionStream("deflate"), drew the bytes as a grid of black and white squares 2 pixels
+// wide (8 pixel margin, first row and column alternating, then ten bytes of header: C1 A7, frame
+// number, frame count, length, CRC-32), and the screen capture of that grid was read back here and
+// checked against the CRC. The mouse pointer has to be parked in a corner first: it spoils a frame.
