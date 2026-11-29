@@ -4,7 +4,7 @@ Added Nov 28, 2026, by the netting chat. Measurements for picking where the net 
 
 The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 ft long, with two 25 ft wings, 3 ft deep. It reaches about 38 ft across.
 
-**Read this first (Nov 29, 2026).** Two earlier readings were wrong. Both are corrected below.
+**Read this first (Nov 28, 2026).** Two earlier readings were wrong. Both are corrected below.
 
 - **36 of the 123 bay spots are not water as the depth map shows them.** All 36 are in South Bay, where the depth map is a smooth sheet drawn across islands and ledges. The USGS elevation survey shows it. Before trusting any bay figure, look at `surveySays` and `depthMapAgainstSurvey` in `bay-lines.csv`.
 - **The first house counts missed Dennysville and Wilson Stream.** They counted OpenStreetMap's buildings, and few are drawn there. `spot-people.csv` counts the state's address points and the census instead.
@@ -456,7 +456,7 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Truly always hidden needs 6.5 ft**, not 5: NOAA's lowest predicted tide is 3.46 ft below the depth data's zero.
 - **Current rule:** as under `reachByBoat` above.
 - **Where the shore map shows a faster channel than the current model,** the map will show both and go by the more careful one. NOAA's stations back this: the model reads low.
-- **Proposed, for Brett to confirm:** bay spots that fail the survey check are treated like those that fail the 5 ft rule. Off the map by default, shown dashed with a warning by the same toggle.
+- **Bay spots that fail the survey check** are treated like those that fail the 5 ft rule: off the map by default, shown dashed with a warning by the same toggle. Brett, Nov 28, 2026: whatever we think is best.
 
 ## Not collected yet
 
