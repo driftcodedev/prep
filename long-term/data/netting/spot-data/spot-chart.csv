@@ -1,0 +1,353 @@
+kind,spot,upstreamM,lat,lon,onChart,rockM,rockKind,rocksWithin100m,rocksWithin250m,rocksOnLine,ledgeM,lineOnLedgePct,weirM,obstructionM,wreckM,pileM,bottomNote,bottomNoteM,chartDepth,deepestChartDepthOnLine,lineDriesOnChartPct,soundingM,soundingFt,depthMapLowTideFt,chartAgreesWithDepthMap
+bay,B001,,44.855397,-67.053659,yes,196,covers and uncovers,0,1,0,15,0,,,,,rock,887,,dries,14,184,3.9,4.5,
+bay,B002,,44.857679,-67.054303,yes,93,covers and uncovers,1,1,0,0,38,,,,,rock,818,dries,dries,38,286,3.9,4.9,no: the chart draws it as drying
+bay,B003,,44.844901,-67.05044,yes,639,covers and uncovers,0,0,0,0,89,,,,,,,dries,dries,89,191,9.5,6.9,no: the chart draws it as drying
+bay,B004,,44.885507,-67.056878,yes,26,covers and uncovers,3,3,1,125,0,4102,,,,silt,554,0 to 7 ft,0 ft or more,0,270,13.5,5.8,yes
+bay,B005,,44.866804,-67.063959,yes,278,covers and uncovers,0,0,0,0,40,,,,,mud,344,dries,dries,40,,,4.2,no: the chart draws it as drying
+bay,B006,,44.852659,-67.053015,yes,203,covers and uncovers,0,1,0,13,0,,,,,,,,,0,,,5.9,
+bay,B007,,44.84627,-67.044647,yes,257,covers and uncovers,0,0,0,122,0,,,,,,,,dries,18,145,9.8,7.4,
+bay,B008,,44.840336,-67.05044,yes,204,covers and uncovers,0,1,0,0,100,,,,,,,dries,dries,100,266,1.3,3.9,no: the chart draws it as drying
+bay,B009,,44.849008,-67.046578,yes,248,covers and uncovers,0,1,0,86,0,,,,,,,dries,dries,100,214,9.8,7.3,no: the chart draws it as drying
+bay,B010,,44.852203,-67.049153,yes,182,covers and uncovers,0,1,0,10,0,,,,,rock,942,,,0,,,6.4,
+bay,B011,,44.849921,-67.040784,yes,152,covers and uncovers,0,2,0,14,19,,,,,,,,dries,19,172,7.9,5.1,
+bay,B012,,44.847639,-67.05044,yes,461,covers and uncovers,0,0,0,66,0,,,,,,,,,0,,,8.3,
+bay,B013,,44.864979,-67.063959,yes,393,covers and uncovers,0,0,0,0,89,,,,,mud,537,,dries,89,,,6.0,
+bay,B014,,44.85996,-67.05559,yes,67,covers and uncovers,1,1,0,4,5,,,,,rock,878,,0 ft or more,5,153,11.8,8.5,
+bay,B015,,44.850377,-67.049797,yes,212,covers and uncovers,0,1,0,76,0,,,,,,,,0 ft or more,17,,,6.7,
+bay,B016,,44.858135,-67.051084,yes,166,covers and uncovers,0,1,0,1,4,,,,,rock,562,,dries,61,235,3.9,3.3,
+bay,B017,,44.841706,-67.049797,yes,288,covers and uncovers,0,0,0,6,8,,,,,,,,dries,8,168,5.2,5.5,
+bay,B018,,44.938846,-67.127688,yes,332,covers and uncovers,0,0,0,3,56,1535,1535,,,,,0 to 7 ft,0 ft or more,56,,,3.6,yes
+bay,B019,,44.849465,-67.044647,yes,273,covers and uncovers,0,0,0,75,0,,,,,,,,,0,177,7.9,5.1,
+bay,B020,,44.84627,-67.053015,yes,704,covers and uncovers,0,0,0,114,0,,,,,,,dries,dries,96,,,5.0,no: the chart draws it as drying
+bay,B021,,44.850377,-67.047222,yes,88,covers and uncovers,1,1,0,4,46,,,,,,,,dries,81,,,6.0,
+bay,B022,,44.843531,-67.05044,yes,494,covers and uncovers,0,0,0,0,85,,,,,,,dries,dries,100,211,5.2,6.0,no: the chart draws it as drying
+bay,B023,,44.849008,-67.049153,yes,278,covers and uncovers,0,0,0,68,0,,,,,,,dries,dries,90,,,7.5,no: the chart draws it as drying
+bay,B024,,44.883683,-67.123182,yes,529,covers and uncovers,0,0,0,32,18,,838,,,,,0 to 7 ft,0 ft or more,30,26,2.3,3.8,yes
+bay,B025,,44.837141,-67.134125,yes,577,always under water,0,0,0,6,36,,,,,,,dries,dries,91,,,4.2,no: the chart draws it as drying
+bay,B026,,44.838054,-67.1367,yes,376,always under water,0,0,0,25,12,,,,,,,dries,dries,91,,,5.4,no: the chart draws it as drying
+bay,B027,,44.85631,-67.049797,yes,276,covers and uncovers,0,0,0,13,18,,,,,rock,587,,0 ft or more,18,138,3.9,3.4,
+bay,B028,,44.859504,-67.062027,yes,133,covers and uncovers,0,1,0,5,35,,,,,,,dries,0 ft or more,54,151,3.3,3.4,no: the chart draws it as drying
+bay,B029,,44.861786,-67.053659,yes,188,covers and uncovers,0,1,0,22,0,,,,,rock,753,dries,dries,16,120,11.8,4.5,no: the chart draws it as drying
+bay,B030,,44.870454,-67.108376,yes,597,covers and uncovers,0,0,0,85,0,,,,,,,0 to 7 ft,0 ft or more,21,262,21.3,6.5,yes
+bay,B031,,44.895085,-67.127044,yes,355,covers and uncovers,0,0,0,48,13,4220,611,,,,,0 to 7 ft,0 ft or more,13,153,3.9,8.4,no: the chart is shallower
+bay,B032,,44.875929,-67.101295,yes,247,covers and uncovers,0,1,0,41,13,,,,,,,0 to 7 ft,0 ft or more,38,,,7.4,yes
+bay,B033,,44.862698,-67.063959,yes,432,covers and uncovers,0,0,0,21,0,,,,,mud,786,,,0,248,3.3,4.3,
+bay,B034,,44.875472,-67.106445,yes,446,covers and uncovers,0,0,0,7,59,,,,,,,0 to 7 ft,0 ft or more,59,118,13.8,3.5,yes
+bay,B035,,44.875929,-67.157943,yes,284,covers and uncovers,0,0,0,36,22,,1200,,,rock,713,0 to 7 ft,0 ft or more,22,214,10.2,7.8,no: the chart is shallower
+bay,B036,,44.834859,-67.150218,yes,595,covers and uncovers,0,0,0,29,43,,,,,"pebbles,shells",722,0 to 7 ft,0 ft or more,43,225,4.9,6.2,yes
+bay,B037,,44.884595,-67.127044,yes,437,covers and uncovers,0,0,0,50,0,,844,,,,,7 to 16 ft,16 ft or more,19,71,58.7,9.3,yes
+bay,B038,,44.855854,-67.04529,yes,366,covers and uncovers,0,0,0,246,0,,,,,rock,465,,0 ft or more,0,218,8.2,6.7,
+bay,B039,,44.867717,-67.06074,yes,106,covers and uncovers,0,3,0,25,52,,,,,mud,440,0 to 7 ft,0 ft or more,52,177,3.9,9.1,no: the chart is shallower
+bay,B040,,44.887332,-67.059453,yes,117,covers and uncovers,0,2,1,2,13,4210,,,1883,silt,502,0 to 7 ft,0 ft or more,13,,,8.9,no: the chart is shallower
+bay,B041,,44.862698,-67.059453,yes,193,covers and uncovers,0,1,0,95,0,,,,,mud,914,0 to 7 ft,7 ft or more,0,277,11.5,3.3,yes
+bay,B042,,44.84627,-67.051084,yes,618,covers and uncovers,0,0,0,0,20,,,,,,,dries,dries,100,286,9.5,7.1,no: the chart draws it as drying
+bay,B043,,44.853572,-67.146356,yes,153,covers and uncovers,0,1,0,403,0,,,,,,,0 to 7 ft,0 ft or more,27,232,20.7,3.2,yes
+bay,B044,,44.872279,-67.153437,yes,105,covers and uncovers,0,1,0,31,50,,1730,,,"mud,pebbles,shells",802,0 to 7 ft,0 ft or more,50,,,9.9,no: the chart is shallower
+bay,B045,,44.876385,-67.079408,yes,117,always under water,0,1,0,26,44,,,,,rock,347,7 to 16 ft,7 ft or more,44,273,3.9,3.2,no: the chart is deeper
+bay,B046,,44.897365,-67.128975,yes,78,covers and uncovers,1,2,0,43,12,3931,902,,,,,0 to 7 ft,0 ft or more,27,145,3.9,3.3,yes
+bay,B047,,44.916969,-67.082627,yes,89,covers and uncovers,1,1,0,42,42,2995,1140,620,,"pebbles,shells",989,7 to 16 ft,7 ft or more,56,,,4.2,no: the chart is deeper
+bay,B048,,44.887332,-67.1264,yes,149,covers and uncovers,0,1,0,156,0,,566,,,,,0 to 7 ft,0 ft or more,38,42,9.8,4.6,yes
+bay,B049,,44.854028,-67.053015,yes,102,covers and uncovers,0,1,0,43,0,,,,,rock,946,dries,dries,96,253,3.9,5.2,no: the chart draws it as drying
+bay,B050,,44.859504,-67.053015,yes,184,covers and uncovers,0,2,0,23,15,,,,,rock,678,7 to 16 ft,7 ft or more,15,251,11.8,7.4,yes
+bay,B051,,44.878209,-67.164381,yes,504,covers and uncovers,0,0,0,38,30,,802,,,,,0 to 7 ft,0 ft or more,47,,,3.0,yes
+bay,B052,,44.889612,-67.183049,yes,235,covers and uncovers,0,1,0,43,9,,404,,,boulder,976,0 to 7 ft,0 ft or more,20,,,7.8,no: the chart is shallower
+bay,B053,,44.852203,-67.115457,yes,268,covers and uncovers,0,0,0,23,50,,,,,,,0 to 7 ft,0 ft or more,50,,,5.4,yes
+bay,B054,,44.876385,-67.116745,yes,226,covers and uncovers,0,1,0,20,9,,1686,,,,,0 to 7 ft,33 ft or more,9,54,34.1,9.0,no: the chart is shallower
+bay,B055,,44.856766,-66.994436,yes,50,awash,1,1,1,25,4,,,,344,mud,879,0 to 7 ft,0 ft or more,4,148,12.5,5.2,yes
+bay,B056,,44.908308,-67.019541,yes,396,covers and uncovers,0,0,0,35,34,1033,63,66,130,"pebbles,mud",563,0 to 7 ft,0 ft or more,63,128,17.1,3.7,yes
+bay,B057,,44.877297,-67.132838,yes,466,awash,0,0,0,17,50,,1774,,,,,0 to 7 ft,0 ft or more,57,15,0.3,4.2,yes
+bay,B058,,44.866804,-67.06589,yes,375,covers and uncovers,0,0,0,0,41,,,,,mud,320,dries,7 ft or more,41,,,6.1,no: the chart draws it as drying
+bay,B059,,44.90466,-67.172105,yes,205,covers and uncovers,0,3,0,21,73,3622,1000,,,"mud,pebbles",660,0 to 7 ft,0 ft or more,73,260,10.2,5.7,yes
+bay,B060,,44.851746,-67.051084,yes,284,covers and uncovers,0,0,0,45,13,,,,,,,0 to 7 ft,0 ft or more,13,,,6.2,yes
+bay,B061,,44.861329,-67.06074,yes,359,covers and uncovers,0,0,0,79,11,,,,,,,,7 ft or more,11,221,3.3,6.8,
+bay,B062,,44.931555,-67.156012,yes,491,covers and uncovers,0,0,0,29,22,863,863,,,,,7 to 16 ft,7 ft or more,22,,,5.6,yes
+bay,B063,,44.910131,-67.17983,yes,428,covers and uncovers,0,0,0,43,24,3592,1796,,,"mud,pebbles",623,0 to 7 ft,0 ft or more,57,,,3.8,yes
+bay,B064,,44.881402,-66.996367,yes,146,covers and uncovers,0,1,0,54,16,2374,,,1937,,,7 to 16 ft,7 ft or more,30,19,7.5,8.6,yes
+bay,B065,,44.865892,-67.059453,yes,168,covers and uncovers,0,1,0,59,24,,,,,mud,641,0 to 7 ft,0 ft or more,24,53,3.9,4.5,yes
+bay,B066,,44.885051,-67.10387,yes,1057,covers and uncovers,0,0,0,73,0,,1556,,,,,0 to 7 ft,0 ft or more,21,87,12.5,4.0,yes
+bay,B067,,44.902836,-67.165024,yes,268,covers and uncovers,0,0,0,52,29,3502,821,,,mud,779,0 to 7 ft,0 ft or more,29,115,10.8,9.0,no: the chart is shallower
+bay,B068,,44.937023,-67.125757,yes,485,covers and uncovers,0,0,0,34,41,1421,1421,,,,,0 to 7 ft,0 ft or more,51,,,7.6,no: the chart is shallower
+bay,B069,,44.865892,-67.111595,yes,252,covers and uncovers,0,0,0,16,15,,,,,,,0 to 7 ft,7 ft or more,15,68,6.2,8.6,no: the chart is shallower
+bay,B070,,44.895085,-67.117388,yes,215,always under water,0,1,0,34,11,4529,552,,,,,0 to 7 ft,7 ft or more,19,65,10.2,6.4,yes
+bay,B071,,44.877753,-67.102582,yes,464,covers and uncovers,0,0,0,65,29,,,,,,,7 to 16 ft,7 ft or more,29,116,11.8,7.9,yes
+bay,B072,,44.883683,-67.10902,yes,716,covers and uncovers,0,0,0,103,0,,1295,,,,,0 to 7 ft,0 ft or more,56,98,11.5,5.8,yes
+bay,B073,,44.877297,-67.099364,yes,315,covers and uncovers,0,0,0,40,3,,,,,,,0 to 7 ft,0 ft or more,35,,,6.3,yes
+bay,B074,,44.893717,-67.1264,yes,508,covers and uncovers,0,0,0,36,7,4380,472,,,,,0 to 7 ft,7 ft or more,7,97,9.5,7.3,yes
+bay,B075,,44.921983,-67.092283,yes,1013,covers and uncovers,0,0,0,106,19,2159,,1562,,,,7 to 16 ft,7 ft or more,51,221,24.0,3.7,no: the chart is deeper
+bay,B076,,44.860873,-67.011173,yes,346,covers and uncovers,0,0,0,34,17,4430,,1733,1368,mud,547,0 to 7 ft,0 ft or more,17,68,19.4,8.2,no: the chart is shallower
+bay,B077,,44.932922,-67.153437,yes,392,covers and uncovers,0,0,0,77,14,688,688,,,,,0 to 7 ft,0 ft or more,14,,,3.5,yes
+bay,B078,,44.861329,-67.110951,yes,13,covers and uncovers,1,1,1,33,65,,,,,,,0 to 7 ft,0 ft or more,67,135,4.6,5.3,yes
+bay,B079,,44.863154,-67.110307,yes,202,covers and uncovers,0,1,0,31,35,,,,,,,0 to 7 ft,0 ft or more,46,170,4.6,7.7,no: the chart is shallower
+bay,B080,,44.876841,-67.123826,yes,155,covers and uncovers,0,3,0,149,11,,1599,,,,,0 to 7 ft,16 ft or more,11,53,2.3,7.8,no: the chart is shallower
+bay,B081,,44.875016,-67.119319,yes,318,covers and uncovers,0,0,0,74,10,,1801,,,,,0 to 7 ft,0 ft or more,25,39,11.2,3.6,yes
+bay,B082,,44.906484,-67.016966,yes,245,covers and uncovers,0,1,0,19,39,747,226,346,52,rock,586,0 to 7 ft,0 ft or more,39,48,4.6,4.0,yes
+bay,B083,,44.849921,-67.042716,yes,213,covers and uncovers,0,2,0,100,15,,,,,,,0 to 7 ft,7 ft or more,43,105,7.9,8.7,no: the chart is shallower
+bay,B084,,44.885051,-67.125113,yes,356,covers and uncovers,0,0,0,47,16,,730,,,,,7 to 16 ft,33 ft or more,16,78,21.0,8.5,yes
+bay,B085,,44.94158,-67.128975,yes,171,covers and uncovers,0,2,0,36,0,1640,1640,,,,,0 to 7 ft,0 ft or more,30,,,5.9,yes
+bay,B086,,44.859048,-66.993148,yes,175,always under water,0,1,0,14,50,4801,,,617,mud,891,0 to 7 ft,0 ft or more,50,34,3.9,6.3,yes
+bay,B087,,44.869542,-67.113526,yes,390,covers and uncovers,0,0,0,9,58,,,,,,,0 to 7 ft,16 ft or more,58,,,7.0,yes
+bay,B088,,44.878209,-67.122538,yes,47,covers and uncovers,1,2,0,37,4,,1439,,,,,0 to 7 ft,16 ft or more,4,29,4.6,9.3,no: the chart is shallower
+bay,B089,,44.884595,-67.054303,yes,204,covers and uncovers,0,2,0,38,17,3964,,,,silt,626,0 to 7 ft,0 ft or more,20,285,13.5,3.7,yes
+bay,B090,,44.864979,-67.109663,yes,307,covers and uncovers,0,0,0,56,14,,,,,,,0 to 7 ft,0 ft or more,21,139,6.2,6.5,yes
+bay,B091,,44.892804,-67.10387,yes,215,covers and uncovers,0,1,0,17,24,,1413,,,rock,877,0 to 7 ft,7 ft or more,31,75,9.8,5.0,yes
+bay,B092,,44.874104,-66.990573,yes,67,covers and uncovers,2,2,1,29,0,3303,,,1327,rock,855,0 to 7 ft,0 ft or more,14,70,6.6,3.8,yes
+bay,B093,,44.91469,-67.025979,yes,63,covers and uncovers,1,2,0,63,20,1889,935,822,1000,"mud,sand",496,0 to 7 ft,0 ft or more,45,13,3.3,3.8,yes
+bay,B094,,44.90238,-67.163093,yes,127,covers and uncovers,0,1,0,61,24,3483,840,,,mud,624,0 to 7 ft,0 ft or more,24,53,10.8,9.9,no: the chart is shallower
+bay,B095,,44.847639,-67.045934,yes,312,covers and uncovers,0,0,0,109,0,,,,,,,7 to 16 ft,7 ft or more,12,58,9.8,8.6,yes
+bay,B096,,44.896909,-67.117388,yes,269,covers and uncovers,0,0,0,161,0,4352,723,,,,,7 to 16 ft,7 ft or more,10,101,9.2,5.5,no: the chart is deeper
+bay,B097,,44.867261,-67.110951,yes,399,covers and uncovers,0,0,0,48,25,,,,,,,7 to 16 ft,7 ft or more,25,144,6.2,8.9,yes
+bay,B098,,44.875929,-67.159874,yes,398,covers and uncovers,0,0,0,92,2,,1135,,,rock,832,0 to 7 ft,0 ft or more,30,116,2.6,5.4,yes
+bay,B099,,44.854028,-67.05044,yes,107,covers and uncovers,0,1,0,0,30,,,,,rock,813,dries,0 ft or more,38,239,3.9,5.1,no: the chart draws it as drying
+bay,B100,,44.879578,-66.993792,yes,397,covers and uncovers,0,0,0,101,18,2645,,,1987,mud,955,7 to 16 ft,7 ft or more,28,137,25.3,8.5,yes
+bay,B101,,44.875472,-67.011817,yes,244,covers and uncovers,0,1,0,26,21,2812,,,555,"gravel,pebbles",463,7 to 16 ft,7 ft or more,21,40,10.2,9.9,yes
+bay,B102,,44.871367,-67.01246,yes,310,covers and uncovers,0,0,0,137,18,3270,,,417,mud,548,0 to 7 ft,7 ft or more,29,64,12.1,8.9,no: the chart is shallower
+bay,B103,,44.869086,-67.008598,yes,369,covers and uncovers,0,0,0,125,0,3515,,,798,mud,428,0 to 7 ft,7 ft or more,48,46,1.0,5.6,yes
+bay,B104,,44.85129,-67.042716,yes,314,covers and uncovers,0,0,0,169,8,,,,,rock,976,0 to 7 ft,7 ft or more,12,160,9.8,7.1,yes
+bay,B105,,44.89326,-66.993792,yes,82,covers and uncovers,1,2,0,47,31,1468,1468,1122,840,rock,148,0 to 7 ft,7 ft or more,31,16,8.5,7.8,no: the chart is shallower
+bay,B106,,44.865436,-67.011817,yes,90,covers and uncovers,2,3,0,47,14,3925,,,890,mud,125,0 to 7 ft,0 ft or more,25,64,3.9,3.1,yes
+bay,B107,,44.87456,-67.096145,yes,218,covers and uncovers,0,2,0,22,0,,,,,,,0 to 7 ft,0 ft or more,44,87,3.6,3.1,yes
+bay,B108,,44.864067,-67.038209,yes,153,covers and uncovers,0,3,0,90,13,4666,,,1859,mud,388,0 to 7 ft,0 ft or more,13,282,6.2,3.2,yes
+bay,B109,,44.899645,-67.002804,yes,674,covers and uncovers,0,0,0,73,18,507,507,136,122,sand,190,0 to 7 ft,0 ft or more,23,21,3.9,3.9,yes
+bay,B110,,44.873648,-67.156012,yes,356,covers and uncovers,0,0,0,21,23,,1495,,,rock,824,7 to 16 ft,7 ft or more,23,155,10.2,4.3,no: the chart is deeper
+bay,B111,,44.885963,-67.122538,yes,321,covers and uncovers,0,0,0,13,16,,580,,,,,0 to 7 ft,16 ft or more,16,68,14.8,5.8,yes
+bay,B112,,44.87456,-67.135413,yes,288,covers and uncovers,0,0,0,97,0,,,,,,,0 to 7 ft,0 ft or more,5,30,2.0,3.1,yes
+bay,B113,,44.894173,-67.123826,yes,417,covers and uncovers,0,0,0,17,5,4405,378,,,,,0 to 7 ft,7 ft or more,5,60,13.5,6.5,yes
+bay,B114,,44.884139,-67.148931,yes,186,covers and uncovers,0,1,1,24,6,,1280,,,rock,469,7 to 16 ft,7 ft or more,6,110,10.8,9.1,yes
+bay,B115,,44.926997,-67.097433,yes,1021,covers and uncovers,0,0,0,23,40,1503,1503,,,clay,799,7 to 16 ft,7 ft or more,45,241,15.1,4.7,no: the chart is deeper
+bay,B116,,44.873648,-67.013104,yes,79,covers and uncovers,1,1,1,21,18,3022,,,369,"gravel,pebbles",529,0 to 7 ft,7 ft or more,38,44,6.9,5.0,yes
+bay,B117,,44.861329,-67.057521,yes,225,covers and uncovers,0,1,0,210,0,,,,,,,,,0,200,11.8,9.6,
+bay,B118,,44.876385,-67.015035,yes,168,covers and uncovers,0,1,0,29,2,2742,,,472,"gravel,pebbles",736,0 to 7 ft,16 ft or more,12,71,10.8,4.9,yes
+bay,B119,,44.864067,-67.054303,yes,376,covers and uncovers,0,0,0,7,29,,,,,rock,899,7 to 16 ft,7 ft or more,29,185,11.5,6.5,yes
+bay,B120,,44.882771,-67.053015,yes,126,always under water,0,2,1,102,8,3973,,,,silt,837,0 to 7 ft,0 ft or more,21,,,5.2,yes
+bay,B121,,44.873648,-67.139919,yes,338,covers and uncovers,0,0,0,117,15,,,,,,,0 to 7 ft,0 ft or more,30,260,26.2,5.2,yes
+bay,B122,,44.869086,-67.010529,yes,425,covers and uncovers,0,0,0,68,6,3516,,,666,mud,335,0 to 7 ft,7 ft or more,18,101,8.5,5.5,yes
+bay,B123,,44.814769,-67.158587,yes,1167,covers and uncovers,0,0,0,24,40,,,,,,,dries,dries,100,,,4.0,no: the chart draws it as drying
+stream,Dennys River,1450,44.90832,-67.21344,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1500,44.90791,-67.2137,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1550,44.90749,-67.21381,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1600,44.90706,-67.21361,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1650,44.90662,-67.21353,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1700,44.90621,-67.2137,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1750,44.90583,-67.21404,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1800,44.9056,-67.21457,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1850,44.90539,-67.21513,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1900,44.90532,-67.21575,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,1950,44.9053,-67.21638,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2000,44.90531,-67.217,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2050,44.90558,-67.21751,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2100,44.90584,-67.21802,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2450,44.90656,-67.22202,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2500,44.90643,-67.22263,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2550,44.9063,-67.22323,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2600,44.90647,-67.22379,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2650,44.90667,-67.22435,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2750,44.90693,-67.22557,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2800,44.90689,-67.22618,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2850,44.90655,-67.22659,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2900,44.90616,-67.22691,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,2950,44.90575,-67.22717,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3000,44.90539,-67.22752,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3050,44.905,-67.22773,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3100,44.90455,-67.22776,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3200,44.90365,-67.22778,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3300,44.90276,-67.22764,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3400,44.90186,-67.2275,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3500,44.90097,-67.22737,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3600,44.90007,-67.22723,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3700,44.89919,-67.22695,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3800,44.8983,-67.22683,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,3900,44.8974,-67.22681,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,4000,44.89651,-67.22678,no,,,,,,,,,,,,,,,,,,,,
+stream,Dennys River,4100,44.89562,-67.22669,no,,,,,,,,,,,,,,,,,,,,
+stream,Cathance Stream,0,44.89344,-67.23439,no,,,,,,,,,,,,,,,,,,,,
+stream,Pennamaquan River,7250,44.9436,-67.16446,yes,684,covers and uncovers,,0,,17,,2058,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7300,44.94404,-67.16433,yes,733,covers and uncovers,,0,,40,,2083,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7350,44.94448,-67.1642,yes,783,covers and uncovers,,0,,49,,2110,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7400,44.94492,-67.16406,yes,832,covers and uncovers,,0,,80,,2136,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7450,44.94536,-67.16392,yes,882,covers and uncovers,,0,,85,,2163,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7500,44.94579,-67.16376,yes,931,covers and uncovers,,0,,38,,2190,,,,,,dries,,,,,,
+stream,Pennamaquan River,7550,44.94623,-67.16363,yes,981,covers and uncovers,,0,,8,,2219,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7600,44.94667,-67.16354,yes,1030,covers and uncovers,,0,,0,,2251,,,,,,dries,,,,,,
+stream,Pennamaquan River,7650,44.94705,-67.1632,yes,1075,covers and uncovers,,0,,1,,2267,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7700,44.94748,-67.1631,yes,1123,covers and uncovers,,0,,13,,2299,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7750,44.94792,-67.16313,yes,1172,covers and uncovers,,0,,21,,2339,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7800,44.94836,-67.16327,yes,1219,covers and uncovers,,0,,10,,2384,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7850,44.94881,-67.16337,yes,1268,covers and uncovers,,0,,16,,2429,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7900,44.94923,-67.16353,yes,1313,covers and uncovers,,0,,23,,2474,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,7950,44.94961,-67.16387,yes,1353,covers and uncovers,,0,,26,,2524,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8000,44.95002,-67.16414,yes,1398,covers and uncovers,,0,,65,,2573,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8050,44.95042,-67.16441,yes,1441,covers and uncovers,,0,,111,,2622,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8100,44.95083,-67.16469,yes,1486,covers and uncovers,,0,,161,,2672,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8150,44.95126,-67.16473,yes,1534,covers and uncovers,,0,,208,,2713,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8200,44.95165,-67.16445,yes,1578,covers and uncovers,,0,,247,,2736,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8250,44.95196,-67.16399,yes,1614,covers and uncovers,,0,,281,,2744,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8300,44.9522,-67.16348,yes,1643,covers and uncovers,,0,,312,,2745,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8350,44.95235,-67.16288,yes,1621,covers and uncovers,,0,,340,,2735,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8400,44.9526,-67.16235,yes,1594,covers and uncovers,,0,,379,,2737,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8450,44.95282,-67.1618,yes,1565,covers and uncovers,,0,,419,,2737,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8500,44.95293,-67.16118,yes,1527,covers and uncovers,,0,,452,,2725,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8550,44.95304,-67.16057,yes,1490,covers and uncovers,,0,,488,,2713,,,,,,,,,,,,
+stream,Pennamaquan River,8600,44.95328,-67.16004,yes,1466,covers and uncovers,,0,,,,2719,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8700,44.954,-67.15948,yes,1471,covers and uncovers,,0,,,,2772,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8800,44.95462,-67.15906,yes,1484,covers and uncovers,,0,,,,2822,,,,,,0 to 7 ft,,,,,,
+stream,Pennamaquan River,8900,44.9554,-67.15968,yes,1576,covers and uncovers,,0,,,,2921,,,,,,,,,,,,
+stream,Hardscrabble River,3900,44.88388,-67.12586,yes,490,covers and uncovers,,0,,68,,,,,,,,33 to 66 ft,,,,,,
+stream,Hardscrabble River,3950,44.88348,-67.12614,yes,538,covers and uncovers,,0,,57,,,,,,,,33 to 66 ft,,,,,,
+stream,Hardscrabble River,4000,44.88323,-67.12667,yes,573,covers and uncovers,,0,,47,,,,,,,,33 to 66 ft,,,,,,
+stream,Wilson Stream,50,44.9288,-67.21982,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,100,44.92924,-67.21995,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,150,44.92958,-67.22034,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,200,44.92987,-67.22082,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,250,44.9302,-67.22126,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,300,44.93045,-67.22178,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,350,44.93073,-67.22227,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,400,44.93105,-67.22272,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,450,44.93143,-67.22305,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,500,44.93166,-67.22358,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,550,44.93189,-67.22411,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,600,44.93224,-67.22449,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,650,44.93262,-67.22485,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,700,44.93296,-67.22525,no,,,,,,,,,,,,,,,,,,,,
+stream,Wilson Stream,750,44.93336,-67.22552,no,,,,,,,,,,,,,,,,,,,,
+stream,Orange River,8050,44.81345,-67.16059,yes,994,covers and uncovers,,0,,32,,,,,,,,dries,,,,,,
+stream,Orange River,8100,44.81305,-67.1609,yes,944,covers and uncovers,,0,,33,,,,,,,,dries,,,,,,
+stream,Orange River,8150,44.81265,-67.16119,yes,895,covers and uncovers,,0,,37,,,,,,,,dries,,,,,,
+stream,Orange River,8400,44.81057,-67.1624,yes,648,covers and uncovers,,0,,41,,,,,,,,dries,,,,,,
+stream,Orange River,8450,44.81013,-67.16254,yes,598,covers and uncovers,,0,,40,,,,,,,,dries,,,,,,
+stream,Orange River,8500,44.80969,-67.16267,yes,548,covers and uncovers,,0,,38,,,,,,,,dries,,,,,,
+stream,Orange River,8550,44.80925,-67.16281,yes,498,covers and uncovers,,0,,36,,,,,,,,dries,,,,,,
+stream,Orange River,8600,44.80881,-67.16288,yes,449,covers and uncovers,,0,,26,,,,,,,,dries,,,,,,
+stream,Orange River,8650,44.80836,-67.16295,yes,399,covers and uncovers,,0,,15,,,,,,,,dries,,,,,,
+stream,Orange River,8700,44.80791,-67.16301,yes,349,covers and uncovers,,0,,16,,,,,,,,dries,,,,,,
+stream,Orange River,8750,44.80747,-67.16294,yes,304,covers and uncovers,,0,,18,,,,,,,,dries,,,,,,
+stream,Orange River,9400,44.80191,-67.16456,yes,282,covers and uncovers,,0,,407,,,,,,,,dries,,,,,,
+stream,Orange River,9450,44.80165,-67.16508,yes,320,covers and uncovers,,0,,455,,,,,,,,dries,,,,,,
+stream,Orange River,9500,44.80143,-67.16564,yes,358,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9550,44.80121,-67.16619,yes,398,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9600,44.80097,-67.16673,yes,442,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9650,44.80073,-67.16726,yes,486,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9700,44.80057,-67.16785,yes,527,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9750,44.80041,-67.16845,yes,570,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9800,44.80017,-67.16897,yes,617,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9850,44.79984,-67.1694,yes,612,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9900,44.79946,-67.16974,yes,571,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,9950,44.79904,-67.16995,yes,526,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,10000,44.7986,-67.17007,yes,479,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,10800,44.79256,-67.17047,yes,122,covers and uncovers,,3,,,,,,,,,,dries,,,,,,
+stream,Orange River,10850,44.79241,-67.17105,yes,168,covers and uncovers,,2,,,,,,,,,,dries,,,,,,
+stream,Orange River,10900,44.79213,-67.17154,yes,210,covers and uncovers,,2,,,,,,,,,,dries,,,,,,
+stream,Orange River,10950,44.79188,-67.17207,yes,257,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,11000,44.79169,-67.17265,yes,307,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Orange River,11100,44.79106,-67.17352,yes,396,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,11200,44.79043,-67.1744,yes,489,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,11300,44.78996,-67.17548,yes,589,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,11400,44.78953,-67.17659,yes,689,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,11500,44.78869,-67.17636,yes,723,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,11600,44.78793,-67.17595,yes,752,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,11700,44.78729,-67.17653,yes,834,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,11800,44.78647,-67.17687,yes,918,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,11900,44.78617,-67.17806,yes,1007,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Orange River,12000,44.78582,-67.17923,yes,1101,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,East Stream,900,44.79659,-67.16063,yes,724,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,950,44.7962,-67.16031,yes,734,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1000,44.79606,-67.15974,yes,773,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1050,44.79608,-67.15913,yes,820,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1100,44.7962,-67.15852,yes,870,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1150,44.79633,-67.15791,yes,920,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1200,44.79647,-67.1573,yes,971,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1250,44.79668,-67.15675,yes,1019,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1300,44.7969,-67.15619,yes,1033,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1350,44.79712,-67.15564,yes,1040,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1400,44.79708,-67.15502,yes,1075,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1450,44.79685,-67.15451,yes,1121,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1500,44.7965,-67.15411,yes,1171,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1550,44.79635,-67.15352,yes,1214,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1600,44.79624,-67.15291,yes,1256,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1650,44.79614,-67.15229,yes,1298,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1700,44.79599,-67.15169,yes,1344,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1750,44.79586,-67.15108,yes,1388,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1800,44.79591,-67.15048,yes,1419,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,East Stream,1850,44.7961,-67.14991,yes,1440,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,East Stream,1900,44.79624,-67.14931,yes,1467,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Hobart Stream,1400,44.88838,-67.19662,yes,180,covers and uncovers,,1,,8,,,,,,,,dries,,,,,,
+stream,Hobart Stream,1500,44.88803,-67.19779,yes,265,covers and uncovers,,0,,108,,,,,,,,,,,,,,
+stream,Hobart Stream,1600,44.88768,-67.19895,yes,358,covers and uncovers,,0,,207,,,,,,,,,,,,,,
+stream,Hobart Stream,1700,44.88704,-67.19982,yes,456,covers and uncovers,,0,,296,,,,,,,,,,,,,,
+stream,Hobart Stream,1800,44.88634,-67.20058,no,,,,,,,,,,,,,,,,,,,,
+stream,Hobart Stream,1900,44.88588,-67.20165,no,,,,,,,,,,,,,,,,,,,,
+stream,Little River (Boyden Stream),2000,44.97125,-67.05741,yes,222,covers and uncovers,,1,,0,,505,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),2200,44.97193,-67.05956,yes,171,covers and uncovers,,1,,19,,684,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2250,44.97183,-67.06018,yes,212,covers and uncovers,,1,,23,,731,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2300,44.97173,-67.06079,yes,255,covers and uncovers,,0,,30,,776,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2350,44.97163,-67.06141,yes,301,covers and uncovers,,0,,17,,824,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2400,44.97157,-67.06204,yes,347,covers and uncovers,,0,,18,,872,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2450,44.9715,-67.06267,yes,394,covers and uncovers,,0,,22,,921,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2500,44.97152,-67.0633,yes,438,covers and uncovers,,0,,26,,970,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2550,44.97153,-67.06393,yes,483,covers and uncovers,,0,,51,,1020,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2600,44.97165,-67.06454,yes,469,covers and uncovers,,0,,99,,1069,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2650,44.9718,-67.06514,yes,419,covers and uncovers,,0,,149,,1118,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2700,44.97198,-67.06572,yes,370,covers and uncovers,,0,,199,,1166,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2750,44.97219,-67.06628,yes,322,covers and uncovers,,0,,249,,1212,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2800,44.97241,-67.06683,yes,276,covers and uncovers,,0,,298,,1259,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2850,44.97259,-67.06741,yes,229,covers and uncovers,,1,,348,,1307,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),2900,44.97268,-67.06803,yes,180,covers and uncovers,,2,,397,,1357,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3000,44.9725,-67.06924,yes,87,covers and uncovers,,2,,480,,1448,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),3100,44.97276,-67.07045,yes,16,covers and uncovers,,2,,,,1547,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3150,44.97295,-67.07098,yes,62,covers and uncovers,,2,,,,1591,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3250,44.97381,-67.07092,yes,26,covers and uncovers,,2,,,,1604,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),3300,44.97414,-67.07126,yes,70,covers and uncovers,,2,,,,1638,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3350,44.97419,-67.07189,yes,107,covers and uncovers,,2,,,,1688,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3400,44.97409,-67.0725,yes,143,covers and uncovers,,2,,,,1732,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3450,44.97375,-67.07291,yes,165,covers and uncovers,,2,,,,1756,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3500,44.97368,-67.07349,yes,210,covers and uncovers,,1,,,,1800,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3550,44.97396,-67.07399,yes,252,covers and uncovers,,0,,,,1844,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3600,44.9742,-67.07452,yes,299,covers and uncovers,,0,,,,1891,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3650,44.97447,-67.07503,yes,345,covers and uncovers,,0,,,,1936,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3700,44.97456,-67.07563,yes,393,covers and uncovers,,0,,,,1985,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3750,44.97473,-67.0762,yes,442,covers and uncovers,,0,,,,2032,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3800,44.97487,-67.0768,yes,492,covers and uncovers,,0,,,,2082,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),3900,44.97442,-67.07778,yes,555,covers and uncovers,,0,,,,2147,,,,,,0 to 7 ft,,,,,,
+stream,Little River (Boyden Stream),4000,44.97514,-67.07794,yes,586,covers and uncovers,,0,,,,2176,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),4100,44.9748,-67.07903,yes,660,covers and uncovers,,0,,,,2252,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),4200,44.97398,-67.07953,yes,687,covers and uncovers,,0,,,,2275,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),4300,44.97322,-67.07981,yes,709,covers and uncovers,,0,,,,2285,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),4400,44.9732,-67.081,yes,803,covers and uncovers,,0,,,,2378,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),4500,44.97313,-67.08219,yes,897,covers and uncovers,,0,,,,2470,,,,,,dries,,,,,,
+stream,Little River (Boyden Stream),4600,44.97316,-67.08327,yes,982,covers and uncovers,,0,,,,2555,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,600,44.83484,-67.14987,yes,620,covers and uncovers,,0,,28,,,,,,,,0 to 7 ft,,,,,,
+stream,Burnt Cove Stream,650,44.83482,-67.1505,yes,579,covers and uncovers,,0,,30,,,,,,,,0 to 7 ft,,,,,,
+stream,Burnt Cove Stream,700,44.83487,-67.15113,yes,535,covers and uncovers,,0,,27,,,,,,,,0 to 7 ft,,,,,,
+stream,Burnt Cove Stream,1900,44.84153,-67.16024,yes,256,covers and uncovers,,0,,169,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,1950,44.8419,-67.16059,yes,305,covers and uncovers,,0,,217,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2000,44.84229,-67.16092,yes,355,covers and uncovers,,0,,268,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2050,44.84271,-67.1611,yes,399,covers and uncovers,,0,,316,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2100,44.84316,-67.16115,yes,442,covers and uncovers,,0,,364,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2150,44.84353,-67.16139,yes,487,covers and uncovers,,0,,409,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2200,44.84375,-67.16194,yes,531,covers and uncovers,,0,,448,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2250,44.84413,-67.16221,yes,578,covers and uncovers,,0,,496,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2300,44.84458,-67.16223,yes,620,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2350,44.84502,-67.1623,yes,651,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2400,44.84544,-67.1625,yes,688,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Burnt Cove Stream,2450,44.84588,-67.16263,yes,724,covers and uncovers,,0,,,,,,,,,,,,,,,,
+stream,Crane Mill Brook,450,44.82216,-67.15464,yes,551,covers and uncovers,,0,,0,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,500,44.82242,-67.15515,yes,593,covers and uncovers,,0,,0,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,550,44.82265,-67.15569,yes,638,covers and uncovers,,0,,0,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,600,44.82292,-67.1562,yes,682,covers and uncovers,,0,,0,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,650,44.82302,-67.1568,yes,731,covers and uncovers,,0,,23,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,700,44.82302,-67.15744,yes,780,covers and uncovers,,0,,64,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,750,44.82319,-67.158,yes,827,covers and uncovers,,0,,111,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,800,44.82343,-67.15854,yes,874,covers and uncovers,,0,,161,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,850,44.82368,-67.15907,yes,920,covers and uncovers,,0,,211,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,900,44.82392,-67.1596,yes,967,covers and uncovers,,0,,261,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,950,44.8243,-67.15979,yes,992,covers and uncovers,,0,,297,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1000,44.82475,-67.15968,yes,998,covers and uncovers,,0,,320,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1050,44.82519,-67.15959,yes,1008,covers and uncovers,,0,,349,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1100,44.82564,-67.15955,yes,1024,covers and uncovers,,0,,386,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1150,44.82609,-67.15952,yes,1043,covers and uncovers,,0,,426,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1200,44.82654,-67.15952,yes,1066,covers and uncovers,,0,,468,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1250,44.82699,-67.15961,yes,1098,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1300,44.8274,-67.15986,yes,1138,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1350,44.82781,-67.16008,yes,1128,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1400,44.82825,-67.16001,yes,1079,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1450,44.82868,-67.16006,yes,1034,covers and uncovers,,0,,,,,,,,,,dries,,,,,,
+stream,Crane Mill Brook,1500,44.82901,-67.16044,yes,1007,covers and uncovers,,0,,,,,,,,,,dries,,,,,,

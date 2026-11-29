@@ -1,0 +1,1027 @@
+{
+ "what": "What NOAA's charts show at and near the net spots: old fish weirs, rocks and ledges, wrecks and other obstructions, eddies, and the chart's own depths. Read it with spot-chart.csv.",
+ "checked": "2026-11-28",
+ "source": {
+  "service": "NOAA ENC Direct to GIS, harbour-scale charts (https://encdirect.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer). It is the electronic chart turned into map layers, and NOAA says it is not for navigation.",
+  "cells": "Twelve chart cells cover longitude -67.200 to -66.900 and latitude 44.775 to 45.000 (US5ME3FE to US5ME3HH).",
+  "behindTheCharts": "Each feature carries its own source: paper Charts 13394 and 13396, or NOAA surveys H-12257 and H-12259 of 2010."
+ },
+ "counts": {
+  "inTheBox": "lon -67.25 to -66.96, lat 44.78 to 44.99",
+  "fishWeirSites": 11,
+  "fishWeirSitesInCobscookBay": 4,
+  "rocks": 524,
+  "ledgeAreasThatCoverAndUncover": 943,
+  "bottomNotes": 115,
+  "soundings": 2174,
+  "depthAreas": 748,
+  "wrecks": 9,
+  "eddies": 9,
+  "obstructionPoints": 8,
+  "obstructionAreasOtherThanWeirs": 11,
+  "piles": 60,
+  "bridges": 8,
+  "overheadCables": 4,
+  "piersAndRamps": 8,
+  "marineFarmAreas": 25,
+  "tideRipsOrOverfallsCharted": 0
+ },
+ "fishWeirs": {
+  "how": "The chart draws each weir as a small area with one or more lines running from it. An area and the lines within 150 m of it are one site here. A site within 2,000 m of one of our bay spots is counted as inside Cobscook Bay.",
+  "sites": [
+   {
+    "lat": 44.90091,
+    "lon": -67.00932,
+    "perimeterFt": 531,
+    "status": "charted as a fish weir, no note of ruins",
+    "charted": "2010-10-26",
+    "source": "H-12259",
+    "chartCell": "US5ME3GG",
+    "leaders": [
+     {
+      "lengthFt": 469,
+      "fromLat": 44.90237,
+      "fromLon": -67.00947,
+      "toLat": 44.90108,
+      "toLon": -67.00941
+     }
+    ],
+    "nearestBaySpot": "B109",
+    "nearestBaySpotM": 533,
+    "inCobscookBay": "yes"
+   },
+   {
+    "lat": 44.93115,
+    "lon": -67.14468,
+    "perimeterFt": 499,
+    "status": "ruins",
+    "charted": "2002-07",
+    "source": "Chart 13394",
+    "chartCell": "US5ME3HE",
+    "leaders": [
+     {
+      "lengthFt": 108,
+      "fromLat": 44.93125,
+      "fromLon": -67.14444,
+      "toLat": 44.93137,
+      "toLon": -67.14405
+     }
+    ],
+    "nearestBaySpot": "B077",
+    "nearestBaySpotM": 718,
+    "inCobscookBay": "yes"
+   },
+   {
+    "lat": 44.93927,
+    "lon": -67.1073,
+    "perimeterFt": 594,
+    "status": "ruins",
+    "charted": "2002-07",
+    "source": "Chart 13394",
+    "chartCell": "US5ME3HF",
+    "leaders": [
+     {
+      "lengthFt": 358,
+      "fromLat": 44.93946,
+      "fromLon": -67.10726,
+      "toLat": 44.94013,
+      "toLon": -67.10827
+     },
+     {
+      "lengthFt": 312,
+      "fromLat": 44.93983,
+      "fromLon": -67.10598,
+      "toLat": 44.93939,
+      "toLon": -67.10701
+     }
+    ],
+    "nearestBaySpot": "B068",
+    "nearestBaySpotM": 1452,
+    "inCobscookBay": "yes"
+   },
+   {
+    "lat": 44.94022,
+    "lon": -67.10354,
+    "perimeterFt": 518,
+    "status": "ruins",
+    "charted": "2002-07",
+    "source": "Chart 13394",
+    "chartCell": "US5ME3HF",
+    "leaders": [
+     {
+      "lengthFt": 289,
+      "fromLat": 44.94023,
+      "fromLon": -67.10321,
+      "toLat": 44.94011,
+      "toLon": -67.10211
+     }
+    ],
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 1516,
+    "inCobscookBay": "yes"
+   },
+   {
+    "lat": 44.93984,
+    "lon": -66.97885,
+    "perimeterFt": 515,
+    "status": "charted as a fish weir, no note of ruins",
+    "charted": "2012-11",
+    "source": "Chart 13396",
+    "chartCell": "US5ME3HG",
+    "leaders": [
+     {
+      "lengthFt": 322,
+      "fromLat": 44.93879,
+      "fromLon": -66.97914,
+      "toLat": 44.93963,
+      "toLon": -66.97876
+     },
+     {
+      "lengthFt": 220,
+      "fromLat": 44.94003,
+      "fromLon": -66.97855,
+      "toLat": 44.94031,
+      "toLon": -66.97856
+     }
+    ],
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 4599,
+    "inCobscookBay": "no"
+   },
+   {
+    "lat": 44.97063,
+    "lon": -67.05052,
+    "perimeterFt": 991,
+    "status": "charted as a fish weir, no note of ruins",
+    "charted": "2013-08",
+    "source": "Chart 13394",
+    "chartCell": "US5ME3HF",
+    "leaders": [
+     {
+      "lengthFt": 338,
+      "fromLat": 44.96953,
+      "fromLon": -67.05127,
+      "toLat": 44.97037,
+      "toLon": -67.05073
+     }
+    ],
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 6016,
+    "inCobscookBay": "no"
+   },
+   {
+    "lat": 44.95018,
+    "lon": -66.96742,
+    "perimeterFt": 850,
+    "status": "charted as a fish weir, no note of ruins",
+    "charted": "2001-12-08",
+    "source": "Chart 13396",
+    "chartCell": "US5ME3HH",
+    "leaders": [
+     {
+      "lengthFt": 112,
+      "fromLat": 44.95027,
+      "fromLon": -66.96798,
+      "toLat": 44.95014,
+      "toLon": -66.96759
+     }
+    ],
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 6053,
+    "inCobscookBay": "no"
+   },
+   {
+    "lat": 44.95523,
+    "lon": -66.96579,
+    "perimeterFt": 840,
+    "status": "charted as a fish weir, no note of ruins",
+    "charted": "2001-12-08",
+    "source": "Chart 13396",
+    "chartCell": "US5ME3HH",
+    "leaders": [
+     {
+      "lengthFt": 180,
+      "fromLat": 44.95466,
+      "fromLon": -66.9664,
+      "toLat": 44.95495,
+      "toLon": -66.96583
+     }
+    ],
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 6489,
+    "inCobscookBay": "no"
+   },
+   {
+    "lat": 44.95802,
+    "lon": -66.96201,
+    "perimeterFt": 659,
+    "status": "charted as a fish weir, no note of ruins",
+    "charted": "2001-12-08",
+    "source": "Chart 13396",
+    "chartCell": "US5ME3HH",
+    "leaders": [
+     {
+      "lengthFt": 108,
+      "fromLat": 44.9583,
+      "fromLon": -66.96242,
+      "toLat": 44.9581,
+      "toLon": -66.9621
+     }
+    ],
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 6973,
+    "inCobscookBay": "no"
+   },
+   {
+    "lat": 44.9825,
+    "lon": -67.01006,
+    "perimeterFt": 446,
+    "status": "charted as a fish weir, no note of ruins",
+    "charted": "2015-11",
+    "source": "Chart 13396",
+    "chartCell": "US5ME3HG",
+    "leaders": [
+     {
+      "lengthFt": 194,
+      "fromLat": 44.98274,
+      "fromLon": -67.01062,
+      "toLat": 44.98264,
+      "toLon": -67.01002
+     }
+    ],
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 7640,
+    "inCobscookBay": "no"
+   },
+   {
+    "lat": 44.9829,
+    "lon": -66.9603,
+    "perimeterFt": 807,
+    "status": "charted as a fish weir, no note of ruins",
+    "charted": "2001-12-08",
+    "source": "Chart 13396",
+    "chartCell": "US5ME3HH",
+    "leaders": [
+     {
+      "lengthFt": 157,
+      "fromLat": 44.9828,
+      "fromLon": -66.96025,
+      "toLat": 44.98237,
+      "toLon": -66.96013
+     }
+    ],
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 9157,
+    "inCobscookBay": "no"
+   }
+  ]
+ },
+ "wrecks": [
+  {
+   "lat": 44.81356,
+   "lon": -66.97825,
+   "kind": "wreck showing any portion of hull",
+   "waterLevel": "always dry",
+   "charted": "2015-11",
+   "source": "graph Chart 13396"
+  },
+  {
+   "lat": 44.84542,
+   "lon": -67.01413,
+   "kind": "wreck showing any portion of hull",
+   "waterLevel": "always dry",
+   "charted": "2015-11",
+   "source": "graph Chart 13396"
+  },
+  {
+   "lat": 44.91333,
+   "lon": -67.07667,
+   "kind": "dangerous wreck",
+   "waterLevel": "always under water",
+   "charted": "2018-04-10",
+   "source": "reprt 1stCGD LNM 15/18"
+  },
+  {
+   "lat": 44.90847,
+   "lon": -67.02035,
+   "kind": "wreck showing any portion of hull",
+   "waterLevel": "always dry",
+   "charted": "2001-12-08",
+   "source": "graph Chart 13396"
+  },
+  {
+   "lat": 44.90437,
+   "lon": -67.01146,
+   "kind": "dangerous wreck",
+   "waterLevel": "always under water",
+   "charted": "2001-12-08",
+   "source": "graph Chart 13396"
+  },
+  {
+   "lat": 44.89992,
+   "lon": -67.00448,
+   "kind": "wreck showing any portion of hull",
+   "waterLevel": "always dry",
+   "charted": "2001-12-08",
+   "source": "graph Chart 13396"
+  },
+  {
+   "lat": 44.91758,
+   "lon": -66.9968,
+   "kind": "dangerous wreck",
+   "waterLevel": "always under water",
+   "charted": "2001-12-08",
+   "source": "graph Chart 13396"
+  },
+  {
+   "lat": 44.90256,
+   "lon": -66.96679,
+   "kind": "non-dangerous wreck",
+   "waterLevel": "always under water",
+   "depthM": "27.5",
+   "charted": "2015-11",
+   "source": "graph Chart 13396"
+  },
+  {
+   "lat": 44.92616,
+   "lon": -67.06263,
+   "kind": "wreck showing any portion of hull",
+   "waterLevel": "always dry",
+   "charted": "2002-07",
+   "source": "graph Chart 13394"
+  }
+ ],
+ "eddies": {
+  "note": "The only water turbulence the charts mark in the box: eight off Eastport near 44.923, -66.987 and one at 44.947, -67.014. No tide rip or overfall is charted anywhere in the box.",
+  "list": [
+   {
+    "lat": 44.92338,
+    "lon": -66.98834,
+    "kind": "eddies",
+    "charted": "20011208",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.92273,
+    "lon": -66.98843,
+    "kind": "eddies",
+    "charted": "20101026",
+    "source": "graph H-12259"
+   },
+   {
+    "lat": 44.92359,
+    "lon": -66.98778,
+    "kind": "eddies",
+    "charted": "20011208",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.9239,
+    "lon": -66.98692,
+    "kind": "eddies",
+    "charted": "20011208",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.92327,
+    "lon": -66.98927,
+    "kind": "eddies",
+    "charted": "20101026",
+    "source": "graph H-12259"
+   },
+   {
+    "lat": 44.92426,
+    "lon": -66.98757,
+    "kind": "eddies",
+    "charted": "20011208",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.92255,
+    "lon": -66.98386,
+    "kind": "eddies",
+    "charted": "20101026",
+    "source": "graph H-12259"
+   },
+   {
+    "lat": 44.92147,
+    "lon": -66.98683,
+    "kind": "eddies",
+    "charted": "20011208",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.94706,
+    "lon": -67.01351,
+    "kind": "eddies",
+    "charted": "201211",
+    "source": "graph Chart 13396"
+   }
+  ]
+ },
+ "obstructions": {
+  "points": [
+   {
+    "lat": 44.82287,
+    "lon": -66.97272,
+    "kind": "snag/stump",
+    "waterLevel": "always under water",
+    "charted": "2015-11",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.82349,
+    "lon": -66.97332,
+    "kind": "snag/stump",
+    "waterLevel": "always under water",
+    "charted": "2015-11",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.89114,
+    "lon": -67.12164,
+    "waterLevel": "always under water",
+    "depthM": "9.2",
+    "charted": "2010-09-27",
+    "source": "graph H-12257"
+   },
+   {
+    "lat": 44.90783,
+    "lon": -67.01911,
+    "waterLevel": "always under water",
+    "depthM": "1.4",
+    "charted": "2010-10-26",
+    "source": "graph H-12259"
+   },
+   {
+    "lat": 44.96765,
+    "lon": -67.01502,
+    "kind": "snag/stump",
+    "waterLevel": "covers and uncovers",
+    "charted": "2015-11",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.96764,
+    "lon": -67.01464,
+    "kind": "snag/stump",
+    "waterLevel": "always under water",
+    "charted": "2015-11",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.96793,
+    "lon": -67.01475,
+    "kind": "snag/stump",
+    "waterLevel": "covers and uncovers",
+    "charted": "2015-11",
+    "source": "graph Chart 13396"
+   },
+   {
+    "lat": 44.96761,
+    "lon": -67.01426,
+    "kind": "snag/stump",
+    "waterLevel": "always under water",
+    "charted": "2015-11",
+    "source": "graph Chart 13396"
+   }
+  ],
+  "areas": [
+   {
+    "lat": 44.88604,
+    "lon": -67.166,
+    "perimeterM": "452",
+    "waterLevel": "always under water",
+    "charted": "2002-07",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.89275,
+    "lon": -67.16592,
+    "perimeterM": "645",
+    "waterLevel": "always under water",
+    "charted": "2002-07",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.89339,
+    "lon": -67.17042,
+    "perimeterM": "342",
+    "waterLevel": "always under water",
+    "charted": "2002-07",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.88932,
+    "lon": -67.17568,
+    "perimeterM": "764",
+    "waterLevel": "always under water",
+    "charted": "2013-08",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.89013,
+    "lon": -67.16457,
+    "perimeterM": "680",
+    "waterLevel": "always under water",
+    "charted": "2002-07",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.88912,
+    "lon": -67.16879,
+    "perimeterM": "553",
+    "waterLevel": "always under water",
+    "charted": "2002-07",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.89466,
+    "lon": -67.16924,
+    "perimeterM": "842",
+    "waterLevel": "covers and uncovers",
+    "charted": "2002-07",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.88623,
+    "lon": -67.17158,
+    "perimeterM": "485",
+    "waterLevel": "always under water",
+    "charted": "2002-07",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.91473,
+    "lon": -67.06728,
+    "perimeterM": "674",
+    "waterLevel": "always under water",
+    "charted": "2013-08",
+    "source": "graph Chart 13394"
+   },
+   {
+    "lat": 44.91005,
+    "lon": -67.0458,
+    "perimeterM": "140",
+    "waterLevel": "always under water",
+    "condition": "1",
+    "charted": "2012-04-10",
+    "source": "reprt 1stCGD LNM 15/12",
+    "note": "Cobscook bay Turbine. Underwater turbine, Position approximate"
+   },
+   {
+    "lat": 44.97408,
+    "lon": -67.06997,
+    "perimeterM": "200",
+    "waterLevel": "covers and uncovers",
+    "charted": "2002-07",
+    "source": "graph Chart 13394"
+   }
+  ],
+  "note": "The chart gives no kind for the eight areas between 44.886 and 44.895 N, 67.165 and 67.176 W. The weirs are also drawn as obstructions and are left out here."
+ },
+ "bridges": [
+  {
+   "lat": 44.79952,
+   "lon": -67.17105,
+   "lengthM": "19",
+   "kind": "fixed bridge",
+   "charted": "200207"
+  },
+  {
+   "lat": 44.8006,
+   "lon": -67.17011,
+   "lengthM": "17",
+   "kind": "fixed bridge",
+   "charted": "200207"
+  },
+  {
+   "lat": 44.82273,
+   "lon": -67.15585,
+   "lengthM": "14",
+   "kind": "fixed bridge",
+   "charted": "20130819"
+  },
+  {
+   "lat": 44.8882,
+   "lon": -67.1973,
+   "lengthM": "8",
+   "kind": "fixed bridge",
+   "charted": "20130819"
+  },
+  {
+   "lat": 44.95649,
+   "lon": -67.1373,
+   "lengthM": "26",
+   "kind": "fixed bridge",
+   "charted": "200207"
+  },
+  {
+   "lat": 44.9532,
+   "lon": -67.16018,
+   "lengthM": "25",
+   "kind": "fixed bridge",
+   "charted": "200207"
+  },
+  {
+   "lat": 44.95435,
+   "lon": -67.10318,
+   "lengthM": "36",
+   "kind": "fixed bridge",
+   "charted": "200207"
+  },
+  {
+   "lat": 44.97409,
+   "lon": -67.07426,
+   "lengthM": "22",
+   "kind": "fixed bridge",
+   "charted": "200207"
+  }
+ ],
+ "overheadCables": [
+  {
+   "lat": 44.97431,
+   "lon": -67.07498,
+   "lengthM": "102",
+   "kind": "power line",
+   "charted": "201308"
+  },
+  {
+   "lat": 44.97402,
+   "lon": -67.07407,
+   "lengthM": "96",
+   "kind": "power line",
+   "charted": "201308"
+  },
+  {
+   "lat": 44.93703,
+   "lon": -67.0503,
+   "lengthM": "69",
+   "kind": "power line",
+   "clearanceM": "13.9",
+   "charted": "200207"
+  },
+  {
+   "lat": 44.93573,
+   "lon": -67.04865,
+   "lengthM": "328",
+   "kind": "power line",
+   "clearanceM": "13.9",
+   "charted": "20011208"
+  }
+ ],
+ "piersAndRamps": [
+  {
+   "lat": 44.92243,
+   "lon": -67.02806,
+   "perimeterM": "213",
+   "kind": "pier",
+   "waterLevel": "4",
+   "charted": "20011208"
+  },
+  {
+   "lat": 44.85509,
+   "lon": -67.01378,
+   "perimeterM": "176",
+   "kind": "pier",
+   "waterLevel": "3",
+   "charted": "201511"
+  },
+  {
+   "lat": 44.8799,
+   "lon": -66.99399,
+   "perimeterM": "113",
+   "kind": "pier",
+   "condition": "2",
+   "waterLevel": "4",
+   "charted": "201511"
+  },
+  {
+   "lat": 44.90738,
+   "lon": -66.98363,
+   "perimeterM": "172",
+   "kind": "pier",
+   "condition": "2",
+   "waterLevel": "4",
+   "charted": "20121105"
+  },
+  {
+   "lat": 44.91428,
+   "lon": -66.98603,
+   "perimeterM": "133",
+   "kind": "pier",
+   "waterLevel": "4",
+   "charted": "201511"
+  },
+  {
+   "lat": 44.90306,
+   "lon": -66.98425,
+   "perimeterM": "182",
+   "kind": "pier",
+   "condition": "2",
+   "waterLevel": "4",
+   "charted": "201511"
+  },
+  {
+   "lat": 44.90644,
+   "lon": -66.9846,
+   "perimeterM": "52",
+   "kind": "ramp",
+   "waterLevel": "4",
+   "charted": "20011208"
+  },
+  {
+   "lat": 44.90353,
+   "lon": -66.98357,
+   "perimeterM": "71",
+   "kind": "pier",
+   "condition": "2",
+   "waterLevel": "4",
+   "charted": "20121105"
+  }
+ ],
+ "piles": {
+  "note": "All charted as posts or with no kind.",
+  "list": [
+   {
+    "lat": 44.80754,
+    "lon": -66.98067
+   },
+   {
+    "lat": 44.80728,
+    "lon": -66.98001
+   },
+   {
+    "lat": 44.80762,
+    "lon": -66.98001
+   },
+   {
+    "lat": 44.80776,
+    "lon": -66.98024
+   },
+   {
+    "lat": 44.80792,
+    "lon": -66.98043
+   },
+   {
+    "lat": 44.80716,
+    "lon": -66.98043
+   },
+   {
+    "lat": 44.90423,
+    "lon": -67.05094
+   },
+   {
+    "lat": 44.90388,
+    "lon": -67.05212
+   },
+   {
+    "lat": 44.9035,
+    "lon": -67.05231
+   },
+   {
+    "lat": 44.90702,
+    "lon": -67.01844
+   },
+   {
+    "lat": 44.87228,
+    "lon": -67.01767
+   },
+   {
+    "lat": 44.89849,
+    "lon": -67.00149
+   },
+   {
+    "lat": 44.85385,
+    "lon": -66.9964
+   },
+   {
+    "lat": 44.85355,
+    "lon": -66.9963
+   },
+   {
+    "lat": 44.91907,
+    "lon": -66.99885
+   },
+   {
+    "lat": 44.91729,
+    "lon": -66.99513
+   },
+   {
+    "lat": 44.85968,
+    "lon": -66.98208
+   },
+   {
+    "lat": 44.90747,
+    "lon": -67.01839
+   },
+   {
+    "lat": 44.9066,
+    "lon": -67.01761
+   },
+   {
+    "lat": 44.87251,
+    "lon": -67.0175
+   },
+   {
+    "lat": 44.91791,
+    "lon": -66.99486
+   },
+   {
+    "lat": 44.91751,
+    "lon": -66.99567
+   },
+   {
+    "lat": 44.91778,
+    "lon": -66.99444
+   },
+   {
+    "lat": 44.9005,
+    "lon": -67.00183
+   },
+   {
+    "lat": 44.91921,
+    "lon": -66.9991
+   },
+   {
+    "lat": 44.86286,
+    "lon": -66.98488
+   },
+   {
+    "lat": 44.90754,
+    "lon": -67.01827
+   },
+   {
+    "lat": 44.92132,
+    "lon": -67.00275
+   },
+   {
+    "lat": 44.85388,
+    "lon": -66.99601
+   },
+   {
+    "lat": 44.91756,
+    "lon": -66.99485
+   },
+   {
+    "lat": 44.91943,
+    "lon": -66.99938
+   },
+   {
+    "lat": 44.85358,
+    "lon": -66.99598
+   },
+   {
+    "lat": 44.87713,
+    "lon": -66.96263
+   },
+   {
+    "lat": 44.87778,
+    "lon": -66.9623
+   },
+   {
+    "lat": 44.97163,
+    "lon": -67.0516
+   },
+   {
+    "lat": 44.97161,
+    "lon": -67.05324
+   },
+   {
+    "lat": 44.93559,
+    "lon": -67.05165
+   },
+   {
+    "lat": 44.97204,
+    "lon": -67.05269
+   },
+   {
+    "lat": 44.93381,
+    "lon": -67.05213
+   },
+   {
+    "lat": 44.97121,
+    "lon": -67.05198
+   },
+   {
+    "lat": 44.92883,
+    "lon": -67.01478
+   },
+   {
+    "lat": 44.96251,
+    "lon": -67.00799
+   },
+   {
+    "lat": 44.92771,
+    "lon": -66.98466
+   },
+   {
+    "lat": 44.93619,
+    "lon": -67.04866
+   },
+   {
+    "lat": 44.93641,
+    "lon": -67.04927
+   },
+   {
+    "lat": 44.92811,
+    "lon": -66.98432
+   },
+   {
+    "lat": 44.93585,
+    "lon": -67.04848
+   },
+   {
+    "lat": 44.93614,
+    "lon": -67.01086
+   },
+   {
+    "lat": 44.94151,
+    "lon": -66.99353
+   },
+   {
+    "lat": 44.94111,
+    "lon": -66.9842
+   },
+   {
+    "lat": 44.93667,
+    "lon": -67.04945
+   },
+   {
+    "lat": 44.93591,
+    "lon": -67.01106
+   },
+   {
+    "lat": 44.94158,
+    "lon": -66.99393
+   },
+   {
+    "lat": 44.92775,
+    "lon": -66.98423
+   },
+   {
+    "lat": 44.96351,
+    "lon": -67.01634
+   },
+   {
+    "lat": 44.92857,
+    "lon": -67.015
+   },
+   {
+    "lat": 44.94289,
+    "lon": -66.99569
+   },
+   {
+    "lat": 44.93516,
+    "lon": -67.04955
+   },
+   {
+    "lat": 44.93495,
+    "lon": -67.04882
+   },
+   {
+    "lat": 44.92555,
+    "lon": -67.01264
+   }
+  ]
+ },
+ "seaGrass": [
+  {
+   "lat": 44.97097,
+   "lon": -67.01352,
+   "kind": "sea grass"
+  }
+ ],
+ "cautionAreaNote": "In the vicinity of Lubec Channel and south of Quoddy Narrows, depths within this area on the U.S. side of the International Boundary Line are referred to Lowest Normal Tide.",
+ "atTheSpots": {
+  "baySpots": 123,
+  "chartAgainstDepthMap": {
+   "no band drawn at the spot": 18,
+   "no: the chart draws it as drying": 17,
+   "yes": 64,
+   "no: the chart is shallower": 18,
+   "no: the chart is deeper": 6
+  },
+  "baySpotsOnAChartedLedge": 9,
+  "baySpotsWithARockWithin100m": 14,
+  "baySpotsWithARockOnTheLine": 8,
+  "streamStationsOffTheCharts": 55
+ },
+ "columns": [
+  "rockM, rockKind: metres to the nearest charted rock and the chart's word for it. rocksWithin100m and rocksWithin250m count them. rocksOnLine counts rocks within 25 m of the line across a bay passage.",
+  "ledgeM: metres to the nearest charted ledge area that covers and uncovers; 0 means the spot is on one; blank means 500 m or more. lineOnLedgePct is the share of the line across the passage that lies on one.",
+  "weirM: metres to the nearest charted fish weir; blank means 5,000 m or more. obstructionM, wreckM, pileM: blank means 2,000 m or more.",
+  "bottomNote, bottomNoteM: the nearest bottom note printed on the chart, when one is within 1,000 m.",
+  "chartDepth: the chart's depth band at the spot, turned into feet. deepestChartDepthOnLine: the shallow edge of the deepest band the line touches. lineDriesOnChartPct: share of the line the chart draws as drying.",
+  "soundingM, soundingFt: the nearest charted sounding within 300 m and its depth.",
+  "chartAgreesWithDepthMap: whether the depth map's lowTideFt falls inside the chart's band, give or take a foot."
+ ],
+ "cautions": [
+  "The charts stop at longitude 67.200 W. The Dennys River, Wilson Stream, Cathance Stream and two Hobart Stream stations are off them, so their chart columns are blank. Blank there does not mean clear.",
+  "A chart shows what a survey found, not everything there. The upper bays were last drawn from older paper charts.",
+  "The chart's depth bands are wide (0 to 6.6 ft, 6.6 to 16 ft) and its zero is its own. Use chartAgreesWithDepthMap to spot the places to check, not to settle a depth.",
+  "Weirs marked ruins were ruins when charted in 2002. The stakes may be gone or may still foul a net.",
+  "The weir at Broad Cove, Eastport, was charted from the 2010 survey with no note of ruins. That does not say it was fishing.",
+  "Positions are the chart's. The turbine's is marked approximate."
+ ]
+}

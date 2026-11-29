@@ -16,9 +16,14 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - `timing-and-conditions.json`: wind by month, when the Dennys warms in spring, river flow, the tide-and-dark rule, and measured currents. Written by `tools/build_conditions.py`.
 - `old-records-1880.json`: how the bay was fished before engines, from the 1880 federal survey: alewife dip nets on the Dennys, herring weirs, torching, and what they caught. Also written by `tools/build_conditions.py`.
 - `spot-water.csv`: one row for each of the 352 spots. Miles by water from the bay mouth and from the nearest launch, which streams a bay spot is on the way to, which tide station to go by, how many hours each tide covers the spot, and the ground to cross at low tide. Written by `tools/build_spot_water.py`.
+- `stream-sections.csv`: a line across the stream at each of the 229 stations, read from the USGS elevation survey. The lowest point, whether that is water or bed, where it sits, the width at high water, the width 3 ft above the lowest point, and how high the banks stand. Written by `tools/build_stream_beds.py`.
+- `stream-profiles.csv`: the height along ten streams, every 10 m, from 300 m below the head of tide to 1,600 m above.
+- `stream-beds.json`: for each stream, how far the tide reaches, every step and level stretch on the way up, the dam beside a step where one is known, the method and the cautions.
+- `spot-chart.csv`: one row for each of the 352 spots, from NOAA's charts. The nearest rock, ledge, old fish weir, obstruction, wreck and bottom note, and the chart's own depth set beside the depth map's. Written by `tools/build_chart_data.py`.
+- `chart-features.json`: the charted features themselves: eleven fish weir sites with their leader lines, wrecks, eddies, obstructions, bridges, overhead cables, piers and piles.
 - `water-and-tide.json`: how those figures were worked out, NOAA's tide stations inside the bay, each stream's miles from the bay mouth, the bay spots on the way to each stream, the cautions, and what is not collected yet. Written by the same script.
 - `places.json`: dams and fishways, heads of tide, bridges, launches, seal ledges, the fish survey's net sites, conserved land and parks, the lowest tides, the Dennys River's measured width and depth, where fish swim in the water, run counts, fish farms, how the fish move, low visibility by month, bottom types, who else works the water, and the decisions Brett left to us.
-- `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the five tables. How they were measured is in `tools/net_spot_browser.js`.
+- `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the five tables. How they were measured is in `tools/net_spot_browser.js`, and for the elevation survey and the charts in `tools/net_spot_browser_survey.js`.
 
 Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 2026.
 
@@ -55,12 +60,21 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
   - `to…HeadByWaterMi`, `extraMilesVia…Route` (bay): miles by water to that stream's head of tide, and the miles added by going through this spot on the way there from the bay mouth. 0 means it is dead on the way.
   - `launchByWater`, `launchByWaterMi`: the nearest public launch by water, and the miles.
   - `tideStation`, `highWaterAfterEastportMin`: the NOAA tide station nearest by water, and how many minutes after Eastport its high water comes.
-  - `bedFt`, `bedFrom`: the bed against average low tide (negative is always under water), and where the figure is from.
+  - `bedFt`, `bedFrom`, `bedIsAtOrBelowThis`: the bed against the depth map's zero (negative is always under water), where the figure is from, and whether the survey saw only water there, so that the true bed is at or below it.
   - `hoursPerTideAtLeast3Ft`, `tidesGiving3FtPct`: hours each tide with 3 ft or more over the bed, enough to cover the net, and the share of high tides that get there at all.
   - `hoursPerTideAtLeast5Ft`, `tidesGiving5FtPct`: the same for 5 ft, the net hidden by 2 ft of water.
-  - `hoursDryPerTide`: hours each tide the bed is bare.
+  - `hoursTideBelowBedPerTide`: hours each tide the tide is below `bedFt`. A stream still carries its own water then.
   - `dryAtLowTideFromBankA_ft`, `dryAtLowTideFromBankB_ft` (bay): feet of ground not under water at an average low tide, from each bank out to the water, along the line across the passage.
   - `deepestPointFromBankA_ft` (bay): where the deepest point on that line is, in feet from bank A. That is where the low-tide channel runs.
+- `stream-sections.csv` (heights are feet above the depth map's zero; lengths are feet):
+  - `lineBearingDeg`: the compass direction of the line across the stream. Bank A and positive offsets are on that side.
+  - `lowestFt`, `lowestIs`, `bedSeen`: the lowest point on the line, and whether it is the bed or water. Where the lowest stretch is level for 6 m or more we call it water or level ground, and the bed is at or below it.
+  - `levelStretchFt`: how wide that level stretch is. Where it is water, this is the width of the water on the day of the flight.
+  - `lowestPointFromStationFt`: where the lowest point is, in feet from the mapped centre line.
+  - `widthAtHighWaterFt`: the stretch below Eastport's average high water. `widthThreeFtUpFt`: the stretch less than 3 ft above the lowest point. `…RunsOffTheLine` says the stretch reached the end of the line, so it is wider than shown.
+  - `bankARiseFt`, `bankBRiseFt`: how far the highest ground within 49 ft beyond each end of the three-foot stretch stands above the lowest point.
+- `stream-profiles.csv`: `heightFt` is the height along the stream with misses taken out; `readingFt` is the reading as it came.
+- `spot-chart.csv`: the columns are explained in `chart-features.json`. A blank distance means farther than the cap, or off the charts when `onChart` is no.
 - `houses-to-spots.csv`: `nearestStreamSpot` is the nearest tidal stream station 120 ft wide or less. `nearestHiddenBaySpot` is the nearest bay passage where the net stays hidden.
 
 ## What it shows
@@ -201,13 +215,79 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **For 48 of the 123 bay spots the nearest launch by water is not the nearest in a straight line.** 33 of them, around North Lubec, are close to the Johnson Bay launch in a straight line, but by water the Leighton Neck slipway is nearer. The farthest bay spot from any launch is B008, 5.5 miles by water.
 - **One bay spot is a pool at low tide.** B085 is cut off from the bay whenever the tide is below 3.5 ft, which is 137 of the 139 low tides predicted at Eastport from April 20 to June 30, 2027. B018 and B079 are cut off below 1 ft under zero: 11 of those 139. Six more (B025, B033, B051, B063, B107, B123) are cut off only below 2.5 to 3 ft under zero. No low in that period goes under 1.7 ft below zero.
 
-**How long the tide covers a spot** (our arithmetic, spring 2027 predictions).
+**How long the tide covers a spot** (our arithmetic, spring 2027 predictions; `spot-water.csv`).
 
-- **Every bay spot has 3 ft or more for at least 12.1 hours of a 12.4-hour tide.** They were picked that way. The hours with 5 ft or more run from 10.4 to 12.4.
-- **Only 44 of the 229 stream stations have a bed height,** all from the depth map. 36 of them get 3 ft or more on every tide. 36 have a bed above average low tide, so they go bare around low water.
-- **The upper Pennamaquan reads as a high flat.** From 1,150 m to 500 m below the head of tide the depth map puts the bed 15 to 18.5 ft above low tide. Average high water there is 19.6 ft. So 3 ft of water comes on only 4% to 79% of tides, for 1.7 hours at most, and the bed is bare 8.5 to 11 hours of each tide. The river's own flow is not counted, and the depth map may be reading the flat beside a narrow channel. The elevation survey should settle it.
-- **Crane Mill Brook,** 500 to 1,400 m up its line: bed 6.5 to 10 ft above low tide, 3 ft or more for 4.4 to 6.1 hours a tide, bare for 4.8 to 6.5 hours.
-- **The lower Dennys,** 1,550 to 1,800 m up its line: bed 2 to 2.5 ft above low tide, 3 ft or more for about 8 hours a tide, bare for 2 to 2.5 hours.
+- **Every bay spot has 3 ft or more for at least 12.2 hours of a 12.4-hour tide.** They were picked that way. The hours with 5 ft or more run from 10.9 to 12.4.
+- **Every stream station now has a bed height.** 216 are from the elevation survey and 13 from the depth map, where it read lower. At 196 the survey saw water or level ground, not the bed, so the bed is at or below the figure and the hours are the least the spot gets.
+- **This corrects an earlier note.** The depth map put the upper Pennamaquan's bed 15 to 18.5 ft above low tide. The survey found water at 0.8 ft there, 1,150 m below the head of tide. The depth map was reading the top of the water on some other day.
+- **Near the heads of tide the tide gives a short window.** Hours each tide with 3 ft or more over the lowest point, and the share of tides that get there. These are the least each spot gets: the survey mostly saw water, so the bed is lower by the depth of the stream that day.
+
+| Stream | 500 m below the head | 200 m below | At the head | Above the head |
+|---|---|---|---|---|
+| Pennamaquan | 3.7 hours, every tide | 1.3 hours, 63% | 0.2 hours, 17% | 0.1 hours and 8% at 50 m; almost none from 250 m up |
+| Dennys | 6.5 hours, every tide | 4.9 hours, every tide | 3.6 hours, every tide | 1.8 hours and 83% at 200 m; none from 600 m up |
+| Orange River | no station | 6.7 hours, every tide | 0.1 hours, 12% | none |
+| East Stream | 5.5 hours, every tide | 3.7 hours, every tide | 1.2 hours, 63% | not read |
+| Wilson Stream | 5.5 hours, every tide | 5.4 hours, every tide | 1.2 hours, 63% | not read |
+| Burnt Cove Stream | 5.4 hours, every tide | 5.4 hours, every tide | 0.3 hours, 24% | not read |
+| Crane Mill Brook | 5.4 hours, every tide | 5.4 hours, every tide | 5.4 hours, every tide | not read |
+
+- A stream carries its own water as well, so there is more than this in the channel. How much is not known.
+- **Hobart Stream is tidal well past its mapped head.** Its six stations are 500 to 1,000 m above it, and the tide still gives them 3 ft for 4.9 to 6.8 hours.
+- **Little River can't be read this way.** Every station showed water at about 19 ft. See the cautions.
+
+**The stream beds** (USGS elevation survey; `stream-sections.csv`, `stream-beds.json`).
+
+- **The survey's channel is wider than the mapped one.** At the 141 stations where both could be measured, the stretch under average high water is 1.2 times the mapped width at the middle one.
+- **What the net has to close** is the stretch within 3 ft of the lowest point (`widthThreeFtUpFt`). In the last 500 m below each head of tide:
+
+| Stream | Mapped width | Width 3 ft up | Net's share at that width |
+|---|---|---|---|
+| Pennamaquan | 56–160 ft | 94–177 ft | 21–40% |
+| Dennys | 96–488 ft | 133–443 ft or more | 9–29% |
+| Orange River, last 200 m | 101–356 ft | 59–190 ft | 20–64% |
+| East Stream, last 350 m | 69–106 ft | 69–98 ft | 39–55% |
+| Wilson Stream, last 150 m | 30–121 ft | 64–128 ft | 30–59% |
+| Burnt Cove Stream, last 100 m | 13–123 ft | 39–69 ft | 55–97% |
+| Crane Mill Brook, last 300 m | 43–98 ft | 64–108 ft | 35–59% |
+
+- `bankARiseFt` and `bankBRiseFt` give the banks. At the Dennys head of tide they stand 29 ft and 18 ft above the water within 49 ft of the channel. On the Pennamaquan 250 to 300 m below the head they stand 6 to 9 ft.
+- `lowestPointFromStationFt` says which side of the mapped centre line the low channel runs.
+
+**Above each head of tide** (`stream-profiles.csv`, `stream-beds.json`). Distances are from the mapped head of tide. Heights are above the depth map's zero, where average high water is 18.8 ft.
+
+| Stream | Average high water reaches | First rise the tide doesn't cover |
+|---|---|---|
+| Dennys | 770 m above the mapped head | None in 1,600 m. The river climbs evenly, then lies level at 21 to 22.5 ft from 970 m up |
+| Pennamaquan | 270 m | 1.6 ft at 550 m. Then 19 ft over 40 m at the Lower River Dam, 1,140 m up (the state gives the dam itself as 10 ft). Another 5.8 ft at 1,270 m |
+| Orange River | 70 m | 9.8 ft between 150 and 220 m, then 13 ft at the Lower Dam at 310 m |
+| Wilson Stream | 50 m | 2.7 ft at 40 to 60 m, on top of 3.4 ft just below it that the tide does cover |
+| East Stream | 130 m | 2.4 ft at 110 to 140 m. More small steps to a pond at 45 ft from 890 m |
+| Hobart Stream | 1,720 m | 2.9 ft at 1,700 m |
+| Burnt Cove Stream | 20 m | 1.5 ft at 70 m and 7.9 ft at 110 m. The 10 ft climb up to the head is covered at high water |
+| Crane Mill Brook | 90 m | 18 ft between 10 and 110 m: the Whiting Bay Dam |
+| Little River | 460 m | None in 1,600 m |
+
+- **Fish heading up meet these rises first.** A dam with no fishway stops them for good. The state's survey lists no fishway at the Orange River Lower Dam and records none at the Whiting Bay Dam.
+- **Several mapped heads of tide are too low.** The tide runs 770 m past the Dennys' and 1,720 m past Hobart Stream's.
+- Cathance Stream, from where it meets the Dennys: a 2.2 ft step at 300 m and a level stretch at 40.6 ft from 440 to 720 m.
+
+**What the charts show** (NOAA; `spot-chart.csv`, `chart-features.json`).
+
+- **Four old fish weirs are charted inside Cobscook Bay.** These are past netting spots for the purple lines.
+  - Eastport, by the Broad Cove fish farm lease (44.9009, -67.0093), about 500 m from B109. Charted from NOAA's 2010 survey with no note of ruins.
+  - Pembroke (44.9312, -67.1447), 690 m from B077 and 860 m from B062. Ruins.
+  - Two sites 300 m apart, north of the East Bay fish farm lease (44.9393, -67.1073 and 44.9402, -67.1035). Ruins.
+  - Seven more are charted outside the bay, to the north and east.
+- **The chart draws 17 of the 123 bay spots as drying at low tide,** where the depth map has 3 to 10 ft: B002, B003, B005, B008, B009, B020, B022, B023, B025, B026, B028, B029, B042, B049, B058, B099, B123. Twelve are around North Lubec. Four are spots where the depth map keeps the net hidden at any tide.
+- At 64 spots the chart's depth band fits the depth map. At 18 the chart is shallower, at 6 deeper, and at 18 it draws no band.
+- **The three spots by the Reversing Falls Preserve fit the chart** (B111, B084, B037). So do B114, B059, B077 and B062. At B094, B067 and B052 the chart is shallower than the depth map.
+- **Nine bay spots sit on a charted ledge** that covers and uncovers: B002, B003, B005, B008, B013, B022, B042, B058, B099.
+- **Eight have a charted rock within 25 m of the line:** B004, B040, B055, B078, B092, B114, B116, B120. Fourteen have one within 100 m.
+- **Wrecks:** one 66 m from B056, one 136 m from B109, one 346 m from B082. A wreck reported in 2018 lies at 44.9133, -67.0767.
+- **No tide rip or overfall is charted inside the bay,** not even by the Reversing Falls Preserve, where the current model has 3.8 knots. The only eddies marked are eight off Eastport, near 44.923, -66.987, and one at 44.947, -67.014.
+- **An underwater turbine** is charted at 44.9101, -67.0458, position approximate.
+- Eight obstruction areas with no kind given lie between 44.886 and 44.895 N, 67.165 and 67.176 W, about half a mile from B067 and B094.
 
 **Ground to cross at low tide** (bay spots, along the line across the passage).
 
@@ -217,16 +297,17 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 
 **The tide inside the bay** (NOAA's stations; `water-and-tide.json`).
 
-| Station | Average high water above its own low-water zero | High water after Eastport |
-|---|---|---|
-| Eastport | 18.8 ft | |
-| Garnet Point, Pennamaquan River | 19.6 ft | 11 minutes |
-| Coffins Point | 17.6 ft | 31 minutes |
-| Birch Islands | about 17.7 ft (0.94 of Eastport's) | 59 minutes |
-| Gravelly Point, Whiting Bay | 18.2 ft | 67 minutes |
+| Station | Average high water above its own zero | Above the depth map's zero | High water after Eastport |
+|---|---|---|---|
+| Eastport | 18.8 ft | 18.8 ft | |
+| Garnet Point, Pennamaquan River | 19.6 ft | 19.2 ft | 11 minutes |
+| Coffins Point | 17.6 ft | 18.3 ft | 31 minutes |
+| Birch Islands | about 17.7 ft (0.94 of Eastport's) | 18.3 ft | 59 minutes |
+| Gravelly Point, Whiting Bay | 18.2 ft | 18.6 ft | 67 minutes |
 
+- Each station measures from its own low water. The depth map measures everything from Eastport's. The third column lines the stations up by their mean tide levels (our reading), and it is what the hours use.
+- On that footing average high water is 0.4 ft higher on the Pennamaquan than at Eastport and 0.2 to 0.5 ft lower elsewhere in the bay. Low water is higher up the bay: about 1 ft above zero at Coffins Point and Birch Islands.
 - The tide-and-dark calendar is in Eastport time. Up the bay, add the minutes above.
-- A bed that just gets its 3 ft at Eastport's tide can fall short up the bay, where average high water is 0.6 to 1.2 ft lower. `spot-water.csv` already uses the nearest station.
 
 ## Cautions
 
@@ -253,6 +334,12 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **The river temperatures are from the 1960s.**
 - **The tide-and-dark calendar is for 2027.** The rule holds every year; the dates don't.
 - **The 1880 records are what fishermen told a surveyor,** and the fish and the dams have changed since.
+- **The elevation survey sees the top of the water, not the bed.** At 208 of the 229 stations the lowest stretch was water or level ground. The flights caught the tide low on the Dennys and Pennamaquan (0.8 ft) and higher elsewhere (5.7 ft on the Orange River, about 8 ft on Wilson Stream, Burnt Cove Stream and Crane Mill Brook), so there the bed could be well below the figure.
+- **Little River's survey is older and coarser** (2010, cells of about 3 m), and every station showed water at about 19 ft. The chart draws most of it as water at low tide too. That points to a pond held behind something, but a flight at high tide would look the same (our reading).
+- **A step in a profile can be a ledge, a dam, a culvert or a road bank.** The survey doesn't say which.
+- **The charts stop at longitude 67.200 W.** The Dennys, Wilson Stream, Cathance Stream and two Hobart Stream stations are off them. A blank there does not mean clear.
+- **The chart and the depth map disagree at 41 of the 123 bay spots.** The chart's bands are wide and partly drawn from old paper charts; the depth map is rough in the shallows. Neither settles it. Check those spots at low tide.
+- **Old weirs can foul a net.** The ruins were ruins when charted in 2002.
 - **Miles by water are the shortest way at high tide.** That way cuts across flats that are bare at low tide. Fish and boats don't have to take it.
 - **The depth map's cells are about 7 m across.** A narrow channel through a flat can be missed, so a spot can read as cut off when it isn't, and the dry-ground figures are good to about 10 ft. A bar in mid-channel is not counted as ground to cross.
 - **Tide hours are predictions,** moved from Eastport to the inner stations by our arithmetic. Wind, pressure and river flow move the real water. The inner stations' records are short: three months in 1985 at Garnet Point and Coffins Point, six months in 2010 at Gravelly Point.
@@ -267,21 +354,19 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 
 ## Not collected yet
 
-- **Bed shape at the stream spots, and the first riffle or falls above each head of tide.** Both come from the USGS elevation survey, read through the browser on Brett's computer. The computer went offline on Nov 28, 2026, before they were read. Until then 185 stream stations have no bed height and no tide hours.
-- **Charted weirs, rocks and tide rips** from NOAA's electronic charts. Same reason.
 - **Air photos.** Brett, Nov 28, 2026: wait for the build. They go in the popup when a line is clicked.
 
 ## Still missing
 
-1. How deep the river itself runs at each head of tide in May. Only the Dennys gauge is measured; the rest are estimates.
+1. How deep the river itself runs at each head of tide in May. The elevation survey gives the top of the water on the day of the flight, not the depth under it. Only the Dennys gauge is measured.
 2. Where alewives swim on the flood in a tidal stream. In the open bay most fish are near the bottom (see `places.json`), but that is all species in deep water.
 3. The exact spot of the Dennysville weir. It is not on any map, and an air photo didn't show it. The Pennamaquan's lowest fishway is now placed (see above).
 4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River. They aren't published; Maine DMR and the Sipayik Environmental Department hold them.
 5. Which way alewives come through the bay to each stream, and where they wait. Nobody has tagged Cobscook's own fish, and the Canadian receivers stop outside the bay.
-6. The current at each narrows, measured. The shore map and the current model disagree at 19 hidden passages, and NOAA has no station inside the bay.
+6. The current at each narrows, measured. The shore map and the current model disagree at 19 hidden passages, and NOAA has no current station inside the bay.
 7. What the bottom is at each spot, seen at low tide. The maps are broad and one is from 1976.
 8. Lobster boats and trap lines inside the bay, and worm digging by town. A search found nothing for Cobscook.
 9. Whether alewives can get past Hobart Bog Dam, and whether Little River's fishway works. The sources disagree.
 10. Catch reports for striped bass, eels and flounder inside the bay. None was found with a place and a number.
 11. Small-boat traffic. The vessel-tracking maps don't show skiffs or canoes.
-12. Where the old weir sites at Rogers Island and Flye's Island were. Neither name is on today's map.
+12. Where the old weir sites at Rogers Island and Flye's Island were. Neither name is on today's map. NOAA's charts place four other old weirs inside the bay (see above).

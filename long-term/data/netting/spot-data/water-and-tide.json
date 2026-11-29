@@ -412,12 +412,16 @@
     "lon": -66.9829,
     "meanHighFt": 18.79,
     "meanLowFt": 0.44,
+    "meanTideFt": 9.62,
     "meanRangeFt": 18.35,
     "highLaterMin": 0,
     "lowLaterMin": 0,
     "lowestPredictedFt": -3.46,
     "highestPredictedFt": 22.76,
-    "measured": "1983 to 2001"
+    "measured": "1983 to 2001",
+    "ownZeroAboveDepthMapZeroFt": 0.0,
+    "meanHighAboveDepthMapZeroFt": 18.79,
+    "meanLowAboveDepthMapZeroFt": 0.44
    },
    {
     "name": "Garnet Point, Pennamaquan River",
@@ -426,12 +430,16 @@
     "lon": -67.13,
     "meanHighFt": 19.62,
     "meanLowFt": 0.45,
+    "meanTideFt": 10.04,
     "meanRangeFt": 19.17,
     "highLaterMin": 11,
     "lowLaterMin": 14,
     "lowestPredictedFt": -3.75,
     "highestPredictedFt": 23.89,
-    "measured": "August to October 1985"
+    "measured": "August to October 1985",
+    "ownZeroAboveDepthMapZeroFt": -0.42,
+    "meanHighAboveDepthMapZeroFt": 19.2,
+    "meanLowAboveDepthMapZeroFt": 0.03
    },
    {
     "name": "Coffins Point",
@@ -440,12 +448,16 @@
     "lon": -67.1083,
     "meanHighFt": 17.61,
     "meanLowFt": 0.35,
+    "meanTideFt": 8.98,
     "meanRangeFt": 17.27,
     "highLaterMin": 31,
     "lowLaterMin": 34,
     "lowestPredictedFt": -3.06,
     "highestPredictedFt": 21.26,
-    "measured": "August to October 1985"
+    "measured": "August to October 1985",
+    "ownZeroAboveDepthMapZeroFt": 0.64,
+    "meanHighAboveDepthMapZeroFt": 18.25,
+    "meanLowAboveDepthMapZeroFt": 0.99
    },
    {
     "name": "Birch Islands",
@@ -456,7 +468,13 @@
     "lowFactor": 0.75,
     "highLaterMin": 59,
     "lowLaterMin": 73,
-    "measured": "a short record; NOAA predicts it from Eastport with these factors"
+    "measured": "a short record; NOAA predicts it from Eastport with these factors",
+    "meanHighFt": 17.66,
+    "meanLowFt": 0.33,
+    "meanTideFt": 8.99,
+    "ownZeroAboveDepthMapZeroFt": 0.63,
+    "meanHighAboveDepthMapZeroFt": 18.29,
+    "meanLowAboveDepthMapZeroFt": 0.96
    },
    {
     "name": "Gravelly Point, Whiting Bay",
@@ -465,33 +483,42 @@
     "lon": -67.1517,
     "meanHighFt": 18.22,
     "meanLowFt": 0.32,
+    "meanTideFt": 9.27,
     "meanRangeFt": 17.9,
     "highLaterMin": 67,
     "lowLaterMin": 77,
     "lowestPredictedFt": -2.17,
     "highestPredictedFt": 21.06,
-    "measured": "May to October 2010"
+    "measured": "May to October 2010",
+    "ownZeroAboveDepthMapZeroFt": 0.35,
+    "meanHighAboveDepthMapZeroFt": 18.57,
+    "meanLowAboveDepthMapZeroFt": 0.67
    }
   ],
   "stationsSource": "NOAA CO-OPS station datums and prediction offsets, read 2026-11-28: https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410715/datums.json?units=english (and 8410140, 8410714, 8410864), https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410875/tidepredoffsets.json. Station positions are from NOAA's station list.",
-  "stationsNote": "Heights are feet above each station's own average lower low water: NOAA's datum values minus its MLLW value (our arithmetic). highLaterMin and lowLaterMin are NOAA's high and low water intervals minus Eastport's, in minutes (our arithmetic), except Birch Islands, where they are NOAA's own offsets.",
+  "stationsNote": "meanHighFt, meanLowFt and meanTideFt are feet above each station's own average lower low water: NOAA's datum values minus its MLLW value (our arithmetic). highLaterMin and lowLaterMin are NOAA's high and low water intervals minus Eastport's, in minutes (our arithmetic), except Birch Islands, where they are NOAA's own offsets.",
+  "zeroNote": "The depth map has one zero for the whole bay: Eastport's average lower low water. Each inner station's own zero sits higher or lower than that. ownZeroAboveDepthMapZeroFt is Eastport's mean tide level minus the station's, which lines the mean tide levels up (our reading: the average water level is taken to be the same height all over the bay). meanHighAboveDepthMapZeroFt and meanLowAboveDepthMapZeroFt are the result, and they are what the hours use. NOAA gives a land-survey height for Eastport's datums only, so this can't be checked against the others.",
   "method": [
    "Start from NOAA's predicted highs and lows at Eastport, April 20 to June 30, 2027 (raw/tides_eastport_2027_raw.txt).",
    "Each spot uses the NOAA station nearest by water (tideStation). Eastport's gauge is off the depth map, so the bay mouth stands in for it.",
    "Birch Islands: each high times 0.94 and each low times 0.75, as NOAA does. Garnet Point, Coffins Point and Gravelly Point: a straight line through Eastport's average low and high water and the station's own.",
+   "Then each station's heights are moved onto the depth map's zero (see zeroNote).",
    "Between a high and the next low the water follows half a cosine wave.",
    "A tide here is 12.43 hours: the 139 high tides in the period, evenly shared.",
-   "bedFt is the bed against average low tide: the depth map's lowTideFt for a bay spot (as a negative number), bedFtAboveLowTide for a stream station.",
-   "hoursPerTideAtLeast3Ft: hours with 3 ft or more over the bed, enough to cover the net. hoursPerTideAtLeast5Ft: 5 ft or more, the net hidden by 2 ft. tidesGiving...Pct: share of high tides that reach that depth at all. hoursDryPerTide: hours the tide is below the bed."
+   "bedFt is the bed against the depth map's zero. For a bay spot it is the depth map's lowTideFt, as a negative number. For a stream station it is the lower of the depth map's reading and the elevation survey's (stream-sections.csv): either can be the top of the water, so the lower one is nearer the bed.",
+   "bedIsAtOrBelowThis: yes where the survey's lowest stretch was water or level ground, so the true bed is at or below bedFt and the hours are at least what is shown.",
+   "hoursPerTideAtLeast3Ft: hours with 3 ft or more over the bed, enough to cover the net. hoursPerTideAtLeast5Ft: 5 ft or more, the net hidden by 2 ft. tidesGiving...Pct: share of high tides that reach that depth at all. hoursTideBelowBedPerTide: hours the tide is below bedFt. A stream still carries its own water then."
   ]
  },
  "counts": {
   "baySpots": 123,
   "streamStations": 229,
-  "streamStationsWithABedHeight": 44,
-  "ofThoseWith3FtOnEveryTide": 36,
-  "ofThoseWith3FtOnHalfTheTidesOrFewer": 3,
-  "ofThoseThatDryEachTide": 36
+  "streamStationsWithABedHeight": 229,
+  "ofThoseWith3FtOnEveryTide": 150,
+  "ofThoseWith3FtOnHalfTheTidesOrFewer": 66,
+  "bedFromTheElevationSurvey": 216,
+  "bedIsAtOrBelowTheFigure": 196,
+  "ofThoseTheTideNeverGives3Ft": 56
  },
  "cautions": [
   "The depth map's cells are about 7 m across. A narrow channel through a flat can be missed, so cutOffBelowTideFt can read too high and the dry-ground figures are good to about 10 ft.",
@@ -499,15 +526,13 @@
   "Wilson Stream and East Stream lie beyond the depth map: 1.3 km and 1.5 km of their figures are straight lines over water the map does not cover. Treat them as rough.",
   "The tide figures are predictions for spring 2027. Wind, pressure and river flow move the real water. In the upper tidal streams the river keeps some water in the channel at low tide, which a bed height against the tide does not show.",
   "The inner-bay records are short: three months in 1985 at Garnet Point and Coffins Point, six months in 2010 at Gravelly Point.",
-  "The depth map's zero and each station's zero are both average lower low water, but they were worked out separately and may not match exactly (our reading).",
-  "Only 44 of the 229 stream stations have a bed height. The rest have no hours until the elevation survey is read.",
+  "Putting the inner stations on the depth map's zero rests on one assumption: that the average water level is the same height all over the bay. It moves average high water by up to 0.6 ft.",
+  "For most stream stations the survey saw water, not the bed. Their hours are the least the spot gets. Where the flight caught the tide high (about 8 ft on Wilson Stream, Burnt Cove Stream and Crane Mill Brook, 5.7 ft on the Orange River), the true bed may be well below and the true hours well above.",
   "Four launches are off the depth map and left out of launchByWater: both on the east side of Eastport, Perry's Passamaquoddy Bay side, and the outer coast at Trescott.",
   "Just below the Pembroke slipway at the head of tide, the depth map puts the river bed 15 to 18.5 ft above low tide. Expect that slipway to float a boat only near high water (our reading).",
   "Bank A and bank B are the ones in bay-narrows.csv: bank A is toward lineBearingDeg."
  ],
  "notCollectedYet": [
-  "Bed shape at the stream spots, and the first riffle or falls above each head of tide (USGS elevation survey). These need the browser on Brett's computer, which went offline before they were read.",
-  "Charted weirs, rocks and tide rips (NOAA electronic charts). Same reason.",
   "Air photos of each spot. Brett: wait for the build; they go in the popup when a line is clicked."
  ]
 }

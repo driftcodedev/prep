@@ -1,353 +1,353 @@
-kind,spot,upstreamM,lat,lon,fromBayMouthMi,alongStreamLineM,straightGapM,cutOffBelowTideFt,onTheWayTo,toPennamaquanHeadByWaterMi,extraMilesViaPennamaquanRoute,toDennysHeadByWaterMi,extraMilesViaDennysRoute,toOrangeRiverHeadByWaterMi,extraMilesViaOrangeRiverRoute,launchByWater,launchByWaterMi,tideStation,highWaterAfterEastportMin,bedFt,bedFrom,hoursPerTideAtLeast3Ft,tidesGiving3FtPct,hoursPerTideAtLeast5Ft,tidesGiving5FtPct,hoursDryPerTide,dryAtLowTideFromBankA_ft,dryAtLowTideFromBankB_ft,deepestPointFromBankA_ft
-bay,B001,,44.855397,-67.053659,7.74,,,-4.0,,9.5,6.33,11.4,5.43,12.7,5.43,"Leighton Neck, Pembroke (slipway)",4.41,Coffins Point,31,-4.5,depth map,12.4,100,11.8,100,0.0,0,0,59
-bay,B002,,44.857679,-67.054303,7.56,,,-4.0,,9.3,5.97,11.2,5.07,12.6,5.07,"Leighton Neck, Pembroke (slipway)",4.23,Coffins Point,31,-4.9,depth map,12.4,100,12.1,100,0.0,0,0,69
-bay,B003,,44.844901,-67.05044,8.55,,,-4.0,,10.3,7.95,12.2,7.05,13.5,7.05,"Leighton Neck, Pembroke (slipway)",5.22,Coffins Point,31,-6.9,depth map,12.4,100,12.4,100,0.0,0,0,49
-bay,B004,,44.885507,-67.056878,5.58,,,-4.0,,7.9,2.65,10.1,1.94,11.4,1.94,"Leighton Neck, Pembroke (slipway)",3.08,Coffins Point,31,-5.8,depth map,12.4,100,12.3,100,0.0,0,0,10
-bay,B005,,44.866804,-67.063959,6.74,,,-4.0,,8.5,4.34,10.4,3.44,11.7,3.44,"Leighton Neck, Pembroke (slipway)",3.41,Coffins Point,31,-4.2,depth map,12.4,100,11.6,100,0.0,0,0,89
-bay,B006,,44.852659,-67.053015,7.94,,,-4.0,,9.7,6.73,11.6,5.83,12.9,5.83,"Leighton Neck, Pembroke (slipway)",4.61,Coffins Point,31,-5.9,depth map,12.4,100,12.3,100,0.0,0,0,89
-bay,B007,,44.84627,-67.044647,8.54,,,-4.0,,10.2,7.92,12.2,7.02,13.5,7.02,"Leighton Neck, Pembroke (slipway)",5.21,Coffins Point,31,-7.4,depth map,12.4,100,12.4,100,0.0,0,0,98
-bay,B008,,44.840336,-67.05044,8.87,,,-4.0,,10.6,8.59,12.5,7.69,13.9,7.69,"Leighton Neck, Pembroke (slipway)",5.54,Coffins Point,31,-3.9,depth map,12.3,100,11.4,100,0.0,0,0,98
-bay,B009,,44.849008,-67.046578,8.32,,,-4.0,,10.0,7.5,12.0,6.6,13.3,6.6,"Leighton Neck, Pembroke (slipway)",5.0,Coffins Point,31,-7.3,depth map,12.4,100,12.4,100,0.0,0,0,128
-bay,B010,,44.852203,-67.049153,8.05,,,-4.0,,9.8,6.96,11.7,6.06,13.0,6.06,"Leighton Neck, Pembroke (slipway)",4.73,Coffins Point,31,-6.4,depth map,12.4,100,12.4,100,0.0,0,0,138
-bay,B011,,44.849921,-67.040784,8.36,,,-4.0,,10.1,7.58,12.1,6.69,13.4,6.69,"Leighton Neck, Pembroke (slipway)",5.05,Coffins Point,31,-5.1,depth map,12.4,100,12.1,100,0.0,0,0,148
-bay,B012,,44.847639,-67.05044,8.36,,,-4.0,,10.1,7.58,12.0,6.68,13.4,6.68,"Leighton Neck, Pembroke (slipway)",5.04,Coffins Point,31,-8.3,depth map,12.4,100,12.4,100,0.0,0,0,138
-bay,B013,,44.864979,-67.063959,6.86,,,-4.0,,8.6,4.58,10.5,3.68,11.9,3.68,"Leighton Neck, Pembroke (slipway)",3.54,Coffins Point,31,-6.0,depth map,12.4,100,12.4,100,0.0,0,0,167
-bay,B014,,44.85996,-67.05559,7.38,,,-4.0,,9.1,5.6,11.1,4.7,12.4,4.7,"Leighton Neck, Pembroke (slipway)",4.05,Coffins Point,31,-8.5,depth map,12.4,100,12.4,100,0.0,0,0,187
-bay,B015,,44.850377,-67.049797,8.17,,,-4.0,,9.9,7.19,11.9,6.29,13.2,6.29,"Leighton Neck, Pembroke (slipway)",4.84,Coffins Point,31,-6.7,depth map,12.4,100,12.4,100,0.0,0,0,49
-bay,B016,,44.858135,-67.051084,7.59,,,-4.0,,9.3,6.04,11.3,5.14,12.6,5.14,"Leighton Neck, Pembroke (slipway)",4.27,Coffins Point,31,-3.3,depth map,12.2,100,10.9,100,0.0,0,0,217
-bay,B017,,44.841706,-67.049797,8.76,,,-4.0,,10.5,8.37,12.4,7.47,13.8,7.47,"Leighton Neck, Pembroke (slipway)",5.43,Coffins Point,31,-5.5,depth map,12.4,100,12.2,100,0.0,0,0,226
-bay,B018,,44.938846,-67.127688,7.92,,,-1.0,,6.0,3.04,10.8,5.01,12.1,5.01,"Pennamaquan River Boat Launch, Pembroke",2.66,"Garnet Point, Pennamaquan River",11,-3.6,depth map,12.3,100,11.3,100,0.0,30,10,69
-bay,B019,,44.849465,-67.044647,8.34,,,-4.0,,10.1,7.53,12.0,6.64,13.3,6.64,"Leighton Neck, Pembroke (slipway)",5.02,Coffins Point,31,-5.1,depth map,12.4,100,12.1,100,0.0,0,0,118
-bay,B020,,44.84627,-67.053015,8.5,,,-4.0,,10.2,7.86,12.2,6.96,13.5,6.96,"Leighton Neck, Pembroke (slipway)",5.17,Coffins Point,31,-5.0,depth map,12.4,100,12.1,100,0.0,0,0,49
-bay,B021,,44.850377,-67.047222,8.22,,,-4.0,,9.9,7.29,11.9,6.39,13.2,6.39,"Leighton Neck, Pembroke (slipway)",4.89,Coffins Point,31,-6.0,depth map,12.4,100,12.4,100,0.0,0,0,20
-bay,B022,,44.843531,-67.05044,8.64,,,-4.0,,10.4,8.13,12.3,7.23,13.6,7.23,"Leighton Neck, Pembroke (slipway)",5.31,Coffins Point,31,-6.0,depth map,12.4,100,12.4,100,0.0,0,0,89
-bay,B023,,44.849008,-67.049153,8.27,,,-4.0,,10.0,7.39,12.0,6.49,13.3,6.49,"Leighton Neck, Pembroke (slipway)",4.94,Coffins Point,31,-7.5,depth map,12.4,100,12.4,100,0.0,0,0,167
-bay,B024,,44.883683,-67.123182,7.55,,,-4.0,,6.6,3.32,6.3,0.14,7.6,0.1,"Leighton Neck, Pembroke (slipway)",1.2,Coffins Point,31,-3.8,depth map,12.3,100,11.3,100,0.0,59,49,118
-bay,B025,,44.837141,-67.134125,11.33,,,-3.0,,10.4,10.86,8.3,5.9,4.2,0.44,Whiting Bay carry-in (tidal canoe launch),1.71,"Gravelly Point, Whiting Bay",67,-4.2,depth map,12.4,100,11.6,100,0.0,69,108,207
-bay,B026,,44.838054,-67.1367,11.18,,,-4.0,,10.2,10.57,8.2,5.61,4.0,0.16,Whiting Bay carry-in (tidal canoe launch),1.56,"Gravelly Point, Whiting Bay",67,-5.4,depth map,12.4,100,12.2,100,0.0,89,10,256
-bay,B027,,44.85631,-67.049797,7.77,,,-4.0,,9.5,6.38,11.4,5.48,12.8,5.48,"Leighton Neck, Pembroke (slipway)",4.44,Coffins Point,31,-3.4,depth map,12.2,100,11.0,100,0.0,0,0,128
-bay,B028,,44.859504,-67.062027,7.33,,,-3.5,,9.0,5.52,11.0,4.62,12.3,4.62,"Leighton Neck, Pembroke (slipway)",4.01,Coffins Point,31,-3.4,depth map,12.2,100,11.0,100,0.0,0,285,69
-bay,B029,,44.861786,-67.053659,7.31,,,-4.0,,9.0,5.46,11.0,4.56,12.3,4.56,"Leighton Neck, Pembroke (slipway)",3.98,Coffins Point,31,-4.5,depth map,12.4,100,11.8,100,0.0,148,0,354
-bay,B030,,44.870454,-67.108376,8.01,,,-4.0,,7.3,4.44,7.3,1.53,8.3,1.27,"Leighton Neck, Pembroke (slipway)",1.95,Coffins Point,31,-6.5,depth map,12.4,100,12.4,100,0.0,79,20,217
-bay,B031,,44.895085,-67.127044,7.39,,,-4.0,,6.5,2.99,6.9,0.58,8.2,0.58,"Leighton Neck, Pembroke (slipway)",1.04,Coffins Point,31,-8.4,depth map,12.4,100,12.4,100,0.0,89,59,197
-bay,B032,,44.875929,-67.101295,7.79,,,-4.0,,7.1,4.0,7.5,1.56,8.6,1.3,"Leighton Neck, Pembroke (slipway)",1.72,Coffins Point,31,-7.4,depth map,12.4,100,12.4,100,0.0,89,98,157
-bay,B033,,44.862698,-67.063959,7.18,,,-3.0,,8.9,5.21,10.9,4.31,12.2,4.31,"Leighton Neck, Pembroke (slipway)",3.85,Coffins Point,31,-4.3,depth map,12.4,100,11.7,100,0.0,0,0,325
-bay,B034,,44.875472,-67.106445,7.72,,,-4.0,,7.0,3.85,7.2,1.21,8.3,0.95,"Leighton Neck, Pembroke (slipway)",1.65,Coffins Point,31,-3.5,depth map,12.2,100,11.1,100,0.0,177,108,226
-bay,B035,,44.875929,-67.157943,9.36,,,-4.0,,8.4,6.93,5.2,0.8,6.7,0.98,Whiting Bay carry-in (tidal canoe launch),1.49,Birch Islands,59,-7.8,depth map,12.4,100,12.4,100,0.0,39,49,187
-bay,B036,,44.834859,-67.150218,11.5,,,-4.0,Crane Mill Brook; East Stream; Orange River,10.6,11.22,8.2,6.01,3.6,0.05,Whiting Bay carry-in (tidal canoe launch),1.64,"Gravelly Point, Whiting Bay",67,-6.2,depth map,12.4,100,12.4,100,0.0,177,30,256
-bay,B037,,44.884595,-67.127044,7.59,,,-4.0,Burnt Cove Stream; Crane Mill Brook; Dennys River; East Stream; Hardscrabble River; Hobart Stream; Orange River; Wilson Stream,6.7,3.39,6.2,0.02,7.5,0.03,"Leighton Neck, Pembroke (slipway)",1.23,Coffins Point,31,-9.3,depth map,12.4,100,12.4,100,0.0,49,59,217
-bay,B038,,44.855854,-67.04529,7.87,,,-4.0,,9.6,6.59,11.6,5.7,12.9,5.7,"Leighton Neck, Pembroke (slipway)",4.55,Coffins Point,31,-6.7,depth map,12.4,100,12.4,100,0.0,0,0,423
-bay,B039,,44.867717,-67.06074,6.74,,,-4.0,,8.5,4.33,10.4,3.43,11.7,3.43,"Leighton Neck, Pembroke (slipway)",3.41,Coffins Point,31,-9.1,depth map,12.4,100,12.4,100,0.0,138,39,246
-bay,B040,,44.887332,-67.059453,5.4,,,-4.0,,7.7,2.28,9.9,1.58,11.2,1.58,"Leighton Neck, Pembroke (slipway)",2.9,Coffins Point,31,-8.9,depth map,12.4,100,12.4,100,0.0,0,0,246
-bay,B041,,44.862698,-67.059453,7.13,,,-4.0,,8.8,5.11,10.8,4.21,12.1,4.21,"Leighton Neck, Pembroke (slipway)",3.8,Coffins Point,31,-3.3,depth map,12.2,100,10.9,100,0.0,0,315,10
-bay,B042,,44.84627,-67.051084,8.46,,,-4.0,,10.2,7.77,12.1,6.87,13.5,6.87,"Leighton Neck, Pembroke (slipway)",5.13,Coffins Point,31,-7.1,depth map,12.4,100,12.4,100,0.0,0,0,443
-bay,B043,,44.853572,-67.146356,10.12,,,-4.0,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,9.2,8.45,6.9,3.28,4.9,0.0,Whiting Bay carry-in (tidal canoe launch),0.28,Birch Islands,59,-3.2,depth map,12.2,100,10.7,100,0.0,79,108,276
-bay,B044,,44.872279,-67.153437,9.26,,,-4.0,,8.3,6.73,5.5,1.0,6.3,0.52,Whiting Bay carry-in (tidal canoe launch),1.13,Birch Islands,59,-9.9,depth map,12.4,100,12.4,100,0.0,108,157,256
-bay,B045,,44.876385,-67.079408,6.24,,,-4.0,,7.5,2.84,9.4,1.94,10.7,1.94,"Leighton Neck, Pembroke (slipway)",2.42,Coffins Point,31,-3.2,depth map,12.2,100,10.8,100,0.0,98,79,364
-bay,B046,,44.897365,-67.128975,7.57,,,-3.5,,6.6,3.35,7.1,0.97,8.4,0.97,"Leighton Neck, Pembroke (slipway)",1.22,Coffins Point,31,-3.3,depth map,12.2,100,10.9,100,0.0,118,177,236
-bay,B047,,44.916969,-67.082627,5.1,,,-4.0,Pennamaquan River,5.8,0.0,9.3,0.66,10.6,0.66,"Leighton Neck, Pembroke (slipway)",2.02,"Garnet Point, Pennamaquan River",11,-4.2,depth map,12.4,100,11.7,100,0.0,98,285,187
-bay,B048,,44.887332,-67.1264,7.49,,,-4.0,,6.6,3.19,6.3,0.11,7.7,0.11,"Leighton Neck, Pembroke (slipway)",1.13,Coffins Point,31,-4.6,depth map,12.4,100,11.9,100,0.0,167,69,384
-bay,B049,,44.854028,-67.053015,7.86,,,-4.0,,9.6,6.56,11.5,5.66,12.9,5.66,"Leighton Neck, Pembroke (slipway)",4.53,Coffins Point,31,-5.2,depth map,12.4,100,12.2,100,0.0,0,0,512
-bay,B050,,44.859504,-67.053015,7.47,,,-4.0,,9.2,5.78,11.1,4.88,12.5,4.88,"Leighton Neck, Pembroke (slipway)",4.14,Coffins Point,31,-7.4,depth map,12.4,100,12.4,100,0.0,0,0,492
-bay,B051,,44.878209,-67.164381,9.73,,,-2.5,,8.8,7.66,4.8,0.82,7.0,1.71,Whiting Bay carry-in (tidal canoe launch),1.86,Birch Islands,59,-3.0,depth map,12.2,100,10.4,100,0.0,236,108,354
-bay,B052,,44.889612,-67.183049,10.68,,,-4.0,Hobart Stream,9.7,9.56,3.9,0.87,8.3,3.9,Whiting Bay carry-in (tidal canoe launch),3.1,Birch Islands,59,-7.8,depth map,12.4,100,12.4,100,0.0,89,79,325
-bay,B053,,44.852203,-67.115457,9.35,,,-4.0,,8.6,7.11,8.4,3.99,9.4,3.73,"Leighton Neck, Pembroke (slipway)",3.22,Coffins Point,31,-5.4,depth map,12.4,100,12.2,100,0.0,89,177,325
-bay,B054,,44.876385,-67.116745,7.83,,,-4.0,,7.1,4.08,6.7,0.78,7.7,0.52,"Leighton Neck, Pembroke (slipway)",1.7,Coffins Point,31,-9.0,depth map,12.4,100,12.4,100,0.0,89,0,207
-bay,B055,,44.856766,-66.994436,2.19,,,-4.0,,12.3,3.65,15.2,3.65,16.5,3.65,"Johnson Bay Boat Launch, Lubec",0.82,Eastport,0,-5.2,depth map,12.4,100,12.2,100,0.0,20,30,217
-bay,B056,,44.908308,-67.019541,2.24,,,-4.0,,9.1,0.48,12.1,0.56,13.4,0.56,"Eastport, Deep Cove side (tidal slipway)",0.2,Eastport,0,-3.7,depth map,12.3,100,11.4,100,0.0,108,276,167
-bay,B057,,44.877297,-67.132838,8.19,,,-4.0,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,7.3,4.59,5.9,0.32,6.9,0.06,Whiting Bay carry-in (tidal canoe launch),1.78,Birch Islands,59,-4.2,depth map,12.4,100,11.6,100,0.0,285,187,344
-bay,B058,,44.866804,-67.06589,6.7,,,-4.0,,8.4,4.25,10.4,3.35,11.7,3.35,"Leighton Neck, Pembroke (slipway)",3.37,Coffins Point,31,-6.1,depth map,12.4,100,12.4,100,0.0,0,108,167
-bay,B059,,44.90466,-67.172105,10.65,,,-4.0,Dennys River; Wilson Stream,9.7,9.51,3.2,0.07,8.9,4.55,Whiting Bay carry-in (tidal canoe launch),3.77,Birch Islands,59,-5.7,depth map,12.4,100,12.4,100,0.0,157,69,482
-bay,B060,,44.851746,-67.051084,8.06,,,-4.0,,9.8,6.96,11.7,6.06,13.1,6.06,"Leighton Neck, Pembroke (slipway)",4.73,Coffins Point,31,-6.2,depth map,12.4,100,12.4,100,0.0,0,0,610
-bay,B061,,44.861329,-67.06074,7.18,,,-4.0,,8.9,5.21,10.9,4.32,12.2,4.32,"Leighton Neck, Pembroke (slipway)",3.85,Coffins Point,31,-6.8,depth map,12.4,100,12.4,100,0.0,0,335,79
-bay,B062,,44.931555,-67.156012,9.11,,,-4.0,Pennamaquan River,1.8,0.05,11.0,6.42,12.4,6.42,"Pennamaquan River Boat Launch, Pembroke",1.58,"Garnet Point, Pennamaquan River",11,-5.6,depth map,12.4,100,12.3,100,0.0,39,59,226
-bay,B063,,44.910131,-67.17983,11.18,,,-3.0,,10.3,10.57,2.8,0.21,9.5,5.61,Whiting Bay carry-in (tidal canoe launch),4.31,Birch Islands,59,-3.8,depth map,12.4,100,11.3,100,0.0,266,138,384
-bay,B064,,44.881402,-66.996367,0.47,,,-4.0,,11.0,0.62,13.9,0.62,15.2,0.62,"Johnson Bay Boat Launch, Lubec",1.59,Eastport,0,-8.6,depth map,12.4,100,12.4,100,0.0,108,98,384
-bay,B065,,44.865892,-67.059453,6.88,,,-4.0,,8.6,4.62,10.6,3.72,11.9,3.72,"Leighton Neck, Pembroke (slipway)",3.56,Coffins Point,31,-4.5,depth map,12.4,100,11.8,100,0.0,89,256,226
-bay,B066,,44.885051,-67.10387,6.91,,,-4.0,,6.4,2.42,7.4,0.56,8.7,0.56,"Leighton Neck, Pembroke (slipway)",1.03,Coffins Point,31,-4.0,depth map,12.4,100,11.5,100,0.0,89,89,522
-bay,B067,,44.902836,-67.165024,10.24,,,-4.0,Dennys River; Wilson Stream,9.3,8.68,3.6,0.07,8.7,3.89,Whiting Bay carry-in (tidal canoe launch),3.53,Birch Islands,59,-9.0,depth map,12.4,100,12.4,100,0.0,79,157,236
-bay,B068,,44.937023,-67.125757,7.77,,,-4.0,,5.8,2.75,10.7,4.72,12.0,4.72,"Pennamaquan River Boat Launch, Pembroke",2.52,"Garnet Point, Pennamaquan River",11,-7.6,depth map,12.4,100,12.4,100,0.0,89,226,187
-bay,B069,,44.865892,-67.111595,8.37,,,-4.0,,7.6,5.16,7.5,2.13,8.5,1.87,"Leighton Neck, Pembroke (slipway)",2.24,Coffins Point,31,-8.6,depth map,12.4,100,12.4,100,0.0,49,69,217
-bay,B070,,44.895085,-67.117388,6.94,,,-4.0,,6.0,2.09,7.1,0.26,8.4,0.27,"Leighton Neck, Pembroke (slipway)",0.58,Coffins Point,31,-6.4,depth map,12.4,100,12.4,100,0.0,89,108,482
-bay,B071,,44.877753,-67.102582,7.67,,,-4.0,,7.0,3.76,7.4,1.37,8.5,1.11,"Leighton Neck, Pembroke (slipway)",1.61,Coffins Point,31,-7.9,depth map,12.4,100,12.4,100,0.0,187,108,443
-bay,B072,,44.883683,-67.10902,7.05,,,-4.0,,6.4,2.55,7.2,0.49,8.5,0.49,"Leighton Neck, Pembroke (slipway)",1.02,Coffins Point,31,-5.8,depth map,12.4,100,12.3,100,0.0,285,49,591
-bay,B073,,44.877297,-67.099364,7.84,,,-4.0,,7.1,4.1,7.6,1.69,8.6,1.43,"Leighton Neck, Pembroke (slipway)",1.78,Coffins Point,31,-6.3,depth map,12.4,100,12.4,100,0.0,285,30,482
-bay,B074,,44.893717,-67.1264,7.32,,,-4.0,,6.4,2.84,6.8,0.39,8.1,0.39,"Leighton Neck, Pembroke (slipway)",0.96,Coffins Point,31,-7.3,depth map,12.4,100,12.4,100,0.0,79,39,226
-bay,B075,,44.921983,-67.092283,5.76,,,-4.0,Pennamaquan River,5.2,0.04,9.5,1.48,10.8,1.48,"Pennamaquan River Boat Launch, Pembroke",1.83,"Garnet Point, Pennamaquan River",11,-3.7,depth map,12.3,100,11.4,100,0.0,89,256,394
-bay,B076,,44.860873,-67.011173,2.18,,,-4.0,,11.8,3.09,14.6,3.09,16.0,3.09,"Johnson Bay Boat Launch, Lubec",1.39,Eastport,0,-8.2,depth map,12.4,100,12.4,100,0.0,89,79,256
-bay,B077,,44.932922,-67.153437,9.02,,,-4.0,Pennamaquan River,1.8,0.0,11.0,6.24,12.3,6.24,"Pennamaquan River Boat Launch, Pembroke",1.49,"Garnet Point, Pennamaquan River",11,-3.5,depth map,12.2,100,11.2,100,0.0,108,30,571
-bay,B078,,44.861329,-67.110951,8.7,,,-4.0,,8.0,5.81,7.8,2.78,8.9,2.52,"Leighton Neck, Pembroke (slipway)",2.57,Coffins Point,31,-5.3,depth map,12.4,100,12.2,100,0.0,187,335,285
-bay,B079,,44.863154,-67.110307,8.57,,,-1.0,,7.8,5.55,7.7,2.52,8.7,2.26,"Leighton Neck, Pembroke (slipway)",2.44,Coffins Point,31,-7.7,depth map,12.4,100,12.4,100,0.0,325,69,561
-bay,B080,,44.876841,-67.123826,8.17,,,-4.0,,7.2,4.55,6.3,0.76,7.4,0.5,"Leighton Neck, Pembroke (slipway)",1.81,Coffins Point,31,-7.8,depth map,12.4,100,12.4,100,0.0,89,0,433
-bay,B081,,44.875016,-67.119319,7.98,,,-4.0,,7.3,4.37,6.6,0.84,7.6,0.58,"Leighton Neck, Pembroke (slipway)",1.85,Coffins Point,31,-3.6,depth map,12.3,100,11.2,100,0.0,98,89,551
-bay,B082,,44.906484,-67.016966,2.17,,,-4.0,,9.3,0.58,12.1,0.58,13.5,0.58,"Eastport, Deep Cove side (tidal slipway)",0.07,Eastport,0,-4.0,depth map,12.4,100,11.6,100,0.0,226,108,600
-bay,B083,,44.849921,-67.042716,8.35,,,-4.0,,10.1,7.56,12.0,6.67,13.4,6.67,"Leighton Neck, Pembroke (slipway)",5.03,Coffins Point,31,-8.7,depth map,12.4,100,12.4,100,0.0,0,0,344
-bay,B084,,44.885051,-67.125113,7.51,,,-4.0,Burnt Cove Stream; Crane Mill Brook; Dennys River; East Stream; Hardscrabble River; Hobart Stream; Orange River; Wilson Stream,6.6,3.23,6.2,0.0,7.5,0.0,"Leighton Neck, Pembroke (slipway)",1.15,Coffins Point,31,-8.5,depth map,12.4,100,12.4,100,0.0,118,0,443
-bay,B085,,44.94158,-67.128975,8.11,,,3.5,,6.2,3.43,11.0,5.4,12.3,5.4,"Pennamaquan River Boat Launch, Pembroke",2.86,"Garnet Point, Pennamaquan River",11,-5.9,depth map,12.4,100,12.3,100,0.0,276,246,443
-bay,B086,,44.859048,-66.993148,2.03,,,-4.0,,12.2,3.34,15.0,3.34,16.4,3.34,"Johnson Bay Boat Launch, Lubec",0.61,Eastport,0,-6.3,depth map,12.4,100,12.4,100,0.0,394,0,571
-bay,B087,,44.869542,-67.113526,8.12,,,-4.0,,7.4,4.66,7.2,1.59,8.3,1.33,"Leighton Neck, Pembroke (slipway)",1.99,Coffins Point,31,-7.0,depth map,12.4,100,12.4,100,0.0,167,98,266
-bay,B088,,44.878209,-67.122538,8.14,,,-4.0,,7.2,4.49,6.4,0.77,7.4,0.53,"Leighton Neck, Pembroke (slipway)",1.78,Coffins Point,31,-9.3,depth map,12.4,100,12.4,100,0.0,59,0,492
-bay,B089,,44.884595,-67.054303,5.7,,,-4.0,,8.1,2.91,10.2,2.21,11.5,2.21,"Leighton Neck, Pembroke (slipway)",3.23,Coffins Point,31,-3.7,depth map,12.3,100,11.2,100,0.0,167,20,689
-bay,B090,,44.864979,-67.109663,8.47,,,-4.0,,7.7,5.36,7.6,2.33,8.6,2.07,"Leighton Neck, Pembroke (slipway)",2.34,Coffins Point,31,-6.5,depth map,12.4,100,12.4,100,0.0,89,79,669
-bay,B091,,44.892804,-67.10387,6.36,,,-4.0,,5.9,1.35,7.5,0.11,8.8,0.11,"Leighton Neck, Pembroke (slipway)",0.57,Coffins Point,31,-5.0,depth map,12.4,100,12.1,100,0.0,217,69,640
-bay,B092,,44.874104,-66.990573,1.05,,,-4.0,,11.5,1.68,14.4,1.68,15.7,1.68,"Johnson Bay Boat Launch, Lubec",0.98,Eastport,0,-3.8,depth map,12.3,100,11.4,100,0.0,246,49,482
-bay,B093,,44.91469,-67.025979,2.74,,,-4.0,,8.6,0.48,11.9,0.93,13.2,0.93,"Eastport, Deep Cove side (tidal slipway)",0.83,Eastport,0,-3.8,depth map,12.3,100,11.4,100,0.0,217,256,472
-bay,B094,,44.90238,-67.163093,10.14,,,-4.0,Dennys River; Wilson Stream,9.2,8.48,3.7,0.07,8.6,3.69,Whiting Bay carry-in (tidal canoe launch),3.43,Birch Islands,59,-9.9,depth map,12.4,100,12.4,100,0.0,148,108,492
-bay,B095,,44.847639,-67.045934,8.44,,,-4.0,,10.1,7.73,12.1,6.83,13.4,6.83,"Leighton Neck, Pembroke (slipway)",5.11,Coffins Point,31,-8.6,depth map,12.4,100,12.4,100,0.0,0,0,325
-bay,B096,,44.896909,-67.117388,7.07,,,-4.0,,6.1,2.35,7.2,0.54,8.5,0.54,"Leighton Neck, Pembroke (slipway)",0.71,Coffins Point,31,-5.5,depth map,12.4,100,12.2,100,0.0,157,177,453
-bay,B097,,44.867261,-67.110951,8.28,,,-4.0,,7.6,4.98,7.4,1.95,8.5,1.69,"Leighton Neck, Pembroke (slipway)",2.15,Coffins Point,31,-8.9,depth map,12.4,100,12.4,100,0.0,79,128,502
-bay,B098,,44.875929,-67.159874,9.47,,,-4.0,,8.5,7.14,5.1,0.81,6.7,1.16,Whiting Bay carry-in (tidal canoe launch),1.57,Birch Islands,59,-5.4,depth map,12.4,100,12.3,100,0.0,236,39,571
-bay,B099,,44.854028,-67.05044,7.91,,,-4.0,,9.6,6.67,11.6,5.78,12.9,5.78,"Leighton Neck, Pembroke (slipway)",4.58,Coffins Point,31,-5.1,depth map,12.4,100,12.1,100,0.0,0,0,866
-bay,B100,,44.879578,-66.993792,0.61,,,-4.0,,11.2,0.93,14.0,0.93,15.4,0.93,"Johnson Bay Boat Launch, Lubec",1.42,Eastport,0,-8.5,depth map,12.4,100,12.4,100,0.0,197,39,482
-bay,B101,,44.875472,-67.011817,1.21,,,-4.0,,10.7,1.03,13.5,1.03,14.9,1.03,"Johnson Bay Boat Launch, Lubec",1.73,Eastport,0,-9.9,depth map,12.4,100,12.4,100,0.0,69,128,354
-bay,B102,,44.871367,-67.01246,1.51,,,-4.0,,10.9,1.59,13.8,1.59,15.1,1.59,"Johnson Bay Boat Launch, Lubec",1.65,Eastport,0,-8.9,depth map,12.4,100,12.4,100,0.0,89,256,354
-bay,B103,,44.869086,-67.008598,1.58,,,-4.0,,11.2,1.88,14.0,1.88,15.3,1.88,"Johnson Bay Boat Launch, Lubec",1.39,Eastport,0,-5.6,depth map,12.4,100,12.3,100,0.0,39,413,207
-bay,B104,,44.85129,-67.042716,8.24,,,-4.0,,9.9,7.32,11.9,6.44,13.2,6.44,"Leighton Neck, Pembroke (slipway)",4.92,Coffins Point,31,-7.1,depth map,12.4,100,12.4,100,0.0,0,20,394
-bay,B105,,44.89326,-66.993792,0.39,,,-4.0,,10.9,0.43,13.8,0.43,15.1,0.43,"Eastport, Deep Cove side (tidal slipway)",2.28,Eastport,0,-7.8,depth map,12.4,100,12.4,100,0.0,453,285,512
-bay,B106,,44.865436,-67.011817,1.93,,,-4.0,,11.5,2.58,14.4,2.58,15.7,2.58,"Johnson Bay Boat Launch, Lubec",1.44,Eastport,0,-3.1,depth map,12.2,100,10.9,100,0.0,128,148,472
-bay,B107,,44.87456,-67.096145,8.07,,,-3.0,,7.4,4.56,7.8,2.13,8.8,1.87,"Leighton Neck, Pembroke (slipway)",2.01,Coffins Point,31,-3.1,depth map,12.1,100,10.7,100,0.0,187,246,492
-bay,B108,,44.864067,-67.038209,7.45,,,-4.0,,9.5,6.04,11.6,5.33,12.9,5.33,"Leighton Neck, Pembroke (slipway)",4.61,Coffins Point,31,-3.2,depth map,12.2,100,10.8,100,0.0,98,276,413
-bay,B109,,44.899645,-67.002804,0.95,,,-4.0,,10.3,0.42,13.2,0.42,14.5,0.42,"Eastport, Deep Cove side (tidal slipway)",1.71,Eastport,0,-3.9,depth map,12.3,100,11.5,100,0.0,187,108,561
-bay,B110,,44.873648,-67.156012,9.33,,,-4.0,,8.4,6.86,5.3,0.91,6.5,0.75,Whiting Bay carry-in (tidal canoe launch),1.3,Birch Islands,59,-4.3,depth map,12.4,100,11.7,100,0.0,148,108,472
-bay,B111,,44.885963,-67.122538,7.4,,,-4.0,Burnt Cove Stream; Crane Mill Brook; Dennys River; East Stream; Hardscrabble River; Hobart Stream; Orange River; Wilson Stream,6.5,3.01,6.4,0.04,7.6,0.0,"Leighton Neck, Pembroke (slipway)",1.04,Coffins Point,31,-5.8,depth map,12.4,100,12.3,100,0.0,197,10,768
-bay,B112,,44.87456,-67.135413,8.44,,,-3.5,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,7.5,5.09,5.8,0.52,6.6,0.0,Whiting Bay carry-in (tidal canoe launch),1.47,Birch Islands,59,-3.1,depth map,12.2,100,10.5,100,0.0,49,128,719
-bay,B113,,44.894173,-67.123826,7.22,,,-4.0,,6.3,2.65,6.9,0.35,8.2,0.35,"Leighton Neck, Pembroke (slipway)",0.86,Coffins Point,31,-6.5,depth map,12.4,100,12.4,100,0.0,49,49,758
-bay,B114,,44.884139,-67.148931,8.86,,,-4.0,Dennys River; Hobart Stream; Wilson Stream,7.9,5.93,4.9,0.0,7.1,0.87,Whiting Bay carry-in (tidal canoe launch),1.88,Birch Islands,59,-9.1,depth map,12.4,100,12.4,100,0.0,30,49,502
-bay,B115,,44.926997,-67.097433,6.23,,,-4.0,,5.0,0.41,9.7,2.2,11.0,2.2,"Pennamaquan River Boat Launch, Pembroke",1.72,"Garnet Point, Pennamaquan River",11,-4.7,depth map,12.4,100,12.0,100,0.0,197,226,600
-bay,B116,,44.873648,-67.013104,1.35,,,-4.0,,10.8,1.25,13.6,1.25,14.9,1.25,"Johnson Bay Boat Launch, Lubec",1.76,Eastport,0,-5.0,depth map,12.4,100,12.1,100,0.0,59,344,413
-bay,B117,,44.861329,-67.057521,7.25,,,-4.0,,9.0,5.35,10.9,4.45,12.2,4.45,"Leighton Neck, Pembroke (slipway)",3.92,Coffins Point,31,-9.6,depth map,12.4,100,12.4,100,0.0,0,0,157
-bay,B118,,44.876385,-67.015035,1.27,,,-4.0,,10.5,0.95,13.4,0.95,14.7,0.95,"Johnson Bay Boat Launch, Lubec",1.91,Eastport,0,-4.9,depth map,12.4,100,12.1,100,0.0,20,118,482
-bay,B119,,44.864067,-67.054303,7.11,,,-4.0,,8.8,5.07,10.8,4.21,12.1,4.21,"Leighton Neck, Pembroke (slipway)",3.82,Coffins Point,31,-6.5,depth map,12.4,100,12.4,100,0.0,98,98,640
-bay,B120,,44.882771,-67.053015,5.87,,,-4.0,,8.2,3.21,10.4,2.5,11.7,2.5,"Leighton Neck, Pembroke (slipway)",3.35,Coffins Point,31,-5.2,depth map,12.4,100,12.2,100,0.0,285,59,541
-bay,B121,,44.873648,-67.139919,8.74,,,-4.0,,7.8,5.69,5.6,0.64,6.4,0.12,Whiting Bay carry-in (tidal canoe launch),1.29,Birch Islands,59,-5.2,depth map,12.4,100,12.2,100,0.0,197,177,502
-bay,B122,,44.869086,-67.010529,1.59,,,-4.0,,11.1,1.86,14.0,1.86,15.3,1.86,"Johnson Bay Boat Launch, Lubec",1.49,Eastport,0,-5.5,depth map,12.4,100,12.3,100,0.0,89,128,404
-bay,B123,,44.814769,-67.158587,13.07,,,-2.5,East Stream; Orange River,12.1,14.34,9.8,9.14,2.0,0.0,Whiting Bay carry-in (tidal canoe launch),3.2,"Gravelly Point, Whiting Bay",67,-4.0,depth map,12.3,100,11.5,100,0.0,335,492,453
-stream,Dennys River,1450,44.90832,-67.21344,12.71,0,0,1.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.58,Birch Islands,59,-1.5,depth map,11.0,100,9.2,100,0.0,,,
-stream,Dennys River,1500,44.90791,-67.2137,12.74,50,0,1.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.61,Birch Islands,59,-4.0,depth map,12.4,100,11.4,100,0.0,,,
-stream,Dennys River,1550,44.90749,-67.21381,12.77,100,0,2.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.64,Birch Islands,59,2.0,depth map,8.2,100,7.2,100,2.0,,,
-stream,Dennys River,1600,44.90706,-67.21361,12.8,150,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.68,Birch Islands,59,2.5,depth map,8.0,100,6.9,100,2.5,,,
-stream,Dennys River,1650,44.90662,-67.21353,12.83,200,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.71,Birch Islands,59,2.5,depth map,8.0,100,6.9,100,2.5,,,
-stream,Dennys River,1700,44.90621,-67.2137,12.86,250,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.74,Birch Islands,59,2.5,depth map,8.0,100,6.9,100,2.5,,,
-stream,Dennys River,1750,44.90583,-67.21404,12.89,300,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.77,Birch Islands,59,2.5,depth map,8.0,100,6.9,100,2.5,,,
-stream,Dennys River,1800,44.9056,-67.21457,12.92,350,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.8,Birch Islands,59,2.5,depth map,8.0,100,6.9,100,2.5,,,
-stream,Dennys River,1850,44.90539,-67.21513,12.95,400,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.83,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,1900,44.90532,-67.21575,12.99,450,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.86,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,1950,44.9053,-67.21638,13.02,500,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.89,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2000,44.90531,-67.217,13.05,550,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.92,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2050,44.90558,-67.21751,13.08,600,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.96,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2100,44.90584,-67.21802,13.11,650,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.99,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2450,44.90656,-67.22202,13.33,1000,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.2,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2500,44.90643,-67.22263,13.36,1050,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.23,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2550,44.9063,-67.22323,13.39,1100,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.27,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2600,44.90647,-67.22379,13.42,1150,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.3,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2650,44.90667,-67.22435,13.45,1200,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.33,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2750,44.90693,-67.22557,13.51,1300,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.39,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2800,44.90689,-67.22618,13.54,1350,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.42,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2850,44.90655,-67.22659,13.58,1400,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.45,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2900,44.90616,-67.22691,13.61,1450,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.48,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,2950,44.90575,-67.22717,13.64,1500,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.51,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3000,44.90539,-67.22752,13.67,1550,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.55,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3050,44.905,-67.22773,13.7,1600,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.58,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3100,44.90455,-67.22776,13.73,1650,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.61,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3200,44.90365,-67.22778,13.79,1750,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.67,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3300,44.90276,-67.22764,13.86,1850,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.73,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3400,44.90186,-67.2275,13.92,1950,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.79,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3500,44.90097,-67.22737,13.98,2050,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.86,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3600,44.90007,-67.22723,14.04,2150,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.92,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3700,44.89919,-67.22695,14.1,2250,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.98,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3800,44.8983,-67.22683,14.17,2350,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.04,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,3900,44.8974,-67.22681,14.23,2450,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.1,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,4000,44.89651,-67.22678,14.29,2550,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.17,Birch Islands,59,,,,,,,,,,
-stream,Dennys River,4100,44.89562,-67.22669,14.35,2650,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.23,Birch Islands,59,,,,,,,,,,
-stream,Cathance Stream,0,44.89344,-67.23439,14.15,0,2017,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.03,Birch Islands,59,,,,,,,,,,
-stream,Pennamaquan River,7250,44.9436,-67.16446,10.05,0,0,1.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.81,"Garnet Point, Pennamaquan River",11,0.5,depth map,9.6,100,8.4,100,0.5,,,
-stream,Pennamaquan River,7300,44.94404,-67.16433,10.08,50,0,2.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.78,"Garnet Point, Pennamaquan River",11,2.0,depth map,8.7,100,7.6,100,1.6,,,
-stream,Pennamaquan River,7350,44.94448,-67.1642,10.12,100,0,10.0,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.75,"Garnet Point, Pennamaquan River",11,9.0,depth map,5.4,100,4.4,100,5.7,,,
-stream,Pennamaquan River,7400,44.94492,-67.16406,10.15,150,0,15.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.71,"Garnet Point, Pennamaquan River",11,15.5,depth map,1.3,63,0.2,14,8.8,,,
-stream,Pennamaquan River,7450,44.94536,-67.16392,10.18,200,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.68,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7500,44.94579,-67.16376,10.21,250,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.65,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7550,44.94623,-67.16363,10.24,300,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.62,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7600,44.94667,-67.16354,10.27,350,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.59,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7650,44.94705,-67.1632,10.3,400,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.56,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7700,44.94748,-67.1631,10.33,450,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.53,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7750,44.94792,-67.16313,10.36,500,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.5,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7800,44.94836,-67.16327,10.4,550,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.47,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7850,44.94881,-67.16337,10.43,600,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.43,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,7900,44.94923,-67.16353,10.46,650,0,17.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.4,"Garnet Point, Pennamaquan River",11,15.0,depth map,1.7,79,0.3,24,8.5,,,
-stream,Pennamaquan River,7950,44.94961,-67.16387,10.49,700,0,17.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.37,"Garnet Point, Pennamaquan River",11,16.0,depth map,0.9,55,0.1,8,9.1,,,
-stream,Pennamaquan River,8000,44.95002,-67.16414,10.52,750,0,17.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.34,"Garnet Point, Pennamaquan River",11,17.5,depth map,0.2,14,0.0,0,10.3,,,
-stream,Pennamaquan River,8050,44.95042,-67.16441,10.55,800,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.31,"Garnet Point, Pennamaquan River",11,18.5,depth map,0.0,4,0.0,0,11.1,,,
-stream,Pennamaquan River,8100,44.95083,-67.16469,10.58,850,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.28,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8150,44.95126,-67.16473,10.61,900,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.25,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8200,44.95165,-67.16445,10.64,950,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.22,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8250,44.95196,-67.16399,10.67,1000,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.19,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8300,44.9522,-67.16348,10.71,1050,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.16,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8350,44.95235,-67.16288,10.74,1100,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.12,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8400,44.9526,-67.16235,10.77,1150,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.09,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8450,44.95282,-67.1618,10.8,1200,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.06,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8500,44.95293,-67.16118,10.83,1250,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.03,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8550,44.95304,-67.16057,10.86,1300,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.0,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8600,44.95328,-67.16004,10.89,1350,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.03,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8700,44.954,-67.15948,10.95,1450,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.09,"Garnet Point, Pennamaquan River",11,17.5,depth map,0.2,14,0.0,0,10.3,,,
-stream,Pennamaquan River,8800,44.95462,-67.15906,11.02,1550,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.16,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Pennamaquan River,8900,44.9554,-67.15968,11.08,1650,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.22,"Garnet Point, Pennamaquan River",11,,,,,,,,,,
-stream,Hardscrabble River,3900,44.88388,-67.12586,7.6,0,0,-4.0,,,,,,,,"Leighton Neck, Pembroke (slipway)",1.25,Coffins Point,31,-66.0,depth map,12.4,100,12.4,100,0.0,,,
-stream,Hardscrabble River,3950,44.88348,-67.12614,7.64,50,0,-4.0,,,,,,,,"Leighton Neck, Pembroke (slipway)",1.28,Coffins Point,31,-62.0,depth map,12.4,100,12.4,100,0.0,,,
-stream,Hardscrabble River,4000,44.88323,-67.12667,7.67,100,0,-4.0,,,,,,,,"Leighton Neck, Pembroke (slipway)",1.31,Coffins Point,31,-66.0,depth map,12.4,100,12.4,100,0.0,,,
-stream,Wilson Stream,50,44.9288,-67.21982,13.64,0,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.52,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,100,44.92924,-67.21995,13.67,50,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.55,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,150,44.92958,-67.22034,13.7,100,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.58,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,200,44.92987,-67.22082,13.73,150,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.61,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,250,44.9302,-67.22126,13.77,200,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.64,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,300,44.93045,-67.22178,13.8,250,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.67,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,350,44.93073,-67.22227,13.83,300,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.7,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,400,44.93105,-67.22272,13.86,350,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.74,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,450,44.93143,-67.22305,13.89,400,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.77,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,500,44.93166,-67.22358,13.92,450,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.8,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,550,44.93189,-67.22411,13.95,500,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.83,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,600,44.93224,-67.22449,13.98,550,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.86,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,650,44.93262,-67.22485,14.01,600,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.89,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,700,44.93296,-67.22525,14.05,650,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.92,Birch Islands,59,,,,,,,,,,
-stream,Wilson Stream,750,44.93336,-67.22552,14.08,700,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.95,Birch Islands,59,,,,,,,,,,
-stream,Orange River,8050,44.81345,-67.16059,13.21,0,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.34,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8100,44.81305,-67.1609,13.24,50,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.37,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8150,44.81265,-67.16119,13.27,100,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.4,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8400,44.81057,-67.1624,13.43,350,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.56,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8450,44.81013,-67.16254,13.46,400,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.59,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8500,44.80969,-67.16267,13.49,450,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.62,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8550,44.80925,-67.16281,13.52,500,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.65,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8600,44.80881,-67.16288,13.55,550,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.68,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8650,44.80836,-67.16295,13.58,600,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.72,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8700,44.80791,-67.16301,13.62,650,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.75,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,8750,44.80747,-67.16294,13.65,700,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.78,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9400,44.80191,-67.16456,14.05,1350,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.18,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9450,44.80165,-67.16508,14.08,1400,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.21,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9500,44.80143,-67.16564,14.11,1450,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.24,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9550,44.80121,-67.16619,14.14,1500,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.27,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9600,44.80097,-67.16673,14.17,1550,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.31,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9650,44.80073,-67.16726,14.21,1600,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.34,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9700,44.80057,-67.16785,14.24,1650,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.37,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9750,44.80041,-67.16845,14.27,1700,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.4,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9800,44.80017,-67.16897,14.3,1750,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.43,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9850,44.79984,-67.1694,14.33,1800,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.46,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9900,44.79946,-67.16974,14.36,1850,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.49,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,9950,44.79904,-67.16995,14.39,1900,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.52,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,10000,44.7986,-67.17007,14.42,1950,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.55,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,10800,44.79256,-67.17047,14.92,2750,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.05,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,10850,44.79241,-67.17105,14.95,2800,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.08,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,10900,44.79213,-67.17154,14.98,2850,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.11,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,10950,44.79188,-67.17207,15.01,2900,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.14,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11000,44.79169,-67.17265,15.04,2950,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.18,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11100,44.79106,-67.17352,15.11,3050,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.24,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11200,44.79043,-67.1744,15.17,3150,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.3,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11300,44.78996,-67.17548,15.23,3250,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.36,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11400,44.78953,-67.17659,15.29,3350,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.42,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11500,44.78869,-67.17636,15.36,3450,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.49,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11600,44.78793,-67.17595,15.42,3550,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.55,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11700,44.78729,-67.17653,15.48,3650,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.61,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11800,44.78647,-67.17687,15.54,3750,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.67,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,11900,44.78617,-67.17806,15.6,3850,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.74,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Orange River,12000,44.78582,-67.17923,15.67,3950,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.8,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,900,44.79659,-67.16063,14.33,0,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.46,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,950,44.7962,-67.16031,14.36,50,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.5,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1000,44.79606,-67.15974,14.4,100,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.53,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1050,44.79608,-67.15913,14.43,150,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.56,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1100,44.7962,-67.15852,14.46,200,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.59,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1150,44.79633,-67.15791,14.49,250,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.62,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1200,44.79647,-67.1573,14.52,300,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.65,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1250,44.79668,-67.15675,14.55,350,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.68,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1300,44.7969,-67.15619,14.58,400,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.71,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1350,44.79712,-67.15564,14.61,450,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.74,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1400,44.79708,-67.15502,14.64,500,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.78,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1450,44.79685,-67.15451,14.68,550,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.81,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1500,44.7965,-67.15411,14.71,600,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.84,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1550,44.79635,-67.15352,14.74,650,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.87,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1600,44.79624,-67.15291,14.77,700,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.9,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1650,44.79614,-67.15229,14.8,750,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.93,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1700,44.79599,-67.15169,14.83,800,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.96,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1750,44.79586,-67.15108,14.86,850,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.99,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1800,44.79591,-67.15048,14.89,900,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.02,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1850,44.7961,-67.14991,14.92,950,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.06,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,East Stream,1900,44.79624,-67.14931,14.96,1000,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.09,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Hobart Stream,1400,44.88838,-67.19662,11.4,0,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.82,Birch Islands,59,,,,,,,,,,
-stream,Hobart Stream,1500,44.88803,-67.19779,11.46,100,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.89,Birch Islands,59,,,,,,,,,,
-stream,Hobart Stream,1600,44.88768,-67.19895,11.53,200,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.95,Birch Islands,59,,,,,,,,,,
-stream,Hobart Stream,1700,44.88704,-67.19982,11.59,300,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.01,Birch Islands,59,,,,,,,,,,
-stream,Hobart Stream,1800,44.88634,-67.20058,11.65,400,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.07,Birch Islands,59,,,,,,,,,,
-stream,Hobart Stream,1900,44.88588,-67.20165,11.71,500,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.14,Birch Islands,59,,,,,,,,,,
-stream,Little River (Boyden Stream),2000,44.97125,-67.05741,7.45,0,967,,,,,,,,,Perry (slipway),2.18,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2200,44.97193,-67.05956,7.57,200,967,,,,,,,,,Perry (slipway),2.31,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2250,44.97183,-67.06018,7.6,250,967,,,,,,,,,Perry (slipway),2.34,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2300,44.97173,-67.06079,7.64,300,967,,,,,,,,,Perry (slipway),2.37,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2350,44.97163,-67.06141,7.67,350,967,,,,,,,,,Perry (slipway),2.4,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2400,44.97157,-67.06204,7.7,400,967,,,,,,,,,Perry (slipway),2.43,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2450,44.9715,-67.06267,7.73,450,967,,,,,,,,,Perry (slipway),2.46,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2500,44.97152,-67.0633,7.76,500,967,,,,,,,,,Perry (slipway),2.49,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2550,44.97153,-67.06393,7.79,550,967,,,,,,,,,Perry (slipway),2.52,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2600,44.97165,-67.06454,7.82,600,967,,,,,,,,,Perry (slipway),2.55,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2650,44.9718,-67.06514,7.85,650,967,,,,,,,,,Perry (slipway),2.59,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2700,44.97198,-67.06572,7.88,700,967,,,,,,,,,Perry (slipway),2.62,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2750,44.97219,-67.06628,7.91,750,967,,,,,,,,,Perry (slipway),2.65,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2800,44.97241,-67.06683,7.95,800,967,,,,,,,,,Perry (slipway),2.68,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2850,44.97259,-67.06741,7.98,850,967,,,,,,,,,Perry (slipway),2.71,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),2900,44.97268,-67.06803,8.01,900,967,,,,,,,,,Perry (slipway),2.74,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3000,44.9725,-67.06924,8.07,1000,967,,,,,,,,,Perry (slipway),2.8,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3100,44.97276,-67.07045,8.13,1100,967,,,,,,,,,Perry (slipway),2.86,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3150,44.97295,-67.07098,8.16,1150,967,,,,,,,,,Perry (slipway),2.9,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3250,44.97381,-67.07092,8.23,1250,967,,,,,,,,,Perry (slipway),2.96,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3300,44.97414,-67.07126,8.26,1300,967,,,,,,,,,Perry (slipway),2.99,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3350,44.97419,-67.07189,8.29,1350,967,,,,,,,,,Perry (slipway),3.02,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3400,44.97409,-67.0725,8.32,1400,967,,,,,,,,,Perry (slipway),3.05,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3450,44.97375,-67.07291,8.35,1450,967,,,,,,,,,Perry (slipway),3.08,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3500,44.97368,-67.07349,8.38,1500,967,,,,,,,,,Perry (slipway),3.11,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3550,44.97396,-67.07399,8.41,1550,967,,,,,,,,,Perry (slipway),3.14,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3600,44.9742,-67.07452,8.44,1600,967,,,,,,,,,Perry (slipway),3.18,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3650,44.97447,-67.07503,8.47,1650,967,,,,,,,,,Perry (slipway),3.21,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3700,44.97456,-67.07563,8.5,1700,967,,,,,,,,,Perry (slipway),3.24,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3750,44.97473,-67.0762,8.54,1750,967,,,,,,,,,Perry (slipway),3.27,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3800,44.97487,-67.0768,8.57,1800,967,,,,,,,,,Perry (slipway),3.3,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),3900,44.97442,-67.07778,8.63,1900,967,,,,,,,,,Perry (slipway),3.36,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),4000,44.97514,-67.07794,8.69,2000,967,,,,,,,,,Perry (slipway),3.42,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),4100,44.9748,-67.07903,8.75,2100,967,,,,,,,,,Perry (slipway),3.49,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),4200,44.97398,-67.07953,8.82,2200,967,,,,,,,,,Perry (slipway),3.55,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),4300,44.97322,-67.07981,8.88,2300,967,,,,,,,,,Perry (slipway),3.61,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),4400,44.9732,-67.081,8.94,2400,967,,,,,,,,,Perry (slipway),3.67,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),4500,44.97313,-67.08219,9.0,2500,967,,,,,,,,,Perry (slipway),3.73,Eastport,,,,,,,,,,,
-stream,Little River (Boyden Stream),4600,44.97316,-67.08327,9.06,2600,967,,,,,,,,,Perry (slipway),3.8,Eastport,,,,,,,,,,,
-stream,Burnt Cove Stream,600,44.83484,-67.14987,11.49,0,0,-4.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),1.62,"Gravelly Point, Whiting Bay",67,-8.0,depth map,12.4,100,12.4,100,0.0,,,
-stream,Burnt Cove Stream,650,44.83482,-67.1505,11.52,50,0,-4.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),1.66,"Gravelly Point, Whiting Bay",67,-7.0,depth map,12.4,100,12.4,100,0.0,,,
-stream,Burnt Cove Stream,700,44.83487,-67.15113,11.56,100,0,-4.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),1.69,"Gravelly Point, Whiting Bay",67,-8.0,depth map,12.4,100,12.4,100,0.0,,,
-stream,Burnt Cove Stream,1900,44.84153,-67.16024,12.3,1300,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.43,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,1950,44.8419,-67.16059,12.33,1350,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.46,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2000,44.84229,-67.16092,12.36,1400,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.49,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2050,44.84271,-67.1611,12.39,1450,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.53,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2100,44.84316,-67.16115,12.43,1500,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.56,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2150,44.84353,-67.16139,12.46,1550,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.59,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2200,44.84375,-67.16194,12.49,1600,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.62,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2250,44.84413,-67.16221,12.52,1650,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.65,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2300,44.84458,-67.16223,12.55,1700,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.68,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2350,44.84502,-67.1623,12.58,1750,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.71,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2400,44.84544,-67.1625,12.61,1800,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.74,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Burnt Cove Stream,2450,44.84588,-67.16263,12.64,1850,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.77,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
-stream,Crane Mill Brook,450,44.82216,-67.15464,12.53,0,0,13.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.66,"Gravelly Point, Whiting Bay",67,12.5,depth map,2.8,99,1.0,56,7.8,,,
-stream,Crane Mill Brook,500,44.82242,-67.15515,12.56,50,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.69,"Gravelly Point, Whiting Bay",67,7.5,depth map,5.7,100,4.7,100,5.3,,,
-stream,Crane Mill Brook,550,44.82265,-67.15569,12.59,100,0,8.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.73,"Gravelly Point, Whiting Bay",67,6.5,depth map,6.1,100,5.2,100,4.8,,,
-stream,Crane Mill Brook,600,44.82292,-67.1562,12.63,150,0,6.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.76,"Gravelly Point, Whiting Bay",67,6.5,depth map,6.1,100,5.2,100,4.8,,,
-stream,Crane Mill Brook,650,44.82302,-67.1568,12.66,200,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.79,"Gravelly Point, Whiting Bay",67,7.5,depth map,5.7,100,4.7,100,5.3,,,
-stream,Crane Mill Brook,700,44.82302,-67.15744,12.69,250,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.82,"Gravelly Point, Whiting Bay",67,8.5,depth map,5.2,100,4.1,100,5.8,,,
-stream,Crane Mill Brook,750,44.82319,-67.158,12.72,300,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.85,"Gravelly Point, Whiting Bay",67,8.0,depth map,5.4,100,4.4,100,5.6,,,
-stream,Crane Mill Brook,800,44.82343,-67.15854,12.75,350,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.88,"Gravelly Point, Whiting Bay",67,8.5,depth map,5.2,100,4.1,100,5.8,,,
-stream,Crane Mill Brook,850,44.82368,-67.15907,12.78,400,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.91,"Gravelly Point, Whiting Bay",67,9.0,depth map,4.9,100,3.8,100,6.1,,,
-stream,Crane Mill Brook,900,44.82392,-67.1596,12.81,450,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.94,"Gravelly Point, Whiting Bay",67,9.5,depth map,4.7,100,3.5,100,6.3,,,
-stream,Crane Mill Brook,950,44.8243,-67.15979,12.84,500,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.97,"Gravelly Point, Whiting Bay",67,9.5,depth map,4.7,100,3.5,100,6.3,,,
-stream,Crane Mill Brook,1000,44.82475,-67.15968,12.87,550,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.0,"Gravelly Point, Whiting Bay",67,9.5,depth map,4.7,100,3.5,100,6.3,,,
-stream,Crane Mill Brook,1050,44.82519,-67.15959,12.9,600,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.04,"Gravelly Point, Whiting Bay",67,9.5,depth map,4.7,100,3.5,100,6.3,,,
-stream,Crane Mill Brook,1100,44.82564,-67.15955,12.94,650,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.07,"Gravelly Point, Whiting Bay",67,9.5,depth map,4.7,100,3.5,100,6.3,,,
-stream,Crane Mill Brook,1150,44.82609,-67.15952,12.97,700,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.1,"Gravelly Point, Whiting Bay",67,9.5,depth map,4.7,100,3.5,100,6.3,,,
-stream,Crane Mill Brook,1200,44.82654,-67.15952,13.0,750,0,10.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.13,"Gravelly Point, Whiting Bay",67,9.5,depth map,4.7,100,3.5,100,6.3,,,
-stream,Crane Mill Brook,1250,44.82699,-67.15961,13.03,800,0,10.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.16,"Gravelly Point, Whiting Bay",67,9.5,depth map,4.7,100,3.5,100,6.3,,,
-stream,Crane Mill Brook,1300,44.8274,-67.15986,13.06,850,0,10.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.19,"Gravelly Point, Whiting Bay",67,10.0,depth map,4.4,100,3.2,100,6.5,,,
-stream,Crane Mill Brook,1350,44.82781,-67.16008,13.09,900,0,10.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.22,"Gravelly Point, Whiting Bay",67,10.0,depth map,4.4,100,3.2,100,6.5,,,
-stream,Crane Mill Brook,1400,44.82825,-67.16001,13.12,950,0,10.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.25,"Gravelly Point, Whiting Bay",67,10.0,depth map,4.4,100,3.2,100,6.5,,,
-stream,Crane Mill Brook,1450,44.82868,-67.16006,13.15,1000,0,17.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.28,"Gravelly Point, Whiting Bay",67,13.0,depth map,2.4,96,0.7,44,8.0,,,
-stream,Crane Mill Brook,1500,44.82901,-67.16044,13.18,1050,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.32,"Gravelly Point, Whiting Bay",67,,,,,,,,,,
+kind,spot,upstreamM,lat,lon,fromBayMouthMi,alongStreamLineM,straightGapM,cutOffBelowTideFt,onTheWayTo,toPennamaquanHeadByWaterMi,extraMilesViaPennamaquanRoute,toDennysHeadByWaterMi,extraMilesViaDennysRoute,toOrangeRiverHeadByWaterMi,extraMilesViaOrangeRiverRoute,launchByWater,launchByWaterMi,tideStation,highWaterAfterEastportMin,bedFt,bedFrom,bedIsAtOrBelowThis,hoursPerTideAtLeast3Ft,tidesGiving3FtPct,hoursPerTideAtLeast5Ft,tidesGiving5FtPct,hoursTideBelowBedPerTide,dryAtLowTideFromBankA_ft,dryAtLowTideFromBankB_ft,deepestPointFromBankA_ft
+bay,B001,,44.855397,-67.053659,7.74,,,-4.0,,9.5,6.33,11.4,5.43,12.7,5.43,"Leighton Neck, Pembroke (slipway)",4.41,Coffins Point,31,-4.5,depth map,not known,12.4,100,12.2,100,0.0,0,0,59
+bay,B002,,44.857679,-67.054303,7.56,,,-4.0,,9.3,5.97,11.2,5.07,12.6,5.07,"Leighton Neck, Pembroke (slipway)",4.23,Coffins Point,31,-4.9,depth map,not known,12.4,100,12.3,100,0.0,0,0,69
+bay,B003,,44.844901,-67.05044,8.55,,,-4.0,,10.3,7.95,12.2,7.05,13.5,7.05,"Leighton Neck, Pembroke (slipway)",5.22,Coffins Point,31,-6.9,depth map,not known,12.4,100,12.4,100,0.0,0,0,49
+bay,B004,,44.885507,-67.056878,5.58,,,-4.0,,7.9,2.65,10.1,1.94,11.4,1.94,"Leighton Neck, Pembroke (slipway)",3.08,Coffins Point,31,-5.8,depth map,not known,12.4,100,12.4,100,0.0,0,0,10
+bay,B005,,44.866804,-67.063959,6.74,,,-4.0,,8.5,4.34,10.4,3.44,11.7,3.44,"Leighton Neck, Pembroke (slipway)",3.41,Coffins Point,31,-4.2,depth map,not known,12.4,100,12.0,100,0.0,0,0,89
+bay,B006,,44.852659,-67.053015,7.94,,,-4.0,,9.7,6.73,11.6,5.83,12.9,5.83,"Leighton Neck, Pembroke (slipway)",4.61,Coffins Point,31,-5.9,depth map,not known,12.4,100,12.4,100,0.0,0,0,89
+bay,B007,,44.84627,-67.044647,8.54,,,-4.0,,10.2,7.92,12.2,7.02,13.5,7.02,"Leighton Neck, Pembroke (slipway)",5.21,Coffins Point,31,-7.4,depth map,not known,12.4,100,12.4,100,0.0,0,0,98
+bay,B008,,44.840336,-67.05044,8.87,,,-4.0,,10.6,8.59,12.5,7.69,13.9,7.69,"Leighton Neck, Pembroke (slipway)",5.54,Coffins Point,31,-3.9,depth map,not known,12.4,100,11.9,100,0.0,0,0,98
+bay,B009,,44.849008,-67.046578,8.32,,,-4.0,,10.0,7.5,12.0,6.6,13.3,6.6,"Leighton Neck, Pembroke (slipway)",5.0,Coffins Point,31,-7.3,depth map,not known,12.4,100,12.4,100,0.0,0,0,128
+bay,B010,,44.852203,-67.049153,8.05,,,-4.0,,9.8,6.96,11.7,6.06,13.0,6.06,"Leighton Neck, Pembroke (slipway)",4.73,Coffins Point,31,-6.4,depth map,not known,12.4,100,12.4,100,0.0,0,0,138
+bay,B011,,44.849921,-67.040784,8.36,,,-4.0,,10.1,7.58,12.1,6.69,13.4,6.69,"Leighton Neck, Pembroke (slipway)",5.05,Coffins Point,31,-5.1,depth map,not known,12.4,100,12.3,100,0.0,0,0,148
+bay,B012,,44.847639,-67.05044,8.36,,,-4.0,,10.1,7.58,12.0,6.68,13.4,6.68,"Leighton Neck, Pembroke (slipway)",5.04,Coffins Point,31,-8.3,depth map,not known,12.4,100,12.4,100,0.0,0,0,138
+bay,B013,,44.864979,-67.063959,6.86,,,-4.0,,8.6,4.58,10.5,3.68,11.9,3.68,"Leighton Neck, Pembroke (slipway)",3.54,Coffins Point,31,-6.0,depth map,not known,12.4,100,12.4,100,0.0,0,0,167
+bay,B014,,44.85996,-67.05559,7.38,,,-4.0,,9.1,5.6,11.1,4.7,12.4,4.7,"Leighton Neck, Pembroke (slipway)",4.05,Coffins Point,31,-8.5,depth map,not known,12.4,100,12.4,100,0.0,0,0,187
+bay,B015,,44.850377,-67.049797,8.17,,,-4.0,,9.9,7.19,11.9,6.29,13.2,6.29,"Leighton Neck, Pembroke (slipway)",4.84,Coffins Point,31,-6.7,depth map,not known,12.4,100,12.4,100,0.0,0,0,49
+bay,B016,,44.858135,-67.051084,7.59,,,-4.0,,9.3,6.04,11.3,5.14,12.6,5.14,"Leighton Neck, Pembroke (slipway)",4.27,Coffins Point,31,-3.3,depth map,not known,12.3,100,11.4,100,0.0,0,0,217
+bay,B017,,44.841706,-67.049797,8.76,,,-4.0,,10.5,8.37,12.4,7.47,13.8,7.47,"Leighton Neck, Pembroke (slipway)",5.43,Coffins Point,31,-5.5,depth map,not known,12.4,100,12.4,100,0.0,0,0,226
+bay,B018,,44.938846,-67.127688,7.92,,,-1.0,,6.0,3.04,10.8,5.01,12.1,5.01,"Pennamaquan River Boat Launch, Pembroke",2.66,"Garnet Point, Pennamaquan River",11,-3.6,depth map,not known,12.2,100,11.0,100,0.0,30,10,69
+bay,B019,,44.849465,-67.044647,8.34,,,-4.0,,10.1,7.53,12.0,6.64,13.3,6.64,"Leighton Neck, Pembroke (slipway)",5.02,Coffins Point,31,-5.1,depth map,not known,12.4,100,12.3,100,0.0,0,0,118
+bay,B020,,44.84627,-67.053015,8.5,,,-4.0,,10.2,7.86,12.2,6.96,13.5,6.96,"Leighton Neck, Pembroke (slipway)",5.17,Coffins Point,31,-5.0,depth map,not known,12.4,100,12.3,100,0.0,0,0,49
+bay,B021,,44.850377,-67.047222,8.22,,,-4.0,,9.9,7.29,11.9,6.39,13.2,6.39,"Leighton Neck, Pembroke (slipway)",4.89,Coffins Point,31,-6.0,depth map,not known,12.4,100,12.4,100,0.0,0,0,20
+bay,B022,,44.843531,-67.05044,8.64,,,-4.0,,10.4,8.13,12.3,7.23,13.6,7.23,"Leighton Neck, Pembroke (slipway)",5.31,Coffins Point,31,-6.0,depth map,not known,12.4,100,12.4,100,0.0,0,0,89
+bay,B023,,44.849008,-67.049153,8.27,,,-4.0,,10.0,7.39,12.0,6.49,13.3,6.49,"Leighton Neck, Pembroke (slipway)",4.94,Coffins Point,31,-7.5,depth map,not known,12.4,100,12.4,100,0.0,0,0,167
+bay,B024,,44.883683,-67.123182,7.55,,,-4.0,,6.6,3.32,6.3,0.14,7.6,0.1,"Leighton Neck, Pembroke (slipway)",1.2,Coffins Point,31,-3.8,depth map,not known,12.4,100,11.8,100,0.0,59,49,118
+bay,B025,,44.837141,-67.134125,11.33,,,-3.0,,10.4,10.86,8.3,5.9,4.2,0.44,Whiting Bay carry-in (tidal canoe launch),1.71,"Gravelly Point, Whiting Bay",67,-4.2,depth map,not known,12.4,100,11.9,100,0.0,69,108,207
+bay,B026,,44.838054,-67.1367,11.18,,,-4.0,,10.2,10.57,8.2,5.61,4.0,0.16,Whiting Bay carry-in (tidal canoe launch),1.56,"Gravelly Point, Whiting Bay",67,-5.4,depth map,not known,12.4,100,12.3,100,0.0,89,10,256
+bay,B027,,44.85631,-67.049797,7.77,,,-4.0,,9.5,6.38,11.4,5.48,12.8,5.48,"Leighton Neck, Pembroke (slipway)",4.44,Coffins Point,31,-3.4,depth map,not known,12.4,100,11.5,100,0.0,0,0,128
+bay,B028,,44.859504,-67.062027,7.33,,,-3.5,,9.0,5.52,11.0,4.62,12.3,4.62,"Leighton Neck, Pembroke (slipway)",4.01,Coffins Point,31,-3.4,depth map,not known,12.4,100,11.5,100,0.0,0,285,69
+bay,B029,,44.861786,-67.053659,7.31,,,-4.0,,9.0,5.46,11.0,4.56,12.3,4.56,"Leighton Neck, Pembroke (slipway)",3.98,Coffins Point,31,-4.5,depth map,not known,12.4,100,12.2,100,0.0,148,0,354
+bay,B030,,44.870454,-67.108376,8.01,,,-4.0,,7.3,4.44,7.3,1.53,8.3,1.27,"Leighton Neck, Pembroke (slipway)",1.95,Coffins Point,31,-6.5,depth map,not known,12.4,100,12.4,100,0.0,79,20,217
+bay,B031,,44.895085,-67.127044,7.39,,,-4.0,,6.5,2.99,6.9,0.58,8.2,0.58,"Leighton Neck, Pembroke (slipway)",1.04,Coffins Point,31,-8.4,depth map,not known,12.4,100,12.4,100,0.0,89,59,197
+bay,B032,,44.875929,-67.101295,7.79,,,-4.0,,7.1,4.0,7.5,1.56,8.6,1.3,"Leighton Neck, Pembroke (slipway)",1.72,Coffins Point,31,-7.4,depth map,not known,12.4,100,12.4,100,0.0,89,98,157
+bay,B033,,44.862698,-67.063959,7.18,,,-3.0,,8.9,5.21,10.9,4.31,12.2,4.31,"Leighton Neck, Pembroke (slipway)",3.85,Coffins Point,31,-4.3,depth map,not known,12.4,100,12.1,100,0.0,0,0,325
+bay,B034,,44.875472,-67.106445,7.72,,,-4.0,,7.0,3.85,7.2,1.21,8.3,0.95,"Leighton Neck, Pembroke (slipway)",1.65,Coffins Point,31,-3.5,depth map,not known,12.4,100,11.6,100,0.0,177,108,226
+bay,B035,,44.875929,-67.157943,9.36,,,-4.0,,8.4,6.93,5.2,0.8,6.7,0.98,Whiting Bay carry-in (tidal canoe launch),1.49,Birch Islands,59,-7.8,depth map,not known,12.4,100,12.4,100,0.0,39,49,187
+bay,B036,,44.834859,-67.150218,11.5,,,-4.0,Crane Mill Brook; East Stream; Orange River,10.6,11.22,8.2,6.01,3.6,0.05,Whiting Bay carry-in (tidal canoe launch),1.64,"Gravelly Point, Whiting Bay",67,-6.2,depth map,not known,12.4,100,12.4,100,0.0,177,30,256
+bay,B037,,44.884595,-67.127044,7.59,,,-4.0,Burnt Cove Stream; Crane Mill Brook; Dennys River; East Stream; Hardscrabble River; Hobart Stream; Orange River; Wilson Stream,6.7,3.39,6.2,0.02,7.5,0.03,"Leighton Neck, Pembroke (slipway)",1.23,Coffins Point,31,-9.3,depth map,not known,12.4,100,12.4,100,0.0,49,59,217
+bay,B038,,44.855854,-67.04529,7.87,,,-4.0,,9.6,6.59,11.6,5.7,12.9,5.7,"Leighton Neck, Pembroke (slipway)",4.55,Coffins Point,31,-6.7,depth map,not known,12.4,100,12.4,100,0.0,0,0,423
+bay,B039,,44.867717,-67.06074,6.74,,,-4.0,,8.5,4.33,10.4,3.43,11.7,3.43,"Leighton Neck, Pembroke (slipway)",3.41,Coffins Point,31,-9.1,depth map,not known,12.4,100,12.4,100,0.0,138,39,246
+bay,B040,,44.887332,-67.059453,5.4,,,-4.0,,7.7,2.28,9.9,1.58,11.2,1.58,"Leighton Neck, Pembroke (slipway)",2.9,Coffins Point,31,-8.9,depth map,not known,12.4,100,12.4,100,0.0,0,0,246
+bay,B041,,44.862698,-67.059453,7.13,,,-4.0,,8.8,5.11,10.8,4.21,12.1,4.21,"Leighton Neck, Pembroke (slipway)",3.8,Coffins Point,31,-3.3,depth map,not known,12.3,100,11.4,100,0.0,0,315,10
+bay,B042,,44.84627,-67.051084,8.46,,,-4.0,,10.2,7.77,12.1,6.87,13.5,6.87,"Leighton Neck, Pembroke (slipway)",5.13,Coffins Point,31,-7.1,depth map,not known,12.4,100,12.4,100,0.0,0,0,443
+bay,B043,,44.853572,-67.146356,10.12,,,-4.0,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,9.2,8.45,6.9,3.28,4.9,0.0,Whiting Bay carry-in (tidal canoe launch),0.28,Birch Islands,59,-3.2,depth map,not known,12.4,100,11.3,100,0.0,79,108,276
+bay,B044,,44.872279,-67.153437,9.26,,,-4.0,,8.3,6.73,5.5,1.0,6.3,0.52,Whiting Bay carry-in (tidal canoe launch),1.13,Birch Islands,59,-9.9,depth map,not known,12.4,100,12.4,100,0.0,108,157,256
+bay,B045,,44.876385,-67.079408,6.24,,,-4.0,,7.5,2.84,9.4,1.94,10.7,1.94,"Leighton Neck, Pembroke (slipway)",2.42,Coffins Point,31,-3.2,depth map,not known,12.3,100,11.3,100,0.0,98,79,364
+bay,B046,,44.897365,-67.128975,7.57,,,-3.5,,6.6,3.35,7.1,0.97,8.4,0.97,"Leighton Neck, Pembroke (slipway)",1.22,Coffins Point,31,-3.3,depth map,not known,12.3,100,11.4,100,0.0,118,177,236
+bay,B047,,44.916969,-67.082627,5.1,,,-4.0,Pennamaquan River,5.8,0.0,9.3,0.66,10.6,0.66,"Leighton Neck, Pembroke (slipway)",2.02,"Garnet Point, Pennamaquan River",11,-4.2,depth map,not known,12.3,100,11.4,100,0.0,98,285,187
+bay,B048,,44.887332,-67.1264,7.49,,,-4.0,,6.6,3.19,6.3,0.11,7.7,0.11,"Leighton Neck, Pembroke (slipway)",1.13,Coffins Point,31,-4.6,depth map,not known,12.4,100,12.2,100,0.0,167,69,384
+bay,B049,,44.854028,-67.053015,7.86,,,-4.0,,9.6,6.56,11.5,5.66,12.9,5.66,"Leighton Neck, Pembroke (slipway)",4.53,Coffins Point,31,-5.2,depth map,not known,12.4,100,12.3,100,0.0,0,0,512
+bay,B050,,44.859504,-67.053015,7.47,,,-4.0,,9.2,5.78,11.1,4.88,12.5,4.88,"Leighton Neck, Pembroke (slipway)",4.14,Coffins Point,31,-7.4,depth map,not known,12.4,100,12.4,100,0.0,0,0,492
+bay,B051,,44.878209,-67.164381,9.73,,,-2.5,,8.8,7.66,4.8,0.82,7.0,1.71,Whiting Bay carry-in (tidal canoe launch),1.86,Birch Islands,59,-3.0,depth map,not known,12.3,100,11.1,100,0.0,236,108,354
+bay,B052,,44.889612,-67.183049,10.68,,,-4.0,Hobart Stream,9.7,9.56,3.9,0.87,8.3,3.9,Whiting Bay carry-in (tidal canoe launch),3.1,Birch Islands,59,-7.8,depth map,not known,12.4,100,12.4,100,0.0,89,79,325
+bay,B053,,44.852203,-67.115457,9.35,,,-4.0,,8.6,7.11,8.4,3.99,9.4,3.73,"Leighton Neck, Pembroke (slipway)",3.22,Coffins Point,31,-5.4,depth map,not known,12.4,100,12.4,100,0.0,89,177,325
+bay,B054,,44.876385,-67.116745,7.83,,,-4.0,,7.1,4.08,6.7,0.78,7.7,0.52,"Leighton Neck, Pembroke (slipway)",1.7,Coffins Point,31,-9.0,depth map,not known,12.4,100,12.4,100,0.0,89,0,207
+bay,B055,,44.856766,-66.994436,2.19,,,-4.0,,12.3,3.65,15.2,3.65,16.5,3.65,"Johnson Bay Boat Launch, Lubec",0.82,Eastport,0,-5.2,depth map,not known,12.4,100,12.2,100,0.0,20,30,217
+bay,B056,,44.908308,-67.019541,2.24,,,-4.0,,9.1,0.48,12.1,0.56,13.4,0.56,"Eastport, Deep Cove side (tidal slipway)",0.2,Eastport,0,-3.7,depth map,not known,12.3,100,11.4,100,0.0,108,276,167
+bay,B057,,44.877297,-67.132838,8.19,,,-4.0,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,7.3,4.59,5.9,0.32,6.9,0.06,Whiting Bay carry-in (tidal canoe launch),1.78,Birch Islands,59,-4.2,depth map,not known,12.4,100,12.1,100,0.0,285,187,344
+bay,B058,,44.866804,-67.06589,6.7,,,-4.0,,8.4,4.25,10.4,3.35,11.7,3.35,"Leighton Neck, Pembroke (slipway)",3.37,Coffins Point,31,-6.1,depth map,not known,12.4,100,12.4,100,0.0,0,108,167
+bay,B059,,44.90466,-67.172105,10.65,,,-4.0,Dennys River; Wilson Stream,9.7,9.51,3.2,0.07,8.9,4.55,Whiting Bay carry-in (tidal canoe launch),3.77,Birch Islands,59,-5.7,depth map,not known,12.4,100,12.4,100,0.0,157,69,482
+bay,B060,,44.851746,-67.051084,8.06,,,-4.0,,9.8,6.96,11.7,6.06,13.1,6.06,"Leighton Neck, Pembroke (slipway)",4.73,Coffins Point,31,-6.2,depth map,not known,12.4,100,12.4,100,0.0,0,0,610
+bay,B061,,44.861329,-67.06074,7.18,,,-4.0,,8.9,5.21,10.9,4.32,12.2,4.32,"Leighton Neck, Pembroke (slipway)",3.85,Coffins Point,31,-6.8,depth map,not known,12.4,100,12.4,100,0.0,0,335,79
+bay,B062,,44.931555,-67.156012,9.11,,,-4.0,Pennamaquan River,1.8,0.05,11.0,6.42,12.4,6.42,"Pennamaquan River Boat Launch, Pembroke",1.58,"Garnet Point, Pennamaquan River",11,-5.6,depth map,not known,12.4,100,12.2,100,0.0,39,59,226
+bay,B063,,44.910131,-67.17983,11.18,,,-3.0,,10.3,10.57,2.8,0.21,9.5,5.61,Whiting Bay carry-in (tidal canoe launch),4.31,Birch Islands,59,-3.8,depth map,not known,12.4,100,11.8,100,0.0,266,138,384
+bay,B064,,44.881402,-66.996367,0.47,,,-4.0,,11.0,0.62,13.9,0.62,15.2,0.62,"Johnson Bay Boat Launch, Lubec",1.59,Eastport,0,-8.6,depth map,not known,12.4,100,12.4,100,0.0,108,98,384
+bay,B065,,44.865892,-67.059453,6.88,,,-4.0,,8.6,4.62,10.6,3.72,11.9,3.72,"Leighton Neck, Pembroke (slipway)",3.56,Coffins Point,31,-4.5,depth map,not known,12.4,100,12.2,100,0.0,89,256,226
+bay,B066,,44.885051,-67.10387,6.91,,,-4.0,,6.4,2.42,7.4,0.56,8.7,0.56,"Leighton Neck, Pembroke (slipway)",1.03,Coffins Point,31,-4.0,depth map,not known,12.4,100,11.9,100,0.0,89,89,522
+bay,B067,,44.902836,-67.165024,10.24,,,-4.0,Dennys River; Wilson Stream,9.3,8.68,3.6,0.07,8.7,3.89,Whiting Bay carry-in (tidal canoe launch),3.53,Birch Islands,59,-9.0,depth map,not known,12.4,100,12.4,100,0.0,79,157,236
+bay,B068,,44.937023,-67.125757,7.77,,,-4.0,,5.8,2.75,10.7,4.72,12.0,4.72,"Pennamaquan River Boat Launch, Pembroke",2.52,"Garnet Point, Pennamaquan River",11,-7.6,depth map,not known,12.4,100,12.4,100,0.0,89,226,187
+bay,B069,,44.865892,-67.111595,8.37,,,-4.0,,7.6,5.16,7.5,2.13,8.5,1.87,"Leighton Neck, Pembroke (slipway)",2.24,Coffins Point,31,-8.6,depth map,not known,12.4,100,12.4,100,0.0,49,69,217
+bay,B070,,44.895085,-67.117388,6.94,,,-4.0,,6.0,2.09,7.1,0.26,8.4,0.27,"Leighton Neck, Pembroke (slipway)",0.58,Coffins Point,31,-6.4,depth map,not known,12.4,100,12.4,100,0.0,89,108,482
+bay,B071,,44.877753,-67.102582,7.67,,,-4.0,,7.0,3.76,7.4,1.37,8.5,1.11,"Leighton Neck, Pembroke (slipway)",1.61,Coffins Point,31,-7.9,depth map,not known,12.4,100,12.4,100,0.0,187,108,443
+bay,B072,,44.883683,-67.10902,7.05,,,-4.0,,6.4,2.55,7.2,0.49,8.5,0.49,"Leighton Neck, Pembroke (slipway)",1.02,Coffins Point,31,-5.8,depth map,not known,12.4,100,12.4,100,0.0,285,49,591
+bay,B073,,44.877297,-67.099364,7.84,,,-4.0,,7.1,4.1,7.6,1.69,8.6,1.43,"Leighton Neck, Pembroke (slipway)",1.78,Coffins Point,31,-6.3,depth map,not known,12.4,100,12.4,100,0.0,285,30,482
+bay,B074,,44.893717,-67.1264,7.32,,,-4.0,,6.4,2.84,6.8,0.39,8.1,0.39,"Leighton Neck, Pembroke (slipway)",0.96,Coffins Point,31,-7.3,depth map,not known,12.4,100,12.4,100,0.0,79,39,226
+bay,B075,,44.921983,-67.092283,5.76,,,-4.0,Pennamaquan River,5.2,0.04,9.5,1.48,10.8,1.48,"Pennamaquan River Boat Launch, Pembroke",1.83,"Garnet Point, Pennamaquan River",11,-3.7,depth map,not known,12.2,100,11.1,100,0.0,89,256,394
+bay,B076,,44.860873,-67.011173,2.18,,,-4.0,,11.8,3.09,14.6,3.09,16.0,3.09,"Johnson Bay Boat Launch, Lubec",1.39,Eastport,0,-8.2,depth map,not known,12.4,100,12.4,100,0.0,89,79,256
+bay,B077,,44.932922,-67.153437,9.02,,,-4.0,Pennamaquan River,1.8,0.0,11.0,6.24,12.3,6.24,"Pennamaquan River Boat Launch, Pembroke",1.49,"Garnet Point, Pennamaquan River",11,-3.5,depth map,not known,12.2,100,10.9,100,0.0,108,30,571
+bay,B078,,44.861329,-67.110951,8.7,,,-4.0,,8.0,5.81,7.8,2.78,8.9,2.52,"Leighton Neck, Pembroke (slipway)",2.57,Coffins Point,31,-5.3,depth map,not known,12.4,100,12.3,100,0.0,187,335,285
+bay,B079,,44.863154,-67.110307,8.57,,,-1.0,,7.8,5.55,7.7,2.52,8.7,2.26,"Leighton Neck, Pembroke (slipway)",2.44,Coffins Point,31,-7.7,depth map,not known,12.4,100,12.4,100,0.0,325,69,561
+bay,B080,,44.876841,-67.123826,8.17,,,-4.0,,7.2,4.55,6.3,0.76,7.4,0.5,"Leighton Neck, Pembroke (slipway)",1.81,Coffins Point,31,-7.8,depth map,not known,12.4,100,12.4,100,0.0,89,0,433
+bay,B081,,44.875016,-67.119319,7.98,,,-4.0,,7.3,4.37,6.6,0.84,7.6,0.58,"Leighton Neck, Pembroke (slipway)",1.85,Coffins Point,31,-3.6,depth map,not known,12.4,100,11.6,100,0.0,98,89,551
+bay,B082,,44.906484,-67.016966,2.17,,,-4.0,,9.3,0.58,12.1,0.58,13.5,0.58,"Eastport, Deep Cove side (tidal slipway)",0.07,Eastport,0,-4.0,depth map,not known,12.4,100,11.6,100,0.0,226,108,600
+bay,B083,,44.849921,-67.042716,8.35,,,-4.0,,10.1,7.56,12.0,6.67,13.4,6.67,"Leighton Neck, Pembroke (slipway)",5.03,Coffins Point,31,-8.7,depth map,not known,12.4,100,12.4,100,0.0,0,0,344
+bay,B084,,44.885051,-67.125113,7.51,,,-4.0,Burnt Cove Stream; Crane Mill Brook; Dennys River; East Stream; Hardscrabble River; Hobart Stream; Orange River; Wilson Stream,6.6,3.23,6.2,0.0,7.5,0.0,"Leighton Neck, Pembroke (slipway)",1.15,Coffins Point,31,-8.5,depth map,not known,12.4,100,12.4,100,0.0,118,0,443
+bay,B085,,44.94158,-67.128975,8.11,,,3.5,,6.2,3.43,11.0,5.4,12.3,5.4,"Pennamaquan River Boat Launch, Pembroke",2.86,"Garnet Point, Pennamaquan River",11,-5.9,depth map,not known,12.4,100,12.2,100,0.0,276,246,443
+bay,B086,,44.859048,-66.993148,2.03,,,-4.0,,12.2,3.34,15.0,3.34,16.4,3.34,"Johnson Bay Boat Launch, Lubec",0.61,Eastport,0,-6.3,depth map,not known,12.4,100,12.4,100,0.0,394,0,571
+bay,B087,,44.869542,-67.113526,8.12,,,-4.0,,7.4,4.66,7.2,1.59,8.3,1.33,"Leighton Neck, Pembroke (slipway)",1.99,Coffins Point,31,-7.0,depth map,not known,12.4,100,12.4,100,0.0,167,98,266
+bay,B088,,44.878209,-67.122538,8.14,,,-4.0,,7.2,4.49,6.4,0.77,7.4,0.53,"Leighton Neck, Pembroke (slipway)",1.78,Coffins Point,31,-9.3,depth map,not known,12.4,100,12.4,100,0.0,59,0,492
+bay,B089,,44.884595,-67.054303,5.7,,,-4.0,,8.1,2.91,10.2,2.21,11.5,2.21,"Leighton Neck, Pembroke (slipway)",3.23,Coffins Point,31,-3.7,depth map,not known,12.4,100,11.7,100,0.0,167,20,689
+bay,B090,,44.864979,-67.109663,8.47,,,-4.0,,7.7,5.36,7.6,2.33,8.6,2.07,"Leighton Neck, Pembroke (slipway)",2.34,Coffins Point,31,-6.5,depth map,not known,12.4,100,12.4,100,0.0,89,79,669
+bay,B091,,44.892804,-67.10387,6.36,,,-4.0,,5.9,1.35,7.5,0.11,8.8,0.11,"Leighton Neck, Pembroke (slipway)",0.57,Coffins Point,31,-5.0,depth map,not known,12.4,100,12.3,100,0.0,217,69,640
+bay,B092,,44.874104,-66.990573,1.05,,,-4.0,,11.5,1.68,14.4,1.68,15.7,1.68,"Johnson Bay Boat Launch, Lubec",0.98,Eastport,0,-3.8,depth map,not known,12.3,100,11.4,100,0.0,246,49,482
+bay,B093,,44.91469,-67.025979,2.74,,,-4.0,,8.6,0.48,11.9,0.93,13.2,0.93,"Eastport, Deep Cove side (tidal slipway)",0.83,Eastport,0,-3.8,depth map,not known,12.3,100,11.4,100,0.0,217,256,472
+bay,B094,,44.90238,-67.163093,10.14,,,-4.0,Dennys River; Wilson Stream,9.2,8.48,3.7,0.07,8.6,3.69,Whiting Bay carry-in (tidal canoe launch),3.43,Birch Islands,59,-9.9,depth map,not known,12.4,100,12.4,100,0.0,148,108,492
+bay,B095,,44.847639,-67.045934,8.44,,,-4.0,,10.1,7.73,12.1,6.83,13.4,6.83,"Leighton Neck, Pembroke (slipway)",5.11,Coffins Point,31,-8.6,depth map,not known,12.4,100,12.4,100,0.0,0,0,325
+bay,B096,,44.896909,-67.117388,7.07,,,-4.0,,6.1,2.35,7.2,0.54,8.5,0.54,"Leighton Neck, Pembroke (slipway)",0.71,Coffins Point,31,-5.5,depth map,not known,12.4,100,12.4,100,0.0,157,177,453
+bay,B097,,44.867261,-67.110951,8.28,,,-4.0,,7.6,4.98,7.4,1.95,8.5,1.69,"Leighton Neck, Pembroke (slipway)",2.15,Coffins Point,31,-8.9,depth map,not known,12.4,100,12.4,100,0.0,79,128,502
+bay,B098,,44.875929,-67.159874,9.47,,,-4.0,,8.5,7.14,5.1,0.81,6.7,1.16,Whiting Bay carry-in (tidal canoe launch),1.57,Birch Islands,59,-5.4,depth map,not known,12.4,100,12.4,100,0.0,236,39,571
+bay,B099,,44.854028,-67.05044,7.91,,,-4.0,,9.6,6.67,11.6,5.78,12.9,5.78,"Leighton Neck, Pembroke (slipway)",4.58,Coffins Point,31,-5.1,depth map,not known,12.4,100,12.3,100,0.0,0,0,866
+bay,B100,,44.879578,-66.993792,0.61,,,-4.0,,11.2,0.93,14.0,0.93,15.4,0.93,"Johnson Bay Boat Launch, Lubec",1.42,Eastport,0,-8.5,depth map,not known,12.4,100,12.4,100,0.0,197,39,482
+bay,B101,,44.875472,-67.011817,1.21,,,-4.0,,10.7,1.03,13.5,1.03,14.9,1.03,"Johnson Bay Boat Launch, Lubec",1.73,Eastport,0,-9.9,depth map,not known,12.4,100,12.4,100,0.0,69,128,354
+bay,B102,,44.871367,-67.01246,1.51,,,-4.0,,10.9,1.59,13.8,1.59,15.1,1.59,"Johnson Bay Boat Launch, Lubec",1.65,Eastport,0,-8.9,depth map,not known,12.4,100,12.4,100,0.0,89,256,354
+bay,B103,,44.869086,-67.008598,1.58,,,-4.0,,11.2,1.88,14.0,1.88,15.3,1.88,"Johnson Bay Boat Launch, Lubec",1.39,Eastport,0,-5.6,depth map,not known,12.4,100,12.3,100,0.0,39,413,207
+bay,B104,,44.85129,-67.042716,8.24,,,-4.0,,9.9,7.32,11.9,6.44,13.2,6.44,"Leighton Neck, Pembroke (slipway)",4.92,Coffins Point,31,-7.1,depth map,not known,12.4,100,12.4,100,0.0,0,20,394
+bay,B105,,44.89326,-66.993792,0.39,,,-4.0,,10.9,0.43,13.8,0.43,15.1,0.43,"Eastport, Deep Cove side (tidal slipway)",2.28,Eastport,0,-7.8,depth map,not known,12.4,100,12.4,100,0.0,453,285,512
+bay,B106,,44.865436,-67.011817,1.93,,,-4.0,,11.5,2.58,14.4,2.58,15.7,2.58,"Johnson Bay Boat Launch, Lubec",1.44,Eastport,0,-3.1,depth map,not known,12.2,100,10.9,100,0.0,128,148,472
+bay,B107,,44.87456,-67.096145,8.07,,,-3.0,,7.4,4.56,7.8,2.13,8.8,1.87,"Leighton Neck, Pembroke (slipway)",2.01,Coffins Point,31,-3.1,depth map,not known,12.3,100,11.3,100,0.0,187,246,492
+bay,B108,,44.864067,-67.038209,7.45,,,-4.0,,9.5,6.04,11.6,5.33,12.9,5.33,"Leighton Neck, Pembroke (slipway)",4.61,Coffins Point,31,-3.2,depth map,not known,12.3,100,11.3,100,0.0,98,276,413
+bay,B109,,44.899645,-67.002804,0.95,,,-4.0,,10.3,0.42,13.2,0.42,14.5,0.42,"Eastport, Deep Cove side (tidal slipway)",1.71,Eastport,0,-3.9,depth map,not known,12.3,100,11.5,100,0.0,187,108,561
+bay,B110,,44.873648,-67.156012,9.33,,,-4.0,,8.4,6.86,5.3,0.91,6.5,0.75,Whiting Bay carry-in (tidal canoe launch),1.3,Birch Islands,59,-4.3,depth map,not known,12.4,100,12.1,100,0.0,148,108,472
+bay,B111,,44.885963,-67.122538,7.4,,,-4.0,Burnt Cove Stream; Crane Mill Brook; Dennys River; East Stream; Hardscrabble River; Hobart Stream; Orange River; Wilson Stream,6.5,3.01,6.4,0.04,7.6,0.0,"Leighton Neck, Pembroke (slipway)",1.04,Coffins Point,31,-5.8,depth map,not known,12.4,100,12.4,100,0.0,197,10,768
+bay,B112,,44.87456,-67.135413,8.44,,,-3.5,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,7.5,5.09,5.8,0.52,6.6,0.0,Whiting Bay carry-in (tidal canoe launch),1.47,Birch Islands,59,-3.1,depth map,not known,12.4,100,11.2,100,0.0,49,128,719
+bay,B113,,44.894173,-67.123826,7.22,,,-4.0,,6.3,2.65,6.9,0.35,8.2,0.35,"Leighton Neck, Pembroke (slipway)",0.86,Coffins Point,31,-6.5,depth map,not known,12.4,100,12.4,100,0.0,49,49,758
+bay,B114,,44.884139,-67.148931,8.86,,,-4.0,Dennys River; Hobart Stream; Wilson Stream,7.9,5.93,4.9,0.0,7.1,0.87,Whiting Bay carry-in (tidal canoe launch),1.88,Birch Islands,59,-9.1,depth map,not known,12.4,100,12.4,100,0.0,30,49,502
+bay,B115,,44.926997,-67.097433,6.23,,,-4.0,,5.0,0.41,9.7,2.2,11.0,2.2,"Pennamaquan River Boat Launch, Pembroke",1.72,"Garnet Point, Pennamaquan River",11,-4.7,depth map,not known,12.4,100,11.8,100,0.0,197,226,600
+bay,B116,,44.873648,-67.013104,1.35,,,-4.0,,10.8,1.25,13.6,1.25,14.9,1.25,"Johnson Bay Boat Launch, Lubec",1.76,Eastport,0,-5.0,depth map,not known,12.4,100,12.1,100,0.0,59,344,413
+bay,B117,,44.861329,-67.057521,7.25,,,-4.0,,9.0,5.35,10.9,4.45,12.2,4.45,"Leighton Neck, Pembroke (slipway)",3.92,Coffins Point,31,-9.6,depth map,not known,12.4,100,12.4,100,0.0,0,0,157
+bay,B118,,44.876385,-67.015035,1.27,,,-4.0,,10.5,0.95,13.4,0.95,14.7,0.95,"Johnson Bay Boat Launch, Lubec",1.91,Eastport,0,-4.9,depth map,not known,12.4,100,12.1,100,0.0,20,118,482
+bay,B119,,44.864067,-67.054303,7.11,,,-4.0,,8.8,5.07,10.8,4.21,12.1,4.21,"Leighton Neck, Pembroke (slipway)",3.82,Coffins Point,31,-6.5,depth map,not known,12.4,100,12.4,100,0.0,98,98,640
+bay,B120,,44.882771,-67.053015,5.87,,,-4.0,,8.2,3.21,10.4,2.5,11.7,2.5,"Leighton Neck, Pembroke (slipway)",3.35,Coffins Point,31,-5.2,depth map,not known,12.4,100,12.3,100,0.0,285,59,541
+bay,B121,,44.873648,-67.139919,8.74,,,-4.0,,7.8,5.69,5.6,0.64,6.4,0.12,Whiting Bay carry-in (tidal canoe launch),1.29,Birch Islands,59,-5.2,depth map,not known,12.4,100,12.4,100,0.0,197,177,502
+bay,B122,,44.869086,-67.010529,1.59,,,-4.0,,11.1,1.86,14.0,1.86,15.3,1.86,"Johnson Bay Boat Launch, Lubec",1.49,Eastport,0,-5.5,depth map,not known,12.4,100,12.3,100,0.0,89,128,404
+bay,B123,,44.814769,-67.158587,13.07,,,-2.5,East Stream; Orange River,12.1,14.34,9.8,9.14,2.0,0.0,Whiting Bay carry-in (tidal canoe launch),3.2,"Gravelly Point, Whiting Bay",67,-4.0,depth map,not known,12.4,100,11.7,100,0.0,335,492,453
+stream,Dennys River,1450,44.90832,-67.21344,12.71,0,0,1.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.58,Birch Islands,59,-1.5,depth map,not known,11.6,100,9.6,100,0.0,,,
+stream,Dennys River,1500,44.90791,-67.2137,12.74,50,0,1.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.61,Birch Islands,59,-4.0,depth map,not known,12.4,100,12.0,100,0.0,,,
+stream,Dennys River,1550,44.90749,-67.21381,12.77,100,0,2.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.64,Birch Islands,59,0.9,elevation survey,yes,9.3,100,8.1,100,0.4,,,
+stream,Dennys River,1600,44.90706,-67.21361,12.8,150,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.68,Birch Islands,59,1.0,elevation survey,yes,9.3,100,8.0,100,0.5,,,
+stream,Dennys River,1650,44.90662,-67.21353,12.83,200,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.71,Birch Islands,59,1.2,elevation survey,yes,9.1,100,7.9,100,0.6,,,
+stream,Dennys River,1700,44.90621,-67.2137,12.86,250,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.74,Birch Islands,59,1.3,elevation survey,yes,9.1,100,7.9,100,0.7,,,
+stream,Dennys River,1750,44.90583,-67.21404,12.89,300,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.77,Birch Islands,59,1.5,elevation survey,yes,8.9,100,7.8,100,0.9,,,
+stream,Dennys River,1800,44.9056,-67.21457,12.92,350,0,3.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.8,Birch Islands,59,1.7,elevation survey,yes,8.8,100,7.7,100,1.0,,,
+stream,Dennys River,1850,44.90539,-67.21513,12.95,400,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.83,Birch Islands,59,1.8,elevation survey,yes,8.7,100,7.6,100,1.1,,,
+stream,Dennys River,1900,44.90532,-67.21575,12.99,450,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.86,Birch Islands,59,2.0,elevation survey,yes,8.6,100,7.5,100,1.3,,,
+stream,Dennys River,1950,44.9053,-67.21638,13.02,500,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.89,Birch Islands,59,2.1,elevation survey,yes,8.6,100,7.5,100,1.4,,,
+stream,Dennys River,2000,44.90531,-67.217,13.05,550,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.92,Birch Islands,59,2.3,elevation survey,yes,8.4,100,7.4,100,1.6,,,
+stream,Dennys River,2050,44.90558,-67.21751,13.08,600,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.96,Birch Islands,59,2.7,elevation survey,yes,8.2,100,7.2,100,2.1,,,
+stream,Dennys River,2100,44.90584,-67.21802,13.11,650,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.99,Birch Islands,59,3.0,elevation survey,yes,8.0,100,7.0,100,2.4,,,
+stream,Dennys River,2450,44.90656,-67.22202,13.33,1000,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.2,Birch Islands,59,4.9,elevation survey,yes,7.1,100,6.1,100,3.8,,,
+stream,Dennys River,2500,44.90643,-67.22263,13.36,1050,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.23,Birch Islands,59,5.4,elevation survey,yes,6.8,100,5.8,100,4.1,,,
+stream,Dennys River,2550,44.9063,-67.22323,13.39,1100,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.27,Birch Islands,59,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Dennys River,2600,44.90647,-67.22379,13.42,1150,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.3,Birch Islands,59,6.1,elevation survey,yes,6.5,100,5.5,100,4.4,,,
+stream,Dennys River,2650,44.90667,-67.22435,13.45,1200,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.33,Birch Islands,59,6.5,elevation survey,yes,6.3,100,5.3,100,4.7,,,
+stream,Dennys River,2750,44.90693,-67.22557,13.51,1300,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.39,Birch Islands,59,7.8,elevation survey,yes,5.6,100,4.6,100,5.3,,,
+stream,Dennys River,2800,44.90689,-67.22618,13.54,1350,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.42,Birch Islands,59,7.5,elevation survey,yes,5.8,100,4.8,100,5.2,,,
+stream,Dennys River,2850,44.90655,-67.22659,13.58,1400,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.45,Birch Islands,59,8.4,elevation survey,yes,5.3,100,4.3,100,5.6,,,
+stream,Dennys River,2900,44.90616,-67.22691,13.61,1450,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.48,Birch Islands,59,9.2,elevation survey,yes,4.9,100,3.8,100,6.0,,,
+stream,Dennys River,2950,44.90575,-67.22717,13.64,1500,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.51,Birch Islands,59,9.8,elevation survey,yes,4.6,100,3.4,100,6.3,,,
+stream,Dennys River,3000,44.90539,-67.22752,13.67,1550,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.55,Birch Islands,59,10.3,elevation survey,yes,4.3,100,3.1,100,6.6,,,
+stream,Dennys River,3050,44.905,-67.22773,13.7,1600,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.58,Birch Islands,59,10.9,elevation survey,yes,4.0,100,2.6,98,6.8,,,
+stream,Dennys River,3100,44.90455,-67.22776,13.73,1650,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.61,Birch Islands,59,11.6,elevation survey,yes,3.6,100,1.9,83,7.2,,,
+stream,Dennys River,3200,44.90365,-67.22778,13.79,1750,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.67,Birch Islands,59,12.6,elevation survey,yes,2.8,99,1.0,56,7.7,,,
+stream,Dennys River,3300,44.90276,-67.22764,13.86,1850,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.73,Birch Islands,59,13.7,elevation survey,yes,1.8,83,0.3,19,8.3,,,
+stream,Dennys River,3400,44.90186,-67.2275,13.92,1950,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.79,Birch Islands,59,14.9,elevation survey,yes,0.8,50,0.0,6,9.1,,,
+stream,Dennys River,3500,44.90097,-67.22737,13.98,2050,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.86,Birch Islands,59,15.4,elevation survey,yes,0.5,32,0.0,0,9.4,,,
+stream,Dennys River,3600,44.90007,-67.22723,14.04,2150,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.92,Birch Islands,59,16.0,elevation survey,yes,0.2,16,0.0,0,9.9,,,
+stream,Dennys River,3700,44.89919,-67.22695,14.1,2250,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.98,Birch Islands,59,17.6,elevation survey,yes,0.0,0,0.0,0,11.4,,,
+stream,Dennys River,3800,44.8983,-67.22683,14.17,2350,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.04,Birch Islands,59,18.7,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Dennys River,3900,44.8974,-67.22681,14.23,2450,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.1,Birch Islands,59,19.9,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Dennys River,4000,44.89651,-67.22678,14.29,2550,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.17,Birch Islands,59,20.8,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Dennys River,4100,44.89562,-67.22669,14.35,2650,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.23,Birch Islands,59,21.0,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Cathance Stream,0,44.89344,-67.23439,14.15,0,2017,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),7.03,Birch Islands,59,25.7,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Pennamaquan River,7250,44.9436,-67.16446,10.05,0,0,1.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.81,"Garnet Point, Pennamaquan River",11,0.5,depth map,not known,9.3,100,8.2,100,0.8,,,
+stream,Pennamaquan River,7300,44.94404,-67.16433,10.08,50,0,2.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.78,"Garnet Point, Pennamaquan River",11,0.8,elevation survey,yes,9.1,100,8.0,100,1.0,,,
+stream,Pennamaquan River,7350,44.94448,-67.1642,10.12,100,0,10.0,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.75,"Garnet Point, Pennamaquan River",11,0.8,elevation survey,yes,9.1,100,8.0,100,1.0,,,
+stream,Pennamaquan River,7400,44.94492,-67.16406,10.15,150,0,15.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.71,"Garnet Point, Pennamaquan River",11,0.8,elevation survey,yes,9.1,100,8.0,100,1.0,,,
+stream,Pennamaquan River,7450,44.94536,-67.16392,10.18,200,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.68,"Garnet Point, Pennamaquan River",11,0.8,elevation survey,yes,9.1,100,8.0,100,1.0,,,
+stream,Pennamaquan River,7500,44.94579,-67.16376,10.21,250,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.65,"Garnet Point, Pennamaquan River",11,1.3,elevation survey,yes,8.8,100,7.8,100,1.3,,,
+stream,Pennamaquan River,7550,44.94623,-67.16363,10.24,300,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.62,"Garnet Point, Pennamaquan River",11,2.0,elevation survey,yes,8.4,100,7.4,100,1.9,,,
+stream,Pennamaquan River,7600,44.94667,-67.16354,10.27,350,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.59,"Garnet Point, Pennamaquan River",11,3.0,elevation survey,yes,7.9,100,7.0,100,2.8,,,
+stream,Pennamaquan River,7650,44.94705,-67.1632,10.3,400,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.56,"Garnet Point, Pennamaquan River",11,3.8,elevation survey,yes,7.5,100,6.6,100,3.3,,,
+stream,Pennamaquan River,7700,44.94748,-67.1631,10.33,450,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.53,"Garnet Point, Pennamaquan River",11,4.6,elevation survey,yes,7.2,100,6.2,100,3.8,,,
+stream,Pennamaquan River,7750,44.94792,-67.16313,10.36,500,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.5,"Garnet Point, Pennamaquan River",11,5.5,elevation survey,yes,6.7,100,5.8,100,4.3,,,
+stream,Pennamaquan River,7800,44.94836,-67.16327,10.4,550,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.47,"Garnet Point, Pennamaquan River",11,6.5,elevation survey,yes,6.3,100,5.4,100,4.8,,,
+stream,Pennamaquan River,7850,44.94881,-67.16337,10.43,600,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.43,"Garnet Point, Pennamaquan River",11,7.9,elevation survey,yes,5.7,100,4.7,100,5.4,,,
+stream,Pennamaquan River,7900,44.94923,-67.16353,10.46,650,0,17.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.4,"Garnet Point, Pennamaquan River",11,9.0,elevation survey,yes,5.2,100,4.2,100,5.9,,,
+stream,Pennamaquan River,7950,44.94961,-67.16387,10.49,700,0,17.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.37,"Garnet Point, Pennamaquan River",11,10.3,elevation survey,yes,4.5,100,3.5,100,6.5,,,
+stream,Pennamaquan River,8000,44.95002,-67.16414,10.52,750,0,17.5,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.34,"Garnet Point, Pennamaquan River",11,11.3,elevation survey,yes,4.0,100,2.8,99,6.9,,,
+stream,Pennamaquan River,8050,44.95042,-67.16441,10.55,800,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.31,"Garnet Point, Pennamaquan River",11,11.9,elevation survey,yes,3.7,100,2.3,96,7.2,,,
+stream,Pennamaquan River,8100,44.95083,-67.16469,10.58,850,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.28,"Garnet Point, Pennamaquan River",11,13.0,elevation survey,yes,3.0,100,1.3,64,7.7,,,
+stream,Pennamaquan River,8150,44.95126,-67.16473,10.61,900,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.25,"Garnet Point, Pennamaquan River",11,13.6,elevation survey,yes,2.6,97,0.9,53,8.0,,,
+stream,Pennamaquan River,8200,44.95165,-67.16445,10.64,950,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.22,"Garnet Point, Pennamaquan River",11,14.0,elevation survey,yes,2.2,91,0.7,44,8.2,,,
+stream,Pennamaquan River,8250,44.95196,-67.16399,10.67,1000,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.19,"Garnet Point, Pennamaquan River",11,14.3,elevation survey,yes,1.9,83,0.5,36,8.4,,,
+stream,Pennamaquan River,8300,44.9522,-67.16348,10.71,1050,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.16,"Garnet Point, Pennamaquan River",11,14.8,elevation survey,yes,1.5,73,0.3,18,8.7,,,
+stream,Pennamaquan River,8350,44.95235,-67.16288,10.74,1100,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.12,"Garnet Point, Pennamaquan River",11,15.1,elevation survey,yes,1.3,63,0.2,14,8.8,,,
+stream,Pennamaquan River,8400,44.9526,-67.16235,10.77,1150,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.09,"Garnet Point, Pennamaquan River",11,15.3,elevation survey,yes,1.1,60,0.1,12,9.0,,,
+stream,Pennamaquan River,8450,44.95282,-67.1618,10.8,1200,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.06,"Garnet Point, Pennamaquan River",11,15.6,elevation survey,yes,0.9,53,0.1,8,9.1,,,
+stream,Pennamaquan River,8500,44.95293,-67.16118,10.83,1250,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.03,"Garnet Point, Pennamaquan River",11,16.2,elevation survey,yes,0.5,39,0.0,2,9.6,,,
+stream,Pennamaquan River,8550,44.95304,-67.16057,10.86,1300,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.0,"Garnet Point, Pennamaquan River",11,16.9,elevation survey,yes,0.2,17,0.0,0,10.1,,,
+stream,Pennamaquan River,8600,44.95328,-67.16004,10.89,1350,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.03,"Garnet Point, Pennamaquan River",11,17.6,elevation survey,yes,0.1,8,0.0,0,10.8,,,
+stream,Pennamaquan River,8700,44.954,-67.15948,10.95,1450,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.09,"Garnet Point, Pennamaquan River",11,17.5,depth map,not known,0.1,9,0.0,0,10.7,,,
+stream,Pennamaquan River,8800,44.95462,-67.15906,11.02,1550,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.16,"Garnet Point, Pennamaquan River",11,18.4,elevation survey,no,0.0,1,0.0,0,11.4,,,
+stream,Pennamaquan River,8900,44.9554,-67.15968,11.08,1650,0,,,,,,,,,"Pembroke, head of tide (tidal slipway)",0.22,"Garnet Point, Pennamaquan River",11,19.2,elevation survey,no,0.0,0,0.0,0,11.9,,,
+stream,Hardscrabble River,3900,44.88388,-67.12586,7.6,0,0,-4.0,,,,,,,,"Leighton Neck, Pembroke (slipway)",1.25,Coffins Point,31,-66.0,depth map,not known,12.4,100,12.4,100,0.0,,,
+stream,Hardscrabble River,3950,44.88348,-67.12614,7.64,50,0,-4.0,,,,,,,,"Leighton Neck, Pembroke (slipway)",1.28,Coffins Point,31,-62.0,depth map,not known,12.4,100,12.4,100,0.0,,,
+stream,Hardscrabble River,4000,44.88323,-67.12667,7.67,100,0,-4.0,,,,,,,,"Leighton Neck, Pembroke (slipway)",1.31,Coffins Point,31,-66.0,depth map,not known,12.4,100,12.4,100,0.0,,,
+stream,Wilson Stream,50,44.9288,-67.21982,13.64,0,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.52,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,100,44.92924,-67.21995,13.67,50,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.55,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,150,44.92958,-67.22034,13.7,100,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.58,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,200,44.92987,-67.22082,13.73,150,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.61,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,250,44.9302,-67.22126,13.77,200,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.64,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,300,44.93045,-67.22178,13.8,250,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.67,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,350,44.93073,-67.22227,13.83,300,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.7,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,400,44.93105,-67.22272,13.86,350,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.74,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,450,44.93143,-67.22305,13.89,400,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.77,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,500,44.93166,-67.22358,13.92,450,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.8,Birch Islands,59,8.0,elevation survey,yes,5.5,100,4.5,100,5.4,,,
+stream,Wilson Stream,550,44.93189,-67.22411,13.95,500,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.83,Birch Islands,59,8.2,elevation survey,no,5.4,100,4.4,100,5.5,,,
+stream,Wilson Stream,600,44.93224,-67.22449,13.98,550,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.86,Birch Islands,59,8.7,elevation survey,yes,5.2,100,4.1,100,5.8,,,
+stream,Wilson Stream,650,44.93262,-67.22485,14.01,600,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.89,Birch Islands,59,9.3,elevation survey,yes,4.9,100,3.8,100,6.1,,,
+stream,Wilson Stream,700,44.93296,-67.22525,14.05,650,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.92,Birch Islands,59,12.1,elevation survey,no,3.2,100,1.4,70,7.5,,,
+stream,Wilson Stream,750,44.93336,-67.22552,14.08,700,1299,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),6.95,Birch Islands,59,14.4,elevation survey,yes,1.2,63,0.1,9,8.7,,,
+stream,Orange River,8050,44.81345,-67.16059,13.21,0,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.34,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8100,44.81305,-67.1609,13.24,50,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.37,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8150,44.81265,-67.16119,13.27,100,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.4,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8400,44.81057,-67.1624,13.43,350,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.56,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8450,44.81013,-67.16254,13.46,400,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.59,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8500,44.80969,-67.16267,13.49,450,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.62,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8550,44.80925,-67.16281,13.52,500,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.65,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8600,44.80881,-67.16288,13.55,550,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.68,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8650,44.80836,-67.16295,13.58,600,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.72,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8700,44.80791,-67.16301,13.62,650,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.75,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,8750,44.80747,-67.16294,13.65,700,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.78,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9400,44.80191,-67.16456,14.05,1350,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.18,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9450,44.80165,-67.16508,14.08,1400,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.21,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9500,44.80143,-67.16564,14.11,1450,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.24,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9550,44.80121,-67.16619,14.14,1500,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.27,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9600,44.80097,-67.16673,14.17,1550,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.31,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9650,44.80073,-67.16726,14.21,1600,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.34,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9700,44.80057,-67.16785,14.24,1650,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.37,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9750,44.80041,-67.16845,14.27,1700,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.4,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9800,44.80017,-67.16897,14.3,1750,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.43,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9850,44.79984,-67.1694,14.33,1800,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.46,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9900,44.79946,-67.16974,14.36,1850,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.49,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,9950,44.79904,-67.16995,14.39,1900,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.52,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,10000,44.7986,-67.17007,14.42,1950,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.55,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,10800,44.79256,-67.17047,14.92,2750,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.05,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Orange River,10850,44.79241,-67.17105,14.95,2800,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.08,"Gravelly Point, Whiting Bay",67,10.5,elevation survey,no,4.3,100,3.1,100,6.6,,,
+stream,Orange River,10900,44.79213,-67.17154,14.98,2850,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.11,"Gravelly Point, Whiting Bay",67,12.1,elevation survey,yes,3.4,100,1.7,79,7.4,,,
+stream,Orange River,10950,44.79188,-67.17207,15.01,2900,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.14,"Gravelly Point, Whiting Bay",67,14.0,elevation survey,no,1.8,82,0.3,19,8.4,,,
+stream,Orange River,11000,44.79169,-67.17265,15.04,2950,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.18,"Gravelly Point, Whiting Bay",67,16.6,elevation survey,yes,0.1,12,0.0,0,10.3,,,
+stream,Orange River,11100,44.79106,-67.17352,15.11,3050,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.24,"Gravelly Point, Whiting Bay",67,19.8,elevation survey,no,0.0,0,0.0,0,12.3,,,
+stream,Orange River,11200,44.79043,-67.1744,15.17,3150,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.3,"Gravelly Point, Whiting Bay",67,27.4,elevation survey,no,0.0,0,0.0,0,12.4,,,
+stream,Orange River,11300,44.78996,-67.17548,15.23,3250,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.36,"Gravelly Point, Whiting Bay",67,33.0,elevation survey,no,0.0,0,0.0,0,12.4,,,
+stream,Orange River,11400,44.78953,-67.17659,15.29,3350,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.42,"Gravelly Point, Whiting Bay",67,46.9,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Orange River,11500,44.78869,-67.17636,15.36,3450,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.49,"Gravelly Point, Whiting Bay",67,46.9,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Orange River,11600,44.78793,-67.17595,15.42,3550,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.55,"Gravelly Point, Whiting Bay",67,46.9,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Orange River,11700,44.78729,-67.17653,15.48,3650,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.61,"Gravelly Point, Whiting Bay",67,46.9,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Orange River,11800,44.78647,-67.17687,15.54,3750,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.67,"Gravelly Point, Whiting Bay",67,46.9,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Orange River,11900,44.78617,-67.17806,15.6,3850,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.74,"Gravelly Point, Whiting Bay",67,46.9,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,Orange River,12000,44.78582,-67.17923,15.67,3950,34,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.8,"Gravelly Point, Whiting Bay",67,46.9,elevation survey,yes,0.0,0,0.0,0,12.4,,,
+stream,East Stream,900,44.79659,-67.16063,14.33,0,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.46,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,East Stream,950,44.7962,-67.16031,14.36,50,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.5,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,East Stream,1000,44.79606,-67.15974,14.4,100,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.53,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,East Stream,1050,44.79608,-67.15913,14.43,150,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.56,"Gravelly Point, Whiting Bay",67,7.9,elevation survey,yes,5.6,100,4.6,100,5.4,,,
+stream,East Stream,1100,44.7962,-67.15852,14.46,200,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.59,"Gravelly Point, Whiting Bay",67,7.9,elevation survey,yes,5.6,100,4.6,100,5.4,,,
+stream,East Stream,1150,44.79633,-67.15791,14.49,250,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.62,"Gravelly Point, Whiting Bay",67,8.1,elevation survey,yes,5.5,100,4.5,100,5.5,,,
+stream,East Stream,1200,44.79647,-67.1573,14.52,300,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.65,"Gravelly Point, Whiting Bay",67,7.8,elevation survey,yes,5.7,100,4.7,100,5.3,,,
+stream,East Stream,1250,44.79668,-67.15675,14.55,350,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.68,"Gravelly Point, Whiting Bay",67,8.0,elevation survey,yes,5.6,100,4.6,100,5.4,,,
+stream,East Stream,1300,44.7969,-67.15619,14.58,400,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.71,"Gravelly Point, Whiting Bay",67,8.0,elevation survey,no,5.6,100,4.6,100,5.4,,,
+stream,East Stream,1350,44.79712,-67.15564,14.61,450,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.74,"Gravelly Point, Whiting Bay",67,8.1,elevation survey,yes,5.5,100,4.5,100,5.5,,,
+stream,East Stream,1400,44.79708,-67.15502,14.64,500,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.78,"Gravelly Point, Whiting Bay",67,8.1,elevation survey,yes,5.5,100,4.5,100,5.5,,,
+stream,East Stream,1450,44.79685,-67.15451,14.68,550,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.81,"Gravelly Point, Whiting Bay",67,8.2,elevation survey,yes,5.5,100,4.5,100,5.5,,,
+stream,East Stream,1500,44.7965,-67.15411,14.71,600,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.84,"Gravelly Point, Whiting Bay",67,8.7,elevation survey,yes,5.2,100,4.2,100,5.7,,,
+stream,East Stream,1550,44.79635,-67.15352,14.74,650,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.87,"Gravelly Point, Whiting Bay",67,10.9,elevation survey,no,4.1,100,2.8,99,6.8,,,
+stream,East Stream,1600,44.79624,-67.15291,14.77,700,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.9,"Gravelly Point, Whiting Bay",67,11.0,elevation survey,yes,4.0,100,2.7,98,6.9,,,
+stream,East Stream,1650,44.79614,-67.15229,14.8,750,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.93,"Gravelly Point, Whiting Bay",67,11.2,elevation survey,no,3.9,100,2.5,97,6.9,,,
+stream,East Stream,1700,44.79599,-67.15169,14.83,800,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.96,"Gravelly Point, Whiting Bay",67,11.5,elevation survey,no,3.7,100,2.2,91,7.1,,,
+stream,East Stream,1750,44.79586,-67.15108,14.86,850,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.99,"Gravelly Point, Whiting Bay",67,11.9,elevation survey,yes,3.5,100,1.8,83,7.3,,,
+stream,East Stream,1800,44.79591,-67.15048,14.89,900,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.02,"Gravelly Point, Whiting Bay",67,12.1,elevation survey,no,3.4,100,1.7,79,7.4,,,
+stream,East Stream,1850,44.7961,-67.14991,14.92,950,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.06,"Gravelly Point, Whiting Bay",67,13.3,elevation survey,yes,2.4,96,0.7,44,8.0,,,
+stream,East Stream,1900,44.79624,-67.14931,14.96,1000,1523,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),5.09,"Gravelly Point, Whiting Bay",67,14.7,elevation survey,no,1.2,63,0.1,9,8.8,,,
+stream,Hobart Stream,1400,44.88838,-67.19662,11.4,0,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.82,Birch Islands,59,5.4,elevation survey,yes,6.8,100,5.8,100,4.1,,,
+stream,Hobart Stream,1500,44.88803,-67.19779,11.46,100,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.89,Birch Islands,59,8.1,elevation survey,yes,5.5,100,4.4,100,5.5,,,
+stream,Hobart Stream,1600,44.88768,-67.19895,11.53,200,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.95,Birch Islands,59,8.7,elevation survey,yes,5.2,100,4.1,100,5.8,,,
+stream,Hobart Stream,1700,44.88704,-67.19982,11.59,300,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.01,Birch Islands,59,8.8,elevation survey,yes,5.1,100,4.1,100,5.8,,,
+stream,Hobart Stream,1800,44.88634,-67.20058,11.65,400,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.07,Birch Islands,59,9.0,elevation survey,yes,5.0,100,3.9,100,5.9,,,
+stream,Hobart Stream,1900,44.88588,-67.20165,11.71,500,151,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),4.14,Birch Islands,59,9.2,elevation survey,yes,4.9,100,3.8,100,6.0,,,
+stream,Little River (Boyden Stream),2000,44.97125,-67.05741,7.45,0,967,,,,,,,,,Perry (slipway),2.18,Eastport,,18.7,elevation survey,yes,0.0,0,0.0,0,11.8,,,
+stream,Little River (Boyden Stream),2200,44.97193,-67.05956,7.57,200,967,,,,,,,,,Perry (slipway),2.31,Eastport,,18.6,elevation survey,yes,0.0,0,0.0,0,11.8,,,
+stream,Little River (Boyden Stream),2250,44.97183,-67.06018,7.6,250,967,,,,,,,,,Perry (slipway),2.34,Eastport,,18.6,elevation survey,yes,0.0,0,0.0,0,11.8,,,
+stream,Little River (Boyden Stream),2300,44.97173,-67.06079,7.64,300,967,,,,,,,,,Perry (slipway),2.37,Eastport,,18.5,elevation survey,yes,0.0,0,0.0,0,11.7,,,
+stream,Little River (Boyden Stream),2350,44.97163,-67.06141,7.67,350,967,,,,,,,,,Perry (slipway),2.4,Eastport,,18.5,elevation survey,yes,0.0,0,0.0,0,11.7,,,
+stream,Little River (Boyden Stream),2400,44.97157,-67.06204,7.7,400,967,,,,,,,,,Perry (slipway),2.43,Eastport,,18.4,elevation survey,yes,0.0,0,0.0,0,11.6,,,
+stream,Little River (Boyden Stream),2450,44.9715,-67.06267,7.73,450,967,,,,,,,,,Perry (slipway),2.46,Eastport,,18.5,elevation survey,yes,0.0,0,0.0,0,11.7,,,
+stream,Little River (Boyden Stream),2500,44.97152,-67.0633,7.76,500,967,,,,,,,,,Perry (slipway),2.49,Eastport,,18.6,elevation survey,yes,0.0,0,0.0,0,11.8,,,
+stream,Little River (Boyden Stream),2550,44.97153,-67.06393,7.79,550,967,,,,,,,,,Perry (slipway),2.52,Eastport,,18.6,elevation survey,no,0.0,0,0.0,0,11.8,,,
+stream,Little River (Boyden Stream),2600,44.97165,-67.06454,7.82,600,967,,,,,,,,,Perry (slipway),2.55,Eastport,,19.1,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),2650,44.9718,-67.06514,7.85,650,967,,,,,,,,,Perry (slipway),2.59,Eastport,,18.6,elevation survey,no,0.0,0,0.0,0,11.8,,,
+stream,Little River (Boyden Stream),2700,44.97198,-67.06572,7.88,700,967,,,,,,,,,Perry (slipway),2.62,Eastport,,19.1,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),2750,44.97219,-67.06628,7.91,750,967,,,,,,,,,Perry (slipway),2.65,Eastport,,19.2,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),2800,44.97241,-67.06683,7.95,800,967,,,,,,,,,Perry (slipway),2.68,Eastport,,19.2,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),2850,44.97259,-67.06741,7.98,850,967,,,,,,,,,Perry (slipway),2.71,Eastport,,19.2,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),2900,44.97268,-67.06803,8.01,900,967,,,,,,,,,Perry (slipway),2.74,Eastport,,19.2,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),3000,44.9725,-67.06924,8.07,1000,967,,,,,,,,,Perry (slipway),2.8,Eastport,,19.3,elevation survey,yes,0.0,0,0.0,0,12.2,,,
+stream,Little River (Boyden Stream),3100,44.97276,-67.07045,8.13,1100,967,,,,,,,,,Perry (slipway),2.86,Eastport,,19.3,elevation survey,yes,0.0,0,0.0,0,12.2,,,
+stream,Little River (Boyden Stream),3150,44.97295,-67.07098,8.16,1150,967,,,,,,,,,Perry (slipway),2.9,Eastport,,19.2,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),3250,44.97381,-67.07092,8.23,1250,967,,,,,,,,,Perry (slipway),2.96,Eastport,,19.3,elevation survey,yes,0.0,0,0.0,0,12.2,,,
+stream,Little River (Boyden Stream),3300,44.97414,-67.07126,8.26,1300,967,,,,,,,,,Perry (slipway),2.99,Eastport,,19.3,elevation survey,yes,0.0,0,0.0,0,12.2,,,
+stream,Little River (Boyden Stream),3350,44.97419,-67.07189,8.29,1350,967,,,,,,,,,Perry (slipway),3.02,Eastport,,19.3,elevation survey,yes,0.0,0,0.0,0,12.2,,,
+stream,Little River (Boyden Stream),3400,44.97409,-67.0725,8.32,1400,967,,,,,,,,,Perry (slipway),3.05,Eastport,,19.2,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),3450,44.97375,-67.07291,8.35,1450,967,,,,,,,,,Perry (slipway),3.08,Eastport,,19.1,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),3500,44.97368,-67.07349,8.38,1500,967,,,,,,,,,Perry (slipway),3.11,Eastport,,19.1,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),3550,44.97396,-67.07399,8.41,1550,967,,,,,,,,,Perry (slipway),3.14,Eastport,,19.1,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),3600,44.9742,-67.07452,8.44,1600,967,,,,,,,,,Perry (slipway),3.18,Eastport,,19.1,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),3650,44.97447,-67.07503,8.47,1650,967,,,,,,,,,Perry (slipway),3.21,Eastport,,19.1,elevation survey,yes,0.0,0,0.0,0,12.1,,,
+stream,Little River (Boyden Stream),3700,44.97456,-67.07563,8.5,1700,967,,,,,,,,,Perry (slipway),3.24,Eastport,,19.0,elevation survey,yes,0.0,0,0.0,0,12.0,,,
+stream,Little River (Boyden Stream),3750,44.97473,-67.0762,8.54,1750,967,,,,,,,,,Perry (slipway),3.27,Eastport,,19.0,elevation survey,yes,0.0,0,0.0,0,12.0,,,
+stream,Little River (Boyden Stream),3800,44.97487,-67.0768,8.57,1800,967,,,,,,,,,Perry (slipway),3.3,Eastport,,19.0,elevation survey,yes,0.0,0,0.0,0,12.0,,,
+stream,Little River (Boyden Stream),3900,44.97442,-67.07778,8.63,1900,967,,,,,,,,,Perry (slipway),3.36,Eastport,,18.9,elevation survey,yes,0.0,0,0.0,0,12.0,,,
+stream,Little River (Boyden Stream),4000,44.97514,-67.07794,8.69,2000,967,,,,,,,,,Perry (slipway),3.42,Eastport,,19.0,elevation survey,yes,0.0,0,0.0,0,12.0,,,
+stream,Little River (Boyden Stream),4100,44.9748,-67.07903,8.75,2100,967,,,,,,,,,Perry (slipway),3.49,Eastport,,18.9,elevation survey,yes,0.0,0,0.0,0,12.0,,,
+stream,Little River (Boyden Stream),4200,44.97398,-67.07953,8.82,2200,967,,,,,,,,,Perry (slipway),3.55,Eastport,,18.9,elevation survey,yes,0.0,0,0.0,0,12.0,,,
+stream,Little River (Boyden Stream),4300,44.97322,-67.07981,8.88,2300,967,,,,,,,,,Perry (slipway),3.61,Eastport,,19.3,elevation survey,yes,0.0,0,0.0,0,12.2,,,
+stream,Little River (Boyden Stream),4400,44.9732,-67.081,8.94,2400,967,,,,,,,,,Perry (slipway),3.67,Eastport,,19.6,elevation survey,yes,0.0,0,0.0,0,12.2,,,
+stream,Little River (Boyden Stream),4500,44.97313,-67.08219,9.0,2500,967,,,,,,,,,Perry (slipway),3.73,Eastport,,19.7,elevation survey,yes,0.0,0,0.0,0,12.3,,,
+stream,Little River (Boyden Stream),4600,44.97316,-67.08327,9.06,2600,967,,,,,,,,,Perry (slipway),3.8,Eastport,,19.7,elevation survey,yes,0.0,0,0.0,0,12.3,,,
+stream,Burnt Cove Stream,600,44.83484,-67.14987,11.49,0,0,-4.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),1.62,"Gravelly Point, Whiting Bay",67,-8.0,depth map,not known,12.4,100,12.4,100,0.0,,,
+stream,Burnt Cove Stream,650,44.83482,-67.1505,11.52,50,0,-4.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),1.66,"Gravelly Point, Whiting Bay",67,-7.0,depth map,not known,12.4,100,12.4,100,0.0,,,
+stream,Burnt Cove Stream,700,44.83487,-67.15113,11.56,100,0,-4.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),1.69,"Gravelly Point, Whiting Bay",67,-8.0,depth map,not known,12.4,100,12.4,100,0.0,,,
+stream,Burnt Cove Stream,1900,44.84153,-67.16024,12.3,1300,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.43,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,1950,44.8419,-67.16059,12.33,1350,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.46,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2000,44.84229,-67.16092,12.36,1400,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.49,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2050,44.84271,-67.1611,12.39,1450,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.53,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2100,44.84316,-67.16115,12.43,1500,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.56,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2150,44.84353,-67.16139,12.46,1550,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.59,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2200,44.84375,-67.16194,12.49,1600,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.62,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2250,44.84413,-67.16221,12.52,1650,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.65,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2300,44.84458,-67.16223,12.55,1700,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.68,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2350,44.84502,-67.1623,12.58,1750,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.71,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,no,5.4,100,4.4,100,5.6,,,
+stream,Burnt Cove Stream,2400,44.84544,-67.1625,12.61,1800,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.74,"Gravelly Point, Whiting Bay",67,12.2,elevation survey,no,3.3,100,1.6,76,7.4,,,
+stream,Burnt Cove Stream,2450,44.84588,-67.16263,12.64,1850,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.77,"Gravelly Point, Whiting Bay",67,15.9,elevation survey,no,0.3,24,0.0,0,9.7,,,
+stream,Crane Mill Brook,450,44.82216,-67.15464,12.53,0,0,13.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.66,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Crane Mill Brook,500,44.82242,-67.15515,12.56,50,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.69,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Crane Mill Brook,550,44.82265,-67.15569,12.59,100,0,8.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.73,"Gravelly Point, Whiting Bay",67,5.7,elevation survey,yes,6.7,100,5.7,100,4.2,,,
+stream,Crane Mill Brook,600,44.82292,-67.1562,12.63,150,0,6.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.76,"Gravelly Point, Whiting Bay",67,6.5,depth map,not known,6.3,100,5.3,100,4.7,,,
+stream,Crane Mill Brook,650,44.82302,-67.1568,12.66,200,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.79,"Gravelly Point, Whiting Bay",67,7.5,depth map,not known,5.8,100,4.8,100,5.2,,,
+stream,Crane Mill Brook,700,44.82302,-67.15744,12.69,250,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.82,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,750,44.82319,-67.158,12.72,300,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.85,"Gravelly Point, Whiting Bay",67,8.0,depth map,not known,5.6,100,4.6,100,5.4,,,
+stream,Crane Mill Brook,800,44.82343,-67.15854,12.75,350,0,8.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.88,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,850,44.82368,-67.15907,12.78,400,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.91,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,900,44.82392,-67.1596,12.81,450,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.94,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,950,44.8243,-67.15979,12.84,500,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),2.97,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1000,44.82475,-67.15968,12.87,550,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.0,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1050,44.82519,-67.15959,12.9,600,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.04,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1100,44.82564,-67.15955,12.94,650,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.07,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1150,44.82609,-67.15952,12.97,700,0,9.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.1,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1200,44.82654,-67.15952,13.0,750,0,10.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.13,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1250,44.82699,-67.15961,13.03,800,0,10.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.16,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1300,44.8274,-67.15986,13.06,850,0,10.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.19,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1350,44.82781,-67.16008,13.09,900,0,10.0,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.22,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1400,44.82825,-67.16001,13.12,950,0,10.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.25,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1450,44.82868,-67.16006,13.15,1000,0,17.5,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.28,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,
+stream,Crane Mill Brook,1500,44.82901,-67.16044,13.18,1050,0,,,,,,,,,Whiting Bay carry-in (tidal canoe launch),3.32,"Gravelly Point, Whiting Bay",67,8.3,elevation survey,yes,5.4,100,4.4,100,5.6,,,

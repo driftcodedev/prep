@@ -5,7 +5,7 @@ Everything here is our arithmetic on files already in the repo:
   - the two spot tables (bay-narrows.csv, stream-stations.csv),
   - NOAA's predicted high and low tides at Eastport for spring 2027 (raw/tides_eastport_2027_raw.txt),
   - NOAA's tidal datums for its four other stations inside the bay (TIDE_STATIONS below, read 2026-11-28),
-  - bed heights from the elevation survey where the depth map has none (stream-sections.csv, once it exists).
+  - bed heights from the elevation survey (stream-sections.csv, written by build_stream_beds.py: run that first).
 
 It writes spot-water.csv and water-and-tide.json.
 
@@ -46,17 +46,29 @@ RUN_STREAMS = {"Pennamaquan River": "Pennamaquan", "Dennys River": "Dennys", "Or
 # Heights are feet above each station's own average lower low water (NOAA's datums minus its MLLW).
 # highLaterMin and lowLaterMin: how long after Eastport (NOAA's high and low water intervals, or its offsets for Birch Islands).
 TIDE_STATIONS = [
-    dict(name="Eastport", id="8410140", lat=44.9046, lon=-66.9829, meanHighFt=18.79, meanLowFt=0.44, meanRangeFt=18.35, highLaterMin=0, lowLaterMin=0,
+    dict(name="Eastport", id="8410140", lat=44.9046, lon=-66.9829, meanHighFt=18.79, meanLowFt=0.44, meanTideFt=9.62, meanRangeFt=18.35, highLaterMin=0, lowLaterMin=0,
          lowestPredictedFt=-3.46, highestPredictedFt=22.76, measured="1983 to 2001"),
-    dict(name="Garnet Point, Pennamaquan River", id="8410715", lat=44.9233, lon=-67.1300, meanHighFt=19.62, meanLowFt=0.45, meanRangeFt=19.17, highLaterMin=11, lowLaterMin=14,
+    dict(name="Garnet Point, Pennamaquan River", id="8410715", lat=44.9233, lon=-67.1300, meanHighFt=19.62, meanLowFt=0.45, meanTideFt=10.04, meanRangeFt=19.17, highLaterMin=11, lowLaterMin=14,
          lowestPredictedFt=-3.75, highestPredictedFt=23.89, measured="August to October 1985"),
-    dict(name="Coffins Point", id="8410714", lat=44.8700, lon=-67.1083, meanHighFt=17.61, meanLowFt=0.35, meanRangeFt=17.27, highLaterMin=31, lowLaterMin=34,
+    dict(name="Coffins Point", id="8410714", lat=44.8700, lon=-67.1083, meanHighFt=17.61, meanLowFt=0.35, meanTideFt=8.98, meanRangeFt=17.27, highLaterMin=31, lowLaterMin=34,
          lowestPredictedFt=-3.06, highestPredictedFt=21.26, measured="August to October 1985"),
     dict(name="Birch Islands", id="8410875", lat=44.8750, lon=-67.1583, highFactor=0.94, lowFactor=0.75, highLaterMin=59, lowLaterMin=73,
          measured="a short record; NOAA predicts it from Eastport with these factors"),
-    dict(name="Gravelly Point, Whiting Bay", id="8410864", lat=44.8233, lon=-67.1517, meanHighFt=18.22, meanLowFt=0.32, meanRangeFt=17.90, highLaterMin=67, lowLaterMin=77,
+    dict(name="Gravelly Point, Whiting Bay", id="8410864", lat=44.8233, lon=-67.1517, meanHighFt=18.22, meanLowFt=0.32, meanTideFt=9.27, meanRangeFt=17.90, highLaterMin=67, lowLaterMin=77,
          lowestPredictedFt=-2.17, highestPredictedFt=21.06, measured="May to October 2010"),
 ]
+# The depth map has one zero for the whole bay: Eastport's low water. Each station's own zero is its own low water, and inside the bay
+# that sits higher or lower. To put a station's tide on the depth map's footing we line up the mean tide levels (our reading: the
+# average water level is taken to be the same height all over the bay).
+_e = TIDE_STATIONS[0]
+for _t in TIDE_STATIONS:
+    if "highFactor" in _t:
+        _t["meanHighFt"] = round(_t["highFactor"] * _e["meanHighFt"], 2)
+        _t["meanLowFt"] = round(_t["lowFactor"] * _e["meanLowFt"], 2)
+        _t["meanTideFt"] = round((_t["meanHighFt"] + _t["meanLowFt"]) / 2, 2)
+    _t["ownZeroAboveDepthMapZeroFt"] = round(_e["meanTideFt"] - _t["meanTideFt"], 2)
+    _t["meanHighAboveDepthMapZeroFt"] = round(_t["meanHighFt"] + _t["ownZeroAboveDepthMapZeroFt"], 2)
+    _t["meanLowAboveDepthMapZeroFt"] = round(_t["meanLowFt"] + _t["ownZeroAboveDepthMapZeroFt"], 2)
 
 
 def load_grid():
@@ -145,14 +157,16 @@ E0 = TIDE_STATIONS[0]
 
 
 def local_height(station, kind, h):
-    """Eastport's predicted high or low, moved to another station.
+    """Eastport's predicted high or low, moved to another station and put on the depth map's zero.
 
     Birch Islands: NOAA's own factors. The others: a straight line through Eastport's average low and high water
-    and the station's own (our arithmetic)."""
+    and the station's own (our arithmetic). Then the station's zero is shifted so the mean tide levels line up."""
     if "highFactor" in station:
-        return h * (station["highFactor"] if kind == "H" else station["lowFactor"])
-    b = (station["meanHighFt"] - station["meanLowFt"]) / (E0["meanHighFt"] - E0["meanLowFt"])
-    return station["meanLowFt"] + b * (h - E0["meanLowFt"])
+        own = h * (station["highFactor"] if kind == "H" else station["lowFactor"])
+    else:
+        b = (station["meanHighFt"] - station["meanLowFt"]) / (E0["meanHighFt"] - E0["meanLowFt"])
+        own = station["meanLowFt"] + b * (h - E0["meanLowFt"])
+    return own + station["ownZeroAboveDepthMapZeroFt"]
 
 
 def tide_series(station):
@@ -170,7 +184,7 @@ def tide_series(station):
 
 SERIES = {st["name"]: tide_series(st) for st in TIDE_STATIONS}
 HOURS_PER_TIDE = len(SERIES["Eastport"][0]) / 60 / len(SERIES["Eastport"][1])
-BLANK_COVER = dict(hoursPerTideAtLeast3Ft="", tidesGiving3FtPct="", hoursPerTideAtLeast5Ft="", tidesGiving5FtPct="", hoursDryPerTide="")
+BLANK_COVER = dict(hoursPerTideAtLeast3Ft="", tidesGiving3FtPct="", hoursPerTideAtLeast5Ft="", tidesGiving5FtPct="", hoursTideBelowBedPerTide="")
 
 
 def cover(bed_ft, station):
@@ -181,7 +195,7 @@ def cover(bed_ft, station):
     f = lambda need: round(float((tide >= bed_ft + need).mean()) * HOURS_PER_TIDE, 1)
     p = lambda need: round(100 * float((highs >= bed_ft + need).mean()))
     return dict(hoursPerTideAtLeast3Ft=f(NET_FT), tidesGiving3FtPct=p(NET_FT), hoursPerTideAtLeast5Ft=f(HIDE_FT), tidesGiving5FtPct=p(HIDE_FT),
-                hoursDryPerTide=round(float((tide < bed_ft).mean()) * HOURS_PER_TIDE, 1))
+                hoursTideBelowBedPerTide=round(float((tide < bed_ft).mean()) * HOURS_PER_TIDE, 1))
 
 
 def sills(cells):
@@ -300,7 +314,7 @@ def build():
         lname, lmi = to_launch(cell, 0)
         out.append(dict(kind="bay", spot=b["id"], upstreamM="", lat=b["lat"], lon=b["lon"], fromBayMouthMi=round(dsea[i] / MI, 2), alongStreamLineM="", straightGapM="",
                         cutOffBelowTideFt=sl, onTheWayTo="; ".join(ways), **runs, launchByWater=lname, launchByWaterMi=lmi,
-                        **tide_at(cell), bedFt=-low, bedFrom="depth map", **cover(-low, tide_at(cell)["tideStation"]),
+                        **tide_at(cell), bedFt=-low, bedFrom="depth map", bedIsAtOrBelowThis="not known", **cover(-low, tide_at(cell)["tideStation"]),
                         dryAtLowTideFromBankA_ft=dry_a, dryAtLowTideFromBankB_ft=dry_b,
                         deepestPointFromBankA_ft="" if deepest is None else round((len(prof) - 1 - deepest) * ft)))
 
@@ -311,17 +325,17 @@ def build():
         c, fu, gap = foot[name]
         lname, lmi = to_launch(c, up_the_line(name, u), (name, u))
         tide = tide_at(c) if s["inCobscookBay"] == "yes" else dict(tideStation="Eastport", highWaterAfterEastportMin="")
-        bed_ft, src = "", ""
+        # The bed: the lower of the depth map's reading and the elevation survey's. Either can be the top of the water, so the lower is nearer the truth.
+        bed_ft, src, at_or_below = "", "", ""
         if s["bedFtAboveLowTide"] != "":
-            bed_ft, src = float(s["bedFtAboveLowTide"]), "depth map"
-        else:
-            sv = survey.get((name, u))
-            if sv and sv.get("bedFtAboveLowTide", "") != "" and sv.get("bedSeen") == "yes":
-                bed_ft, src = float(sv["bedFtAboveLowTide"]), "elevation survey"
+            bed_ft, src, at_or_below = float(s["bedFtAboveLowTide"]), "depth map", "not known"
+        sv = survey.get((name, u))
+        if sv and (bed_ft == "" or float(sv["bedFtAboveLowTide"]) < bed_ft):
+            bed_ft, src, at_or_below = float(sv["bedFtAboveLowTide"]), "elevation survey", "no" if sv["bedSeen"] == "yes" else "yes"
         out.append(dict(kind="stream", spot=name, upstreamM=u, lat=s["lat"], lon=s["lon"], fromBayMouthMi=round((dsea[IDX[c]] + up_the_line(name, u)) / MI, 2),
                         alongStreamLineM=u - fu, straightGapM=round(gap), cutOffBelowTideFt="" if sl is None else sl, onTheWayTo="",
                         **{k: "" for key in RUN_STREAMS.values() for k in (f"to{key}HeadByWaterMi", f"extraMilesVia{key}Route")},
-                        launchByWater=lname, launchByWaterMi=lmi, **tide, bedFt=bed_ft, bedFrom=src, **cover(bed_ft, tide["tideStation"]),
+                        launchByWater=lname, launchByWaterMi=lmi, **tide, bedFt=bed_ft, bedFrom=src, bedIsAtOrBelowThis=at_or_below, **cover(bed_ft, tide["tideStation"]),
                         dryAtLowTideFromBankA_ft="", dryAtLowTideFromBankB_ft="", deepestPointFromBankA_ft=""))
     with open(OUT / "spot-water.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
@@ -370,15 +384,18 @@ def write_json(rows, heads, launch):
         "tide": {
             "stations": TIDE_STATIONS,
             "stationsSource": "NOAA CO-OPS station datums and prediction offsets, read 2026-11-28: https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410715/datums.json?units=english (and 8410140, 8410714, 8410864), https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410875/tidepredoffsets.json. Station positions are from NOAA's station list.",
-            "stationsNote": "Heights are feet above each station's own average lower low water: NOAA's datum values minus its MLLW value (our arithmetic). highLaterMin and lowLaterMin are NOAA's high and low water intervals minus Eastport's, in minutes (our arithmetic), except Birch Islands, where they are NOAA's own offsets.",
+            "stationsNote": "meanHighFt, meanLowFt and meanTideFt are feet above each station's own average lower low water: NOAA's datum values minus its MLLW value (our arithmetic). highLaterMin and lowLaterMin are NOAA's high and low water intervals minus Eastport's, in minutes (our arithmetic), except Birch Islands, where they are NOAA's own offsets.",
+            "zeroNote": "The depth map has one zero for the whole bay: Eastport's average lower low water. Each inner station's own zero sits higher or lower than that. ownZeroAboveDepthMapZeroFt is Eastport's mean tide level minus the station's, which lines the mean tide levels up (our reading: the average water level is taken to be the same height all over the bay). meanHighAboveDepthMapZeroFt and meanLowAboveDepthMapZeroFt are the result, and they are what the hours use. NOAA gives a land-survey height for Eastport's datums only, so this can't be checked against the others.",
             "method": [
                 "Start from NOAA's predicted highs and lows at Eastport, April 20 to June 30, 2027 (raw/tides_eastport_2027_raw.txt).",
                 "Each spot uses the NOAA station nearest by water (tideStation). Eastport's gauge is off the depth map, so the bay mouth stands in for it.",
                 "Birch Islands: each high times 0.94 and each low times 0.75, as NOAA does. Garnet Point, Coffins Point and Gravelly Point: a straight line through Eastport's average low and high water and the station's own.",
+                "Then each station's heights are moved onto the depth map's zero (see zeroNote).",
                 "Between a high and the next low the water follows half a cosine wave.",
                 f"A tide here is {round(HOURS_PER_TIDE, 2)} hours: the {len(SERIES['Eastport'][1])} high tides in the period, evenly shared.",
-                "bedFt is the bed against average low tide: the depth map's lowTideFt for a bay spot (as a negative number), bedFtAboveLowTide for a stream station.",
-                f"hoursPerTideAtLeast3Ft: hours with {NET_FT} ft or more over the bed, enough to cover the net. hoursPerTideAtLeast5Ft: {HIDE_FT} ft or more, the net hidden by 2 ft. tidesGiving...Pct: share of high tides that reach that depth at all. hoursDryPerTide: hours the tide is below the bed.",
+                "bedFt is the bed against the depth map's zero. For a bay spot it is the depth map's lowTideFt, as a negative number. For a stream station it is the lower of the depth map's reading and the elevation survey's (stream-sections.csv): either can be the top of the water, so the lower one is nearer the bed.",
+                "bedIsAtOrBelowThis: yes where the survey's lowest stretch was water or level ground, so the true bed is at or below bedFt and the hours are at least what is shown.",
+                f"hoursPerTideAtLeast3Ft: hours with {NET_FT} ft or more over the bed, enough to cover the net. hoursPerTideAtLeast5Ft: {HIDE_FT} ft or more, the net hidden by 2 ft. tidesGiving...Pct: share of high tides that reach that depth at all. hoursTideBelowBedPerTide: hours the tide is below bedFt. A stream still carries its own water then.",
             ],
         },
         "counts": {
@@ -387,7 +404,9 @@ def write_json(rows, heads, launch):
             "streamStationsWithABedHeight": len(with_bed),
             "ofThoseWith3FtOnEveryTide": sum(1 for r in with_bed if r["tidesGiving3FtPct"] == 100),
             "ofThoseWith3FtOnHalfTheTidesOrFewer": sum(1 for r in with_bed if r["tidesGiving3FtPct"] <= 50),
-            "ofThoseThatDryEachTide": sum(1 for r in with_bed if r["hoursDryPerTide"] > 0),
+            "bedFromTheElevationSurvey": sum(1 for r in with_bed if r["bedFrom"] == "elevation survey"),
+            "bedIsAtOrBelowTheFigure": sum(1 for r in with_bed if r["bedIsAtOrBelowThis"] == "yes"),
+            "ofThoseTheTideNeverGives3Ft": sum(1 for r in with_bed if r["tidesGiving3FtPct"] == 0),
         },
         "cautions": [
             "The depth map's cells are about 7 m across. A narrow channel through a flat can be missed, so cutOffBelowTideFt can read too high and the dry-ground figures are good to about 10 ft.",
@@ -395,15 +414,13 @@ def write_json(rows, heads, launch):
             "Wilson Stream and East Stream lie beyond the depth map: 1.3 km and 1.5 km of their figures are straight lines over water the map does not cover. Treat them as rough.",
             "The tide figures are predictions for spring 2027. Wind, pressure and river flow move the real water. In the upper tidal streams the river keeps some water in the channel at low tide, which a bed height against the tide does not show.",
             "The inner-bay records are short: three months in 1985 at Garnet Point and Coffins Point, six months in 2010 at Gravelly Point.",
-            "The depth map's zero and each station's zero are both average lower low water, but they were worked out separately and may not match exactly (our reading).",
-            f"Only {len(with_bed)} of the {len(st)} stream stations have a bed height. The rest have no hours until the elevation survey is read.",
+            "Putting the inner stations on the depth map's zero rests on one assumption: that the average water level is the same height all over the bay. It moves average high water by up to 0.6 ft.",
+            "For most stream stations the survey saw water, not the bed. Their hours are the least the spot gets. Where the flight caught the tide high (about 8 ft on Wilson Stream, Burnt Cove Stream and Crane Mill Brook, 5.7 ft on the Orange River), the true bed may be well below and the true hours well above.",
             "Four launches are off the depth map and left out of launchByWater: both on the east side of Eastport, Perry's Passamaquoddy Bay side, and the outer coast at Trescott.",
             "Just below the Pembroke slipway at the head of tide, the depth map puts the river bed 15 to 18.5 ft above low tide. Expect that slipway to float a boat only near high water (our reading).",
             "Bank A and bank B are the ones in bay-narrows.csv: bank A is toward lineBearingDeg.",
         ],
         "notCollectedYet": [
-            "Bed shape at the stream spots, and the first riffle or falls above each head of tide (USGS elevation survey). These need the browser on Brett's computer, which went offline before they were read.",
-            "Charted weirs, rocks and tide rips (NOAA electronic charts). Same reason.",
             "Air photos of each spot. Brett: wait for the build; they go in the popup when a line is clicked.",
         ],
     }
