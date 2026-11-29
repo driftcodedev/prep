@@ -83,6 +83,7 @@ University of Maine (Jeffrey Vieser, Gayle Zydlewski, James McCleave), with loca
 | All fish | 2 | 14 | 39 | 39 | 94 |
 
 - That's about 3.8 fish per set of two nets (my arithmetic). The report called it "only six species represented by few individuals."
+- **Fish a day:** the report gives no daily figure and doesn't split the catch by cove. Its Table 4 puts the 25 sets on 18 days (May 28–30, June 24–28, August 25–29, September 23–27), so about 5 fish a day for the whole survey, all three coves together (my arithmetic). 14 of the 25 sets were at night. The report describes the 2012 nets as having 30 ft wings, 4 ft square hoops and 1.5 in stretch mesh, a little different from the 2018 paper's description.
 - **A harbor seal** got into a fyke on June 28, 2012, and drowned. Bars to keep seals out were added before the August and September sets.
 - **The whole survey:** 60,476 fish of 46 species, from 390 seine hauls, 112 bottom trawls, 111 midwater trawls and 72 fyke sets. The trawls and seines caught 18,086 Atlantic herring.
 - A 2014 talk said the netting missed large fish and fish in fast currents (up to 1.8 m/s).

@@ -66,6 +66,11 @@ test("net spots: past netting spots are purple and say who, what and where from"
     assert.ok(s.sources.every((x) => /^https?:\/\//.test(x.url)), s.id);
   }
   assert.match(byId["pennamaquan-harvest"].kcal, /796,000 calories a day/);
+  // fish a day: worked out where a source gives enough, and the survey's own report is linked
+  assert.match(byId["survey-youngs"].fishDay, /94 fish in 25 sets/);
+  assert.ok(byId["survey-youngs"].sources.some((x) => x.url.includes("noaa_36331")));
+  assert.ok(past.every((s) => s.fishDay));
+  assert.ok(spotPopupHtml(byId["survey-youngs"]).includes("Fish a day"));
 });
 
 test("net spots: by default only spots that stay hidden show, plus the purple ones", () => {

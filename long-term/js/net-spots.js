@@ -79,7 +79,7 @@ export function spotPopupHtml(spot, base = "") {
   const pastBlock = past ? `
     <p class="ltn-head">What was done here</p>
     <table class="ltn-facts"><tbody>
-      ${row("Who", esc(spot.who))}${row("Net", esc(spot.gear))}${row("Season", esc(spot.season))}${row("Catch", esc(spot.catchText))}${row("Calories a day", esc(spot.kcal))}${row("Note", esc(spot.notes))}
+      ${row("Who", esc(spot.who))}${row("Net", esc(spot.gear))}${row("Season", esc(spot.season))}${row("Catch", esc(spot.catchText))}${row("Fish a day", esc(spot.fishDay))}${row("Calories a day", esc(spot.kcal))}${row("Note", esc(spot.notes))}
     </tbody></table>
     <p class="ltn-note">${esc(spot.whereNote || "")}</p>
     ${sources ? `<p class="ltn-head">Sources</p><ul class="ltn-src">${sources}</ul>` : ""}` : "";

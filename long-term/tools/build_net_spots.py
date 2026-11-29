@@ -334,6 +334,23 @@ def plain(text):
     return re.sub(r"\s*\([^()]*(findings\.md|netting-data\.json|data/[a-z-]+\.js)[^()]*\)", "", text or "").strip()
 
 
+REPORT_2013 = dict(title="University of Maine monitoring report, March 2013 (2012 fyke sets in Table 4, catches in Table 9)",
+                   url="https://repository.library.noaa.gov/view/noaa/36331/noaa_36331_DS1.pdf")
+# Fish a day, where a source gives enough to work it out. All of it is our arithmetic.
+FISH_DAY = {
+    "survey-fykes": ("About 4 fish a set: 94 fish in 25 sets in 2012, each set two nets fishing about 3 hours of one tide. "
+                     "By month: 0.7 a set in May, 2 in June, 4.9 in August, 5.6 in September. The 25 sets were spread over 18 days "
+                     "(May 28 to 30, June 24 to 28, August 25 to 29, September 23 to 27), so about 5 fish a day for the whole survey, "
+                     "all three coves together. The report doesn't split the catch by cove, so this cove's own number isn't known."),
+    "pennamaquan-harvest": "About 7,900 fish a day: 331,000 fish over a six-week run.",
+    "pennamaquan-elvers": "About 5,000 to 7,500 elvers a night at the best, down to about 20 eels a night.",
+}
+EXTRA_NOTES = {
+    "survey-fykes": "The 2012 report describes that year's nets a little differently: 30 ft wings, 4 ft square hoops and 1.5 in stretch mesh. "
+                    "14 of the 25 sets were at night.",
+}
+
+
 def past_spots(streams):
     """Places fishermen and studies have netted (purple). Where no source gives the place, the line is drawn at our best match and says so."""
     add = json.load(open(ROOT / "data" / "netting" / "site-selection-additions.json", encoding="utf-8"))["pastNettingSpots"]
@@ -344,6 +361,7 @@ def past_spots(streams):
     out = []
 
     def base(pid, src, name, lat, lon, line, where, rated=None):
+        sid = src.get("id", "")
         k = src.get("caloriesPerDay_ourArithmetic") or {}
         kcal = ""
         if "kcalPerDay" in k:
@@ -352,8 +370,8 @@ def past_spots(streams):
         elif "kcalPerNight" in k:
             kcal = f"About {k['kcalPerNight']:,} calories a night, our arithmetic: {k.get('how', '')}."
         rec = dict(id=pid, kind="past", color="purple", name=name, lat=lat, lon=lon, line=line, exact=bool(line), whereNote=where, who=plain(src.get("who", "")), gear=plain(src.get("gear", "")),
-                   season=plain(src.get("season", "")), catchText=plain(src.get("catch", "")), kcal=plain(kcal) or "Not given, and not enough is given to work it out.", sources=src.get("sources", []),
-                   notes=plain(src.get("notes", "")), shows=False, warn=[], why=["People have netted here before."], spotted=None, spottedWhy=[], shoreMi=None, town="", townMi=None,
+                   season=plain(src.get("season", "")), catchText=plain(src.get("catch", "")), kcal=plain(kcal) or "Not given, and not enough is given to work it out.", sources=src.get("sources", []) + ([REPORT_2013] if sid == "survey-fykes" else []),
+                   notes=" ".join(x for x in (plain(src.get("notes", "")), EXTRA_NOTES.get(sid, "")) if x), fishDay=FISH_DAY.get(sid, "Not given."), shows=False, warn=[], why=["People have netted here before."], spotted=None, spottedWhy=[], shoreMi=None, town="", townMi=None,
                    photo=None, photoUrl=PH.photo_url(lat, lon), photoNote="")
         if rated:
             for f in ("spotted", "spottedWhy", "shoreMi", "town", "townMi", "widthFt", "netSharePct", "photo", "photoNote", "warn", "shows"):
