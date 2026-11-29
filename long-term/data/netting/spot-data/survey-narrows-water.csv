@@ -1,0 +1,115 @@
+id,lat,lon,fromBayMouthMi,onTheWayTo,toPennamaquanHeadByWaterMi,extraMilesViaPennamaquanRoute,toDennysHeadByWaterMi,extraMilesViaDennysRoute,toOrangeRiverHeadByWaterMi,extraMilesViaOrangeRiverRoute,launchByWater,launchByWaterMi,tideStation,highWaterAfterEastportMin,bedFt,bedFrom,hoursPerTideAtLeast3Ft,tidesGiving3FtPct,hoursPerTideAtLeast5Ft,tidesGiving5FtPct,hoursTideBelowBedPerTide
+S001,44.83738,-67.14876,11.32,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,10.4,10.85,8.1,5.64,3.7,0.01,Whiting Bay carry-in (tidal canoe launch),1.45,"Gravelly Point, Whiting Bay",67,9.0,"depth map, measured",5.1,100,4.0,100,5.9
+S002,44.85321,-67.10507,9.37,,8.6,7.15,8.5,4.12,9.5,3.86,"Leighton Neck, Pembroke (slipway)",3.24,Coffins Point,31,8.0,"depth map, measured",5.6,100,4.5,100,5.4
+S003,44.86972,-67.15288,9.32,,8.4,6.85,5.6,1.23,6.1,0.41,Whiting Bay carry-in (tidal canoe launch),0.97,Birch Islands,59,3.0,"depth map, measured",8.0,100,7.0,100,2.4
+S004,44.87556,-67.10584,7.73,,7.0,3.87,7.2,1.23,8.3,0.97,"Leighton Neck, Pembroke (slipway)",1.66,Coffins Point,31,7.5,"depth map, measured",5.8,100,4.8,100,5.1
+S005,44.87794,-67.13215,8.15,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,7.2,4.51,5.9,0.29,6.9,0.04,"Leighton Neck, Pembroke (slipway)",1.79,Birch Islands,59,3.0,"depth map, measured",8.0,100,7.0,100,2.4
+S006,44.85655,-67.09434,9.28,,8.6,6.99,8.6,4.16,9.7,3.9,"Leighton Neck, Pembroke (slipway)",3.22,Coffins Point,31,,,,,,,
+S007,44.85677,-67.11833,9.1,,8.4,6.6,8.1,3.48,9.2,3.22,"Leighton Neck, Pembroke (slipway)",2.96,Coffins Point,31,6.0,"depth map, measured",6.6,100,5.6,100,4.3
+S008,44.94328,-67.13112,8.18,,6.2,3.56,11.1,5.53,12.4,5.53,"Pennamaquan River Boat Launch, Pembroke",2.92,"Garnet Point, Pennamaquan River",11,,,,,,,
+S009,44.82253,-67.15545,12.58,East Stream; Orange River,11.6,13.36,9.3,8.16,2.6,0.09,Whiting Bay carry-in (tidal canoe launch),2.71,"Gravelly Point, Whiting Bay",67,,,,,,,
+S010,44.84898,-67.10705,9.62,,8.9,7.66,8.7,4.64,9.8,4.37,"Leighton Neck, Pembroke (slipway)",3.49,Coffins Point,31,5.0,"depth map, measured",7.1,100,6.1,100,3.7
+S011,44.88982,-67.18477,10.76,Hobart Stream,9.8,9.72,4.0,1.01,8.3,4.06,Whiting Bay carry-in (tidal canoe launch),3.18,Birch Islands,59,2.5,"depth map, measured",8.3,100,7.3,100,1.8
+S012,44.8547,-67.02988,8.54,,10.3,7.93,12.3,7.15,13.7,7.15,"Leighton Neck, Pembroke (slipway)",5.33,Coffins Point,31,,,,,,,
+S013,44.85573,-67.02847,8.65,,10.4,8.15,12.5,7.38,13.8,7.38,"Leighton Neck, Pembroke (slipway)",5.45,Coffins Point,31,,,,,,,
+S014,44.87389,-67.10112,7.95,,7.2,4.32,7.5,1.75,8.6,1.49,"Leighton Neck, Pembroke (slipway)",1.89,Coffins Point,31,4.0,"depth map, measured",7.6,100,6.6,100,3.0
+S015,44.8807,-67.15769,9.23,,8.3,6.66,4.8,0.3,7.0,1.16,Whiting Bay carry-in (tidal canoe launch),1.81,Birch Islands,59,1.5,"depth map, measured",8.9,100,7.8,100,0.9
+S016,44.92019,-67.04139,3.43,,8.0,0.56,11.3,1.04,12.7,1.04,"Eastport, Deep Cove side (tidal slipway)",1.6,Eastport,0,3.0,"depth map, measured",8.0,100,7.0,100,2.5
+S017,44.88532,-67.16756,9.82,Hobart Stream,8.9,7.86,4.3,0.37,7.5,2.31,Whiting Bay carry-in (tidal canoe launch),2.36,Birch Islands,59,0.5,"depth map, measured",9.6,100,8.3,100,0.2
+S018,44.89028,-67.17485,10.28,Hobart Stream,9.3,8.76,3.8,0.34,8.0,3.24,Whiting Bay carry-in (tidal canoe launch),2.84,Birch Islands,59,0.5,"depth map, measured",9.6,100,8.3,100,0.2
+S019,44.9184,-67.20953,12.78,Wilson Stream,11.8,13.77,2.1,1.17,10.8,8.56,Whiting Bay carry-in (tidal canoe launch),5.66,Birch Islands,59,,,,,,,
+S020,44.94191,-67.13112,8.16,,6.2,3.53,11.1,5.5,12.4,5.5,"Pennamaquan River Boat Launch, Pembroke",2.91,"Garnet Point, Pennamaquan River",11,,,,,,,
+S021,44.85214,-67.13541,10.24,,9.3,8.69,7.2,3.73,5.0,0.22,Whiting Bay carry-in (tidal canoe launch),0.76,Birch Islands,59,4.0,"depth map, measured",7.5,100,6.5,100,3.2
+S022,44.88079,-67.16764,9.97,,9.0,8.14,4.6,0.81,7.3,2.19,Whiting Bay carry-in (tidal canoe launch),2.1,Birch Islands,59,1.5,"depth map, measured",8.9,100,7.8,100,0.9
+S023,44.87088,-67.09065,8.45,,7.7,5.31,8.1,2.85,9.2,2.58,"Leighton Neck, Pembroke (slipway)",2.38,Coffins Point,31,5.0,"depth map, measured",7.1,100,6.1,100,3.7
+S024,44.83635,-67.15159,11.58,,10.6,11.37,8.3,6.16,3.7,0.28,Whiting Bay carry-in (tidal canoe launch),1.71,"Gravelly Point, Whiting Bay",67,5.5,"depth map, measured",6.8,100,5.8,100,4.1
+S025,44.93623,-67.03319,5.34,,9.0,3.47,12.3,3.94,13.7,3.94,Perry (slipway),1.25,Eastport,0,,,,,,,
+S026,44.81328,-67.13812,12.86,,11.9,13.93,9.8,8.97,3.1,0.94,Whiting Bay carry-in (tidal canoe launch),3.24,"Gravelly Point, Whiting Bay",67,,,,,,,
+S027,44.89712,-67.13185,7.69,,6.8,3.59,7.2,1.17,8.5,1.17,"Leighton Neck, Pembroke (slipway)",1.33,Coffins Point,31,-0.0,"depth map, measured",10.3,100,8.7,100,0.1
+S028,44.92706,-67.06353,4.45,,7.4,0.96,10.7,1.44,12.0,1.44,Perry (slipway),2.28,"Garnet Point, Pennamaquan River",11,1.5,"depth map, measured",8.7,100,7.7,100,1.5
+S029,44.90846,-67.17412,10.85,Dennys River; Wilson Stream,9.9,9.91,3.0,0.09,9.2,5.04,Whiting Bay carry-in (tidal canoe launch),4.06,Birch Islands,59,-0.5,"depth map, measured",10.6,100,8.9,100,0.0
+S030,44.94462,-67.16404,10.1,,0.9,0.11,12.0,8.41,13.4,8.41,"Pembroke, head of tide (tidal slipway)",0.87,"Garnet Point, Pennamaquan River",11,,,,,,,
+S031,44.81243,-67.16056,13.25,East Stream,12.3,14.7,10.0,9.49,1.9,0.13,Whiting Bay carry-in (tidal canoe launch),3.38,"Gravelly Point, Whiting Bay",67,,,,,,,
+S032,44.85902,-67.12121,9.01,,8.3,6.44,8.0,3.32,9.1,3.06,"Leighton Neck, Pembroke (slipway)",2.88,Coffins Point,31,2.0,"depth map, measured",8.7,100,7.6,100,1.2
+S033,44.85905,-67.11185,8.86,,8.1,6.13,8.0,3.09,9.0,2.83,"Leighton Neck, Pembroke (slipway)",2.73,Coffins Point,31,4.5,"depth map, measured",7.3,100,6.3,100,3.4
+S034,44.83495,-67.15185,11.55,,10.6,11.31,8.3,6.11,3.7,0.16,Whiting Bay carry-in (tidal canoe launch),1.69,"Gravelly Point, Whiting Bay",67,,,,,,,
+S035,44.92855,-67.05422,4.26,,7.7,1.07,11.0,1.55,12.3,1.55,Perry (slipway),1.8,Eastport,0,,,,,,,
+S036,44.94112,-67.11795,7.63,,5.8,2.53,10.6,4.5,11.9,4.5,"Pennamaquan River Boat Launch, Pembroke",2.43,"Garnet Point, Pennamaquan River",11,-4.5,"depth map, measured",12.4,100,11.6,100,0.0
+S037,44.93961,-67.12867,8.0,,6.1,3.21,10.9,5.18,12.2,5.18,"Pennamaquan River Boat Launch, Pembroke",2.74,"Garnet Point, Pennamaquan River",11,,,,,,,
+S038,44.90457,-67.17146,10.61,Dennys River; Wilson Stream,9.7,9.43,3.2,0.07,8.9,4.48,Whiting Bay carry-in (tidal canoe launch),3.75,Birch Islands,59,,,,,,,
+S039,44.90901,-67.21215,12.66,Dennys River,11.7,13.52,1.1,0.04,10.7,8.32,Whiting Bay carry-in (tidal canoe launch),5.53,Birch Islands,59,1.5,"depth map, measured",8.9,100,7.8,100,0.9
+S040,44.84901,-67.04868,8.28,,10.0,7.42,12.0,6.52,13.3,6.52,"Leighton Neck, Pembroke (slipway)",4.96,Coffins Point,31,,,,,,,
+S041,44.93863,-67.12696,7.9,,6.0,3.01,10.8,4.98,12.1,4.98,"Pennamaquan River Boat Launch, Pembroke",2.65,"Garnet Point, Pennamaquan River",11,,,,,,,
+S042,44.85613,-67.08975,9.4,,8.7,7.22,8.7,4.4,9.8,4.13,"Leighton Neck, Pembroke (slipway)",3.34,Coffins Point,31,,,,,,,
+S043,44.89353,-67.15897,9.6,Dennys River; Wilson Stream,8.7,7.4,4.1,0.0,7.9,2.44,Whiting Bay carry-in (tidal canoe launch),2.72,Birch Islands,59,-5.5,"depth map, measured",12.4,100,12.4,100,0.0
+S044,44.90946,-67.17979,11.16,,10.2,10.53,2.7,0.16,9.4,5.55,Whiting Bay carry-in (tidal canoe launch),4.27,Birch Islands,59,-4.0,"depth map, measured",12.4,100,12.0,100,0.0
+S045,44.87167,-67.15258,9.22,,8.3,6.65,5.5,1.02,6.2,0.42,Whiting Bay carry-in (tidal canoe launch),1.08,Birch Islands,59,-10.0,"depth map, measured",12.4,100,12.4,100,0.0
+S046,44.91509,-67.203,12.38,Wilson Stream,11.4,12.96,1.8,0.48,10.4,7.76,Whiting Bay carry-in (tidal canoe launch),5.25,Birch Islands,59,,,,,,,
+S047,44.83732,-67.13284,11.37,,10.4,10.95,8.4,5.99,4.2,0.53,Whiting Bay carry-in (tidal canoe launch),1.75,"Gravelly Point, Whiting Bay",67,-4.0,"depth map, measured",12.4,100,11.7,100,0.0
+S048,44.88189,-67.14421,8.54,Dennys River; Hobart Stream; Wilson Stream,7.6,5.29,5.2,0.0,6.9,0.42,Whiting Bay carry-in (tidal canoe launch),1.78,Birch Islands,59,-4.5,"depth map, measured",12.4,100,12.2,100,0.0
+S049,44.88502,-67.11121,6.99,,6.3,2.39,7.0,0.3,8.4,0.3,"Leighton Neck, Pembroke (slipway)",0.89,Coffins Point,31,-13.0,"depth map, measured",12.4,100,12.4,100,0.0
+S050,44.90408,-67.16618,10.34,Dennys River; Wilson Stream,9.4,8.89,3.5,0.07,8.8,4.09,Whiting Bay carry-in (tidal canoe launch),3.62,Birch Islands,59,,,,,,,
+S051,44.84274,-67.15,10.97,Burnt Cove Stream; Crane Mill Brook; East Stream; Orange River,10.0,10.15,7.7,4.95,4.2,0.09,Whiting Bay carry-in (tidal canoe launch),1.1,"Gravelly Point, Whiting Bay",67,1.0,"depth map, measured",9.2,100,8.0,100,0.7
+S052,44.87015,-67.10202,8.17,,7.5,4.77,7.6,2.02,8.6,1.76,"Leighton Neck, Pembroke (slipway)",2.11,Coffins Point,31,-1.0,"depth map, measured",11.2,100,9.4,100,0.0
+S053,44.83836,-67.15631,11.86,,10.9,11.92,8.6,6.72,4.0,0.81,Whiting Bay carry-in (tidal canoe launch),1.99,"Gravelly Point, Whiting Bay",67,3.0,"depth map, measured",8.0,100,7.0,100,2.4
+S054,44.8379,-67.13649,11.19,,10.3,10.59,8.2,5.63,4.0,0.18,Whiting Bay carry-in (tidal canoe launch),1.57,"Gravelly Point, Whiting Bay",67,-5.5,"depth map, measured",12.4,100,12.3,100,0.0
+S055,44.91776,-67.03083,3.07,,8.4,0.65,11.8,1.13,13.1,1.13,"Eastport, Deep Cove side (tidal slipway)",1.16,Eastport,0,1.0,"depth map, measured",9.1,100,8.0,100,0.9
+S056,44.81617,-67.14387,12.67,,11.7,13.56,9.5,8.48,2.8,0.39,Whiting Bay carry-in (tidal canoe launch),2.93,"Gravelly Point, Whiting Bay",67,,,,,,,
+S057,44.86808,-67.10275,8.29,,7.6,5.01,7.6,2.18,8.7,1.92,"Leighton Neck, Pembroke (slipway)",2.23,Coffins Point,31,-0.5,"depth map, measured",10.8,100,9.0,100,0.1
+S058,44.86766,-67.06065,6.75,,8.5,4.36,10.4,3.46,11.7,3.46,"Leighton Neck, Pembroke (slipway)",3.43,Coffins Point,31,-9.5,"depth map, measured",12.4,100,12.4,100,0.0
+S059,44.83474,-67.05482,9.34,,11.0,9.53,13.0,8.63,14.3,8.63,"Leighton Neck, Pembroke (slipway)",6.01,Coffins Point,31,,,,,,,
+S060,44.87538,-67.10104,7.83,,7.1,4.08,7.5,1.64,8.6,1.38,"Leighton Neck, Pembroke (slipway)",1.77,Coffins Point,31,-3.5,"depth map, measured",12.4,100,11.6,100,0.0
+S061,44.8904,-67.03023,1.75,,9.3,0.14,12.1,0.14,13.4,0.14,"Eastport, Deep Cove side (tidal slipway)",1.46,Eastport,0,-11.5,"depth map, measured",12.4,100,12.4,100,0.0
+S062,44.89524,-67.12722,7.41,,6.5,3.02,6.9,0.62,8.3,0.62,"Leighton Neck, Pembroke (slipway)",1.05,Coffins Point,31,-8.5,"depth map, measured",12.4,100,12.4,100,0.0
+S063,44.8508,-67.10267,9.59,,8.9,7.59,8.7,4.56,9.8,4.3,"Leighton Neck, Pembroke (slipway)",3.46,Coffins Point,31,4.0,"depth map, measured",7.6,100,6.6,100,3.0
+S064,44.83623,-67.05435,9.22,,10.9,9.29,12.9,8.39,14.2,8.39,"Leighton Neck, Pembroke (slipway)",5.89,Coffins Point,31,,,,,,,
+S065,44.86142,-67.11095,8.69,,8.0,5.8,7.8,2.77,8.9,2.51,"Leighton Neck, Pembroke (slipway)",2.56,Coffins Point,31,-5.5,"depth map, measured",12.4,100,12.4,100,0.0
+S066,44.87015,-67.104,8.12,,7.4,4.67,7.5,1.87,8.5,1.61,"Leighton Neck, Pembroke (slipway)",2.06,Coffins Point,31,-2.0,"depth map, measured",11.9,100,10.3,100,0.0
+S067,44.88061,-67.08756,6.12,,7.0,2.27,9.0,1.37,10.3,1.37,"Leighton Neck, Pembroke (slipway)",1.97,Coffins Point,31,1.0,"depth map, measured",9.4,100,8.1,100,0.5
+S068,44.8627,-67.06048,7.11,,8.8,5.07,10.8,4.17,12.1,4.17,"Leighton Neck, Pembroke (slipway)",3.78,Coffins Point,31,,,,,,,
+S069,44.87584,-67.15739,9.35,,8.4,6.9,5.2,0.8,6.7,0.95,Whiting Bay carry-in (tidal canoe launch),1.48,Birch Islands,59,-9.5,"depth map, measured",12.4,100,12.4,100,0.0
+S070,44.8215,-67.13365,12.39,,11.5,13.0,9.4,8.04,3.4,0.73,Whiting Bay carry-in (tidal canoe launch),2.77,"Gravelly Point, Whiting Bay",67,,,,,,,
+S071,44.88995,-67.10657,6.55,,6.0,1.67,7.3,0.11,8.6,0.11,"Leighton Neck, Pembroke (slipway)",0.64,Coffins Point,31,-18.5,"depth map, measured",12.4,100,12.4,100,0.0
+S072,44.81867,-67.14249,12.47,,11.5,13.15,9.4,8.13,2.9,0.3,Whiting Bay carry-in (tidal canoe launch),2.79,"Gravelly Point, Whiting Bay",67,,,,,,,
+S073,44.86501,-67.12026,8.59,,7.9,5.6,7.6,2.47,8.7,2.21,"Leighton Neck, Pembroke (slipway)",2.46,Coffins Point,31,2.0,"depth map, measured",8.7,100,7.6,100,1.2
+S074,44.8648,-67.05894,6.98,,8.7,4.81,10.7,3.91,12.0,3.91,"Leighton Neck, Pembroke (slipway)",3.65,Coffins Point,31,,,,,,,
+S075,44.88347,-67.1267,7.64,Burnt Cove Stream; Crane Mill Brook; Dennys River; East Stream; Hobart Stream; Orange River; Wilson Stream,6.7,3.49,6.1,0.02,7.4,0.0,"Leighton Neck, Pembroke (slipway)",1.28,Coffins Point,31,-66.0,"depth map, measured",12.4,100,12.4,100,0.0
+S076,44.85941,-67.05327,7.47,,9.2,5.78,11.1,4.88,12.5,4.88,"Leighton Neck, Pembroke (slipway)",4.14,Coffins Point,31,,,,,,,
+S077,44.87718,-67.09996,7.81,,7.1,4.05,7.5,1.62,8.6,1.36,"Leighton Neck, Pembroke (slipway)",1.75,Coffins Point,31,-9.0,"depth map, measured",12.4,100,12.4,100,0.0
+S078,44.85211,-67.11541,9.36,,8.6,7.13,8.4,4.0,9.4,3.74,"Leighton Neck, Pembroke (slipway)",3.23,Coffins Point,31,,,,,,,
+S079,44.85628,-67.10546,9.16,,8.4,6.73,8.3,3.7,9.3,3.44,"Leighton Neck, Pembroke (slipway)",3.03,Coffins Point,31,,,,,,,
+S080,44.8811,-66.99624,0.5,,11.0,0.66,13.9,0.66,15.2,0.66,"Johnson Bay Boat Launch, Lubec",1.56,Eastport,0,-7.5,"depth map, measured",12.4,100,12.4,100,0.0
+S081,44.87602,-67.11735,7.84,,7.1,4.1,6.7,0.78,7.7,0.52,"Leighton Neck, Pembroke (slipway)",1.71,Coffins Point,31,-44.0,"depth map, measured",12.4,100,12.4,100,0.0
+S082,44.90156,-67.16876,10.38,Dennys River; Wilson Stream,9.4,8.96,3.4,0.05,8.7,3.98,Whiting Bay carry-in (tidal canoe launch),3.48,Birch Islands,59,,,,,,,
+S083,44.87231,-66.98804,1.22,,11.7,2.03,14.5,2.03,15.9,2.03,"Johnson Bay Boat Launch, Lubec",0.81,Eastport,0,,,,,,,
+S084,44.91591,-67.03804,3.07,,8.0,0.25,11.4,0.73,12.7,0.73,"Eastport, Deep Cove side (tidal slipway)",1.31,Eastport,0,-13.0,"depth map, measured",12.4,100,12.4,100,0.0
+S085,44.86309,-67.10984,8.58,,7.8,5.56,7.7,2.54,8.7,2.28,"Leighton Neck, Pembroke (slipway)",2.44,Coffins Point,31,,,,,,,
+S086,44.89615,-67.11795,7.02,,6.1,2.25,7.1,0.42,8.4,0.42,"Leighton Neck, Pembroke (slipway)",0.66,Coffins Point,31,-12.0,"depth map, measured",12.4,100,12.4,100,0.0
+S087,44.83994,-67.04881,8.89,,10.6,8.64,12.6,7.74,13.9,7.74,"Leighton Neck, Pembroke (slipway)",5.57,Coffins Point,31,,,,,,,
+S088,44.86921,-67.0083,1.58,,11.2,1.89,14.0,1.89,15.4,1.89,"Johnson Bay Boat Launch, Lubec",1.38,Eastport,0,-11.5,"depth map, measured",12.4,100,12.4,100,0.0
+S089,44.93623,-67.04885,4.7,,8.3,2.14,11.6,2.62,13.0,2.62,Perry (slipway),1.16,Eastport,0,,,,,,,
+S090,44.8672,-67.11396,8.28,,7.6,4.97,7.3,1.88,8.4,1.62,"Leighton Neck, Pembroke (slipway)",2.15,Coffins Point,31,-21.0,"depth map, measured",12.4,100,12.4,100,0.0
+S091,44.8915,-67.17644,10.41,Hobart Stream,9.5,9.02,3.7,0.33,8.2,3.52,Whiting Bay carry-in (tidal canoe launch),2.99,Birch Islands,59,-8.0,"depth map, measured",12.4,100,12.4,100,0.0
+S092,44.84989,-67.0425,8.35,,10.1,7.55,12.0,6.66,13.4,6.66,"Leighton Neck, Pembroke (slipway)",5.03,Coffins Point,31,,,,,,,
+S093,44.86951,-67.11361,8.12,,7.4,4.65,7.2,1.58,8.2,1.32,"Leighton Neck, Pembroke (slipway)",1.99,Coffins Point,31,-25.0,"depth map, measured",12.4,100,12.4,100,0.0
+S094,44.87416,-67.01362,1.33,,10.7,1.2,13.6,1.2,14.9,1.2,"Johnson Bay Boat Launch, Lubec",1.78,Eastport,0,-8.5,"depth map, measured",12.4,100,12.4,100,0.0
+S095,44.93216,-67.15618,9.13,Pennamaquan River,1.8,0.03,11.1,6.46,12.4,6.46,"Pennamaquan River Boat Launch, Pembroke",1.6,"Garnet Point, Pennamaquan River",11,,,,,,,
+S096,44.85153,-67.0389,8.29,,10.0,7.44,12.0,6.55,13.3,6.55,"Leighton Neck, Pembroke (slipway)",4.98,Coffins Point,31,,,,,,,
+S097,44.87067,-67.01255,1.55,,11.0,1.67,13.9,1.67,15.2,1.67,"Johnson Bay Boat Launch, Lubec",1.63,Eastport,0,-13.5,"depth map, measured",12.4,100,12.4,100,0.0
+S098,44.88563,-67.11606,7.05,,6.3,2.52,6.8,0.11,8.1,0.11,"Leighton Neck, Pembroke (slipway)",0.9,Coffins Point,31,-74.0,"depth map, measured",12.4,100,12.4,100,0.0
+S099,44.8529,-67.04216,8.14,,9.9,7.13,11.8,6.24,13.1,6.24,"Leighton Neck, Pembroke (slipway)",4.82,Coffins Point,31,-12.0,"depth map, measured",12.4,100,12.4,100,0.0
+S100,44.87562,-67.01315,1.21,,10.6,0.97,13.5,0.97,14.8,0.97,"Johnson Bay Boat Launch, Lubec",1.81,Eastport,0,-18.5,"depth map, measured",12.4,100,12.4,100,0.0
+S101,44.81641,-67.15395,12.86,East Stream; Orange River,11.9,13.93,9.6,8.73,2.2,0.06,Whiting Bay carry-in (tidal canoe launch),2.99,"Gravelly Point, Whiting Bay",67,,,,,,,
+S102,44.88396,-67.14091,8.46,Dennys River; Hobart Stream; Wilson Stream,7.5,5.13,5.3,0.0,7.1,0.54,Whiting Bay carry-in (tidal canoe launch),1.99,Birch Islands,59,,,,,,,
+S103,44.86452,-67.05542,7.07,,8.8,5.0,10.8,4.12,12.1,4.12,"Leighton Neck, Pembroke (slipway)",3.77,Coffins Point,31,-16.5,"depth map, measured",12.4,100,12.4,100,0.0
+S104,44.93353,-67.09971,6.75,,5.3,1.16,10.1,3.13,11.4,3.13,"Pennamaquan River Boat Launch, Pembroke",1.95,"Garnet Point, Pennamaquan River",11,-4.0,"depth map, measured",12.3,100,11.3,100,0.0
+S105,44.89524,-67.12185,7.16,,6.2,2.52,7.0,0.4,8.3,0.4,"Leighton Neck, Pembroke (slipway)",0.8,Coffins Point,31,-25.5,"depth map, measured",12.4,100,12.4,100,0.0
+S106,44.918,-67.03606,3.19,,8.2,0.51,11.5,0.99,12.8,0.99,"Eastport, Deep Cove side (tidal slipway)",1.3,Eastport,0,-9.5,"depth map, measured",12.4,100,12.4,100,0.0
+S107,44.92168,-67.03104,3.34,,8.5,1.02,11.9,1.49,13.2,1.49,"Eastport, Deep Cove side (tidal slipway)",1.43,Eastport,0,-4.5,"depth map, measured",12.4,100,11.9,100,0.0
+S108,44.84758,-67.04563,8.46,,10.2,7.76,12.1,6.86,13.5,6.86,"Leighton Neck, Pembroke (slipway)",5.13,Coffins Point,31,,,,,,,
+S109,44.91946,-67.03636,3.28,,8.2,0.62,11.5,1.09,12.9,1.09,"Eastport, Deep Cove side (tidal slipway)",1.37,Eastport,0,-9.0,"depth map, measured",12.4,100,12.4,100,0.0
+S110,44.88508,-67.14975,8.91,Dennys River; Hobart Stream; Wilson Stream,8.0,6.04,4.8,0.0,7.1,1.0,Whiting Bay carry-in (tidal canoe launch),1.96,Birch Islands,59,-17.5,"depth map, measured",12.4,100,12.4,100,0.0
+S111,44.87249,-67.10722,7.91,,7.2,4.24,7.3,1.44,8.3,1.18,"Leighton Neck, Pembroke (slipway)",1.84,Coffins Point,31,-15.0,"depth map, measured",12.4,100,12.4,100,0.0
+S112,44.87778,-66.99401,0.73,,11.2,1.09,14.1,1.09,15.4,1.09,"Johnson Bay Boat Launch, Lubec",1.3,Eastport,0,-32.0,"depth map, measured",12.4,100,12.4,100,0.0
+S113,44.91475,-67.1188,6.8,Pennamaquan River,4.1,0.0,8.8,1.84,10.1,1.84,"Pennamaquan River Boat Launch, Pembroke",0.86,"Garnet Point, Pennamaquan River",11,-6.5,"depth map, measured",12.4,100,12.4,100,0.0
+S114,44.94489,-67.04692,5.3,,8.9,3.38,12.3,3.86,13.6,3.86,Perry (slipway),0.54,Eastport,0,,,,,,,

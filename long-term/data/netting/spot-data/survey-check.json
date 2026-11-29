@@ -1,0 +1,364 @@
+{
+ "what": "Narrow places found on the USGS elevation survey itself, and the depth map checked against that survey over the whole bay. Read it with survey-narrows.csv and depth-map-trust.csv.",
+ "checked": "2026-11-28",
+ "ourArithmetic": "All of this is our arithmetic on the USGS 3DEP elevation survey (1 m cells, flown May 2021 to May 2022), NOAA's BlueTopo depths and the depth map built from them.",
+ "narrows": {
+  "method": [
+   "The survey lays water flat, so water when flown is found by its flatness, at the tide each flight caught.",
+   "Only water joined to the bay mouth through other water counts. Pools cut off at that tide are left out.",
+   "For every point of that water, the distance to its nearest edge is worked out. In mid-channel that is half the channel's width.",
+   "A narrow place is where two bodies of water meet at their narrowest: taking the water from its widest parts down, the point where two separate bodies first join.",
+   "Kept when it is 1,000 ft across or less and the water opens on both sides to at least 1.4 times that width and at least 20 m more.",
+   "Narrow places past an island are kept too, with the width of the other way round where it could be measured.",
+   "The line across each one is the shortest water's edge to water's edge line through the point, trying every 5 degrees.",
+   "Narrowest first, dropping any within 150 m of one already kept, as the first search did."
+  ],
+  "columns": {
+   "waterWidthWhenFlownFt, tideWhenFlownFt": "the width of the water on the line when the survey was flown, and the tide then, in feet above the depth map's zero. Good to about 11 ft (one survey cell each side).",
+   "flownNearLowTide": "yes when that tide was 2.5 ft or under. Then the width is close to the low-tide channel. Otherwise the low-tide channel is narrower than shown.",
+   "netSharePct": "38 ft divided by that width.",
+   "highWaterWidthFt": "the same line run out to Eastport's average high-water line each way. Blank where it ran out of the searched area.",
+   "groundToCrossA_ft, groundToCrossB_ft": "ground between the water's edge when flown and the high-water line, on each side.",
+   "kind, otherWayRoundFt, otherWayRoundUnderFt": "whether this is the widest way between two bodies of water, or a way past an island. For an island, the narrowest point of the way round the other side, or an upper bound on it where the search gave out.",
+   "opensToFt": "how wide the water opens beyond the narrow place (the smaller side).",
+   "bankARiseFt, bankBRiseFt": "the highest ground within 15 m beyond each high-water line, above average high water.",
+   "depthMapDeepestFt, depthMapAtPointFt": "the depth map's deepest depth at low tide on the line between the water's edges, and its depth at the point. Negative dries.",
+   "depthIs, lineMeasuredPct, lineFilledNoSurveyPct, lineFilledBetweenSoundingsPct, noaaUncertaintyFt": "where those depths came from, as in spot-depth-source.csv.",
+   "netHidden": "from depthMapDeepestFt, by the same rule as bay-narrows.csv, but only where the depth is measured.",
+   "sameAsBaySpot, sameAsM, thatSpotsSurveyCheck": "the nearest of the 123 first bay spots within 200 m, the metres to it, and how that spot fared in bay-lines.csv."
+  },
+  "counts": {
+   "found": 114,
+   "byKind": {
+    "a gap past a small island or ledge": 32,
+    "the widest way between two bodies of water": 67,
+    "a way past an island": 15
+   },
+   "flownNearLowTide": 65,
+   "nearOneOfTheFirstBaySpots": 43,
+   "new": 71,
+   "depthIs": {
+    "measured": 72,
+    "filled in": 23,
+    "no depth on the depth map": 3,
+    "partly measured": 16
+   },
+   "measuredAnd3FtOrMoreAtLowTide": 40,
+   "ofThoseNetHidden": {
+    "shows at low tide": 7,
+    "all but the biggest spring lows": 3,
+    "always": 30
+   },
+   "ofThoseNew": 17
+  },
+  "checkedByLine": "S036, S043, S048, S049, S061 and S071 were read again straight from the survey, a reading every 2 m along each line. The water's edges fell within 2 to 4 m of the ones here. S048 has a seam between two flights in it (0.8 ft on one side, 2.1 ft on the other).",
+  "cautions": [
+   "The survey sees the top of the water, never the bed. Depths here are the depth map's, and they are only as good as depthIs says.",
+   "Where the flight caught the tide above 2.5 ft the low-tide channel is narrower than the width shown, and may have other narrow places the survey could not see.",
+   "The search finds places that are narrower than the water on both sides of them. A channel that narrows steadily toward its head has no such place and is not listed: the stream stations cover those.",
+   "The thresholds (1,000 ft, 1.4 times, 20 m, 150 m) are ours.",
+   "Rockweed, floats and boats can show as small bits of ground in the water. Gaps of a few metres past a small ledge are listed but mean little.",
+   "Many of these are far too deep, fast or wide for a 3 ft net from a canoe. This is a list of where the water narrows, not of net spots."
+  ]
+ },
+ "water": {
+  "joinedToTheBayMouthWhenFlownKm2": 75.1,
+  "coveredAtAverageHighWaterKm2": 96.7,
+  "note": "Inside the area the depth map covers, shut at the bay's mouth. Survey cells are about 3.4 m across."
+ },
+ "tideWhenFlown": {
+  "byLevel": [
+   {
+    "tideFt": 0.8,
+    "shareOfTheWaterPct": 13.1
+   },
+   {
+    "tideFt": 1.1,
+    "shareOfTheWaterPct": 2.2
+   },
+   {
+    "tideFt": 1.2,
+    "shareOfTheWaterPct": 0.9
+   },
+   {
+    "tideFt": 1.7,
+    "shareOfTheWaterPct": 26.4
+   },
+   {
+    "tideFt": 2.1,
+    "shareOfTheWaterPct": 5.3
+   },
+   {
+    "tideFt": 2.2,
+    "shareOfTheWaterPct": 5.8
+   },
+   {
+    "tideFt": 3.4,
+    "shareOfTheWaterPct": 0.1
+   },
+   {
+    "tideFt": 3.7,
+    "shareOfTheWaterPct": 32.2
+   },
+   {
+    "tideFt": 4.4,
+    "shareOfTheWaterPct": 0.5
+   },
+   {
+    "tideFt": 5.7,
+    "shareOfTheWaterPct": 3.9
+   },
+   {
+    "tideFt": 6.0,
+    "shareOfTheWaterPct": 5.0
+   },
+   {
+    "tideFt": 6.3,
+    "shareOfTheWaterPct": 0.2
+   },
+   {
+    "tideFt": 8.3,
+    "shareOfTheWaterPct": 4.3
+   }
+  ],
+  "flownAt2_5FtOrUnderPct": 53.8,
+  "flownAt3_7FtPct": 32.3,
+  "flownAbove4FtPct": 13.9,
+  "zonesNorthToSouthWestToEast_ft": [
+   [
+    2.1,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1
+   ],
+   [
+    2.1,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1
+   ],
+   [
+    2.1,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    1.1,
+    1.7,
+    3.4,
+    3.4,
+    3.4
+   ],
+   [
+    2.1,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    1.7,
+    1.7,
+    1.1,
+    3.7,
+    3.7,
+    3.7,
+    3.7
+   ],
+   [
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    1.7,
+    1.7,
+    1.7,
+    3.7,
+    3.7,
+    3.7,
+    3.7,
+    3.7
+   ],
+   [
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    1.7,
+    3.7,
+    3.7,
+    3.7,
+    3.7,
+    3.7,
+    1.7,
+    1.7
+   ],
+   [
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    2.1,
+    2.1,
+    3.7,
+    3.7,
+    2.2,
+    1.7,
+    1.7,
+    1.7
+   ],
+   [
+    0.8,
+    0.8,
+    0.8,
+    2.1,
+    8.3,
+    6.0,
+    6.0,
+    2.2,
+    2.2,
+    2.2,
+    1.7,
+    1.7
+   ],
+   [
+    8.3,
+    8.3,
+    8.3,
+    8.3,
+    8.3,
+    4.4,
+    4.4,
+    2.2,
+    2.2,
+    2.2,
+    1.7,
+    1.7
+   ],
+   [
+    8.3,
+    8.3,
+    8.3,
+    8.3,
+    5.7,
+    6.3,
+    4.4,
+    1.2,
+    1.2,
+    1.2,
+    1.7,
+    1.7
+   ],
+   [
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    1.2,
+    1.2,
+    1.2,
+    1.7,
+    1.7
+   ],
+   [
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    1.2,
+    1.2,
+    1.2,
+    1.7,
+    1.7
+   ]
+  ],
+  "zonesNote": "The tide the nearest flight caught, feet above the depth map's zero, on a coarse grid of blocks about 1.7 km across, from the north-west corner of the depth map."
+ },
+ "depthMapAgainstSurvey": {
+  "byKindOfDepth": [
+   {
+    "depthFrom": "multibeam sonar",
+    "cellsWithAFootOfWaterAtThatTide": 623133,
+    "ofThoseGroundOnTheSurvey": 0,
+    "falseWaterPct": 0.0,
+    "cellsTheSurveyShowsAsWater": 623084,
+    "ofThoseTheDepthMapPutsAboveThatTide": 1,
+    "missedWaterPct": 0.0
+   },
+   {
+    "depthFrom": "airborne laser",
+    "cellsWithAFootOfWaterAtThatTide": 790566,
+    "ofThoseGroundOnTheSurvey": 1839,
+    "falseWaterPct": 0.2,
+    "cellsTheSurveyShowsAsWater": 861654,
+    "ofThoseTheDepthMapPutsAboveThatTide": 8906,
+    "missedWaterPct": 1.0
+   },
+   {
+    "depthFrom": "old lead-line sounding",
+    "cellsWithAFootOfWaterAtThatTide": 570,
+    "ofThoseGroundOnTheSurvey": 0,
+    "falseWaterPct": 0.0,
+    "cellsTheSurveyShowsAsWater": 698,
+    "ofThoseTheDepthMapPutsAboveThatTide": 53,
+    "missedWaterPct": 7.6
+   },
+   {
+    "depthFrom": "filled in between old soundings",
+    "cellsWithAFootOfWaterAtThatTide": 60603,
+    "ofThoseGroundOnTheSurvey": 160,
+    "falseWaterPct": 0.3,
+    "cellsTheSurveyShowsAsWater": 74799,
+    "ofThoseTheDepthMapPutsAboveThatTide": 6078,
+    "missedWaterPct": 8.1
+   },
+   {
+    "depthFrom": "filled in, no survey",
+    "cellsWithAFootOfWaterAtThatTide": 70284,
+    "ofThoseGroundOnTheSurvey": 25761,
+    "falseWaterPct": 36.7,
+    "cellsTheSurveyShowsAsWater": 64753,
+    "ofThoseTheDepthMapPutsAboveThatTide": 15223,
+    "missedWaterPct": 23.5
+   }
+  ],
+  "falseWaterCells": 27760,
+  "ofThoseOnFilledInCells": 25921,
+  "missedWaterCells": 30261,
+  "rule": [
+   "False water: the depth map has a foot or more of water at the tide the flight caught, yet none of the cell's four survey cells is water and the lowest of them stands 0.30 m or more above that tide.",
+   "Missed water: all four survey cells are water, yet the depth map's bed is a foot or more above that tide."
+  ]
+ },
+ "blocks": {
+  "file": "depth-map-trust.csv",
+  "blocksWithDepths": 2760,
+  "mostlyMeasured": 2367,
+  "mostlyFilledIn": 393,
+  "withATenthOrMoreFalseWater": 84,
+  "ofThoseMostlyFilledIn": 76,
+  "note": "Blocks of 32 by 32 depth-map cells, about 217 m across."
+ }
+}

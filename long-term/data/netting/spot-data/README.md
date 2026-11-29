@@ -8,6 +8,8 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 
 - **36 of the 123 bay spots are not water as the depth map shows them.** All 36 are in South Bay, where the depth map is a smooth sheet drawn across islands and ledges. The USGS elevation survey shows it. Before trusting any bay figure, look at `surveySays` and `depthMapAgainstSurvey` in `bay-lines.csv`.
 - **The first house counts missed Dennysville and Wilson Stream.** They counted OpenStreetMap's buildings, and few are drawn there. `spot-people.csv` counts the state's address points and the census instead.
+- **A tenth of the depth map is filled in, not measured,** and that is where it goes wrong. NOAA's own files say which cells. `spot-depth-source.csv` gives it for every spot and `depth-map-trust.csv` for the whole bay.
+- **The bay search has been run again on the elevation survey itself.** `survey-narrows.csv` has 114 narrow places in the water the survey saw; 71 are new.
 
 ## Files
 
@@ -27,6 +29,11 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - `spot-chart.csv`: one row for each of the 352 spots, from NOAA's charts. The nearest rock, ledge, old fish weir, obstruction, wreck and bottom note, and the chart's own depth set beside the depth map's. Written by `tools/build_chart_data.py`.
 - `chart-features.json`: the charted features themselves: eleven fish weir sites with their leader lines, wrecks, eddies, obstructions, bridges, overhead cables, piers and piles.
 - `bay-lines.csv`: one row for each of the 123 bay spots: what the USGS elevation survey shows on the line across it. Whether it is water, ground that dries, or land; the tide the flight caught; how wide the water was then, set against the depth map's; the width at high water; and how high the banks stand. Written by `tools/build_bay_lines.py`.
+- `spot-depth-source.csv`: one row for each of the 352 spots. Where the depth map's depth there came from, by NOAA's own record: sonar, laser, an old sounding, or filled in. NOAA's uncertainty for it, and for a bay spot the share of each kind along its line. Written by `tools/build_depth_source.py`, with `depth-source.json` (the kinds, the contributors, counts and cautions).
+- `survey-narrows.csv`: 114 narrow places found on the elevation survey itself, bay-wide. The width of the water when flown and the tide then, the width at high water, the ground to cross, whether there is another way round, the depth map's depth and where that depth came from, and the nearest of the first bay spots. Written by `tools/build_survey_narrows.py`.
+- `survey-narrows-water.csv`: the same 114, with miles by water, the streams each is on the way to, the launch, the tide station and the hours each tide covers it. Written by `tools/build_spot_water.py`.
+- `depth-map-trust.csv`: the bay in 2,760 blocks about 217 m across. For each, whether most of its depths are measured or filled in, and whether a tenth or more of it is water the survey shows as ground.
+- `survey-check.json`: how the narrow places were found, the tide each flight caught, and the depth map checked against the survey over the whole bay. Also written by `tools/build_survey_narrows.py`.
 - `spot-people.csv`: one row for each of the 352 spots. Census residents and homes within 800 m and 1,600 m, addresses within 400, 800 and 1,600 m, the share of seasonal homes in the census block group, the nearest road of any kind, and the nearest track and path.
 - `spot-weed-weirs.csv`: one row for each of the 352 spots. Eelgrass in 2010 and in 1997, the rockweed harvest sector, and the nearest point on the state's 2010 weir layer.
 - `bay-current-wind.csv`: one row for each of the 123 bay spots. Which way the flood and the ebb run, whether that is through the passage, when the tide turns there, and the open water lying upwind in eight directions, set against the spring wind.
@@ -35,7 +42,9 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - `places.json`: dams and fishways, heads of tide, bridges, launches, seal ledges, the fish survey's net sites, conserved land and parks, the lowest tides, the Dennys River's measured width and depth, where fish swim in the water, run counts, fish farms, how the fish move, low visibility by month, bottom types, who else works the water, and the decisions Brett left to us.
 - `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the five tables. How they were measured is in `tools/net_spot_browser.js`, and for the elevation survey and the charts in `tools/net_spot_browser_survey.js`.
 
-To build it all again, in order: `build_net_spot_data.py`, `build_stream_beds.py`, `build_bay_lines.py`, `build_spot_water.py`, `build_chart_data.py`, `build_spot_extras.py`, then `build_net_spot_data.py` once more so `houses-to-spots.csv` leaves out the bay spots that fail the survey check.
+To build it all again, in order: `build_net_spot_data.py`, `build_stream_beds.py`, `build_bay_lines.py`, `build_depth_source.py`, `build_survey_narrows.py`, `build_spot_water.py`, `build_chart_data.py`, `build_spot_extras.py`, then `build_net_spot_data.py` once more so `houses-to-spots.csv` leaves out the bay spots that fail the survey check.
+
+How the browser readings were taken is in `tools/net_spot_browser.js`, `tools/net_spot_browser_survey.js` and, for the bay search and the depth sources, `tools/net_spot_bay_search.js`.
 
 Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 2026.
 
@@ -98,6 +107,15 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
   - `highWaterWidthFt`, `mappedWidthFt`: the stretch around the lowest point that lies below Eastport's average high water, next to the width in `bay-narrows.csv`. Blank with `highWaterWidthRunsOffTheLine` yes when the stretch reached the end of the line.
   - `bankARise15mFt` … `bankBRise30mFt`: the highest ground within 15 m and 30 m beyond each high-water line, in feet above average high water.
   - `depthMapBedFt`, `surveyAboveDepthMapFt`: the depth map's bed, and how far above it the survey's ground stands where the survey saw ground.
+- `spot-depth-source.csv` (explained in `depth-source.json`):
+  - `depthFrom`, `contributor`, `surveyYear`, `noaaUncertaintyFt`: the kind of source at the spot's own cell, NOAA's name for it, its year, and NOAA's own uncertainty for that depth.
+  - `lineSonarPct` … `lineFilledNoSurveyPct` (bay): the share of each kind along the line between the banks.
+  - `depthIs`: **measured** when sonar and laser make 80% or more of that line, **partly measured** from 20%, **filled in** below that.
+- `survey-narrows.csv` (explained in `survey-check.json`):
+  - `waterWidthWhenFlownFt`, `tideWhenFlownFt`, `flownNearLowTide`: the water's width on the line when the survey was flown, the tide then, and whether that was 2.5 ft or under. Only then is the width close to the low-tide channel.
+  - `kind`, `otherWayRoundFt`: the widest way between two bodies of water, a way past an island (with the other way's narrowest width), or a gap past a small island or ledge.
+  - `depthMapDeepestFt`, `depthIs`, `netHidden`: the depth map's deepest depth on the line at low tide, whether that depth is measured, and the hidden rule applied to it where it is.
+  - `sameAsBaySpot`: the nearest of the 123 first bay spots within 200 m. Blank means new.
 - `spot-people.csv`, `spot-weed-weirs.csv` and `bay-current-wind.csv`: the columns are explained in `spot-extras.json`. The ones to know:
   - `residents800m`, `housingUnits800m`: 2020 census people and homes within 800 m (each block's count times the share of the block inside the circle).
   - `addresses400m`, `addresses800m`, `nearestAddressM`: the state's address points. These replace `houses400m` and `houseM` where OpenStreetMap has few buildings drawn.
@@ -242,6 +260,59 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
   - **Width at high water.** At the 67 where both high-water lines fall on the line, the survey's width is 1.1 times the mapped one at the middle spot.
   - **Banks.** At 32 of those 67, both banks stand 10 ft or more above high water within 15 m.
 - **What it can't do.** Where the flight caught water it saw the top of the water, not the bed. So at the 87 it checks the depth map's widths, not its depths.
+
+**Where the depth map's depths came from** (`spot-depth-source.csv`, `depth-source.json`). NOAA's depth files say, cell by cell, which survey each depth came from and how sure NOAA is of it.
+
+- **57% of the depth map is an airborne laser survey** flown October 8 to 23, 2022. 29% is multibeam sonar from 2010. 4% is filled in between lead-line soundings of 1866 to 1890. **10% is filled in with no survey under it at all.**
+- **In the 3 to 10 ft band, where a net goes:** 78% laser, 14% filled in with no survey, 5% filled in between old soundings, 2% sonar.
+- **NOAA's own uncertainty:** about 1 ft for sonar, about 3.3 ft for the laser, about 7 ft for the old soundings and the filling between them. For cells filled in with no survey it runs from 8 ft to over 80 ft.
+- **The filled-in cells are the ones that fail.** Of the 36 bay spots that fail the survey check, 34 are filled in and 2 are partly measured. All 22 that are ground or land are filled in.
+- **Of the 87 that pass, 72 have measured depths,** 11 are partly measured and 4 are filled in (B028, B041, B065, B123).
+- **Of the 54 that keep the net hidden, 46 are measured.** The other 8 are partly measured: B052, B053, B062, B079, B085, B090, B094 and B119. Three of those are near a run (B052, B062, B085) and one is on the way to the Dennys (B094).
+- **Measured is not exact.** Nearly all of it is the laser, good to about 3 ft. A spot listed at 5 ft at low tide could have 2 ft or 8 ft. Five of the 87 have sonar on 40% or more of their line and are surer: B054, B069, B084, B097 and B119.
+- **The upper tidal streams are filled in.** Of the 191 stream stations on the depth map, 145 sit on filled-in cells: 30 of 31 on the Pennamaquan, all 21 on East Stream, all 24 mapped on the Orange River, and 24 of 34 on the Dennys. That is why the depth map misread the Pennamaquan. Use `stream-sections.csv` for stream beds.
+
+**The depth map checked against the survey, everywhere** (`survey-check.json`, `depth-map-trust.csv`). Every depth-map cell was set against the elevation survey at the tide the flight caught.
+
+| Depth came from | Cells with a foot of water at that tide | Ground on the survey | Survey water the depth map puts above the tide |
+|---|---|---|---|
+| Multibeam sonar | 623,133 | none | 1 cell |
+| Airborne laser | 790,566 | 0.2% | 1.0% |
+| Filled in between old soundings | 60,603 | 0.3% | 8.1% |
+| Filled in, no survey | 70,284 | 36.7% | 23.5% |
+
+- **Where it is measured, the depth map holds.** Where it is filled in with no survey it is wrong more than a third of the time, in both directions.
+- 93% of the false water (25,761 of 27,760 cells) is on cells filled in with no survey.
+- **Where the filled-in parts are** (`depth-map-trust.csv`): 393 of the 2,760 blocks are mostly filled in. They are in and west of South Bay, at the head of Whiting Bay, up the Dennys River, and at the heads of the Pennamaquan and East Bay. 84 blocks have a tenth or more false water; 61 of them are in South Bay.
+- This was item 14 under Still missing.
+
+**The bay search on the elevation survey itself** (`survey-narrows.csv`, `survey-narrows-water.csv`, `survey-check.json`). The first search drew its spots from the depth map. This one looks for narrow places in the water the survey saw: places narrower than the water on both sides of them, 1,000 ft across or less.
+
+- **About half the bay was flown near low tide.** 54% of its water was flown with the tide at 0.8 to 2.2 ft, 32% at 3.7 ft, and 14% at 4.4 to 8.3 ft. The high ones are in the south-west of the bay, around Whiting Bay. There the low-tide channel is narrower than the survey shows.
+- **114 narrow places.** 67 are the widest way between two bodies of water. 15 are a way past an island. 32 are gaps past a small island or ledge, which matter least: the water joins again within 300 m.
+- **71 are new;** 43 are within 200 m of one of the first bay spots. 65 were flown near low tide.
+- **Depth is the catch.** The survey can't see under water, so depth is still the depth map's. 72 have a measured depth, 16 partly, 23 filled in and 3 none.
+- **40 have a measured depth of 3 ft or more at low tide; 17 of those are new.** Of the 40, the net stays hidden always at 30, on all but the biggest spring lows at 3, and shows at low tide at 7.
+- **17 of the 40 are narrow enough for the net to take a tenth or more.** Six are new:
+
+| New spot | Where | Water when flown | Net's share | Depth at low tide | What it is |
+|---|---|---|---|---|---|
+| S036 | 44.94112, -67.11795 (Pembroke) | 112 ft at a 0.8 ft tide | 34% | 4.5 ft, shows at low tide | The widest way between two bodies of water |
+| S043 | 44.89353, -67.15897 (Edmunds) | 154 ft at 0.8 ft | 25% | 5.5 ft, hidden on all but the biggest spring lows | A gap past a small island or ledge. On the way to the Dennys and Wilson Stream |
+| S048 | 44.88189, -67.14421 (Edmunds) | 197 ft at 0.8 ft | 19% | 4.5 ft, shows at low tide | A gap past a small island or ledge. On the way to the Dennys, Wilson and Hobart streams |
+| S049 | 44.88502, -67.11121 (North Trescott) | 223 ft at 2.1 ft | 17% | 13 ft, always hidden | A way past an island; the other way round is 617 ft. Current model 2.2 knots |
+| S061 | 44.8904, -67.03023 (North Lubec) | 289 ft at 1.7 ft | 13% | 11.5 ft, always hidden | A way past an island; the other way round was not reached (under 1,227 ft wide). Current model 1.35 knots |
+| S071 | 44.88995, -67.10657 (North Trescott) | 361 ft at 3.7 ft | 11% | 18.5 ft, always hidden | A gap past a small island or ledge |
+
+- Those six were read again straight from the survey, every 2 m along each line. The water's edges fell within 2 to 4 m of the table's. S048 has a seam between two flights in it.
+- The other eleven of the 17 sit by first bay spots that pass: B025, B026, B031, B032, B035, B037, B039, B044, B063, B073 and B078.
+- **24 of the 114 are on the way to a stream.** Six of those have a measured 3 ft or more: S043, S048, S075, S091, S110 and S113.
+- **By the Reversing Falls Preserve:** the widest way through (S098) is 623 ft across at a 2.1 ft tide and 74 ft deep. S075, by B037, is 387 ft across and 66 ft deep, with another way round 459 ft wide. Too deep for a 3 ft net to matter there.
+- **On the way to the Dennys:** S038, by B059, is 121 ft across at a 0.8 ft tide, so the net takes 31%. It is a way past an island; the other way round is 459 ft. S050, by B067, is 233 ft. Both have depths only partly measured. S110, by B114, is 784 ft.
+- **On the way to the Pennamaquan:** S095, by B062, is 577 ft across at a 0.8 ft tide and 17.5 ft deep, partly measured. S113 is 942 ft.
+- **South Bay does have narrow water:** 11 of the 114 are there. But at 7 the depth is filled in and at 1 only partly measured, so nothing says whether a net stays covered. The three with measured depths are S058 (by B039), S099 and S103 (by B119).
+- **Small low-tide creeks.** 32 of the 114 are under 100 ft across when flown. None has a measured 3 ft at low tide: the depth map puts them at or above low water, or has no measured depth there. Its cells are about 22 ft across, so it can't show a creek much narrower than 50 ft in any case.
+- A channel that narrows steadily toward its head has no narrow place of this kind and is not listed. The stream stations cover those.
 
 **Bay narrows.** Counts are for the 87 that pass the survey check. The first counts, over all 123, are in this file's history.
 
@@ -414,7 +485,10 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Seal counts are old** (1981 to 2001). Read them as where seals gather.
 - **Heads of tide** are where OpenStreetMap's coastline stops, not surveyed points.
 - **The depth map is wrong in South Bay.** It shows 3 to 10 ft of water at low tide over islands, ledges and flats there. 36 bay spots fail the elevation survey's check for that reason (`bay-lines.csv`). Their rows are still in every table, with the depth map's figures. Leave them out.
-- **The depth map was checked only on the 123 lines.** Nobody has checked the rest of it. The depth layer on the site's map uses the same data.
+- **The depth map has now been checked everywhere against the survey** (see above). A tenth of it is filled in with no survey, and more than a third of that is wrong. The depth layer on the site's map uses the same data and shows no sign of which parts are filled in.
+- **A laser depth is good to about 3 ft,** by NOAA's own figure, and the laser was flown in October 2022. Mud and sand move.
+- **The survey's narrow places are widths, not net spots.** Many are far too deep or too fast, and where the flight caught the tide above 2.5 ft the low-tide channel is narrower than shown. The thresholds behind the search are ours.
+- **Small bits of ground in the water** can be rockweed, floats or boats. The search fills in the smallest, but a gap of a few metres past a ledge means little.
 - **The survey sees the top of the water at the bay spots too.** At the 87 that pass it caught water, so it checks how wide the depth map's water is, not how deep.
 - **A line is one cut across a spot.** Water can pass beside a ledge the line happens to cross. The land and drying verdicts say the spot is not what the depth map drew, not that no boat could get by.
 - **The maps disagree on depth.** 44 of the 123 narrows sit where the shore map shows ground between the tide lines, yet the depth map gives 3 to 10 ft of water there at low tide. The survey settles 29 of them: they fail its check. At the other 15 it caught water. Check those on the water.
@@ -477,5 +551,5 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 11. Small-boat traffic. The vessel-tracking maps don't show skiffs or canoes.
 12. Where the old weir sites at Rogers Island and Flye's Island were. Neither name is on today's map. NOAA's charts place four other old weirs inside the bay (see above).
 13. Old weir sites from old charts. Not looked at. The state's mosaic of charts from 1858 to 1909 was not found online, and the charts would have to be read by eye.
-14. A check of the whole depth map against the elevation survey. It was done only on the 123 lines across the bay spots.
+14. Depths under the filled-in parts of the depth map: a tenth of the bay, and most of the upper tidal streams. No survey lies under them. (The check of the whole depth map against the elevation survey is done: see above.)
 15. Fyke catches by place. The 2011 to 2013 survey's paper gives none, and the thesis behind it was not found online.

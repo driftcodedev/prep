@@ -1,0 +1,746 @@
+{
+ "what": "Where the depth map's depths came from, by NOAA's own record. Read it with spot-depth-source.csv.",
+ "checked": "2026-11-28",
+ "source": "NOAA Office of Coast Survey, BlueTopo (National Bathymetric Source): the ten files the depth map was built from. Each has a height band, an uncertainty band and a contributor band, with a table naming each contributor.",
+ "kinds": {
+  "multibeam sonar": "NOAA's 2010 surveys H12257, H12258 and H12259 by launch. The best depths in the bay. NOAA's uncertainty: 0.5 m plus 1% of depth.",
+  "airborne laser": "Flown October 8 to 23, 2022, by NOAA's National Geodetic Survey, Remote Sensing Division. It measures dry ground and the bottom through clear shallow water. NOAA's uncertainty: 1 m plus 2% of depth.",
+  "old lead-line sounding": "Single soundings from the surveys of 1866 to 1890 (and one of 1968). NOAA's uncertainty: 2 m plus 5% of depth, and 500 m sideways.",
+  "filled in between old soundings": "NOAA's own filling-in between those old soundings (contributors ending .interpolated).",
+  "filled in, no survey": "Contributor 'NBS Generalization'. No survey lies under these cells. NOAA's uncertainty for them runs from 2.5 m to over 25 m."
+ },
+ "theDepthMapByKind": {
+  "multibeam sonar": {
+   "cells": 623139,
+   "pct": 28.6
+  },
+  "airborne laser": {
+   "cells": 1242021,
+   "pct": 56.9
+  },
+  "old lead-line sounding": {
+   "cells": 866,
+   "pct": 0.0
+  },
+  "filled in between old soundings": {
+   "cells": 90585,
+   "pct": 4.2
+  },
+  "filled in, no survey": {
+   "cells": 221828,
+   "pct": 10.2
+  }
+ },
+ "byDepthBand": [
+  {
+   "band": "dries at low tide",
+   "cells": 713844,
+   "multibeam sonarPct": 0.0,
+   "airborne laserPct": 70.8,
+   "old lead-line soundingPct": 0.1,
+   "filled in between old soundingsPct": 6.5,
+   "filled in no surveyPct": 22.3
+  },
+  {
+   "band": "0 to 3 ft deep at low tide",
+   "cells": 150526,
+   "multibeam sonarPct": 0.3,
+   "airborne laserPct": 78.8,
+   "old lead-line soundingPct": 0.1,
+   "filled in between old soundingsPct": 9.1,
+   "filled in no surveyPct": 11.5
+  },
+  {
+   "band": "3 to 10 ft deep at low tide",
+   "cells": 279665,
+   "multibeam sonarPct": 2.1,
+   "airborne laserPct": 78.3,
+   "old lead-line soundingPct": 0.1,
+   "filled in between old soundingsPct": 5.4,
+   "filled in no surveyPct": 14.0
+  },
+  {
+   "band": "over 10 ft deep at low tide",
+   "cells": 1037802,
+   "multibeam sonarPct": 59.4,
+   "airborne laserPct": 38.5,
+   "old lead-line soundingPct": 0.0,
+   "filled in between old soundingsPct": 1.5,
+   "filled in no surveyPct": 0.6
+  }
+ ],
+ "noaaUncertaintyByKind_m": {
+  "multibeam sonar": {
+   "tenthOfCells": 0.3,
+   "middle": 0.3,
+   "nineTenthsOfCells": 0.4
+  },
+  "airborne laser": {
+   "tenthOfCells": 0.8,
+   "middle": 1.0,
+   "nineTenthsOfCells": 1.1
+  },
+  "old lead-line sounding": {
+   "tenthOfCells": 2.0,
+   "middle": 2.1,
+   "nineTenthsOfCells": 2.2
+  },
+  "filled in between old soundings": {
+   "tenthOfCells": 2.0,
+   "middle": 2.1,
+   "nineTenthsOfCells": 2.2
+  },
+  "filled in, no survey": {
+   "tenthOfCells": 2.5,
+   "middle": 13.4,
+   "nineTenthsOfCells": "25.4 or more"
+  }
+ },
+ "contributors": [
+  {
+   "number": 0,
+   "contributor": "NBS Generalization",
+   "institution": "OCS",
+   "surveyStart": "1807-02-10",
+   "surveyEnd": "1807-02-10",
+   "sounded": false,
+   "cellsOnOurGrid": 665992,
+   "cellsTheDepthMapUses": 221828,
+   "kind": "filled in, no survey"
+  },
+  {
+   "number": 1,
+   "contributor": "H01839",
+   "institution": "OCS",
+   "surveyStart": "1888-01-01",
+   "surveyEnd": "1888-01-01",
+   "sounded": true,
+   "cellsOnOurGrid": 114,
+   "cellsTheDepthMapUses": 114,
+   "kind": "old lead-line sounding"
+  },
+  {
+   "number": 2,
+   "contributor": "H01839.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1888-01-01",
+   "surveyEnd": "1888-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 9403,
+   "cellsTheDepthMapUses": 9403,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 3,
+   "contributor": "2022_640000e_4975000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 301412,
+   "cellsTheDepthMapUses": 132786,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 4,
+   "contributor": "H01838",
+   "institution": "OCS",
+   "surveyStart": "1888-01-01",
+   "surveyEnd": "1888-01-01",
+   "sounded": true,
+   "cellsOnOurGrid": 433,
+   "cellsTheDepthMapUses": 427,
+   "kind": "old lead-line sounding"
+  },
+  {
+   "number": 5,
+   "contributor": "H12257_MB_1m_MLLW_1of2",
+   "institution": "OCS",
+   "surveyStart": "2010-07-29",
+   "surveyEnd": "2010-09-27",
+   "sounded": true,
+   "cellsOnOurGrid": 111458,
+   "cellsTheDepthMapUses": 111458,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 6,
+   "contributor": "H01838.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1888-01-01",
+   "surveyEnd": "1888-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 44335,
+   "cellsTheDepthMapUses": 44335,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 7,
+   "contributor": "2022_645000e_4970000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 391209,
+   "cellsTheDepthMapUses": 166709,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 8,
+   "contributor": "H12258_MB_1m_MLLW_1of2",
+   "institution": "OCS",
+   "surveyStart": "2010-07-14",
+   "surveyEnd": "2010-10-13",
+   "sounded": true,
+   "cellsOnOurGrid": 277731,
+   "cellsTheDepthMapUses": 277731,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 9,
+   "contributor": "H12257_MB_2m_MLLW_2of2",
+   "institution": "OCS",
+   "surveyStart": "2010-07-29",
+   "surveyEnd": "2010-09-27",
+   "sounded": true,
+   "cellsOnOurGrid": 2458,
+   "cellsTheDepthMapUses": 2458,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 10,
+   "contributor": "H01840.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1888-01-01",
+   "surveyEnd": "1888-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 12588,
+   "cellsTheDepthMapUses": 12587,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 11,
+   "contributor": "2022_645000e_4975000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 378620,
+   "cellsTheDepthMapUses": 215308,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 12,
+   "contributor": "2022_645000e_4980000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 366995,
+   "cellsTheDepthMapUses": 145529,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 14,
+   "contributor": "H01840",
+   "institution": "OCS",
+   "surveyStart": "1888-01-01",
+   "surveyEnd": "1888-01-01",
+   "sounded": true,
+   "cellsOnOurGrid": 125,
+   "cellsTheDepthMapUses": 125,
+   "kind": "old lead-line sounding"
+  },
+  {
+   "number": 17,
+   "contributor": "H01798",
+   "institution": "OCS",
+   "surveyStart": "1887-01-01",
+   "surveyEnd": "1887-01-01",
+   "sounded": true,
+   "cellsOnOurGrid": 183,
+   "cellsTheDepthMapUses": 183,
+   "kind": "old lead-line sounding"
+  },
+  {
+   "number": 18,
+   "contributor": "H12258_MB_2m_MLLW_2of2",
+   "institution": "OCS",
+   "surveyStart": "2010-07-14",
+   "surveyEnd": "2010-10-13",
+   "sounded": true,
+   "cellsOnOurGrid": 13923,
+   "cellsTheDepthMapUses": 13923,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 19,
+   "contributor": "H12259_MB_2m_MLLW_2of4",
+   "institution": "OCS",
+   "surveyStart": "2010-06-10",
+   "surveyEnd": "2010-10-26",
+   "sounded": true,
+   "cellsOnOurGrid": 175276,
+   "cellsTheDepthMapUses": 59847,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 20,
+   "contributor": "H12259_MB_1m_MLLW_1of4",
+   "institution": "OCS",
+   "surveyStart": "2010-06-10",
+   "surveyEnd": "2010-10-26",
+   "sounded": true,
+   "cellsOnOurGrid": 213690,
+   "cellsTheDepthMapUses": 157722,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 21,
+   "contributor": "H01798.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1887-01-01",
+   "surveyEnd": "1887-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 22694,
+   "cellsTheDepthMapUses": 22694,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 22,
+   "contributor": "2022_650000e_4975000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 323024,
+   "cellsTheDepthMapUses": 177031,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 23,
+   "contributor": "2022_650000e_4980000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 317283,
+   "cellsTheDepthMapUses": 172177,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 24,
+   "contributor": "US,US,graph,Chart 13394_20121101_US5ME3GF_20250801",
+   "institution": "OCS",
+   "surveyStart": "2012-11-01",
+   "surveyEnd": "2012-11-01",
+   "sounded": true,
+   "cellsOnOurGrid": 1,
+   "cellsTheDepthMapUses": 1,
+   "kind": "read off a chart"
+  },
+  {
+   "number": 26,
+   "contributor": "H12270_MB_2m_MLLW_2of3",
+   "institution": "OCS",
+   "surveyStart": "2010-09-16",
+   "surveyEnd": "2010-10-25",
+   "sounded": true,
+   "cellsOnOurGrid": 14092,
+   "cellsTheDepthMapUses": 0,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 27,
+   "contributor": "H12270_MB_4m_MLLW_3of3",
+   "institution": "OCS",
+   "surveyStart": "2010-09-16",
+   "surveyEnd": "2010-10-25",
+   "sounded": true,
+   "cellsOnOurGrid": 19822,
+   "cellsTheDepthMapUses": 0,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 28,
+   "contributor": "H12270_MB_1m_MLLW_1of3",
+   "institution": "OCS",
+   "surveyStart": "2010-09-16",
+   "surveyEnd": "2010-10-25",
+   "sounded": true,
+   "cellsOnOurGrid": 12366,
+   "cellsTheDepthMapUses": 0,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 29,
+   "contributor": "2022_650000e_4985000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 109751,
+   "cellsTheDepthMapUses": 17029,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 31,
+   "contributor": "ME_03_LUB_20200919_CS_050",
+   "institution": "USACE",
+   "surveyStart": "2020-09-19",
+   "surveyEnd": "2020-09-19",
+   "sounded": true,
+   "cellsOnOurGrid": 6,
+   "cellsTheDepthMapUses": 0,
+   "kind": "Army Corps channel survey"
+  },
+  {
+   "number": 33,
+   "contributor": "H00895",
+   "institution": "OCS",
+   "surveyStart": "1866-01-01",
+   "surveyEnd": "1866-01-01",
+   "sounded": true,
+   "cellsOnOurGrid": 23,
+   "cellsTheDepthMapUses": 1,
+   "kind": "old lead-line sounding"
+  },
+  {
+   "number": 34,
+   "contributor": "H01692",
+   "institution": "OCS",
+   "surveyStart": "1886-01-01",
+   "surveyEnd": "1886-01-01",
+   "sounded": true,
+   "cellsOnOurGrid": 25,
+   "cellsTheDepthMapUses": 0,
+   "kind": "old lead-line sounding"
+  },
+  {
+   "number": 35,
+   "contributor": "H00895.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1866-01-01",
+   "surveyEnd": "1866-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 9896,
+   "cellsTheDepthMapUses": 282,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 36,
+   "contributor": "H01692.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1886-01-01",
+   "surveyEnd": "1886-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 16735,
+   "cellsTheDepthMapUses": 0,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 38,
+   "contributor": "2014_NAE_ME_2014_NAE_LubecChannel_ME_44066g8c_BareEarth_1mGrid",
+   "institution": "JALBTCX",
+   "surveyStart": "2014-11-07",
+   "surveyEnd": "2014-11-19",
+   "sounded": true,
+   "cellsOnOurGrid": 3275,
+   "cellsTheDepthMapUses": 5,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 39,
+   "contributor": "ME_03_LUB_20240924_CS_075",
+   "institution": "USACE",
+   "surveyStart": "2024-09-24",
+   "surveyEnd": "2024-09-24",
+   "sounded": true,
+   "cellsOnOurGrid": 7509,
+   "cellsTheDepthMapUses": 0,
+   "kind": "Army Corps channel survey"
+  },
+  {
+   "number": 40,
+   "contributor": "2022_655000e_4965000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 84201,
+   "cellsTheDepthMapUses": 0,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 41,
+   "contributor": "2022_655000e_4970000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 298656,
+   "cellsTheDepthMapUses": 59512,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 42,
+   "contributor": "2022_660000e_4965000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 4637,
+   "cellsTheDepthMapUses": 0,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 45,
+   "contributor": "H12259_MB_8m_MLLW_4of4.upsampled",
+   "institution": "OCS",
+   "surveyStart": "2010-06-10",
+   "surveyEnd": "2010-10-26",
+   "sounded": true,
+   "cellsOnOurGrid": 1583,
+   "cellsTheDepthMapUses": 0,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 46,
+   "contributor": "ME_03_LUB_20020801_CS_02611",
+   "institution": "USACE",
+   "surveyStart": "2002-08-01",
+   "surveyEnd": "2002-08-01",
+   "sounded": true,
+   "cellsOnOurGrid": 57,
+   "cellsTheDepthMapUses": 0,
+   "kind": "Army Corps channel survey"
+  },
+  {
+   "number": 47,
+   "contributor": "ME_03_LUB_20020801_CS_02611.interpolated",
+   "institution": "USACE",
+   "surveyStart": "2002-08-01",
+   "surveyEnd": "2002-08-01",
+   "sounded": false,
+   "cellsOnOurGrid": 41,
+   "cellsTheDepthMapUses": 0,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 48,
+   "contributor": "H02027",
+   "institution": "OCS",
+   "surveyStart": "1890-01-01",
+   "surveyEnd": "1890-01-01",
+   "sounded": true,
+   "cellsOnOurGrid": 12,
+   "cellsTheDepthMapUses": 12,
+   "kind": "old lead-line sounding"
+  },
+  {
+   "number": 49,
+   "contributor": "H12259_MB_4m_MLLW_3of4",
+   "institution": "OCS",
+   "surveyStart": "2010-06-10",
+   "surveyEnd": "2010-10-26",
+   "sounded": true,
+   "cellsOnOurGrid": 54907,
+   "cellsTheDepthMapUses": 0,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 50,
+   "contributor": "H12259_MB_8m_MLLW_4of4",
+   "institution": "OCS",
+   "surveyStart": "2010-06-10",
+   "surveyEnd": "2010-10-26",
+   "sounded": true,
+   "cellsOnOurGrid": 513,
+   "cellsTheDepthMapUses": 0,
+   "kind": "multibeam sonar"
+  },
+  {
+   "number": 51,
+   "contributor": "H09037",
+   "institution": "OCS",
+   "surveyStart": "1968-01-01",
+   "surveyEnd": "1968-01-01",
+   "sounded": true,
+   "cellsOnOurGrid": 4,
+   "cellsTheDepthMapUses": 4,
+   "kind": "old lead-line sounding"
+  },
+  {
+   "number": 52,
+   "contributor": "H01793.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1885-01-01",
+   "surveyEnd": "1887-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 63,
+   "cellsTheDepthMapUses": 0,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 53,
+   "contributor": "H02027.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1890-01-01",
+   "surveyEnd": "1890-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 845,
+   "cellsTheDepthMapUses": 845,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 54,
+   "contributor": "H09037.interpolated",
+   "institution": "OCS",
+   "surveyStart": "1968-01-01",
+   "surveyEnd": "1968-01-01",
+   "sounded": false,
+   "cellsOnOurGrid": 457,
+   "cellsTheDepthMapUses": 439,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 55,
+   "contributor": "2014_NAE_ME_2014_NAE_LubecChannel_ME_44066h8d_BareEarth_1mGrid",
+   "institution": "JALBTCX",
+   "surveyStart": "2014-11-07",
+   "surveyEnd": "2014-11-19",
+   "sounded": true,
+   "cellsOnOurGrid": 30,
+   "cellsTheDepthMapUses": 0,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 56,
+   "contributor": "ME_03_LUB_20240924_CS_075.interpolated",
+   "institution": "USACE",
+   "surveyStart": "2024-09-24",
+   "surveyEnd": "2024-09-24",
+   "sounded": false,
+   "cellsOnOurGrid": 2,
+   "cellsTheDepthMapUses": 0,
+   "kind": "filled in between old soundings"
+  },
+  {
+   "number": 57,
+   "contributor": "2022_655000e_4975000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 259707,
+   "cellsTheDepthMapUses": 95320,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 58,
+   "contributor": "2022_655000e_4980000n",
+   "institution": "NGS/RSD",
+   "surveyStart": "2022-10-08",
+   "surveyEnd": "2022-10-23",
+   "sounded": true,
+   "cellsOnOurGrid": 198345,
+   "cellsTheDepthMapUses": 60615,
+   "kind": "airborne laser"
+  },
+  {
+   "number": 59,
+   "contributor": "US,US,graph,Chart 13396_20011208_US5ME3GG_20251201",
+   "institution": "OCS",
+   "surveyStart": "2001-12-08",
+   "surveyEnd": "2001-12-08",
+   "sounded": true,
+   "cellsOnOurGrid": 11,
+   "cellsTheDepthMapUses": 0,
+   "kind": "read off a chart"
+  },
+  {
+   "number": 63,
+   "contributor": "US,US,graph,Chart 13396_20011208_US5ME3HG_20240412",
+   "institution": "OCS",
+   "surveyStart": "2001-12-08",
+   "surveyEnd": "2001-12-08",
+   "sounded": true,
+   "cellsOnOurGrid": 67,
+   "cellsTheDepthMapUses": 0,
+   "kind": "read off a chart"
+  },
+  {
+   "number": 64,
+   "contributor": "US,US,graph,Chart 13396_20151101_US5ME3HG_20240412",
+   "institution": "OCS",
+   "surveyStart": "2015-11-01",
+   "surveyEnd": "2015-11-01",
+   "sounded": true,
+   "cellsOnOurGrid": 9,
+   "cellsTheDepthMapUses": 9,
+   "kind": "read off a chart"
+  }
+ ],
+ "noaaSurveyList": {
+  "source": "NOAA NCEI, NOS Hydrographic Surveys map service (nos_hydro_dynamic), surveys whose outline touches the bay, read 2026-11-28.",
+  "withFullData2010": [
+   "H12257 Falls Island, Dennys Bay and Whiting Bay",
+   "H12258 Cobscook Bay",
+   "H12259 Eastern Cobscook Bay and Friar Roads",
+   "H12270 Passamaquoddy Bay"
+  ],
+  "olderWithSoundings": [
+   "H00848 (1861)",
+   "H00895 Swash Channel (1866)",
+   "H01692 and H01693 Quoddy Head (1886, 1887)",
+   "H01793 Eastport (1887)",
+   "H01798 Broad Bay (1887)",
+   "H01838 Leightons Point (1888)",
+   "H01839 Dram Island to Dennysville (1888)",
+   "H01840 Red Island (1888)",
+   "H02027 Cobscook Bay entrance (1890)",
+   "H09037 Deep Cove and Eastport Harbor (1968)",
+   "F00446 Estes Head terminal (1998)"
+  ],
+  "withNoDigitalData": [
+   "H00847",
+   "H04027",
+   "H04031"
+  ]
+ },
+ "method": [
+  "Each BlueTopo file was read whole in a browser and its three bands laid onto the depth map's own grid, taking the 4 m cell nearest each grid cell's centre.",
+  "Check: 2,178,449 of the depth map's 2,181,837 cells got a BlueTopo cell, and the depth read this way differs from the depth map's by 0.27 ft on average.",
+  "For a bay spot: the kind at the spot's own cell (depthFrom), and the share of each kind along the line between the mapped banks, a sample every 3 m.",
+  "depthIs (bay): measured when sonar and laser together make 80% or more of that line, partly measured from 20% up, filled in below that.",
+  "For a stream station: the nearest depth cell within 20 m.",
+  "noaaUncertaintyFt is NOAA's own figure for the cell, turned into feet. 83 or more means the file's figure was 25.4 m or over."
+ ],
+ "counts": {
+  "baySpots": {
+   "filled in": 38,
+   "measured": 72,
+   "partly measured": 13
+  },
+  "baySpotsThatPassTheSurveyCheck": {
+   "measured": 72,
+   "filled in": 4,
+   "partly measured": 11
+  },
+  "baySpotsThatFailTheSurveyCheck": {
+   "filled in": 34,
+   "partly measured": 2
+  },
+  "streamStations": {
+   "filled in": 145,
+   "measured": 46,
+   "off the depth map": 38
+  }
+ },
+ "cautions": [
+  "A laser depth is a real measurement, but NOAA rates it to about 1 m (3.3 ft). A spot the depth map calls 5 ft deep at low tide could be 2 ft or 8 ft.",
+  "The laser was flown in October 2022. Mud and sand move.",
+  "Filled-in cells are not measurements at all. The elevation survey showed how wrong they can be: all 22 bay spots it found to be ground or land are on filled-in cells.",
+  "Most stream stations on the depth map sit on filled-in cells. Their depth-map bed heights should not be used; stream-sections.csv has the elevation survey's."
+ ]
+}

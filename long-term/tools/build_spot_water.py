@@ -8,7 +8,8 @@ Everything here is our arithmetic on files already in the repo:
   - bed heights from the elevation survey (stream-sections.csv, written by build_stream_beds.py, and bay-lines.csv,
     written by build_bay_lines.py: run those two first).
 
-It writes spot-water.csv and water-and-tide.json.
+It writes spot-water.csv and water-and-tide.json, and survey-narrows-water.csv when survey-narrows.csv is there
+(build_survey_narrows.py writes that one: run it first too).
 
 Run:  python3 long-term/tools/build_spot_water.py
 """
@@ -333,6 +334,33 @@ def build():
                         dryAtLowTideFromBankA_ft=dry_a, dryAtLowTideFromBankB_ft=dry_b,
                         deepestPointFromBankA_ft="" if deepest is None else round((len(prof) - 1 - deepest) * ft),
                         surveySays=sv["surveySays"] if sv else ""))
+
+    # ---- narrow places found on the elevation survey itself (survey-narrows.csv, from build_survey_narrows.py) ----
+    if (OUT / "survey-narrows.csv").exists():
+        extra = []
+        for n in csv.DictReader(open(OUT / "survey-narrows.csv", encoding="utf-8")):
+            cell = snap_deepest(float(n["lat"]), float(n["lon"]), 25) or snap_nearest(float(n["lat"]), float(n["lon"]))[0]
+            i = IDX[cell]
+            ways, runs = [], {}
+            for name in in_bay:
+                c = foot[name][0]
+                add = max(0.0, dsea[i] + dfoot[name][i] - dsea[IDX[c]])
+                if add / MI <= ON_ROUTE_MI and dsea[i] < dsea[IDX[c]]:
+                    ways.append(name)
+                if name in RUN_STREAMS:
+                    runs[f"to{RUN_STREAMS[name]}HeadByWaterMi"] = round((dfoot[name][i] + up_the_line(name, head[name])) / MI, 1)
+                    runs[f"extraMilesVia{RUN_STREAMS[name]}Route"] = round(add / MI, 2)
+            runs = {k: runs[k] for key in RUN_STREAMS.values() for k in (f"to{key}HeadByWaterMi", f"extraMilesVia{key}Route")}
+            lname, lmi = to_launch(cell, 0)
+            measured = n["depthIs"] == "measured" and n["depthMapDeepestFt"] != ""
+            bed_ft = -float(n["depthMapDeepestFt"]) if measured else ""
+            extra.append(dict(id=n["id"], lat=n["lat"], lon=n["lon"], fromBayMouthMi=round(dsea[i] / MI, 2), onTheWayTo="; ".join(ways), **runs,
+                              launchByWater=lname, launchByWaterMi=lmi, **tide_at(cell), bedFt=bed_ft, bedFrom="depth map, measured" if measured else "",
+                              **cover(bed_ft, tide_at(cell)["tideStation"])))
+        with open(OUT / "survey-narrows-water.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(extra[0]))
+            w.writeheader()
+            w.writerows(extra)
 
     # ---- stream stations ----
     survey = survey_beds()
