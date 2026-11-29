@@ -52,3 +52,19 @@ export const CURRENTS = {
     "Reversing Falls (Cobscook Falls)", "Lubec Narrows",
   ],
 };
+
+// The Net spots control on the map (js/net-spots.js, js/map.js). The spots, their colors and their
+// reasons are in data/net-spots.json, built by tools/build_net_spots.py.
+export const NET_SPOTS = {
+  label: "Net spots",
+  checkLabel: "Where to set the net",
+  hint: "Lines where the net could go. Color says how likely the spot is to catch fish. Tap a line for the reasons.",
+  loading: "Loading the net spots…",
+  failed: "The net spots didn't load. Check the connection and tick the box again.",
+  colorsLabel: "Show by color",
+  ratingsLabel: "How likely to be seen (1 most likely, 5 least)",
+  dashedLabel: (n) => `Also show the ${n} spots where the net would show at low tide (dashed)`,
+  shown: (n, total) => `${n} of ${total} spots showing. Tap a line or its dot.`,
+  dashedNote: "The best catching spots are on the streams, where the net would show at low tide. They are dashed and off until you tick that box.",
+  method: "Colors and ratings are our own, worked out from the measurements. Tap a spot for its reasons.",
+};

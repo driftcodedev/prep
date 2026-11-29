@@ -15,7 +15,8 @@ import { popupHtml, cardHtml } from "./popup.js";
 import { createCurrents, tideLabel, CURRENT_BANDS, FLATS_COLOR } from "./currents.js";
 import { createDepth, depthChipsHtml } from "./depth.js";
 import { createRuler } from "./ruler.js";
-import { CURRENTS, DEPTH } from "../data/plan.js";
+import { createNetSpots, netChipsHtml, defaultNetState } from "./net-spots.js";
+import { CURRENTS, DEPTH, NET_SPOTS } from "../data/plan.js";
 
 const RULER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="9" rx="1"/><path d="M7 7.5v4M12 7.5v5M17 7.5v4" stroke-width="1.6"/></g></svg>';
 
@@ -244,6 +245,17 @@ export function createMap(root, { L, geo }) {
 
   // ---------- controls ----------
   on(root, "click", (e) => {
+    const netChip = e.target.closest("[data-net-color], [data-net-rating]");
+    if (netChip && nets) {
+      const isColor = netChip.dataset.netColor !== undefined;
+      const key = isColor ? netChip.dataset.netColor : Number(netChip.dataset.netRating);
+      const set = new Set(isColor ? netState.colors : netState.ratings);
+      set.has(key) ? set.delete(key) : set.add(key);
+      netState = { ...netState, [isColor ? "colors" : "ratings"]: set };
+      drawNets();
+      root.querySelector(isColor ? `[data-net-color="${key}"]` : `[data-net-rating="${key}"]`)?.focus();
+      return;
+    }
     const chip = e.target.closest("[data-ring]");
     if (chip) {
       const m = Number(chip.dataset.ring);
@@ -402,6 +414,60 @@ export function createMap(root, { L, geo }) {
     drawRings();
   }
 
+  // ---------- net spots ----------
+  // net-spots.json (about 300 KB) loads the first time the box is ticked.
+  let nets = null;
+  let netsLoading = null;
+  let netState = defaultNetState();
+  const netsStatus = $("[data-nets-status]");
+  const netsBody = $("[data-nets-body]");
+
+  function drawNets() {
+    if (!nets) return;
+    const shown = nets.setState(netState);
+    const chips = netChipsHtml(nets.data.spots, netState);
+    const colorsEl = $("[data-net-colors]"), ratingsEl = $("[data-net-ratings]"), dashedEl = $("[data-net-dashed-label]");
+    if (colorsEl) colorsEl.innerHTML = chips.colors;
+    if (ratingsEl) ratingsEl.innerHTML = chips.ratings;
+    if (dashedEl) dashedEl.textContent = NET_SPOTS.dashedLabel(chips.dashed);
+    if (netsBody) netsBody.hidden = !nets.on;
+    if (netsStatus) netsStatus.textContent = nets.on ? NET_SPOTS.shown(shown, nets.data.spots.length) : NET_SPOTS.hint;
+  }
+
+  function loadNets() {
+    if (nets) return Promise.resolve(nets);
+    if (!netsLoading) {
+      if (netsStatus) netsStatus.textContent = NET_SPOTS.loading;
+      netsLoading = fetch(new URL("../data/net-spots.json", import.meta.url))
+        .then((r) => { if (!r.ok) throw new Error(`net-spots.json: ${r.status}`); return r.json(); })
+        .then((data) => {
+          if (destroyed) return null;
+          nets = createNetSpots(map, L, { data, base: new URL("../data/", import.meta.url).href });
+          return nets;
+        })
+        .catch((err) => {
+          console.error("Net spots failed to load:", err);
+          netsLoading = null;
+          if (netsStatus) netsStatus.textContent = NET_SPOTS.failed;
+          const box = $("[data-nets]");
+          if (box) box.checked = false;
+          return null;
+        });
+    }
+    return netsLoading;
+  }
+
+  async function setNets(on) {
+    if (!on && !nets) return;
+    const first = !nets;
+    const n = await loadNets();
+    if (!n) return;
+    n.setOn(on);
+    drawNets();
+    // The first time, close in on the bay so the lines are big enough to see and tap.
+    if (on && first) map.fitBounds(L.latLngBounds(n.data.spots.map((s) => [s.lat, s.lon])), { padding: [16, 16] });
+  }
+
   async function setFlats(on) {
     if (!on && !currents) return;
     const c = await loadCurrents();
@@ -422,6 +488,8 @@ export function createMap(root, { L, geo }) {
     else if (t.matches("[data-tide-hour]")) { setTideStep(Number(t.value)); return; }
     else if (t.matches("[data-flats]")) { setFlats(t.checked); return; }
     else if (t.matches("[data-depth]")) { setDepth(t.checked); return; }
+    else if (t.matches("[data-nets]")) { setNets(t.checked); return; }
+    else if (t.matches("[data-net-dashed]")) { netState = { ...netState, dashed: t.checked }; drawNets(); return; }
     else if (t.dataset.layer) {
       const layer = { towns, water, spots }[t.dataset.layer];
       t.checked ? layer.addTo(map) : map.removeLayer(layer);
@@ -534,6 +602,8 @@ export function createMap(root, { L, geo }) {
       currents = null;
       if (depth) depth.destroy();
       depth = null;
+      if (nets) nets.destroy();
+      nets = null;
       ruler.destroy();
       setFull(false);
       ro.disconnect();

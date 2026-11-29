@@ -1,6 +1,6 @@
 # Net spot data
 
-Added Nov 28, 2026, by the netting chat. Measurements for picking where the net goes. Nothing here is used by the site, and the map is not built: wait for Brett's go-ahead.
+Added Nov 28, 2026, by the netting chat. Measurements for picking where the net goes. Brett gave the go-ahead on Nov 28, 2026: the map's Net spots layer is built from these tables by `tools/build_net_spots.py`, which writes `data/net-spots.json` (see "Net spots" in `long-term/README.md`). After changing any table here, run that script again.
 
 The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 ft long, with two 25 ft wings, 3 ft deep. It reaches about 38 ft across.
 
@@ -614,10 +614,13 @@ A reading was taken every 1 m along the line across each spot: 466 lines and 107
 - **Where the shore map shows a faster channel than the current model,** the map will show both and go by the more careful one. NOAA's stations back this: the model reads low.
 - **Bay spots that fail the survey check** are treated like those that fail the 5 ft rule: off the map by default, shown dashed with a warning by the same toggle. Brett, Nov 28, 2026: whatever we think is best.
 
-## For Brett to decide
+## Decided for the map (Brett, Nov 28, 2026: "do whatever you deem best")
 
-- **Eight bay spots that failed the survey check are real, deep water by the laser:** B050, B058, B060, B061, B083, B095, B099 and B104. They failed because the depth map drew them much too wide, not because they are dry. As things stand they stay off the map by default with the other 28. They could come back with the width the survey saw (`waterWidthSeenM` in `bay-lines.csv`), or the map could show the matching narrow place instead where there is one (S076, S092, S108, S099).
-- **Which depth the map's colours go by.** `hidden` is the depth map's. `netHiddenByLaser` is the laser's and is better wherever the line was read. They differ at 32 of the 87 passing bay spots.
+- **The eight bay spots that failed the survey check but are deep by the laser are back:** B058, B060, B061 and B099 as their own lines, and B050, B083, B095 and B104 as the narrow places beside them (S076, S092, S108, S099).
+- **The hidden rating goes by the laser** (`netHiddenByLaser`), not the depth map's `hidden`.
+- **A narrow place stands in for the first bay spot beside it** wherever there is one, because its line follows the water the survey saw. The popup names the bay spot.
+- **Left off the map:** spots the photos or the shore map show are not passages (B004, B024, B068, S004, S005, S018, S113 and others), S008 (white water), and any spot where the net would span under 1% of the water at high tide.
+- **The catch score and the spotted rating are ours.** How they are worked out is in `tools/build_net_spots.py` and in the `method` block of `data/net-spots.json`.
 
 ## Not collected yet
 

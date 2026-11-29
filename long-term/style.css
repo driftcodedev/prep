@@ -599,3 +599,28 @@
 #lt-root .ltp-card dd { margin: 0; overflow-wrap: anywhere; }
 #lt-root .ltp-card .ltp-list { font-size: 8.5pt; margin: 6pt 0 4pt; }
 #lt-root .ltp-card .ltp-table { margin-bottom: 0; }
+
+/* ---------- Net spots: the control above the map and the popup for a line (js/net-spots.js) ---------- */
+#lt-root .ltm-nets-body { margin-top: 0.4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+#lt-root .ltm-nets-body .ltm-chips { display: flex; flex-wrap: wrap; margin-top: 0; }
+#lt-root .ltm-sublabel { margin: 0.25rem 0 0; font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
+#lt-root .ltm-net-chip { gap: 0.35rem; }
+#lt-root .ltm-net-n { font-size: 0.8em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#lt-root .ltm-net-popup .leaflet-popup-content-wrapper { border-radius: var(--radius); }
+#lt-root .ltm-net-popup .leaflet-popup-content { margin: 12px 12px 10px; width: min(306px, 78vw) !important; font-family: var(--body); font-size: 14px; line-height: 1.45; color: var(--ink); }
+#lt-root .ltn p { margin: 0 0 0.45rem; }
+#lt-root .ltn-kicker { font-size: 0.82rem; color: var(--ink-2); }
+#lt-root .ltn-dot { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.4em; border-radius: 50%; background: var(--c); vertical-align: -0.05em; }
+#lt-root .ltn-title { font-family: var(--display, var(--body)); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+#lt-root .ltn-head { margin-top: 0.6rem; font-weight: 700; }
+#lt-root .ltn-warn { padding: 0.4rem 0.55rem; border-left: 4px solid #cf3327; background: #fdf0ee; border-radius: 4px; }
+#lt-root .ltn-note { color: var(--ink-2); }
+#lt-root .ltn ul { margin: 0 0 0.5rem; padding-left: 1.1rem; }
+#lt-root .ltn li { margin-bottom: 0.2rem; }
+#lt-root .ltn-facts { width: 100%; border-collapse: collapse; margin: 0.3rem 0 0.5rem; }
+#lt-root .ltn-facts th, #lt-root .ltn-facts td { padding: 0.22rem 0; vertical-align: top; text-align: left; border-top: 1px solid var(--line, #e3ddd0); }
+#lt-root .ltn-facts th { width: 42%; padding-right: 0.5rem; font-weight: 600; color: var(--ink-2); }
+#lt-root .ltn-src a { overflow-wrap: anywhere; }
+#lt-root .ltn-photo { margin: 0.6rem 0 0; }
+#lt-root .ltn-photo img { display: block; width: 100%; height: auto; border-radius: 6px; background: #dde3e6; }
+#lt-root .ltn-photo figcaption { margin-top: 0.3rem; font-size: 0.8rem; color: var(--ink-2); }

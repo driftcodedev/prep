@@ -31,9 +31,10 @@ long-term/            YOUR FOLDER
   data/depth.json     water depth layer: tile list, color bands, datum, depths by place (tools/build_depth.py)
   data/depth/         depth map tiles (zoom 11-15), their band tiles (depth/b/) and the tap-for-depth value tiles (depth/v/)
   data/depth-print.png the printed depth map
+  data/net-spots.json every net spot the map draws: line, color, reasons, spotted rating (tools/build_net_spots.py)
   data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map
   data/netting/       netting research notes, key numbers and a copy of the fyke calculator (not used by the site)
-  data/netting/spot-data/  measured net spots: stream widths, bay narrows, bottom type, fish by stream, sight lines, wind, tides, 1880 records, miles by water, stream beds, chart features, the survey check of the bay spots, where each depth came from, narrow places found on the survey, people, eelgrass, current direction and wind reach, NOAA's laser survey at 1 m along every spot's line, the same layers for the new narrow places, sight lines from addresses, 78 air photos (not used by the site)
+  data/netting/spot-data/  measured net spots: stream widths, bay narrows, bottom type, fish by stream, sight lines, wind, tides, 1880 records, miles by water, stream beds, chart features, the survey check of the bay spots, where each depth came from, narrow places found on the survey, people, eelgrass, current direction and wind reach, NOAA's laser survey at 1 m along every spot's line, the same layers for the new narrow places, sight lines from addresses, 78 air photos (feeds data/net-spots.json; the photos show in the net spots' popups)
   js/geo.js           pure helpers: distances, ring colors, filters, formatting
   js/popup.js         HTML for house popups and list cards
   js/map.js           the live Leaflet map (browser only)
@@ -43,6 +44,7 @@ long-term/            YOUR FOLDER
   js/currents.js      tidal currents and flats: tide clock, speeds, and the live map layers
   js/depth.js         water depth: the tile layer, tap-for-depth, popup lines
   js/ruler.js         the distance ruler: unit math (pure) and the draggable ruler
+  js/net-spots.js     net spots on the map: filters, chips, the popup, and the lines (browser part needs Leaflet)
   js/report.js        the paper copy: one list of blocks, and the printout HTML
   js/report-pdf.js    the same blocks as a pdfmake PDF (Download PDF)
   vendor/leaflet/     Leaflet 1.9.4 (minified ESM, CSS scoped to #lt-root, LICENSE)
@@ -52,12 +54,14 @@ long-term/            YOUR FOLDER
   tools/build_currents.py rebuilds the currents data and pictures from tools/source/
   tools/build_depth.py rebuilds the depth tiles and printed map from NOAA BlueTopo files
   tools/build_net_depth.py rebuilds data/net-depth/ (3-10 ft detail) from the same BlueTopo files
+  tools/build_net_spots.py rebuilds data/net-spots.json (the map's net spots) from data/netting/spot-data/
   tools/source/       NOAA's WebGNOME Passamaquoddy Bay save file (the currents' source)
   test/app.test.js    tests (node:test)
   test/report.test.js tests for the paper copy
   test/currents.test.js tests for the currents and flats
   test/depth.test.js  tests for the depth decoding, tile math, popup lines and report part
   test/ruler.test.js  tests for the ruler's unit math and label text
+  test/net-spots.test.js  checks the built net spots against Brett's rules, the filters, the chips and the popup
   test/net-depth.test.js  checks the generated 3-10 ft net-depth data
   test/salting.test.js tests for the salt math, the Salting page and its paper copy
   README.md           this guide
@@ -216,6 +220,40 @@ about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter o
   depth.json, worked out at full detail by the build).
 - Words for the control and the report are in `DEPTH` in `data/plan.js`. Not for navigation: BlueTopo
   isn't on a chart datum and NOAA says so in every file.
+
+### Net spots
+
+The **Net spots** control above the map has a **Where to set the net** box. Nothing loads until it's
+ticked. Then the map closes in on the bay and draws every spot as a line with a dot on it. Brett set
+the rules on Nov 28, 2026 (`data/netting/site-selection-additions.md`, "Brett's rules for rating
+spots") and said to build it the same day.
+
+- **Data:** `data/net-spots.json`, written by `python3 tools/build_net_spots.py` from the tables in
+  `data/netting/spot-data/`. Don't edit it by hand. 193 spots: 143 bay passages, 32 stream spots and
+  18 places people have netted before. 53 more are left out, each with its reason (`leftOut`).
+- **Color is only about catching fish:** green best, yellow okay, red good but not the best, purple
+  for places fishermen or studies have used. The score and its cut-offs are ours and are written
+  into the file (`method`): fish that pass, times the share of the water the net covers at high
+  tide, times the share of each tide with 3 ft over the bed, times a factor for the current and for
+  any other way round. Each spot's `why` lists its own figures.
+- **Hidden:** the laser decides (`netHiddenByLaser` in `lidar-lines.csv`). A spot with 5 ft or more
+  at low tide is a solid line. The rest are dashed and stay off until **Also show the spots where
+  the net would show at low tide** is ticked. Every stream spot is dashed, and all 16 green spots
+  are stream spots: no spot that stays hidden rates green. Purple spots always show.
+- **Spotted rating:** 1 to 5, and 5 is least likely to be seen. Lines of sight from addresses and
+  public roads count most. The reasons are in each spot's `spottedWhy`.
+- **Toggles:** a chip for each color and for each spotted rating, with the count each would show.
+- **Tapping a line or its dot** closes in on it and opens the popup: the color's reasons, width at
+  high tide and the net's share, the low-tide water and depth, whether the net stays hidden, miles
+  from the shore and to the nearest town, how to reach it by boat, the spotted rating with its
+  reasons, and an air photo. Purple spots add who netted there, the net, the season, the catch,
+  calories a day where they can be worked out, and the source links.
+- **Brett's two calls (Nov 28):** the hidden rating goes by the laser, and the eight bay spots that
+  failed the survey check only because the depth map drew them too wide are back (four as their
+  matching narrow place).
+- **Photos:** 78 are saved in `data/netting/spot-data/photos/`. Other spots link to the same view on
+  the state's server, so those need a connection.
+- **Not in the paper copy.** Brett hasn't asked for it there.
 
 ### Ruler
 

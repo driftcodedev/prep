@@ -19,7 +19,7 @@
 // reportHtml() draws them into the hidden .lt-print box that only shows when printing, and
 // js/report-pdf.js turns the same blocks into a PDF with pdfmake (vendor/pdfmake).
 
-import { PAGE, CURRENTS, DEPTH } from "./data/plan.js";
+import { PAGE, CURRENTS, DEPTH, NET_SPOTS } from "./data/plan.js";
 import { HOUSES } from "./data/houses.js";
 import { RING_COLORS, DEFAULT_RINGS } from "./data/places.js";
 import { esc } from "./js/geo.js";
@@ -53,7 +53,7 @@ export function render(page = PAGE, context = {}, data = undefined) {
     <div class="lt-paper-top">${reportActions("top")}</div>
     <div class="lt-panel" id="lt-panel-map" role="tabpanel" aria-labelledby="lt-tab-map" data-panel="map">${renderMap(page, context, data)}</div>
     <div class="lt-panel" id="lt-panel-fish" role="tabpanel" aria-labelledby="lt-tab-fish" data-panel="fish" hidden>${renderFishing()}</div>
-    <div class="lt-panel" id="lt-panel-net" role="tabpanel" aria-labelledby="lt-tab-net" data-panel="net" hidden>${renderNetting()}</div>
+    <div class="lt-panel" id="lt-panel-net" role="tabpanel" aria-labelledby="lt-tab-net" data-panel="net" hidden>${renderNetting()}<p class="muted lt-net-pointer">To see where the net could go, open the Map view and tick Net spots.</p></div>
     <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>
     <div class="report-foot lt-paper-foot">
       <p>Keep a paper copy. Print everything on this tab, or save it as a PDF to print later.</p>
@@ -127,6 +127,8 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
           ${renderCurrentsControls()}
 
           ${renderDepthControls()}
+
+          ${renderNetSpotControls()}
 
           <details class="ltm-more">
             <summary>More filters and map layers</summary>
@@ -229,6 +231,27 @@ export function renderDepthControls(words = DEPTH) {
             <label class="ltm-check"><input type="checkbox" data-depth> ${esc(words.checkLabel)}</label>
             <div class="ltm-chips ltm-depth-chips" data-depth-bands role="group" aria-label="${esc(words.bandsLabel)}" hidden></div>
             <p class="ltm-hint" data-depth-status>${esc(words.hint)}</p>
+          </div>`;
+}
+
+// The Net spots control: one box to show the lines, then picks by color and by spotted rating, and a
+// box for the spots where the net would show at low tide. js/map.js fills in the chips once the data loads.
+export function renderNetSpotControls(words = NET_SPOTS) {
+  return `
+          <div class="ltm-group ltm-nets" role="group" aria-labelledby="ltm-nets-label">
+            <div class="ltm-group-head">
+              <span id="ltm-nets-label" class="ltm-label">${esc(words.label)}</span>
+            </div>
+            <label class="ltm-check"><input type="checkbox" data-nets> ${esc(words.checkLabel)}</label>
+            <div class="ltm-nets-body" data-nets-body hidden>
+              <p class="ltm-sublabel" id="ltm-nets-colors">${esc(words.colorsLabel)}</p>
+              <div class="ltm-chips" data-net-colors role="group" aria-labelledby="ltm-nets-colors"></div>
+              <p class="ltm-sublabel" id="ltm-nets-ratings">${esc(words.ratingsLabel)}</p>
+              <div class="ltm-chips" data-net-ratings role="group" aria-labelledby="ltm-nets-ratings"></div>
+              <label class="ltm-check"><input type="checkbox" data-net-dashed> <span data-net-dashed-label></span></label>
+              <p class="ltm-hint">${esc(words.dashedNote)} ${esc(words.method)}</p>
+            </div>
+            <p class="ltm-hint" data-nets-status>${esc(words.hint)}</p>
           </div>`;
 }
 
