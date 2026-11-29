@@ -143,3 +143,62 @@ function summarise(z, sp, n) {       // z: the heights along one line
 // the share inside a drying depth band (DRVAL1 below 0), the deepest band touched, and the number of
 // rocks within 25 m of any sample.
 // A stream station counts as on the charts when it lies inside a Coverage polygon.
+
+// ---------------------------------------------------------------------------------------------
+// 5. The line across each bay spot (raw/bay_lines_raw.txt), 2026-11-28 and 29.
+// ---------------------------------------------------------------------------------------------
+// For each row of BAY: points along lineBearingDeg through the spot, from 60 m behind bank B
+// (-toBankB_m - 60) to 60 m past bank A (toBankA_m + 60), every 2 m, or every 3 m where that
+// line is longer than 300 m. 14,537 points in all, read with GS() above. Heights are rounded to cm.
+// Kept for each line:
+//   the lowest and the highest reading between the two mapped banks, and where the lowest is;
+//   the lowest reading on the whole line, and where;
+//   going out each way from the lowest point between the banks, the first reading at or above
+//     2.70 m NAVD88 (Eastport's average high water), and the highest reading within 15 m and 30 m
+//     beyond it, less 2.70 m;
+//   every run of four or more readings in a row at exactly the same cm. The survey lays water flat,
+//     so such a run is water, and its height is the tide when that strip was flown;
+//   the metres of readings between the banks at or above 2.70 m (the ABOVE list in
+//     tools/build_bay_lines.py).
+// Check: 123 entries, 1,890 whole numbers adding up to 176557, and 126 x.
+
+// ---------------------------------------------------------------------------------------------
+// 6. People, roads, weed, weirs, wind and tracks (raw/people_raw.txt, raw/roads_weed_raw.txt,
+//    raw/state_weirs_raw.txt, raw/wind_trails_raw.txt), 2026-11-28, in Chrome.
+// ---------------------------------------------------------------------------------------------
+// SP is the 352 spots in order: the 123 bay rows, then the 229 stream stations.
+// All ArcGIS layers were asked in pages with where=1=1 and an envelope (inSR=4326, outSR=4326).
+//
+// Census blocks: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/12
+//   fields GEOID, POP100, HU100, AREALAND, AREAWATER, with geometry. For each spot and each radius
+//   (800 m, 1,600 m): lay points 80 m apart over the circle, count the points in each block, and
+//   add up count x (points of the block inside the circle / points in the whole block), the whole
+//   block being counted on the same 80 m grid. (The Census API itself now needs a key, so the
+//   block-group housing table came from Esri's copy:)
+// Block groups: https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_DHC_Housing_Units/FeatureServer/4
+//   where GEOID like '23029%': P0010001 residents, H0010001 housing units, H0030002 occupied,
+//   H0030003 vacant, H0050006 vacant for seasonal, recreational or occasional use.
+//   A spot's block group is the one holding its point.
+// Maine layers are under https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/ :
+//   Maine_E911_Addresses_Feature/FeatureServer/0   address points. Dropped by place type: vacant
+//     lots, parking, cemeteries, towers, parks, utilities, boat landings, airports, attractions.
+//     Counted within 400, 800 and 1,600 m; nearest distance. No name or street address was kept.
+//   Maine_E911_Roads_Feature/FeatureServer/0       road lines with class and who keeps them.
+//     Nearest distance from the spot to any segment, capped at 3,000 m.
+//   MaineDMR_Eelgrass/FeatureServer/2 (2010) and /3 (1997)   bed polygons with a cover class.
+//     Distance to the nearest bed's edge (0 inside), capped at 1,000 m. For a bay spot, the share
+//     of its line across the passage (a sample every 3 m between the banks) that lies inside a bed.
+//   MaineDMR_Cobscook_Rockweed_Sectors/FeatureServer/10   sector polygons. The sector holding the
+//     spot, or the nearest within 500 m.
+//   MaineDMR_Herring_Weirs_2010/FeatureServer/0    weir points with a status. Only the position
+//     and status were kept: the layer's name, address and phone fields are people's details.
+// Wind: Iowa Environmental Mesonet, station EPM, 2001-01-01 to 2010-12-31, fields drct and sknt
+//   (https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py, comma separated, missing as M).
+//   Each reading with a speed is counted in its month; those at 5 knots or more and at 10 knots or
+//   more are counted by direction, index = round(drct / 45) mod 8 (0 is north, going clockwise).
+// Tracks and paths: Overpass API, way[highway~"^(track|path|footway|cycleway)$"] in the box
+//   44.76,-67.30,45.02,-66.94, with geometry. Nearest distance from each spot to a track, and to a
+//   path, footway or cycleway, capped at 2,000 m.
+//
+// The current direction and the open water upwind of each bay spot need no browser: they come from
+// data/currents.json and the depth map's tiles, in tools/build_spot_extras.py.

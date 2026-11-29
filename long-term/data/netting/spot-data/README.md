@@ -4,11 +4,16 @@ Added Nov 28, 2026, by the netting chat. Measurements for picking where the net 
 
 The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 ft long, with two 25 ft wings, 3 ft deep. It reaches about 38 ft across.
 
+**Read this first (Nov 29, 2026).** Two earlier readings were wrong. Both are corrected below.
+
+- **36 of the 123 bay spots are not water as the depth map shows them.** All 36 are in South Bay, where the depth map is a smooth sheet drawn across islands and ledges. The USGS elevation survey shows it. Before trusting any bay figure, look at `surveySays` and `depthMapAgainstSurvey` in `bay-lines.csv`.
+- **The first house counts missed Dennysville and Wilson Stream.** They counted OpenStreetMap's buildings, and few are drawn there. `spot-people.csv` counts the state's address points and the census instead.
+
 ## Files
 
 - `stream-stations.csv`: 229 places on 11 streams, 50 to 100 m apart, wherever the stream is 500 ft wide or less. Each has the width, the share of it the net would span, how close houses and roads are, and any park or reserve on the bank.
-- `bay-narrows.csv`: 123 narrow places in the bay, each a line across a channel 1,000 ft wide or less, in water 3 to 10 ft deep at low tide and within half a mile of the mainland shore. Each has the depth at three tides, whether the net stays hidden, the channel width, the net's share, both banks, houses, roads, conserved land, and the tidal current.
-- `houses-to-spots.csv`: the 100 houses for sale in `data/houses.js`, each with straight-line miles to the three run streams' heads of tide, to the nearest narrow tidal stream spot, and to the nearest hidden bay passage.
+- `bay-narrows.csv`: 123 narrow places in the bay, each a line across a channel 1,000 ft wide or less, in water 3 to 10 ft deep at low tide and within half a mile of the mainland shore. Each has the depth at three tides, whether the net stays hidden, the channel width, the net's share, both banks, houses, roads, conserved land, and the tidal current. 36 of the 123 fail the elevation survey's check: see `bay-lines.csv`.
+- `houses-to-spots.csv`: the 100 houses for sale in `data/houses.js`, each with straight-line miles to the three run streams' heads of tide, to the nearest narrow tidal stream spot, and to the nearest hidden bay passage that passes the survey check.
 - `stream-summary.csv`: one row a stream. The narrowest tidal width we measured, next to its alewife pond acres, the run those acres could carry, the smelt rating, the fish on the state's maps, and the lowest dam and fishway.
 - `fish-and-fishing.json`: which fish use which stream and when. Alewife ponds, dams and fishways from the state's survey, smelt streams and dated smelt and tomcod sightings, tagged alewives, anglers, shellfish areas, and the state's limits on eating fish. Written by `tools/build_fish_and_fishing.py`.
 - `spot-visibility.csv`: one row for each of the 352 spots. The public road beside it and its traffic, how many buildings have a clear line of sight, tree cover on the banks, and for bay spots the count of tracked vessels.
@@ -21,9 +26,16 @@ The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 f
 - `stream-beds.json`: for each stream, how far the tide reaches, every step and level stretch on the way up, the dam beside a step where one is known, the method and the cautions.
 - `spot-chart.csv`: one row for each of the 352 spots, from NOAA's charts. The nearest rock, ledge, old fish weir, obstruction, wreck and bottom note, and the chart's own depth set beside the depth map's. Written by `tools/build_chart_data.py`.
 - `chart-features.json`: the charted features themselves: eleven fish weir sites with their leader lines, wrecks, eddies, obstructions, bridges, overhead cables, piers and piles.
+- `bay-lines.csv`: one row for each of the 123 bay spots: what the USGS elevation survey shows on the line across it. Whether it is water, ground that dries, or land; the tide the flight caught; how wide the water was then, set against the depth map's; the width at high water; and how high the banks stand. Written by `tools/build_bay_lines.py`.
+- `spot-people.csv`: one row for each of the 352 spots. Census residents and homes within 800 m and 1,600 m, addresses within 400, 800 and 1,600 m, the share of seasonal homes in the census block group, the nearest road of any kind, and the nearest track and path.
+- `spot-weed-weirs.csv`: one row for each of the 352 spots. Eelgrass in 2010 and in 1997, the rockweed harvest sector, and the nearest point on the state's 2010 weir layer.
+- `bay-current-wind.csv`: one row for each of the 123 bay spots. Which way the flood and the ebb run, whether that is through the passage, when the tide turns there, and the open water lying upwind in eight directions, set against the spring wind.
+- `spot-extras.json`: sources, methods, counts and cautions for those three tables, the wind by direction and month, the state's 37 weir points, and what the 2011 to 2013 fish survey says about its fyke nets. All four are written by `tools/build_spot_extras.py`.
 - `water-and-tide.json`: how those figures were worked out, NOAA's tide stations inside the bay, each stream's miles from the bay mouth, the bay spots on the way to each stream, the cautions, and what is not collected yet. Written by the same script.
 - `places.json`: dams and fishways, heads of tide, bridges, launches, seal ledges, the fish survey's net sites, conserved land and parks, the lowest tides, the Dennys River's measured width and depth, where fish swim in the water, run counts, fish farms, how the fish move, low visibility by month, bottom types, who else works the water, and the decisions Brett left to us.
 - `raw/`: the measurements as they came out of the browser. `tools/build_net_spot_data.py` turns them into the five tables. How they were measured is in `tools/net_spot_browser.js`, and for the elevation survey and the charts in `tools/net_spot_browser_survey.js`.
+
+To build it all again, in order: `build_net_spot_data.py`, `build_stream_beds.py`, `build_bay_lines.py`, `build_spot_water.py`, `build_chart_data.py`, `build_spot_extras.py`, then `build_net_spot_data.py` once more so `houses-to-spots.csv` leaves out the bay spots that fail the survey check.
 
 Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 2026.
 
@@ -60,7 +72,8 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
   - `to…HeadByWaterMi`, `extraMilesVia…Route` (bay): miles by water to that stream's head of tide, and the miles added by going through this spot on the way there from the bay mouth. 0 means it is dead on the way.
   - `launchByWater`, `launchByWaterMi`: the nearest public launch by water, and the miles.
   - `tideStation`, `highWaterAfterEastportMin`: the NOAA tide station nearest by water, and how many minutes after Eastport its high water comes.
-  - `bedFt`, `bedFrom`, `bedIsAtOrBelowThis`: the bed against the depth map's zero (negative is always under water), where the figure is from, and whether the survey saw only water there, so that the true bed is at or below it.
+  - `bedFt`, `bedFrom`, `bedIsAtOrBelowThis`: the bed against the depth map's zero (negative is always under water), where the figure is from, and whether the survey saw only water there, so that the true bed is at or below it. For a bay spot the bed is the depth map's, unless the survey saw bare ground all the way between the banks; then it is the survey's lowest ground.
+  - `surveySays` (bay): copied from `bay-lines.csv`.
   - `hoursPerTideAtLeast3Ft`, `tidesGiving3FtPct`: hours each tide with 3 ft or more over the bed, enough to cover the net, and the share of high tides that get there at all.
   - `hoursPerTideAtLeast5Ft`, `tidesGiving5FtPct`: the same for 5 ft, the net hidden by 2 ft of water.
   - `hoursTideBelowBedPerTide`: hours each tide the tide is below `bedFt`. A stream still carries its own water then.
@@ -74,26 +87,48 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
   - `widthAtHighWaterFt`: the stretch below Eastport's average high water. `widthThreeFtUpFt`: the stretch less than 3 ft above the lowest point. `…RunsOffTheLine` says the stretch reached the end of the line, so it is wider than shown.
   - `bankARiseFt`, `bankBRiseFt`: how far the highest ground within 49 ft beyond each end of the three-foot stretch stands above the lowest point.
 - `stream-profiles.csv`: `heightFt` is the height along the stream with misses taken out; `readingFt` is the reading as it came.
+- `bay-lines.csv` (heights are feet above the depth map's zero; places on the line are metres from the spot, positive toward bank A; the line runs 60 m past each mapped bank):
+  - `surveySays`: **land** when the lowest point between the mapped banks is above average high water, or half or more of that stretch is. **water** when the flight caught water between the banks. **dries at low tide** otherwise: the survey saw bare ground all the way across.
+  - `lowestBetweenBanksFt`, `lowestIs`, `lowestFromSpotM`: the lowest reading between the mapped banks, whether it is water or ground, and where it is. Where it is water, this is the tide when that strip was flown, and the bed is at or below it.
+  - `waterSeenBetweenBanksM`, `waterWidthSeenM`, `waterRunsOffTheLine`: metres of that water between the banks, its whole width on the line, and whether it reached the end of the line (then it is wider than shown). Good to 2 or 3 m.
+  - `netShareOfWaterSeenPct`: 38 ft divided by `waterWidthSeenM`.
+  - `depthMapWidthAtThatTideM`, `depthMapAgainstSurvey`: metres of the same line the depth map has under water at that tide, and how the two compare. **agree**: within a quarter of each other. **depth map shows more water**: the survey saw under 0.8 times as much. **depth map shows less water**: over 1.25 times. **depth map has water where the survey has ground**: the land and drying spots. The first and third pass the check; the other two fail.
+  - `highestBetweenBanksFt`, `landBetweenBanksPct`: the highest reading between the mapped banks, and the share of that stretch above average high water.
+  - `nearestWaterOnLineFromSpotM`: for land and drying spots, where the nearest water on the line was.
+  - `highWaterWidthFt`, `mappedWidthFt`: the stretch around the lowest point that lies below Eastport's average high water, next to the width in `bay-narrows.csv`. Blank with `highWaterWidthRunsOffTheLine` yes when the stretch reached the end of the line.
+  - `bankARise15mFt` … `bankBRise30mFt`: the highest ground within 15 m and 30 m beyond each high-water line, in feet above average high water.
+  - `depthMapBedFt`, `surveyAboveDepthMapFt`: the depth map's bed, and how far above it the survey's ground stands where the survey saw ground.
+- `spot-people.csv`, `spot-weed-weirs.csv` and `bay-current-wind.csv`: the columns are explained in `spot-extras.json`. The ones to know:
+  - `residents800m`, `housingUnits800m`: 2020 census people and homes within 800 m (each block's count times the share of the block inside the circle).
+  - `addresses400m`, `addresses800m`, `nearestAddressM`: the state's address points. These replace `houses400m` and `houseM` where OpenStreetMap has few buildings drawn.
+  - `blockGroupSeasonalPct`: the share of homes the census counted as seasonal, for the block group the spot is in.
+  - `nearestRoadM`, `nearestRoadClass`: the nearest road of any kind, private ones included. `trackM`, `pathM`: the nearest track and path on OpenStreetMap.
+  - `floodRunsToward`, `ebbRunsToward`, `currentRuns`: the way the water goes at the current model's nearest point, and whether that is through the passage, at a slant, or along the line across it.
+  - `floodEndsAfterEastportHighWaterMin`, `ebbEndsAfterEastportLowWaterMin`: when the tide turns there, against Eastport.
+  - `openWaterN_M` … `openWaterNW_M`: metres of water lying in each direction at high tide. A north wind builds its waves over `openWaterN_M`.
+  - `windyOverOpenWaterAprJunPct`: share of April to June wind readings at 10 knots or more from a direction with half a mile or more of open water.
 - `spot-chart.csv`: the columns are explained in `chart-features.json`. A blank distance means farther than the cap, or off the charts when `onChart` is no.
-- `houses-to-spots.csv`: `nearestStreamSpot` is the nearest tidal stream station 120 ft wide or less. `nearestHiddenBaySpot` is the nearest bay passage where the net stays hidden.
+- `houses-to-spots.csv`: `nearestStreamSpot` is the nearest tidal stream station 120 ft wide or less. `nearestHiddenBaySpot` is the nearest bay passage where the net stays hidden. Bay spots that fail the survey check are left out.
 
 ## What it shows
 
 **Streams.** Width is at the narrow tidal stretch near the head of tide.
 
-| Stream | Width | Net's share | Houses within 400 m | Run |
-|---|---|---|---|---|
-| Pennamaquan, Pembroke | 56–93 ft over the last 500 m | 41–68% | 23–38 | Large |
-| Dennys, Dennysville | 96 ft at the head of tide; 130 ft at the US 1 bridge | 29–40% | 0–3 | Large |
-| Orange River, Whiting | 101–117 ft below Crane Dam | 32–38% | 51–56 | Small, stopped at the dam |
-| East Stream, Whiting | 69–106 ft | 36–55% | 10–14 | None known |
-| Little River, Perry (outside the bay) | 40–83 ft | 46–95% | 0–13 | Has a run |
-| Wilson Stream | 30–95 ft | 40–100% | 0 | None known |
-| Crane Mill Brook | 43–105 ft | 36–88% | 1–8 | None known |
-| Burnt Cove Stream (in the state park) | 13–56 ft | 68–100% | 0–1 | None known |
+| Stream | Width | Net's share | Buildings drawn within 400 m | Addresses within 400 m | Run |
+|---|---|---|---|---|---|
+| Pennamaquan, Pembroke | 56–93 ft over the last 500 m | 41–68% | 23–38 | 10–23 | Large |
+| Dennys, Dennysville | 96 ft at the head of tide; 130 ft at the US 1 bridge | 29–40% | 0–3 | 11–21 | Large |
+| Orange River, Whiting | 101–117 ft below Crane Dam | 32–38% | 51–56 | 24–25 | Small, stopped at the dam |
+| East Stream, Whiting | 69–106 ft | 36–55% | 10–14 | 6 | None known |
+| Little River, Perry (outside the bay) | 40–83 ft | 46–95% | 0–13 | 8–23 | Has a run |
+| Wilson Stream | 30–95 ft | 40–100% | 0 | 5–6 | None known |
+| Crane Mill Brook | 43–105 ft | 36–88% | 1–8 | 1–4 | None known |
+| Burnt Cove Stream (in the state park) | 13–56 ft | 68–100% | 0–1 | 0 | None known |
+
+- **Go by the address column.** Buildings are OpenStreetMap's, and few are drawn in Dennysville, along Wilson Stream or by Little River. Addresses are the state's E911 points (`spot-people.csv`).
 
 - **Above the tide on the Dennys**, USGS measured the river 110 times. In May and June it is typically 37 ft wide and about 2 ft deep at the gauge, flowing about 0.8 knots. The net spans it.
-- **The Pennamaquan's narrow stretch is in Pembroke village.** The Dennys has far fewer houses close by.
+- **Both run streams' narrow stretches are in villages.** The Pennamaquan's is in Pembroke and the Dennys's in Dennysville. At the heads of tide the Dennys has 21 addresses within 400 m and the Pennamaquan 11; within 800 m they have 65 and 61. An earlier note here said the Dennys had far fewer houses close by. That was wrong: its buildings are not drawn on OpenStreetMap.
 - **The Pennamaquan's narrow stretch is a river most of the day.** Its bed there is 15 to 18.5 ft above average low tide, so the tide reaches it only near high water, and is then about 0 to 4 ft deep. The depth map is good to about 3 to 4 ft.
 - **The lower Dennys is deep at high tide.** At its narrows, 1,300 to 1,650 m below the head of tide, there is 16 to 23 ft of water at high tide and 0 to 4 ft at low tide. The depth map stops just west of there.
 - **Natural size of the streams** (USGS rule, our arithmetic): at a full flow the Pennamaquan is about 61 ft wide and 2.3 ft deep, the Orange River 49 ft and 2 ft, Little River 37 ft and 1.7 ft. These match the widths measured off the map.
@@ -116,7 +151,7 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **The Orange River's lowest dam** is 22 ft high with no fishway, at 44.78987, -67.17577.
 - **Crane Mill Brook** has an 18 ft dam right at the head of the tide.
 - **Smelt run in May here.** The state map gives late April to mid June. Volunteers saw a few hundred smelt at Smelt Brook in Perry on May 19, 2019, at a midnight high tide on a full moon, and 10 to 20 at Mitchell Brook the night before. Both are small brooks on East Bay. No smelt were found at 11 streams around Lubec and Trescott in May 2012.
-- **Wilson Stream** is the narrowest tidal stream we measured, has no houses close by, and is rated High for smelt. But US 1 passes 58 m from its narrowest point (see Being seen).
+- **Wilson Stream** is the narrowest tidal stream we measured and is rated High for smelt. It has 5 or 6 addresses within 400 m of its narrow stretch (none drawn on OpenStreetMap), and US 1 passes 58 m from its narrowest point (see Being seen).
 - **Tomcod:** about 100 were recorded at Smelt Brook, Perry, on December 19, 2019.
 - **The Dennys had shad** on the state's 1990 map, with salmon, smelt, eels and alewives.
 - **An elver net was seen stretched across** an unnamed stream into South Bay, Lubec (44.8158, -67.0714) on May 8, 2012. Smelt were found there in May 2019.
@@ -131,22 +166,34 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 **People on the shore.**
 
 - **Anglers.** In 2007 the Eastport breakwater had 2,690 angler-days from late May through September, with 63 anglers on an average August weekend day. Mackerel is the main catch, from mid July.
-- **Clam diggers.** 107 of the 123 bay narrows are in or within 100 m of a clam area on the state's 2010 map. Diggers work at low tide, which is also when a shallow net shows.
-- **Scallop draggers.** 6 of the 72 hidden passages sit on a mapped scallop ground and 21 are within 200 m of one.
+- **Clam diggers.** 71 of the 87 bay spots that pass the survey check are in or within 100 m of a clam area on the state's 2010 map. Diggers work at low tide, which is also when a shallow net shows.
+- **Scallop draggers.** 5 of the 51 hidden passages that pass sit on a mapped scallop ground and 16 are within 200 m of one.
+- **Rockweed cutters.** Every one of the 87 is in or within 500 m of a state rockweed harvest sector; 32 are in the sector called The Falls. The sectors say who may be working a shore, not where the weed grows.
+
+**People near the spots** (`spot-people.csv`; 2020 census and the state's address points).
+
+- **At the heads of tide,** residents within 800 m: Pennamaquan 114, Dennys 72, Orange River 46, Wilson Stream 28, East Stream 24, Burnt Cove Stream 10, Crane Mill Brook 10. Little River, outside the bay, 105.
+- **The bay spots are far emptier.** Of the 87 that pass the survey check, 42 have no address within 400 m and 19 have none within 800 m. The middle one has about 5 residents within 800 m; four have none.
+- **About a quarter of homes are seasonal.** Our spots fall in eight census block groups. Six have 21 to 31% of homes counted as seasonal, one has 43% and one 2%. Washington County as a whole has 27% (our arithmetic). So in April and May a fair share of the houses near a spot are likely empty (our reading). The address points can't say which.
+- **Roads no public map shows.** For 18 of the 87 the nearest road is a private one. B047 and B075, both on the way to the Pennamaquan, have a private road 180 m off.
+- **Tracks and paths.** 57 of the 229 stream stations have a mapped track or path within 100 m: 19 on the Dennys, 18 on Little River, 7 on East Stream, 6 on Burnt Cove Stream, 5 on the Orange River and 2 on Hobart Stream. Only 5 of the 87 bay spots do: B018, B037, B080, B082, B091. B037's path is 68 m off; it is beside the Reversing Falls Preserve.
 
 **Being seen.** From `spot-visibility.csv`; the method is in `places.json` under `beingSeen`.
 
 - **Every narrow stream spot is near a busy road.** All 40 tidal stream stations in Cobscook that are 120 ft wide or less have a road carrying over 1,000 vehicles a day within 800 m. US 1 or Route 189 crosses or follows nearly every head of tide.
-- **Wilson Stream:** no building within 800 m, but US 1 is 58 m away with about 1,860 vehicles a day and a clear view.
-- **The Dennys at its head of tide:** River Road at 26 m (80 a day), US 1 at 529 m, and 3 buildings within 800 m.
+- **Wilson Stream:** no building is drawn within 800 m, but the address points show 9, and US 1 is 58 m away with about 1,860 vehicles a day and a clear view.
+- **The Dennys at its head of tide:** River Road at 26 m (80 a day) and US 1 at 529 m. Only 3 buildings are drawn within 800 m, but there are 65 addresses. The sight-line count there saw only the 3, so it is far too low.
 - **The Pennamaquan's narrowest point:** Shore Road at 43 m (56 a day), 91 buildings within 800 m, 13 of them with a clear line of sight.
-- **The bay is the opposite.** Of the 72 hidden passages, 46 have no public road within 800 m, and 28 can't be seen from any building or public road within 800 m. Those include B052 and B059, two of the five near a run.
+- **The bay is the opposite.** Of the 51 hidden passages that pass the survey check, 25 have no public road within 800 m, and 16 can't be seen from any building or public road within 800 m. Those include B052 and B059, two of the five near a run.
 - **Tracked vessels** crossed 3 of the 123 bay spots in two years, once each. Small boats don't carry trackers, so this only rules out ships and larger boats.
 
 **Wind and when to go.** From `timing-and-conditions.json`.
 
 - **Mornings are calm.** From June to September the wind at Eastport averages 3 to 4 knots at dawn and 8 by afternoon.
 - **May is windy.** The wind stays under 10 knots all day on only about 4 days, though about 11 mornings are calm.
+- **Spring wind comes from the south and the north.** From April to June the wind is 10 knots or more in 22% of readings: 6.5% from the south, 4.4% from the southwest, 4.3% from the north, 2.5% from the northwest, and under 2% from each of the other four (`spot-extras.json`).
+- **Open water upwind** (`bay-current-wind.csv`, for the 87 bay spots that pass the survey check). 7 have less than half a mile of open water in every direction: B025, B028, B032, B081, B084, B085, B107. 13 are windy over open water in under 1% of spring readings, and 21 in 10% or more. The most exposed are B040 (21%), B114 (20%), B004, B089 and B120 (19%).
+- **B114, on the way to the Dennys, is one of the most exposed:** 1.5 miles of open water to the south. The three by the Reversing Falls Preserve are sheltered: B084 0%, B037 2%, B111 4%. The five near a run are too: B052, B059, B068 and B085 under 2%, B062 4%.
 - **The Dennys warms to 50 F around May 16** (May 2 to May 29 over nine springs in the 1960s), to 55 F around May 23, and to 68 F around June 22. Alewives run between those temperatures.
 - **May flow on the Dennys** has a middle value of 229 cubic feet a second and has ranged from 96 to 732.
 - **High tide in the dark comes in two blocks a month,** each about ten nights long, centred a day or two after new moon and full moon. Around the half moons there is none. In May 2027 that gives 21 nights of 31; 10 of them are in the dark of the moon.
@@ -157,6 +204,16 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Our current model reads low.** NOAA's strongest peaks are 1.4 to 2.3 times the model's fastest speed at the same places.
 - The pilot book puts the bay's fast narrows at 5 to 8 knots and Lubec Narrows at 6 to 8, with 5 to 15 minutes of slack water.
 - Ice blocks the water near Whiting and Dennysville in winter.
+
+**Which way the current runs** (`bay-current-wind.csv`; the current model's nearest point, for the 87 bay spots that pass the survey check).
+
+- **At 42 the main stream sets through the passage,** at 13 it crosses at a slant, and at 22 it runs along the line, which means past the passage and not through it. Ten have under 0.1 knots or no model point.
+- The flood is the stronger at 48 and the ebb at 33.
+- **The tide turns late inside the bay.** At the middle spot the flood keeps running until about 35 minutes after high water at Eastport (15 to 55 minutes for the middle half), and the ebb until about an hour after Eastport's low water (45 to 105 minutes).
+- **By the Reversing Falls Preserve** the model has the flood running south at 3.8 knots and the ebb north-east at 3.0. That stream sets through B084's line and along B111's. B048 shares the same model point.
+- **Toward the Dennys:** through B094 and B059, at a slant at B114 and B067, all under 0.6 knots. **Toward the Pennamaquan:** through B062 (0.5 knots), but along the line at B047, B075 and B077.
+- The model's point dries for part of the tide at 15 of the 87.
+- These are the model's directions near the spot, not in it, and none was checked against a measured one. See the cautions.
 
 **How it was fished in 1880.** From `old-records-1880.json`.
 
@@ -169,26 +226,61 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 
 **Eating the catch.** The state limits fish from the Dennys between Meddybemps Lake and Dead Stream to 1 or 2 meals a month, for PCBs, dioxins or DDT. That reach is the top of the river, about 9 miles in a straight line above the tide. The state's pages say nothing about alewives, smelt or eels from salt water.
 
-**Bay narrows.**
+**The elevation survey's check of the bay spots** (`bay-lines.csv`). The bay spots were found on the depth map, whose cells are about 7 m across. The USGS elevation survey has 1 m cells and shows the ground wherever the tide was out when it was flown, so it checks them. A line was read across each spot.
 
-- 123 found. 82 keep the net hidden (47 always, 35 on all but the biggest spring lows). 41 would show at low tide.
-- 14 of the 123 are notches in a single island, not passages. Others may be coves on the mainland: check each on the map.
-- Of the 72 hidden ones that are not notches, the net takes 10% or more of the channel at only 15.
-- Most are around North Lubec and South Bay (38) and North Trescott (26).
-- By boat: 68 of the 82 hidden ones can be reached any time, 8 around slack water, 6 at slack water only.
+- **36 of the 123 fail. All 36 are in South Bay,** inside a box about 3 km by 2 km centred near 44.853, -67.053.
+  - **9 are land:** B001, B006, B010, B011, B019, B027, B029, B033, B117. Half or more of the line between the mapped banks stands above average high water. At B010 and B019 all of it does.
+  - **13 are ground that dries:** B002, B003, B005, B007, B008, B009, B012, B013, B014, B015, B017, B021, B022. The survey saw bare ground all the way across. Its lowest point is 2.9 to 12.9 ft above the depth map's zero, where the depth map has 3.9 to 8.5 ft of water at low tide. The tide still puts 3 ft over that point for 2.6 to 8.2 hours a tide, and leaves it bare for 2.1 to 7.9.
+  - **At 14 the flight caught water, but far less than the depth map has at the same tide:** B016, B020, B023, B038, B042, B049, B050, B058, B060, B061, B083, B095, B099, B104. At B016 and B020 the water was under 8 m wide where the depth map has about 190 m.
+- **Why.** In South Bay the depth map is a smooth sheet that runs straight across islands. On B117's line it reads about 8 to 10 ft of water over a hill the survey puts 133 ft above the same zero. That patch looks filled in, not sounded (our reading).
+- **The 36 include 18 of the 20 narrowest spots,** and 28 of the 82 that were listed as keeping the net hidden.
+- **Other maps had flagged them.** The chart draws 13 of the 36 as drying, and all nine spots on a charted ledge are among them. The 1976 shore map files 29 of the 36 as ground between the tide lines. All 11 spots the seafloor map files as land are among them.
+- **The other 87 pass.** At 83 the water the flight saw is within a quarter of what the depth map has under water at the same tide; at the middle one it is 1.02 times. At 4 the survey saw more water than the depth map has: B034, B065, B085, B105.
+- **Every spot on the way to a stream passes:** B111, B084, B037, B114, B094, B067, B059, B057, B112, B043, B036, B123, B047, B075, B077, B062 and B052. So do the five near a run.
+- **What the survey adds at the 87:**
+  - **The low-tide channel, measured.** At 58 of them the flight caught the tide at 0.8 to 2.2 ft, close to low water. The water it saw then is 62 to 291 m wide, and at 9 of them it ran off the end of the line. Against it the net takes 10% or more at 13: B018, B024, B028, B031, B035, B039, B044, B047, B048, B051, B057, B059, B063. The most is 19% at B051. Five of the 13 keep the net hidden: B031, B035, B039, B044 and B059.
+  - **Width at high water.** At the 67 where both high-water lines fall on the line, the survey's width is 1.1 times the mapped one at the middle spot.
+  - **Banks.** At 32 of those 67, both banks stand 10 ft or more above high water within 15 m.
+- **What it can't do.** Where the flight caught water it saw the top of the water, not the bed. So at the 87 it checks the depth map's widths, not its depths.
+
+**Bay narrows.** Counts are for the 87 that pass the survey check. The first counts, over all 123, are in this file's history.
+
+- 123 were found on the depth map and 87 pass. Of the 87, 54 keep the net hidden (32 always, 22 on all but the biggest spring lows). 33 would show at low tide.
+- 4 of the 87 are notches in a single island, not passages: B004, B024, B040, B111. Others may be coves on the mainland: check each on the map.
+- Of the 51 hidden ones that are not notches, the net takes 10% or more of the channel at only 5: B026, B030, B031, B032, B035.
+- Most are around North Trescott (37), North Lubec (19) and Edmunds (12).
+- By boat: 43 of the 54 hidden ones can be reached any time, 5 around slack water, 6 at slack water only.
 - At high tide these spots are under about 24 to 29 ft, so a 3 ft net covers 10 to 13% of the water (our arithmetic).
-- **At low tide the channels shrink.** For the 72 hidden passages the middle channel is 709 ft across at high tide and 453 ft of it is still wet at low tide. Against the low-tide channel the net takes 10% or more at 28 of them.
-- **Few are near a run.** Only 5 of the 72 are within 3 miles of the Pennamaquan's or the Dennys's head of tide.
+- **At low tide the channels shrink.** For the 51, the middle channel is 764 ft across at high tide and 472 ft of it is still wet at low tide, by the depth map. Against that low-tide channel the net takes 10% or more at 17 of them. The survey's own low-tide widths are above.
+- **Few are near a run.** Only 5 of the 51 are within 3 miles of the Pennamaquan's or the Dennys's head of tide: B052, B059, B062, B068 and B085.
 
 **Bottom.** From two Maine Geological Survey maps. Mud and sand take a stake or an anchor; ledge and boulders don't, and they snag a net (our reading).
 
-- Of the 123 narrows the seafloor map shows rock at 62, mud at 28, sand at 20 and gravel at 2. Eleven fall off its edge.
-- Of the 72 hidden passages, 20 are below low tide on mud or sand. At 9 of those the net also takes 10% or more of the low-tide channel: B026, B032, B036, B039, B052, B053, B068, B078 and B085.
+- Of the 87 bay spots that pass the survey check, the seafloor map shows rock at 56, mud at 19, sand at 10 and gravel at 2. The 11 it files as land all fail the check.
+- Of the 51 hidden passages that pass, 15 are below low tide on mud or sand. At 9 of those the net also takes 10% or more of the low-tide channel: B026, B032, B036, B039, B052, B053, B068, B078 and B085.
 - Of the 5 hidden passages within 3 miles of a run, 4 are on mud (B052, B062, B068, B085) and 1 is on rock (B059).
-- 12 of the 72 hidden passages are on or beside ledge.
+- 2 of the 51 are on or beside ledge.
 - The Pennamaquan's and the Dennys's narrow stretches read as river channel between the tide lines, mostly over mud.
 
 **Herring weirs.** The state mapped weirs from the air in 1990. Six sites were inside Cobscook Bay: two in East Bay, one off Eastport, two in Johnson Bay and one at the mouth of South Bay. By 2010 none was active; one in Johnson Bay showed remnants. All 35 sites in the area are in `places.json`.
+
+- `spot-weed-weirs.csv` gives each spot's distance to the nearest point on the state's 2010 weir layer. Eight bay spots that pass the survey check are within 1,000 m of one: B106 (153 m), B108 (367 m), B076 (414 m), B122 (505 m), B109 (512 m), B103 (523 m), B102 (777 m) and B082 (852 m). The state found nothing left at any of those eight points in 2010.
+- Old charts were not looked at for older weir sites. See Still missing.
+
+**Eelgrass** (`spot-weed-weirs.csv`; Maine DMR's maps).
+
+- **Most of it went between the two maps.** In our box the map surveyed from 1993 to 1997 has 1,257 acres and the one flown in 2009 has 221.
+- **In the 1990s** 24 of the 87 bay spots that pass were within 100 m of a bed, and the line across 12 of them crossed one: B026, B043, B046, B052, B059, B063, B066, B068, B073, B089, B106, B107. Three of those are near a run: B052, B059 and B068.
+- **In 2009** none of the 87 was within 100 m of a bed. The nearest was B052, at 109 m.
+- Up the streams, the 1990s map has eelgrass within 100 m of 17 Dennys stations, all 550 m or more below the head of tide, and 11 Orange River stations, all 1,000 m or more below. In 2009 the Dennys still had a bed 73 m from the station 300 m below its head of tide.
+
+**The 2011 to 2013 fish survey** (`spot-extras.json`; Vieser, Zydlewski and McCleave 2018). Its fyke nets are the nearest thing to our gear that has been fished in the bay and written up. The 2012 fyke catch by month is already in `findings.md`, section 2: 94 fish in 25 sets at three sites, 60 of them tomcod and 1 an alewife.
+
+- **The paper gives no fyke catch by place.** It uses the fyke catch only to list species, because the catch was low and the effort uneven.
+- **Tomcod led the fyke catch over the whole survey:** 121 fish in 72 sets.
+- **Alewives, all gears together:** 3,347 over three years, nearly all in June, August and September. June 2012 had 735 and August 2013 had 1,642. May gave 5 in 2013. The seine took a third or more of them. No place is given.
+- So the survey can't say which spots catch more. The thesis behind the paper may; it is not online.
+- The paper was read through a text tool, not by eye. Check it before leaning on a figure.
 
 **Houses for sale.** Straight-line miles, our arithmetic.
 
@@ -212,12 +304,14 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Three spots are on the way to every stream but the Pennamaquan:** B111, B084 and B037, 7.4 to 7.6 miles in. B084 and B037 touch the Reversing Falls Preserve. Fish bound for the Dennys, the Orange River, Wilson, Hobart, Hardscrabble, Crane Mill, Burnt Cove and East Stream all pass there. B084 and B037 keep the net hidden at any tide. The current model gives B111 and B084 3.8 knots, so slack water only, and B037 1.5 knots. B111 is a notch in an island's shore, not a passage.
 - **After that the ways part.** To the Dennys and Wilson Stream: B114, B094, B067, B059. The first three keep the net hidden at any tide, and the current model has them under 1 knot. To the Orange River and East Stream: B057, B112, B043, B036, B123. None of those five keeps the net hidden at any tide. To Hobart Stream: B114, B052.
 - **To the Pennamaquan:** B047 (5.1 miles in), B075, B077 and B062 (9.1 miles). None of the four keeps the net hidden at any tide: three show at low tide and B062 shows on the biggest spring lows.
-- **For 48 of the 123 bay spots the nearest launch by water is not the nearest in a straight line.** 33 of them, around North Lubec, are close to the Johnson Bay launch in a straight line, but by water the Leighton Neck slipway is nearer. The farthest bay spot from any launch is B008, 5.5 miles by water.
-- **One bay spot is a pool at low tide.** B085 is cut off from the bay whenever the tide is below 3.5 ft, which is 137 of the 139 low tides predicted at Eastport from April 20 to June 30, 2027. B018 and B079 are cut off below 1 ft under zero: 11 of those 139. Six more (B025, B033, B051, B063, B107, B123) are cut off only below 2.5 to 3 ft under zero. No low in that period goes under 1.7 ft below zero.
+- **For 17 of the 87 bay spots that pass the survey check, the nearest launch by water is not the nearest in a straight line.** Seven are nearer the Whiting Bay carry-in in a straight line but nearer the Leighton Neck slipway by water. The farthest of the 87 from any launch is B108, 4.6 miles by water.
+- **One bay spot is a pool at low tide.** B085 is cut off from the bay whenever the tide is below 3.5 ft, which is 137 of the 139 low tides predicted at Eastport from April 20 to June 30, 2027. B018 and B079 are cut off below 1 ft under zero: 11 of those 139. Five more (B025, B051, B063, B107, B123) are cut off only below 2.5 to 3 ft under zero. No low in that period goes under 1.7 ft below zero.
+- **In South Bay the miles are not to be trusted.** The shortest way there can run over the depth map's false water. No spot on the way to a stream is in South Bay.
 
 **How long the tide covers a spot** (our arithmetic, spring 2027 predictions; `spot-water.csv`).
 
-- **Every bay spot has 3 ft or more for at least 12.2 hours of a 12.4-hour tide.** They were picked that way. The hours with 5 ft or more run from 10.9 to 12.4.
+- **The 87 bay spots that pass the survey check have 3 ft or more for at least 12.2 hours of a 12.4-hour tide,** by the depth map's bed. They were picked that way. The hours with 5 ft or more run from 10.9 to 12.4. The survey saw water at all of them, so it can't check those depths.
+- **At 21 of the 36 that fail, the bed is the survey's bare ground.** The 13 that dry get 3 ft for 2.6 to 8.2 hours a tide. Of the land spots, B006, B010 and B019 never get 3 ft, and B001, B033 and B117 get it for under an hour on 16 to 53% of tides. For a land spot the hours describe only the lowest point on the line, which can be at its very edge.
 - **Every stream station now has a bed height.** 216 are from the elevation survey and 13 from the depth map, where it read lower. At 196 the survey saw water or level ground, not the bed, so the bed is at or below the figure and the hours are the least the spot gets.
 - **This corrects an earlier note.** The depth map put the upper Pennamaquan's bed 15 to 18.5 ft above low tide. The survey found water at 0.8 ft there, 1,150 m below the head of tide. The depth map was reading the top of the water on some other day.
 - **Near the heads of tide the tide gives a short window.** Hours each tide with 3 ft or more over the lowest point, and the share of tides that get there. These are the least each spot gets: the survey mostly saw water, so the bed is lower by the depth of the stream that day.
@@ -279,10 +373,10 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
   - Pembroke (44.9312, -67.1447), 690 m from B077 and 860 m from B062. Ruins.
   - Two sites 300 m apart, north of the East Bay fish farm lease (44.9393, -67.1073 and 44.9402, -67.1035). Ruins.
   - Seven more are charted outside the bay, to the north and east.
-- **The chart draws 17 of the 123 bay spots as drying at low tide,** where the depth map has 3 to 10 ft: B002, B003, B005, B008, B009, B020, B022, B023, B025, B026, B028, B029, B042, B049, B058, B099, B123. Twelve are around North Lubec. Four are spots where the depth map keeps the net hidden at any tide.
+- **The chart draws 17 of the 123 bay spots as drying at low tide,** where the depth map has 3 to 10 ft: B002, B003, B005, B008, B009, B020, B022, B023, B025, B026, B028, B029, B042, B049, B058, B099, B123. Twelve are around North Lubec. Four are spots where the depth map keeps the net hidden at any tide. **The elevation survey backs the chart at 13 of the 17:** they fail its check. At the other four (B025, B026, B028, B123) the flight caught the tide at 2.2 to 8.3 ft, too high to tell.
 - At 64 spots the chart's depth band fits the depth map. At 18 the chart is shallower, at 6 deeper, and at 18 it draws no band.
 - **The three spots by the Reversing Falls Preserve fit the chart** (B111, B084, B037). So do B114, B059, B077 and B062. At B094, B067 and B052 the chart is shallower than the depth map.
-- **Nine bay spots sit on a charted ledge** that covers and uncovers: B002, B003, B005, B008, B013, B022, B042, B058, B099.
+- **Nine bay spots sit on a charted ledge** that covers and uncovers: B002, B003, B005, B008, B013, B022, B042, B058, B099. All nine fail the survey check.
 - **Eight have a charted rock within 25 m of the line:** B004, B040, B055, B078, B092, B114, B116, B120. Fourteen have one within 100 m.
 - **Wrecks:** one 66 m from B056, one 136 m from B109, one 346 m from B082. A wreck reported in 2018 lies at 44.9133, -67.0767.
 - **No tide rip or overfall is charted inside the bay,** not even by the Reversing Falls Preserve, where the current model has 3.8 knots. The only eddies marked are eight off Eastport, near 44.923, -66.987, and one at 44.947, -67.014.
@@ -291,8 +385,9 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 
 **Ground to cross at low tide** (bay spots, along the line across the passage).
 
-- At 45 of the 123, water reaches at least one bank at an average low tide. At 34 of those it reaches both.
+- Of the 87 that pass the survey check, water reaches at least one bank at an average low tide at 9, and both banks at 2.
 - At the other 78, the nearer bank is 50 ft or less from the water at 25, 51 to 100 ft at 31, 101 to 200 ft at 18, and more than 200 ft at 4 (B123, B105, B085, B093).
+- All 36 that fail the check were first counted as water from bank to bank. That was the depth map's smooth sheet.
 - `bottom` in `bay-narrows.csv` says whether that ground is mud flat, ledge or beach.
 
 **The tide inside the bay** (NOAA's stations; `water-and-tide.json`).
@@ -318,8 +413,18 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **No current for streams.** The tidal model doesn't reach into them, so `stream-stations.csv` has no current columns.
 - **Seal counts are old** (1981 to 2001). Read them as where seals gather.
 - **Heads of tide** are where OpenStreetMap's coastline stops, not surveyed points.
-- **The maps disagree on depth.** 44 of the 123 narrows sit where the shore map shows ground between the tide lines, yet the depth map gives 3 to 10 ft of water there at low tide. The shore map is from 1976 and the depth map is rough. Check those on the water.
-- **The maps disagree on current.** The shore map files 28 of the 72 hidden passages as channels that reach 2 knots or more. The current model calls 19 of those reachable any time. The shore map's speeds are a judgement, not measurements.
+- **The depth map is wrong in South Bay.** It shows 3 to 10 ft of water at low tide over islands, ledges and flats there. 36 bay spots fail the elevation survey's check for that reason (`bay-lines.csv`). Their rows are still in every table, with the depth map's figures. Leave them out.
+- **The depth map was checked only on the 123 lines.** Nobody has checked the rest of it. The depth layer on the site's map uses the same data.
+- **The survey sees the top of the water at the bay spots too.** At the 87 that pass it caught water, so it checks how wide the depth map's water is, not how deep.
+- **A line is one cut across a spot.** Water can pass beside a ledge the line happens to cross. The land and drying verdicts say the spot is not what the depth map drew, not that no boat could get by.
+- **The maps disagree on depth.** 44 of the 123 narrows sit where the shore map shows ground between the tide lines, yet the depth map gives 3 to 10 ft of water there at low tide. The survey settles 29 of them: they fail its check. At the other 15 it caught water. Check those on the water.
+- **The maps disagree on current.** Of the 51 hidden passages that pass the survey check, the shore map files 22 as channels that reach 2 knots or more. The current model calls 17 of those reachable any time. The shore map's speeds are a judgement, not measurements.
+- **Current directions are the model's, near the spot.** Its points are 400 m or more apart, so several spots share one, and a narrow passage steers its own water. None was checked against a measured direction. The turn of the tide is good to a quarter of an hour at best, for one average tide.
+- **OpenStreetMap's buildings are patchy.** `houseM`, `houses400m` and the sight lines in `spot-visibility.csv` count only buildings someone has drawn. Few are drawn in Dennysville, along Wilson Stream or by Little River. Go by the addresses in `spot-people.csv`.
+- **Census block counts carry noise** the Census Bureau adds for privacy, so the 800 m figures are rough. They count people living there on April 1, 2020, not summer people.
+- **An address point is a building or lot with an address.** It doesn't say whether anyone is there.
+- **Open water is measured at high tide** on the depth map, and the wind is the airport's. It sorts sheltered spots from exposed ones; it is not a wave forecast.
+- **The eelgrass maps are old:** surveyed 1993 to 1997 and 2009. Neither is current.
 - **Bottom type is read at one point.** A spot near the edge of a map unit may read as its neighbour.
 - **House distances are straight lines**, not road miles or miles by water.
 - **Low visibility is from one station**, at Eastport, and the record ends in 2011.
@@ -338,7 +443,7 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Little River's survey is older and coarser** (2010, cells of about 3 m), and every station showed water at about 19 ft. The chart draws most of it as water at low tide too. That points to a pond held behind something, but a flight at high tide would look the same (our reading).
 - **A step in a profile can be a ledge, a dam, a culvert or a road bank.** The survey doesn't say which.
 - **The charts stop at longitude 67.200 W.** The Dennys, Wilson Stream, Cathance Stream and two Hobart Stream stations are off them. A blank there does not mean clear.
-- **The chart and the depth map disagree at 41 of the 123 bay spots.** The chart's bands are wide and partly drawn from old paper charts; the depth map is rough in the shallows. Neither settles it. Check those spots at low tide.
+- **The chart and the depth map disagree at 41 of the 123 bay spots,** and at 27 of the 87 that pass the survey check. The chart's bands are wide and partly drawn from old paper charts; the depth map is rough in the shallows. Check those spots at low tide.
 - **Old weirs can foul a net.** The ruins were ruins when charted in 2002.
 - **Miles by water are the shortest way at high tide.** That way cuts across flats that are bare at low tide. Fish and boats don't have to take it.
 - **The depth map's cells are about 7 m across.** A narrow channel through a flat can be missed, so a spot can read as cut off when it isn't, and the dry-ground figures are good to about 10 ft. A bar in mid-channel is not counted as ground to cross.
@@ -351,6 +456,7 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 - **Truly always hidden needs 6.5 ft**, not 5: NOAA's lowest predicted tide is 3.46 ft below the depth data's zero.
 - **Current rule:** as under `reachByBoat` above.
 - **Where the shore map shows a faster channel than the current model,** the map will show both and go by the more careful one. NOAA's stations back this: the model reads low.
+- **Proposed, for Brett to confirm:** bay spots that fail the survey check are treated like those that fail the 5 ft rule. Off the map by default, shown dashed with a warning by the same toggle.
 
 ## Not collected yet
 
@@ -363,10 +469,13 @@ Map data © OpenStreetMap contributors (Open Database License), as of Nov 28, 20
 3. The exact spot of the Dennysville weir. It is not on any map, and an air photo didn't show it. The Pennamaquan's lowest fishway is now placed (see above).
 4. Run counts by year for the Dennys, daily counts for the Pennamaquan, and any numbers for Little River. They aren't published; Maine DMR and the Sipayik Environmental Department hold them.
 5. Which way alewives come through the bay to each stream, and where they wait. Nobody has tagged Cobscook's own fish, and the Canadian receivers stop outside the bay.
-6. The current at each narrows, measured. The shore map and the current model disagree at 19 hidden passages, and NOAA has no current station inside the bay.
+6. The current at each narrows, measured, with its direction. The shore map and the current model disagree at 17 hidden passages, and NOAA has no current station inside the bay.
 7. What the bottom is at each spot, seen at low tide. The maps are broad and one is from 1976.
 8. Lobster boats and trap lines inside the bay, and worm digging by town. A search found nothing for Cobscook.
 9. Whether alewives can get past Hobart Bog Dam, and whether Little River's fishway works. The sources disagree.
 10. Catch reports for striped bass, eels and flounder inside the bay. None was found with a place and a number.
 11. Small-boat traffic. The vessel-tracking maps don't show skiffs or canoes.
 12. Where the old weir sites at Rogers Island and Flye's Island were. Neither name is on today's map. NOAA's charts place four other old weirs inside the bay (see above).
+13. Old weir sites from old charts. Not looked at. The state's mosaic of charts from 1858 to 1909 was not found online, and the charts would have to be read by eye.
+14. A check of the whole depth map against the elevation survey. It was done only on the 123 lines across the bay spots.
+15. Fyke catches by place. The 2011 to 2013 survey's paper gives none, and the thesis behind it was not found online.

@@ -5,7 +5,8 @@ Everything here is our arithmetic on files already in the repo:
   - the two spot tables (bay-narrows.csv, stream-stations.csv),
   - NOAA's predicted high and low tides at Eastport for spring 2027 (raw/tides_eastport_2027_raw.txt),
   - NOAA's tidal datums for its four other stations inside the bay (TIDE_STATIONS below, read 2026-11-28),
-  - bed heights from the elevation survey (stream-sections.csv, written by build_stream_beds.py: run that first).
+  - bed heights from the elevation survey (stream-sections.csv, written by build_stream_beds.py, and bay-lines.csv,
+    written by build_bay_lines.py: run those two first).
 
 It writes spot-water.csv and water-and-tide.json.
 
@@ -218,8 +219,17 @@ def survey_beds():
     return {(r["stream"], int(r["upstreamM"])): r for r in csv.DictReader(open(f, encoding="utf-8"))}
 
 
+def bay_survey():
+    """What the elevation survey shows on the line across each bay spot, keyed by id; empty until that file exists."""
+    f = OUT / "bay-lines.csv"
+    if not f.exists():
+        return {}
+    return {r["id"]: r for r in csv.DictReader(open(f, encoding="utf-8"))}
+
+
 def build():
     bay = list(csv.DictReader(open(OUT / "bay-narrows.csv", encoding="utf-8")))
+    bay_sv = bay_survey()
     st = list(csv.DictReader(open(OUT / "stream-stations.csv", encoding="utf-8")))
     dsea = field(*SEA_RC)
 
@@ -312,11 +322,17 @@ def build():
             dry_a = dry_b = round((len(prof) - 1) * ft)
         deepest = min(known, key=lambda j: prof[j]) if known else None
         lname, lmi = to_launch(cell, 0)
+        # The bed: the depth map's, unless the elevation survey saw bare ground all the way between the banks. Then the survey's lowest ground is the bed.
+        sv = bay_sv.get(b["id"])
+        bed_ft, src, at_or_below = -low, "depth map", "not known"
+        if sv and sv["lowestIs"] == "ground":
+            bed_ft, src, at_or_below = float(sv["lowestBetweenBanksFt"]), "elevation survey", "no"
         out.append(dict(kind="bay", spot=b["id"], upstreamM="", lat=b["lat"], lon=b["lon"], fromBayMouthMi=round(dsea[i] / MI, 2), alongStreamLineM="", straightGapM="",
                         cutOffBelowTideFt=sl, onTheWayTo="; ".join(ways), **runs, launchByWater=lname, launchByWaterMi=lmi,
-                        **tide_at(cell), bedFt=-low, bedFrom="depth map", bedIsAtOrBelowThis="not known", **cover(-low, tide_at(cell)["tideStation"]),
+                        **tide_at(cell), bedFt=bed_ft, bedFrom=src, bedIsAtOrBelowThis=at_or_below, **cover(bed_ft, tide_at(cell)["tideStation"]),
                         dryAtLowTideFromBankA_ft=dry_a, dryAtLowTideFromBankB_ft=dry_b,
-                        deepestPointFromBankA_ft="" if deepest is None else round((len(prof) - 1 - deepest) * ft)))
+                        deepestPointFromBankA_ft="" if deepest is None else round((len(prof) - 1 - deepest) * ft),
+                        surveySays=sv["surveySays"] if sv else ""))
 
     # ---- stream stations ----
     survey = survey_beds()
@@ -336,7 +352,7 @@ def build():
                         alongStreamLineM=u - fu, straightGapM=round(gap), cutOffBelowTideFt="" if sl is None else sl, onTheWayTo="",
                         **{k: "" for key in RUN_STREAMS.values() for k in (f"to{key}HeadByWaterMi", f"extraMilesVia{key}Route")},
                         launchByWater=lname, launchByWaterMi=lmi, **tide, bedFt=bed_ft, bedFrom=src, bedIsAtOrBelowThis=at_or_below, **cover(bed_ft, tide["tideStation"]),
-                        dryAtLowTideFromBankA_ft="", dryAtLowTideFromBankB_ft="", deepestPointFromBankA_ft=""))
+                        dryAtLowTideFromBankA_ft="", dryAtLowTideFromBankB_ft="", deepestPointFromBankA_ft="", surveySays=""))
     with open(OUT / "spot-water.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
         w.writeheader()
@@ -361,7 +377,7 @@ def write_json(rows, heads, launch):
     with_bed = [r for r in st if r["bedFt"] != ""]
     doc = {
         "what": "How far each net spot is by water, how long each tide covers it, and the ground to cross at low tide. Read it with spot-water.csv.",
-        "checked": "2026-11-28",
+        "checked": "2026-11-29",
         "ourArithmetic": "Every figure here and in spot-water.csv is our arithmetic on the depth map, the two spot tables and NOAA's tide figures. None was measured at the spot.",
         "byWater": {
             "start": {"what": "The bay mouth: mid-channel off Estes Head, Eastport. Miles are counted from here.", "lat": MOUTH[0], "lon": MOUTH[1]},
@@ -393,13 +409,19 @@ def write_json(rows, heads, launch):
                 "Then each station's heights are moved onto the depth map's zero (see zeroNote).",
                 "Between a high and the next low the water follows half a cosine wave.",
                 f"A tide here is {round(HOURS_PER_TIDE, 2)} hours: the {len(SERIES['Eastport'][1])} high tides in the period, evenly shared.",
-                "bedFt is the bed against the depth map's zero. For a bay spot it is the depth map's lowTideFt, as a negative number. For a stream station it is the lower of the depth map's reading and the elevation survey's (stream-sections.csv): either can be the top of the water, so the lower one is nearer the bed.",
+                "bedFt is the bed against the depth map's zero. For a bay spot it is the depth map's lowTideFt, as a negative number, unless the elevation survey saw bare ground all the way between the mapped banks (bay-lines.csv): then it is the survey's lowest ground there, and bedFrom says so. For a stream station it is the lower of the depth map's reading and the elevation survey's (stream-sections.csv): either can be the top of the water, so the lower one is nearer the bed.",
+                "surveySays (bay): the elevation survey's reading of the line across the spot, from bay-lines.csv: water, dries at low tide, or land.",
                 "bedIsAtOrBelowThis: yes where the survey's lowest stretch was water or level ground, so the true bed is at or below bedFt and the hours are at least what is shown.",
                 f"hoursPerTideAtLeast3Ft: hours with {NET_FT} ft or more over the bed, enough to cover the net. hoursPerTideAtLeast5Ft: {HIDE_FT} ft or more, the net hidden by 2 ft. tidesGiving...Pct: share of high tides that reach that depth at all. hoursTideBelowBedPerTide: hours the tide is below bedFt. A stream still carries its own water then.",
             ],
         },
         "counts": {
             "baySpots": len(bay),
+            "baySpotsTheSurveyCallsWater": sum(1 for r in bay if r["surveySays"] == "water"),
+            "baySpotsTheSurveyCallsDryAtLowTide": sum(1 for r in bay if r["surveySays"] == "dries at low tide"),
+            "baySpotsTheSurveyCallsLand": sum(1 for r in bay if r["surveySays"] == "land"),
+            "baySpotsWith3FtOnEveryTide": sum(1 for r in bay if r["tidesGiving3FtPct"] == 100),
+            "baySpotsTheTideNeverGives3Ft": sum(1 for r in bay if r["tidesGiving3FtPct"] == 0),
             "streamStations": len(st),
             "streamStationsWithABedHeight": len(with_bed),
             "ofThoseWith3FtOnEveryTide": sum(1 for r in with_bed if r["tidesGiving3FtPct"] == 100),
@@ -409,6 +431,7 @@ def write_json(rows, heads, launch):
             "ofThoseTheTideNeverGives3Ft": sum(1 for r in with_bed if r["tidesGiving3FtPct"] == 0),
         },
         "cautions": [
+            "In South Bay the depth map is a smooth sheet that runs across islands and ledges. The elevation survey shows 22 of the 123 bay spots are bare ground or land on the line between their mapped banks, and at 14 more the water it saw was under 0.8 times what the depth map has under water at the same tide. All 36 are in South Bay. For those the miles by water, cutOffBelowTideFt and the dry-ground figures rest on water that is not there. See bay-lines.csv.",
             "The depth map's cells are about 7 m across. A narrow channel through a flat can be missed, so cutOffBelowTideFt can read too high and the dry-ground figures are good to about 10 ft.",
             "The way by water is the shortest one at high tide. It cuts across flats that are bare at low tide, and neither fish nor boats have to take the shortest way.",
             "Wilson Stream and East Stream lie beyond the depth map: 1.3 km and 1.5 km of their figures are straight lines over water the map does not cover. Treat them as rough.",

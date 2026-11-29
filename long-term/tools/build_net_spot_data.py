@@ -6,6 +6,8 @@ tidies them and adds what the repo already knows (towns, tidal currents, launche
 
 Run:  python3 long-term/tools/build_net_spot_data.py
 It reads stream_rows_raw.txt, bay_rows_raw.txt and bay_islands_raw.txt from spot-data/raw/.
+houses-to-spots.csv also reads bay-lines.csv when it is there (build_bay_lines.py writes it from bay-narrows.csv),
+so on a first build run this script, then build_bay_lines.py, then this script again.
 """
 import csv, json, math, re, sys
 from pathlib import Path
@@ -280,7 +282,12 @@ def houses():
 
 def build_houses(rows, bay):
     """houses-to-spots.csv: straight-line miles from each house for sale to the run streams and the net spots."""
-    good_bay = [b for b in bay if b["hidden"] != "shows at low tide" and not b["note"]]
+    # Leave out the bay spots the elevation survey shows are not water as mapped (bay-lines.csv, once build_bay_lines.py has run).
+    fails = set()
+    if (OUT / "bay-lines.csv").exists():
+        fails = {r["id"] for r in csv.DictReader(open(OUT / "bay-lines.csv", encoding="utf-8"))
+                 if r["depthMapAgainstSurvey"] in ("depth map has water where the survey has ground", "depth map shows more water")}
+    good_bay = [b for b in bay if b["hidden"] != "shows at low tide" and not b["note"] and b["id"] not in fails]
     narrow = [r for r in rows if r["water"] == "tidal" and r["widthFt"] <= 120]
     out = []
     for h in houses():

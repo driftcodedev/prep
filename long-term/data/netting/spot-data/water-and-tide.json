@@ -1,6 +1,6 @@
 {
  "what": "How far each net spot is by water, how long each tide covers it, and the ground to cross at low tide. Read it with spot-water.csv.",
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "ourArithmetic": "Every figure here and in spot-water.csv is our arithmetic on the depth map, the two spot tables and NOAA's tide figures. None was measured at the spot.",
  "byWater": {
   "start": {
@@ -505,13 +505,19 @@
    "Then each station's heights are moved onto the depth map's zero (see zeroNote).",
    "Between a high and the next low the water follows half a cosine wave.",
    "A tide here is 12.43 hours: the 139 high tides in the period, evenly shared.",
-   "bedFt is the bed against the depth map's zero. For a bay spot it is the depth map's lowTideFt, as a negative number. For a stream station it is the lower of the depth map's reading and the elevation survey's (stream-sections.csv): either can be the top of the water, so the lower one is nearer the bed.",
+   "bedFt is the bed against the depth map's zero. For a bay spot it is the depth map's lowTideFt, as a negative number, unless the elevation survey saw bare ground all the way between the mapped banks (bay-lines.csv): then it is the survey's lowest ground there, and bedFrom says so. For a stream station it is the lower of the depth map's reading and the elevation survey's (stream-sections.csv): either can be the top of the water, so the lower one is nearer the bed.",
+   "surveySays (bay): the elevation survey's reading of the line across the spot, from bay-lines.csv: water, dries at low tide, or land.",
    "bedIsAtOrBelowThis: yes where the survey's lowest stretch was water or level ground, so the true bed is at or below bedFt and the hours are at least what is shown.",
    "hoursPerTideAtLeast3Ft: hours with 3 ft or more over the bed, enough to cover the net. hoursPerTideAtLeast5Ft: 5 ft or more, the net hidden by 2 ft. tidesGiving...Pct: share of high tides that reach that depth at all. hoursTideBelowBedPerTide: hours the tide is below bedFt. A stream still carries its own water then."
   ]
  },
  "counts": {
   "baySpots": 123,
+  "baySpotsTheSurveyCallsWater": 101,
+  "baySpotsTheSurveyCallsDryAtLowTide": 13,
+  "baySpotsTheSurveyCallsLand": 9,
+  "baySpotsWith3FtOnEveryTide": 116,
+  "baySpotsTheTideNeverGives3Ft": 3,
   "streamStations": 229,
   "streamStationsWithABedHeight": 229,
   "ofThoseWith3FtOnEveryTide": 150,
@@ -521,6 +527,7 @@
   "ofThoseTheTideNeverGives3Ft": 56
  },
  "cautions": [
+  "In South Bay the depth map is a smooth sheet that runs across islands and ledges. The elevation survey shows 22 of the 123 bay spots are bare ground or land on the line between their mapped banks, and at 14 more the water it saw was under 0.8 times what the depth map has under water at the same tide. All 36 are in South Bay. For those the miles by water, cutOffBelowTideFt and the dry-ground figures rest on water that is not there. See bay-lines.csv.",
   "The depth map's cells are about 7 m across. A narrow channel through a flat can be missed, so cutOffBelowTideFt can read too high and the dry-ground figures are good to about 10 ft.",
   "The way by water is the shortest one at high tide. It cuts across flats that are bare at low tide, and neither fish nor boats have to take the shortest way.",
   "Wilson Stream and East Stream lie beyond the depth map: 1.3 km and 1.5 km of their figures are straight lines over water the map does not cover. Treat them as rough.",

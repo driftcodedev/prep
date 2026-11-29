@@ -1,0 +1,867 @@
+{
+ "what": "People, roads and tracks, eelgrass, rockweed sectors, the state's weir points, the tidal current's direction and the wind's reach at the net spots. Read it with spot-people.csv, spot-weed-weirs.csv, bay-current-wind.csv and bay-lines.csv.",
+ "baySpotsThatPass": "The counts for bay spots here cover the 87 that pass the elevation survey's check: depthMapAgainstSurvey in bay-lines.csv is 'agree' or 'depth map shows less water'. The other 36, all in South Bay, are in the tables but not in the counts.",
+ "checked": "2026-11-29",
+ "people": {
+  "sources": [
+   "US Census Bureau, 2020 Census blocks (TIGERweb, Tracts_Blocks layer 12): residents (POP100) and housing units (HU100) by block.",
+   "2020 Census Demographic and Housing Characteristics by block group, from Esri's copy (USA_Census_2020_DHC_Housing_Units): housing units, occupied, vacant, and vacant for seasonal, recreational or occasional use.",
+   "Maine E911 address points (Maine_E911_Addresses_Feature) and roads (Maine_E911_Roads_Feature), Maine GeoLibrary.",
+   "OpenStreetMap tracks, paths, footways and cycleways, through the Overpass API. © OpenStreetMap contributors."
+  ],
+  "method_ourArithmetic": [
+   "residents800m, housingUnits800m and the 1,600 m pair: each census block's count times the share of the block inside the circle, added up. The share is counted on points 80 m apart.",
+   "addresses400m, 800m, 1600m and nearestAddressM: E911 address points, leaving out vacant lots, parking, cemeteries, towers, parks, utilities, boat landings, airports and attractions (4,374 of 4,632 kept).",
+   "blockGroupSeasonalPct: homes the census counted as vacant for seasonal, recreational or occasional use, as a share of all homes in the spot's block group. blockGroupLivedInPct: occupied homes as a share.",
+   "nearestRoadM, nearestRoadClass, nearestRoadKeptBy: the nearest E911 road of any kind, private roads included. Blank at 3,000 m or more.",
+   "trackM, pathM: the nearest OpenStreetMap track, and the nearest path, footway or cycleway. Blank at 2,000 m or more."
+  ],
+  "blockGroupsWithSpots": [
+   {
+    "tract": "9556",
+    "blockGroup": "1",
+    "residents": 1285,
+    "housingUnits": 820,
+    "occupied": 558,
+    "seasonal": 193,
+    "seasonalPct": 24,
+    "spots": 30
+   },
+   {
+    "tract": "9556",
+    "blockGroup": "2",
+    "residents": 748,
+    "housingUnits": 333,
+    "occupied": 311,
+    "seasonal": 6,
+    "seasonalPct": 2,
+    "spots": 13
+   },
+   {
+    "tract": "9557",
+    "blockGroup": "1",
+    "residents": 1288,
+    "housingUnits": 1083,
+    "occupied": 651,
+    "seasonal": 276,
+    "seasonalPct": 25,
+    "spots": 8
+   },
+   {
+    "tract": "9558",
+    "blockGroup": "1",
+    "residents": 430,
+    "housingUnits": 430,
+    "occupied": 245,
+    "seasonal": 133,
+    "seasonalPct": 31,
+    "spots": 2
+   },
+   {
+    "tract": "9558",
+    "blockGroup": "2",
+    "residents": 709,
+    "housingUnits": 525,
+    "occupied": 312,
+    "seasonal": 136,
+    "seasonalPct": 26,
+    "spots": 185
+   },
+   {
+    "tract": "9559",
+    "blockGroup": "1",
+    "residents": 838,
+    "housingUnits": 548,
+    "occupied": 376,
+    "seasonal": 121,
+    "seasonalPct": 22,
+    "spots": 35
+   },
+   {
+    "tract": "9559",
+    "blockGroup": "2",
+    "residents": 788,
+    "housingUnits": 521,
+    "occupied": 365,
+    "seasonal": 112,
+    "seasonalPct": 21,
+    "spots": 56
+   },
+   {
+    "tract": "9559",
+    "blockGroup": "3",
+    "residents": 1064,
+    "housingUnits": 926,
+    "occupied": 476,
+    "seasonal": 402,
+    "seasonalPct": 43,
+    "spots": 23
+   }
+  ],
+  "washingtonCounty": {
+   "blockGroups": 35,
+   "residents": 31095,
+   "housingUnits": 21594,
+   "occupied": 13757,
+   "seasonal": 5750
+  },
+  "counts": {
+   "baySpotsThatPassTheSurveyCheck": 87,
+   "ofThoseWithNoAddressWithin400m": 42,
+   "ofThoseWithNoAddressWithin800m": 19,
+   "streamStationsWithNoAddressWithin400m": 32,
+   "streamStationsWithNoAddressWithin800m": 5,
+   "spotsWithATrackOrPathWithin100m": 62,
+   "nearestRoadClasses": {
+    "Local, Townway": 218,
+    "Private, Private": 42,
+    "Local": 16,
+    "Secondary, State Highway": 69,
+    "Secondary, State Aid": 7
+   }
+  },
+  "cautions": [
+   "The Census Bureau adds statistical noise to block counts to protect privacy. A block's figure can be off by a few people, so read the 800 m figures as rough.",
+   "The census counted people where they lived on April 1, 2020. Summer people are not residents. The seasonal share is by block group, which is far bigger than a spot's surroundings.",
+   "An E911 address point is a building or lot with an address. It does not say whether anyone is there. Only 11 in the box are marked seasonal, so the address layer can't split year-round from summer homes.",
+   "OpenStreetMap's tracks and paths are whatever volunteers have drawn. A spot with none nearby may still have a woods road.",
+   "No names, phone numbers or street addresses were copied."
+  ]
+ },
+ "weedAndWeirs": {
+  "sources": [
+   "Maine DMR eelgrass maps: 2010 (flown 2009) and 1997 (surveyed 1993 to 1997), MaineDMR_Eelgrass layers 2 and 3. In our box: 61 beds, 221 acres in 2010; 579 beds, 1,257 acres in 1997.",
+   "Maine DMR Cobscook Bay rockweed sectors (MaineDMR_Cobscook_Rockweed_Sectors): 36 numbered sectors and one called Park.",
+   "Maine DMR herring weirs 2010 (MaineDMR_Herring_Weirs_2010): 37 points in our box."
+  ],
+  "columns": [
+   "eelgrass2010M, eelgrass1997M: metres to the nearest mapped bed. 0 is on a bed. Blank is 1,000 m or more. Cover is the state's class, 1 thinnest to 4 thickest.",
+   "lineOnEelgrass2010Pct, lineOnEelgrass1997Pct (bay): share of the line across the passage that lies on a mapped bed.",
+   "rockweedSector, rockweedArea, rockweedSectorM: the state's rockweed harvest sector within 500 m, and metres to it (0 is inside).",
+   "stateWeirM, stateWeirStatus: the nearest point on the state's 2010 weir layer. Blank at 5,000 m or more."
+  ],
+  "stateWeirPoints": [
+   {
+    "lat": 44.93343,
+    "lon": -67.11017,
+    "status": "Not Found",
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 1233
+   },
+   {
+    "lat": 44.93764,
+    "lon": -67.10557,
+    "status": "Not Found",
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 1345
+   },
+   {
+    "lat": 44.97058,
+    "lon": -67.05038,
+    "status": "Active",
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 6102
+   },
+   {
+    "lat": 44.90152,
+    "lon": -67.00872,
+    "status": "Not Found",
+    "nearestBaySpot": "B109",
+    "nearestBaySpotM": 512
+   },
+   {
+    "lat": 44.92628,
+    "lon": -67.00787,
+    "status": "Not Found",
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 1924
+   },
+   {
+    "lat": 44.92971,
+    "lon": -67.01221,
+    "status": "Not Found",
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 1992
+   },
+   {
+    "lat": 44.94121,
+    "lon": -67.0307,
+    "status": "Not Found",
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 2971
+   },
+   {
+    "lat": 44.94743,
+    "lon": -67.03442,
+    "status": "Not Found",
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 3698
+   },
+   {
+    "lat": 44.95418,
+    "lon": -67.03707,
+    "status": "Not Found",
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 4475
+   },
+   {
+    "lat": 44.95978,
+    "lon": -67.03793,
+    "status": "Not Found",
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 5099
+   },
+   {
+    "lat": 44.96318,
+    "lon": -67.04096,
+    "status": "Not Found",
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 5517
+   },
+   {
+    "lat": 44.96662,
+    "lon": -67.04557,
+    "status": "Not Found",
+    "nearestBaySpot": "B093",
+    "nearestBaySpotM": 5974
+   },
+   {
+    "lat": 44.97589,
+    "lon": -67.04876,
+    "status": "Active",
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 6652
+   },
+   {
+    "lat": 44.98028,
+    "lon": -67.04905,
+    "status": "Not Found",
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 7044
+   },
+   {
+    "lat": 44.98385,
+    "lon": -67.05129,
+    "status": "Not Found",
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 7291
+   },
+   {
+    "lat": 44.98836,
+    "lon": -67.05323,
+    "status": "Not Found",
+    "nearestBaySpot": "B115",
+    "nearestBaySpotM": 7658
+   },
+   {
+    "lat": 44.9937,
+    "lon": -67.0604,
+    "status": "Not Found",
+    "nearestBaySpot": "B085",
+    "nearestBaySpotM": 7923
+   },
+   {
+    "lat": 44.99914,
+    "lon": -67.06285,
+    "status": "Not Found",
+    "nearestBaySpot": "B085",
+    "nearestBaySpotM": 8253
+   },
+   {
+    "lat": 44.83096,
+    "lon": -66.97227,
+    "status": "Not Found",
+    "nearestBaySpot": "B055",
+    "nearestBaySpotM": 3358
+   },
+   {
+    "lat": 45.0172,
+    "lon": -67.07344,
+    "status": "Not Found",
+    "nearestBaySpot": "B085",
+    "nearestBaySpotM": 9476
+   },
+   {
+    "lat": 45.00758,
+    "lon": -67.07025,
+    "status": "Active",
+    "nearestBaySpot": "B085",
+    "nearestBaySpotM": 8674
+   },
+   {
+    "lat": 45.01164,
+    "lon": -67.07103,
+    "status": "Not Found",
+    "nearestBaySpot": "B085",
+    "nearestBaySpotM": 9027
+   },
+   {
+    "lat": 45.00241,
+    "lon": -67.06718,
+    "status": "Active",
+    "nearestBaySpot": "B085",
+    "nearestBaySpotM": 8333
+   },
+   {
+    "lat": 45.01941,
+    "lon": -67.07362,
+    "status": "Not Found",
+    "nearestBaySpot": "B085",
+    "nearestBaySpotM": 9688
+   },
+   {
+    "lat": 45.03167,
+    "lon": -67.08074,
+    "status": "Not Found",
+    "nearestBaySpot": "B085",
+    "nearestBaySpotM": 10710
+   },
+   {
+    "lat": 44.75005,
+    "lon": -67.07289,
+    "status": "Remnants",
+    "nearestBaySpot": "B123",
+    "nearestBaySpotM": 9869
+   },
+   {
+    "lat": 44.76237,
+    "lon": -67.06148,
+    "status": "Not Found",
+    "nearestBaySpot": "B008",
+    "nearestBaySpotM": 8709
+   },
+   {
+    "lat": 44.76934,
+    "lon": -67.05891,
+    "status": "Not Found",
+    "nearestBaySpot": "B008",
+    "nearestBaySpotM": 7918
+   },
+   {
+    "lat": 44.76813,
+    "lon": -67.05325,
+    "status": "Not Found",
+    "nearestBaySpot": "B008",
+    "nearestBaySpotM": 8027
+   },
+   {
+    "lat": 44.77317,
+    "lon": -67.02181,
+    "status": "Remnants",
+    "nearestBaySpot": "B008",
+    "nearestBaySpotM": 7798
+   },
+   {
+    "lat": 44.77904,
+    "lon": -67.01142,
+    "status": "Not Found",
+    "nearestBaySpot": "B008",
+    "nearestBaySpotM": 7475
+   },
+   {
+    "lat": 44.7816,
+    "lon": -67.00977,
+    "status": "Not Found",
+    "nearestBaySpot": "B008",
+    "nearestBaySpotM": 7273
+   },
+   {
+    "lat": 44.78796,
+    "lon": -67.00411,
+    "status": "Not Found",
+    "nearestBaySpot": "B008",
+    "nearestBaySpotM": 6872
+   },
+   {
+    "lat": 44.85209,
+    "lon": -67.01032,
+    "status": "Remnants",
+    "nearestBaySpot": "B076",
+    "nearestBaySpotM": 978
+   },
+   {
+    "lat": 44.86455,
+    "lon": -67.01034,
+    "status": "Not Found",
+    "nearestBaySpot": "B106",
+    "nearestBaySpotM": 153
+   },
+   {
+    "lat": 44.86684,
+    "lon": -67.04074,
+    "status": "Not Found",
+    "nearestBaySpot": "B108",
+    "nearestBaySpotM": 367
+   },
+   {
+    "lat": 44.73698,
+    "lon": -67.09944,
+    "status": "Not Found",
+    "nearestBaySpot": "B123",
+    "nearestBaySpotM": 9823
+   }
+  ],
+  "stateWeirStatusCounts": {
+   "Not Found": 30,
+   "Active": 4,
+   "Remnants": 3
+  },
+  "counts": {
+   "baySpotsThatPassTheSurveyCheck": 87,
+   "ofThoseWithin100mOfEelgrassIn1997": 24,
+   "ofThoseWithin100mOfEelgrassIn2010": 0,
+   "ofThoseWhoseLineCrossedEelgrassIn1997": [
+    "B026",
+    "B043",
+    "B046",
+    "B052",
+    "B059",
+    "B063",
+    "B066",
+    "B068",
+    "B073",
+    "B089",
+    "B106",
+    "B107"
+   ],
+   "ofThoseWhoseLineCrossedEelgrassIn2010": [],
+   "ofThoseWithin1000mOfAStateWeirPoint": [
+    "B076",
+    "B082",
+    "B102",
+    "B103",
+    "B106",
+    "B108",
+    "B109",
+    "B122"
+   ]
+  },
+  "cautions": [
+   "The two eelgrass maps were made 12 to 16 years apart and the later one shows a sixth of the earlier acreage in our box. Neither is current.",
+   "The rockweed layer marks harvest sectors, not where the weed grows. It says who else may be working that shore, no more.",
+   "The weir layer's status is from 2010. It also holds a name, address and phone number for each weir; those are people's details and were not copied. Its spelling 'Acitve' is read as Active.",
+   "Old weir sites on old charts were not looked at by eye. The weir sites here are the state's 2010 points and the ones NOAA's current charts draw (chart-features.json)."
+  ]
+ },
+ "currentDirection": {
+  "source": "The tidal current model already in the repo (data/currents.json): NOAA's WebGNOME location file for Passamaquoddy Bay, from the Bedford Institute of Oceanography's QUODDY model. Twelve pictures of the current through one average tide.",
+  "model": {
+   "hoursBetweenPatterns": 1.035,
+   "highWaterPattern": 2.56,
+   "lowWaterPattern": 8.56,
+   "points": 2492
+  },
+  "method_ourArithmetic": [
+   "Each bay spot takes the nearest model point within half a mile (modelPointMi). The model's points are 400 m or more apart, so several spots can share one.",
+   "floodPeakKnots and ebbPeakKnots: the fastest of the pictures while the tide rises at Eastport, and while it falls. floodRunsToward and ebbRunsToward: the way the water is going then.",
+   "floodToLineDeg, ebbToLineDeg: the angle between that current and the line across the passage (lineBearingDeg). 90 is straight through the passage, 0 is along the line. Blank under 0.1 knots.",
+   "currentRuns: through the passage at 60 degrees or more (the two averaged), at a slant from 30 to 60, along the line under 30.",
+   "floodEndsAfterEastportHighWaterMin: minutes after high water at Eastport that the current at the point stops running the flood's way. ebbEndsAfterEastportLowWaterMin: the same for the ebb, after Eastport's low water. Negative is before. Found by a straight line between two pictures 62 minutes apart, rounded to 5 minutes.",
+   "modelDryHoursPerTide: hours a tide the model has its point dry."
+  ],
+  "counts": {
+   "baySpotsWithAModelPoint": 122,
+   "ofTheSpotsThatPassTheSurveyCheck": 87,
+   "currentRuns": {
+    "at a slant": 13,
+    "through the passage": 42,
+    "under 0.1 knots or no model point": 10,
+    "along the line, past the passage": 22
+   }
+  },
+  "cautions": [
+   "The model point is not in the passage. In a narrow passage the water has to run along the passage whatever the model's nearest point says. Read currentRuns as: does the main stream nearby set through this passage or past it.",
+   "The model reads low on speed (NOAA's strongest peaks at its four stations are 1.4 to 2.3 times the model's fastest), and no direction here was checked against a measured one.",
+   "The turn of the tide is good to a quarter of an hour at best. The pilot book says slack water in the fast narrows lasts 5 to 15 minutes.",
+   "It is one average tide. Spring tides run harder and neap tides slacker."
+  ]
+ },
+ "wind": {
+  "source": "Eastport Municipal Airport (EPM), hourly and special readings 2001 to 2010, from the Iowa Environmental Mesonet's ASOS archive. Counted here by the direction the wind blows from (ourArithmetic).",
+  "byMonth": [
+   {
+    "month": "Jan",
+    "readings": 21610,
+    "at5KnotsOrMorePct": {
+     "N": 14.5,
+     "NE": 3.5,
+     "E": 1.7,
+     "SE": 1.0,
+     "S": 4.4,
+     "SW": 4.8,
+     "W": 10.7,
+     "NW": 17.4
+    },
+    "at10KnotsOrMorePct": {
+     "N": 4.6,
+     "NE": 1.1,
+     "E": 0.4,
+     "SE": 0.4,
+     "S": 2.2,
+     "SW": 1.1,
+     "W": 2.4,
+     "NW": 5.2
+    }
+   },
+   {
+    "month": "Feb",
+    "readings": 19678,
+    "at5KnotsOrMorePct": {
+     "N": 12.3,
+     "NE": 3.3,
+     "E": 3.7,
+     "SE": 1.7,
+     "S": 5.0,
+     "SW": 7.1,
+     "W": 12.0,
+     "NW": 19.8
+    },
+    "at10KnotsOrMorePct": {
+     "N": 4.2,
+     "NE": 1.4,
+     "E": 1.4,
+     "SE": 0.5,
+     "S": 2.5,
+     "SW": 3.0,
+     "W": 3.9,
+     "NW": 6.6
+    }
+   },
+   {
+    "month": "Mar",
+    "readings": 21844,
+    "at5KnotsOrMorePct": {
+     "N": 13.9,
+     "NE": 4.7,
+     "E": 3.9,
+     "SE": 2.2,
+     "S": 11.4,
+     "SW": 8.7,
+     "W": 10.9,
+     "NW": 13.5
+    },
+    "at10KnotsOrMorePct": {
+     "N": 6.3,
+     "NE": 2.7,
+     "E": 1.4,
+     "SE": 0.6,
+     "S": 6.2,
+     "SW": 3.9,
+     "W": 3.1,
+     "NW": 4.7
+    }
+   },
+   {
+    "month": "Apr",
+    "readings": 21046,
+    "at5KnotsOrMorePct": {
+     "N": 13.7,
+     "NE": 5.4,
+     "E": 6.6,
+     "SE": 3.0,
+     "S": 14.4,
+     "SW": 9.6,
+     "W": 6.2,
+     "NW": 11.0
+    },
+    "at10KnotsOrMorePct": {
+     "N": 5.8,
+     "NE": 2.1,
+     "E": 1.4,
+     "SE": 0.8,
+     "S": 6.9,
+     "SW": 3.9,
+     "W": 1.4,
+     "NW": 4.1
+    }
+   },
+   {
+    "month": "May",
+    "readings": 21392,
+    "at5KnotsOrMorePct": {
+     "N": 10.6,
+     "NE": 5.7,
+     "E": 7.0,
+     "SE": 2.4,
+     "S": 16.1,
+     "SW": 12.9,
+     "W": 4.6,
+     "NW": 7.7
+    },
+    "at10KnotsOrMorePct": {
+     "N": 4.5,
+     "NE": 2.4,
+     "E": 1.2,
+     "SE": 0.2,
+     "S": 7.3,
+     "SW": 5.7,
+     "W": 1.0,
+     "NW": 2.2
+    }
+   },
+   {
+    "month": "Jun",
+    "readings": 20353,
+    "at5KnotsOrMorePct": {
+     "N": 7.0,
+     "NE": 4.2,
+     "E": 8.6,
+     "SE": 2.5,
+     "S": 16.0,
+     "SW": 11.8,
+     "W": 3.8,
+     "NW": 4.9
+    },
+    "at10KnotsOrMorePct": {
+     "N": 2.4,
+     "NE": 0.8,
+     "E": 0.6,
+     "SE": 0.2,
+     "S": 5.2,
+     "SW": 3.5,
+     "W": 0.4,
+     "NW": 1.0
+    }
+   },
+   {
+    "month": "Jul",
+    "readings": 21303,
+    "at5KnotsOrMorePct": {
+     "N": 4.2,
+     "NE": 1.4,
+     "E": 4.5,
+     "SE": 2.2,
+     "S": 21.5,
+     "SW": 16.3,
+     "W": 3.2,
+     "NW": 3.3
+    },
+    "at10KnotsOrMorePct": {
+     "N": 0.6,
+     "NE": 0.2,
+     "E": 0.2,
+     "SE": 0.1,
+     "S": 7.5,
+     "SW": 5.0,
+     "W": 0.3,
+     "NW": 0.4
+    }
+   },
+   {
+    "month": "Aug",
+    "readings": 21260,
+    "at5KnotsOrMorePct": {
+     "N": 5.6,
+     "NE": 1.6,
+     "E": 2.5,
+     "SE": 1.9,
+     "S": 19.1,
+     "SW": 13.8,
+     "W": 3.4,
+     "NW": 4.4
+    },
+    "at10KnotsOrMorePct": {
+     "N": 0.8,
+     "NE": 0.4,
+     "E": 0.0,
+     "SE": 0.1,
+     "S": 7.1,
+     "SW": 4.2,
+     "W": 0.2,
+     "NW": 0.5
+    }
+   },
+   {
+    "month": "Sep",
+    "readings": 20825,
+    "at5KnotsOrMorePct": {
+     "N": 9.1,
+     "NE": 1.7,
+     "E": 3.0,
+     "SE": 2.3,
+     "S": 19.2,
+     "SW": 12.1,
+     "W": 3.4,
+     "NW": 6.4
+    },
+    "at10KnotsOrMorePct": {
+     "N": 1.8,
+     "NE": 0.2,
+     "E": 0.1,
+     "SE": 0.5,
+     "S": 7.8,
+     "SW": 3.8,
+     "W": 0.3,
+     "NW": 1.0
+    }
+   },
+   {
+    "month": "Oct",
+    "readings": 20938,
+    "at5KnotsOrMorePct": {
+     "N": 12.4,
+     "NE": 2.9,
+     "E": 3.3,
+     "SE": 2.4,
+     "S": 11.9,
+     "SW": 10.6,
+     "W": 7.8,
+     "NW": 10.1
+    },
+    "at10KnotsOrMorePct": {
+     "N": 3.9,
+     "NE": 0.8,
+     "E": 0.9,
+     "SE": 0.7,
+     "S": 6.7,
+     "SW": 3.7,
+     "W": 1.2,
+     "NW": 2.2
+    }
+   },
+   {
+    "month": "Nov",
+    "readings": 20220,
+    "at5KnotsOrMorePct": {
+     "N": 13.2,
+     "NE": 3.3,
+     "E": 3.0,
+     "SE": 2.8,
+     "S": 10.8,
+     "SW": 8.1,
+     "W": 8.0,
+     "NW": 12.2
+    },
+    "at10KnotsOrMorePct": {
+     "N": 3.9,
+     "NE": 1.1,
+     "E": 0.9,
+     "SE": 1.1,
+     "S": 6.0,
+     "SW": 3.1,
+     "W": 2.0,
+     "NW": 3.6
+    }
+   },
+   {
+    "month": "Dec",
+    "readings": 21423,
+    "at5KnotsOrMorePct": {
+     "N": 14.0,
+     "NE": 3.5,
+     "E": 1.8,
+     "SE": 2.1,
+     "S": 5.8,
+     "SW": 8.0,
+     "W": 11.2,
+     "NW": 15.4
+    },
+    "at10KnotsOrMorePct": {
+     "N": 6.0,
+     "NE": 1.5,
+     "E": 0.8,
+     "SE": 1.0,
+     "S": 3.0,
+     "SW": 2.8,
+     "W": 2.4,
+     "NW": 4.6
+    }
+   }
+  ],
+  "runSeason": {
+   "months": "April to June",
+   "readings": 62791,
+   "at10KnotsOrMorePct": {
+    "N": 4.3,
+    "NE": 1.8,
+    "E": 1.1,
+    "SE": 0.4,
+    "S": 6.5,
+    "SW": 4.4,
+    "W": 0.9,
+    "NW": 2.5
+   },
+   "at10KnotsOrMoreFromAnyDirectionPct": 21.8
+  },
+  "method_ourArithmetic": [
+   "openWaterN_M to openWaterNW_M: metres of water lying that way from the spot, on the depth map at an average high tide. Each is the average of five lines fanned 20 degrees either side. Rounded to 10 m.",
+   "A wind from the north builds its waves over openWaterN_M, and so on round the compass.",
+   "openWaterRunsOffTheMap: directions where a line reached the edge of the depth map, so the true figure is larger.",
+   "openWaterUpwindWhenWindyAprJunM: the open water upwind, averaged over the April to June readings of 10 knots or more, by direction.",
+   "windyOverOpenWaterAprJunPct: share of all April to June readings with 10 knots or more from a direction with 800 m (half a mile) or more of open water.",
+   "Blank at the 36 bay spots that fail the elevation survey's check (bay-lines.csv): the depth map's water there is not to be trusted."
+  ],
+  "counts": {
+   "baySpotsWithFigures": 87,
+   "ofThoseWithNoHalfMileOfOpenWaterAnyWay": 7,
+   "ofThoseWindyOverOpenWater5PctOrMore": 44
+  },
+  "cautions": [
+   "The wind is from the airport, not the water, and the record is 2001 to 2010.",
+   "Open water is measured at high tide. At low tide the flats cut it short.",
+   "In South Bay the depth map shows water over islands and ledges (see bay-lines.csv), so open water reads too long for any line that crosses it.",
+   "Waves also come round corners and the tide running against the wind steepens them. This is a first sort, not a forecast."
+  ]
+ },
+ "fishSurveyFykeNets": {
+  "source": "Vieser, Zydlewski and McCleave (2018), Finfish diversity and distribution in a boreal, macrotidal bay, Northeastern Naturalist 25(4): 545-570. Sampling in May, June, August and September, 2011 to 2013.",
+  "url": "https://www.eaglehill.us/NENAonline/articles/NENA-25-4/12-Zydlewski.shtml",
+  "read": "2026-11-29, through a text reader, not by eye. Check the paper before leaning on a figure.",
+  "alreadyInTheRepo": "data/netting/findings.md, section 2, has the 2012 fyke catch by month (94 fish in 25 sets, 60 tomcod, 1 alewife) and the three fyke sites.",
+  "whatItGives": [
+   "No fyke catch by site, sub-bay or month. The paper uses the fyke catch only to list species, because of 'low catch and variable effort'.",
+   "Atlantic tomcod was the most abundant fish in the fyke nets (121 fish).",
+   "The fyke nets were 1.2 m high with one wing of 9.1 m and one of 18.3 m, 2.5 cm mesh throughout, and a cod end in three sections, each behind a tapered throat 30.5 cm across.",
+   "Two nets were set by hand at low tide to fish from mid-flood to mid-ebb, cod ends parallel to the shore, wings angled away in a Y.",
+   "The text says fyke nets were used in 2012 and 2013, at the northern site in each sub-bay, leaving out the Pennamaquan River site.",
+   "The paper counts 72 fyke sets against 390 seine hauls, 112 benthic trawls and 111 pelagic trawls."
+  ],
+  "alewifeAllGears": {
+   "what": "Alewives caught by all gears together, by month, as the paper's species table gives them. 3,347 in all. Alewife was taken by benthic trawl, pelagic trawl, seine and fyke net; the seine took a third or more.",
+   "byMonth": [
+    {
+     "year": 2011,
+     "month": "Sep",
+     "fish": 13
+    },
+    {
+     "year": 2012,
+     "month": "Jun",
+     "fish": 735
+    },
+    {
+     "year": 2012,
+     "month": "Aug",
+     "fish": 289
+    },
+    {
+     "year": 2012,
+     "month": "Sep",
+     "fish": 88
+    },
+    {
+     "year": 2013,
+     "month": "May",
+     "fish": 5
+    },
+    {
+     "year": 2013,
+     "month": "Aug",
+     "fish": 1642
+    },
+    {
+     "year": 2013,
+     "month": "Sep",
+     "fish": 573
+    }
+   ],
+   "note": "The other sampled months had none or one. No sub-bay or site is given for alewife, and no fyke-only count."
+  },
+  "notFound": "The thesis behind the paper, which may hold catch tables by site, was not found online."
+ },
+ "notDone": [
+  "Old charts were not compared by eye for old weir sites.",
+  "Fish-eating birds were left out at Brett's word.",
+  "Air photos wait for the build."
+ ]
+}
