@@ -53,25 +53,25 @@ export const METHODS = [
     id: "heavy", group: "Fish", name: "Heavy salt, dry pile",
     short: "Best for summer. Keeps for months once dried.",
     rate: 0.55, per100: "55 lb or more", byHand: "Half the fish's weight, plus 1 lb for every 20 lb",
-    days: "At least 21 days in salt, longer when it's cool", keeps: "Months, once dried and kept cool, dry and sealed",
+    days: "At least 21 days in salt, longer when it's cool", keeps: "Months, once dried and kept cool (under 46°F), dry and sealed",
   },
   {
     id: "heavyPickle", group: "Fish", name: "Heavy salt, in its own brine",
     short: "Same as above in a tight tub. Uses less salt.",
     rate: 0.40, per100: "40 lb", byHand: "4 lb for every 10 lb of fish",
-    days: "At least 21 days in the tub", keeps: "Months, once washed, dried and kept cool, dry and sealed",
+    days: "At least 21 days in the tub", keeps: "Months, once washed, dried and kept cool (under 46°F), dry and sealed",
   },
   {
     id: "light", group: "Fish", name: "Light salt, dry pile",
-    short: "Cool weather only. Must be dried well and kept cool.",
+    short: "Cool weather only, under 54°F. Must be dried well and kept under 46°F.",
     rate: 0.15, per100: "12 to 15 lb", byHand: "1½ lb for every 10 lb of fish",
-    days: "5 to 9 days, depending on the temperature", keeps: "Only while kept cool. Use heavy salt for anything that has to last",
+    days: "5 to 9 days, depending on the temperature", keeps: "Only while kept cool (under 46°F). Use heavy salt for anything that has to last",
   },
   {
     id: "lightPickle", group: "Fish", name: "Light salt, in its own brine",
-    short: "Cool weather only. The least salt.",
+    short: "Cool weather only, under 54°F. The least salt.",
     rate: 0.10, per100: "About 10 lb", byHand: "1 lb for every 10 lb of fish",
-    days: "4 to 6 days, depending on the temperature", keeps: "Only while kept cool. Use heavy salt for anything that has to last",
+    days: "4 to 6 days, depending on the temperature", keeps: "Only while kept cold, 40°F or colder. Use heavy salt for anything that has to last",
   },
   {
     id: "smoke", group: "Fish", name: "Brine, then smoke",
@@ -84,7 +84,7 @@ export const METHODS = [
     id: "cure", group: "Game", name: "Dry cure, cold months",
     short: "Big pieces of venison or other meat. Only at 36 to 40°F.",
     rate: 0.08, per100: "8 lb (plus 2 lb sugar if you have it)", byHand: "8 lb for every 100 lb of meat (1¼ oz a pound)",
-    days: "7 days for every inch of thickness, at 36 to 40°F", keeps: "Months once cured and dried, in a cool, dry place",
+    days: "7 days for every inch of thickness, at 36 to 40°F", keeps: "Months once cured and dried, in a cool, dry place (under 46°F)",
   },
 ];
 
@@ -173,10 +173,10 @@ export const SALT_SECTIONS = [
         "Leave it at least 21 days, longer when it's cool. It's done when the salt has gone all the way through and the fish is firm.",
         "Wash off the salt and slime by dipping it in strong salt water, not plain water, which pulls salt back out. Drain it flesh side down on a rack for at least a day.",
         "Dry it in cool, dry, breezy weather; late summer and early fall are best. Don't dry it on hot, still days, when the flesh burns and goes soft. Bring it in at night and in rain or fog. Heavy-salted fish can wait in its pile for good weather.",
-        "Store it cool, dark, dry and sealed (see above).",
+        "Store it cold (under 46°F), dark, dry and sealed (see above).",
       ] },
       { t: "p", runs: [{ text: "In its own brine:", b: true }, { text: " the same steps, but layer the fish and salt in a tight food-grade tub. The salt pulls water out of the fish and makes a brine that covers it. Weight the fish down so it stays under. After 21 days, wash, drain and dry it the same way." }] },
-      { t: "p", runs: [{ text: "Light salt:", b: true }, { text: " the same steps with much less salt and 4 to 9 days in salt. Only for cool weather, and it has to stay cool afterward." }] },
+      { t: "p", runs: [{ text: "Light salt:", b: true }, { text: " the same steps with much less salt and 4 to 9 days in salt. Only for cool weather (under 54°F), and it has to stay cold (40°F or colder) afterward." }] },
       { t: "p", runs: [{ text: "Brine, then smoke:", b: true }, { text: " dissolve 1 cup of plain salt in 7 cups of water for every 2 to 3 lb of fish, keep it as cold as you can, and brine the fish about 1 hour before smoking. Smoked fish still needs to be kept at 40°F or colder and lasts about 2 weeks, so in summer use heavy salt instead." }] },
       { t: "note", runs: "Use plain salt with no iodine or anti-caking agent. Homemade bay salt works, once the bitter part is drained off (see Making salt from the bay)." },
     ],
@@ -299,6 +299,11 @@ export const SALT_SECTIONS = [
 
 // Gear with prices (checked Nov 27, 2026). Cheapest sensible pick first.
 export const SALT_GEAR = [
+  {
+    item: "Taylor 5924 refrigerator/freezer dial thermometer", price: "about $9", where: "Amazon",
+    url: "https://www.amazon.com/s?k=Taylor+5924+refrigerator+freezer+thermometer",
+    note: "No batteries, so nothing dies if the grid is down. Stainless dial reads -20 to 80°F, covering the 36 to 54°F salting and storage range. A digital min/max model shows the overnight low but needs batteries.",
+  },
   {
     item: "Morton Canning & Pickling Salt, 4 lb", price: "$2.52", where: "Walmart",
     url: "https://www.walmart.com/ip/10318924",
