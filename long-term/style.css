@@ -18,65 +18,94 @@
 
 #lt-root .ltm-intro { margin: 0 0 1rem; max-width: 62ch; }
 
-/* ---------- controls ---------- */
+/* ---------- filters: a bar of tabs, one drawer open at a time ---------- */
 
-#lt-root .ltm-stage { display: flex; flex-direction: column; gap: 0.75rem; }
-/* Two cards: Houses (what you're looking for) and The bay (what to show on the water). Side by
-   side on wide screens, stacked on a phone. Sections inside a card are split by a thin line. */
-#lt-root .ltm-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; align-items: start; }
-#lt-root .ltm-panel {
-  min-width: 0; padding: 0.8rem 0.95rem 0.95rem;
-  background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+/* One row of tabs above the map (two rows of three on a phone). Each tab says what its layer is
+   doing. One drawer is open at a time; inside it every line is a row with its name on the left and
+   its controls on the right. Three kinds of control: a switch turns a layer on or off, pills pick
+   any number of things, a split bar picks one. */
+#lt-root .ltm-stage { display: flex; flex-direction: column; gap: 0.6rem; }
+#lt-root .ltm-controls { min-width: 0; }
+#lt-root .ltm-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
+#lt-root .ltm-tab {
+  display: grid; align-content: center; justify-items: start; gap: 0.12rem; min-width: 0; min-height: 3.2rem;
+  padding: 0.4rem 0.7rem 0.45rem; font: inherit; text-align: left; color: var(--ink); cursor: pointer;
+  background: color-mix(in srgb, var(--lid-tint) 45%, var(--paper)); border: 1.5px solid var(--line); border-radius: var(--radius);
 }
-#lt-root .ltm-panel-title { margin: 0 0 0.55rem; font-family: var(--display); font-size: 1.45rem; font-weight: 700; line-height: 1.1; color: var(--lid-dark); }
-#lt-root .ltm-panel > .ltm-group + .ltm-group,
-#lt-root .ltm-panel > .ltm-group + .ltm-more { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
-#lt-root .ltm-panel-houses .ltm-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#lt-root .ltm-panel-houses .ltm-chip { padding-left: 0.3rem; padding-right: 0.3rem; justify-content: center; }
-#lt-root .ltm-labels .ltm-fieldset { min-width: 0; }
-#lt-root .ltm-labels .ltm-label { padding: 0; margin-bottom: 0.15rem; font-size: 0.95rem; }
-#lt-root .ltm-labels-row { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-#lt-root .ltm-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
-#lt-root .ltm-label { font-weight: 700; font-size: 0.95rem; }
-#lt-root .ltm-quick { display: flex; gap: 0.9rem; font-size: 0.9rem; }
-#lt-root .ltm-quick .btn-link { padding: 0.25rem 0; font-weight: 700; color: var(--lid); }
-#lt-root .ltm-hint { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--ink-2); }
+#lt-root .ltm-tab-name { font-family: var(--display); font-size: 1.3rem; font-weight: 700; line-height: 1; letter-spacing: 0.01em; color: var(--lid-dark); white-space: nowrap; }
+#lt-root .ltm-tab-state { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; line-height: 1.2; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#lt-root .ltm-tab.is-on .ltm-tab-state, #lt-root .ltm-tab-key[aria-pressed="true"] .ltm-tab-state { color: var(--lid-dark); font-weight: 700; }
+#lt-root .ltm-tab.is-on .ltm-tab-state::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--solar); }
+#lt-root .ltm-tab:hover { border-color: var(--lid); }
+#lt-root .ltm-tab[aria-expanded="true"] { background: var(--card); border-color: var(--lid); box-shadow: inset 0 4px 0 var(--lid); }
+#lt-root .ltm-tab:focus-visible { outline: 3px solid var(--lid); outline-offset: 2px; }
 
-#lt-root .ltm-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+#lt-root .ltm-pane { margin-top: 0.4rem; padding: 0 0.9rem; background: var(--card); border: 1.5px solid var(--lid); border-radius: var(--radius); }
+#lt-root .ltm-pane[hidden], #lt-root .ltm-row[hidden], #lt-root .ltm-nets-body[hidden], #lt-root .ltm-legend[hidden], #lt-root .ltm-quick[hidden], #lt-root .ltm-depth-chips[hidden] { display: none; }
+#lt-root .ltm-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding: 0.7rem 0; }
+#lt-root .ltm-row + .ltm-row, #lt-root .ltm-nets-body > .ltm-row { border-top: 1px solid var(--line); }
+#lt-root .ltm-row-label { font-weight: 700; font-size: 0.92rem; line-height: 1.3; }
+#lt-root .ltm-row-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; justify-items: start; min-width: 0; }
+#lt-root .ltm-row-body > .ltm-seg, #lt-root .ltm-row-body > .ltm-tide, #lt-root .ltm-row-body > .ltm-chips { justify-self: stretch; }
+#lt-root .ltm-hint { margin: 0; max-width: 72ch; font-size: 0.82rem; line-height: 1.4; color: var(--ink-2); }
+#lt-root .ltm-quick { display: flex; gap: 1rem; font-size: 0.88rem; }
+#lt-root .ltm-quick .btn-link { padding: 0.15rem 0; font-weight: 700; color: var(--lid); }
+#lt-root .ltm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Pills: tap to pick any number. */
+#lt-root .ltm-chips, #lt-root .ltm-picks { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+#lt-root .ltm-ring-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 #lt-root .ltm-chip {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
-  min-height: 2.5rem; padding: 0.3rem 0.25rem; white-space: nowrap;
-  font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink);
+  min-height: 2.4rem; padding: 0.3rem 0.7rem; white-space: nowrap;
+  font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink-2);
   background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer;
 }
+#lt-root .ltm-ring-chips .ltm-chip { padding-left: 0.25rem; padding-right: 0.25rem; }
 #lt-root .ltm-chip .ltm-swatch { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 2px solid var(--c); flex: none; }
-#lt-root .ltm-chip[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, white); }
+#lt-root .ltm-chip[aria-pressed="true"] { color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, white); }
 #lt-root .ltm-chip[aria-pressed="true"] .ltm-swatch { background: var(--c); }
 #lt-root .ltm-chip:focus-visible { outline: 3px solid var(--lid); outline-offset: 2px; }
+#lt-root .ltm-pick { position: relative; display: inline-flex; }
+#lt-root .ltm-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#lt-root .ltm-pick span {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.4rem; padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  font-size: 0.85rem; font-weight: 700; line-height: 1.2; color: var(--ink-2);
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
+}
+#lt-root .ltm-pick span::before { content: ""; flex: none; width: 0.95rem; height: 0.95rem; border: 1.5px solid var(--ink-2); border-radius: 3px; background: #fff; }
+#lt-root .ltm-pick input:checked + span { color: var(--ink); border-color: var(--lid); background: var(--lid-tint); }
+#lt-root .ltm-pick input:checked + span::before {
+  border-color: var(--lid);
+  background: var(--lid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5.2' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 82% no-repeat;
+}
+#lt-root .ltm-pick input:focus-visible + span { outline: 3px solid var(--lid); outline-offset: 2px; }
 
-#lt-root .ltm-seg { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 0.45rem; border: 1.5px solid var(--lid); border-radius: var(--radius); overflow: hidden; }
+/* Switch: turns a layer on or off. */
+#lt-root .ltm-switch { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.4rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+#lt-root .ltm-switch input { position: absolute; left: 0; top: 50%; width: 2.7rem; height: 1.5rem; margin: -0.75rem 0 0; opacity: 0; cursor: pointer; }
+#lt-root .ltm-switch-track { position: relative; flex: none; width: 2.7rem; height: 1.5rem; border-radius: 999px; background: #aeb9b5; transition: background 0.15s; }
+#lt-root .ltm-switch-track::after { content: ""; position: absolute; top: 0.15rem; left: 0.15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); transition: transform 0.15s; }
+#lt-root .ltm-switch input:checked + .ltm-switch-track { background: var(--lid); }
+#lt-root .ltm-switch input:checked + .ltm-switch-track::after { transform: translateX(1.2rem); }
+#lt-root .ltm-switch input:focus-visible + .ltm-switch-track { outline: 3px solid var(--lid-dark); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #lt-root .ltm-switch-track, #lt-root .ltm-switch-track::after { transition: none; } }
+
+/* Split bar: picks one. */
+#lt-root .ltm-seg { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 34rem; border: 1.5px solid var(--lid); border-radius: var(--radius); overflow: hidden; }
 #lt-root .ltm-seg-item { position: relative; display: flex; }
 #lt-root .ltm-seg-item + .ltm-seg-item { border-left: 1.5px solid var(--lid); }
 #lt-root .ltm-seg-item input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 #lt-root .ltm-seg-item span {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  min-height: 2.9rem; padding: 0.35rem 0.3rem; font-size: 0.85rem; font-weight: 700; line-height: 1.2; color: var(--lid); background: var(--card);
+  min-height: 2.6rem; padding: 0.3rem 0.3rem; font-size: 0.85rem; font-weight: 700; line-height: 1.2; color: var(--lid); background: var(--card);
 }
 #lt-root .ltm-seg-item span b { font-size: 0.8rem; font-weight: 700; opacity: 0.8; }
 #lt-root .ltm-seg-item input:checked + span { background: var(--lid); color: #fff; }
 #lt-root .ltm-seg-item input:focus-visible + span { outline: 3px solid var(--lid-dark); outline-offset: -3px; }
 
-#lt-root .ltm-more > summary { padding: 0.1rem 0; font-weight: 700; font-size: 0.95rem; color: var(--lid); cursor: pointer; }
-#lt-root .ltm-more[open] > summary { margin-bottom: 0.6rem; }
-#lt-root .ltm-more-body { display: grid; gap: 0.8rem; align-items: start; }
-#lt-root .ltm-more-col { display: grid; gap: 0.8rem; align-content: start; }
-#lt-root .ltm-fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 0.35rem; }
-#lt-root .ltm-fieldset legend { padding: 0; margin-bottom: 0.3rem; font-weight: 700; font-size: 0.9rem; }
-#lt-root .ltm-fieldset label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; min-height: 2rem; }
-
-/* Tidal currents: mode switch, tide-hour slider, flats checkbox (js/currents.js draws the layers). */
-#lt-root .ltm-check { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.95rem; min-height: 2rem; }
-#lt-root .ltm-tide { margin-top: 0.55rem; padding: 0.55rem 0.7rem 0.6rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--card); }
+/* Tidal currents: the tide-hour slider (js/currents.js draws the layers). */
+#lt-root .ltm-tide { max-width: 34rem; padding: 0.5rem 0.7rem 0.55rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 #lt-root .ltm-tide[hidden] { display: none; }
 #lt-root .ltm-tide-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
 #lt-root .ltm-tide-label { font-size: 0.85rem; font-weight: 700; color: var(--ink-2); }
@@ -86,21 +115,33 @@
 #lt-root .ltm-tide-btn { min-width: 2.4rem; min-height: 2.4rem; padding: 0 0.5rem; font-size: 1.2rem; line-height: 1; }
 #lt-root .ltm-tide-play { min-height: 2.4rem; padding: 0 0.8rem; }
 #lt-root .ltm-cur-canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
-#lt-root .ltm-key-cur { flex-wrap: wrap; }
-#lt-root .ltm-key-title { font-weight: 700; }
-#lt-root .ltm-key-band { display: inline-flex; align-items: center; gap: 0.25rem; margin-right: 0.45rem; }
-#lt-root .ltm-key-cur .ltm-key-swatch { opacity: 1; }
 #lt-root .ltm-measure-cur { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--line); font-size: 13.5px; }
 #lt-root .ltm-measure-depth { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+#lt-root .ltm-measure-coords { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Depth pills carry the map's own colors. */
 #lt-root .ltm-depth-chip .ltm-swatch { border-radius: 3px; border: 1px solid rgba(28, 42, 41, 0.35); background: var(--c); opacity: 0.35; }
 #lt-root .ltm-depth-chip[aria-pressed="true"] { border-color: var(--lid); background: var(--lid-tint); }
 #lt-root .ltm-depth-chip[aria-pressed="true"] .ltm-swatch { background: var(--c); opacity: 1; }
-#lt-root .ltm-depth-chip[aria-pressed="false"] { color: var(--ink-2); }
-#lt-root .ltm-depth-chips[hidden], #lt-root .ltm-quick[hidden] { display: none; }
-#lt-root .ltm-stage.is-full .ltm-tide { padding: 0.4rem 0.5rem; }
-#lt-root .ltm-fieldset input { width: 1.15rem; height: 1.15rem; accent-color: var(--lid); }
+#lt-root .ltm-net-n { font-size: 0.8em; font-weight: 400; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
 #lt-root .ltm-field select, #lt-root .ltm-sort select {
   font: inherit; font-size: 0.95rem; padding: 0.45rem 0.6rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink);
+}
+
+@media (min-width: 44rem) {
+  #lt-root .ltm-tabs { display: flex; align-items: stretch; }
+  #lt-root .ltm-tab { padding-right: 1.5rem; }
+  #lt-root .ltm-tab-key { margin-left: auto; padding-right: 0.7rem; }
+  /* The open tab runs down into its drawer, like the tab on a folder. */
+  #lt-root .ltm-tab[data-tab][aria-expanded="true"] {
+    position: relative; z-index: 1; margin-bottom: calc(-0.4rem - 1.5px); padding-bottom: calc(0.85rem + 1.5px);
+    border-bottom-color: var(--card); border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+  }
+  #lt-root .ltm-row { grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; }
+  #lt-root .ltm-row-label { padding-top: 0.6rem; }
+  #lt-root .ltm-ring-chips { display: flex; }
+  #lt-root .ltm-ring-chips .ltm-chip { padding-left: 0.7rem; padding-right: 0.7rem; }
 }
 
 /* ---------- map box ---------- */
@@ -118,20 +159,19 @@
 #lt-root .ltm-resize span { width: 3.5rem; height: 0.35rem; border-radius: 999px; background: var(--line); box-shadow: 0 0.5rem 0 -0.05rem var(--line); transform: translateY(-0.25rem); }
 #lt-root .ltm-resize:hover span, #lt-root .ltm-resize:focus-visible span { background: var(--lid); box-shadow: 0 0.5rem 0 -0.05rem var(--lid); }
 
-/* Full screen: the filters on top, the map filling the rest. */
+/* Full screen: the tabs, the open drawer and the key on top, the map filling the rest. */
 #lt-root .ltm-stage.is-full {
   position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
-  background: var(--paper); gap: 0.5rem;
+  background: var(--paper); gap: 0.4rem;
 }
-#lt-root .ltm-stage.is-full .ltm-controls { flex: none; max-height: 40vh; overflow-y: auto; gap: 0.5rem; }
-#lt-root .ltm-stage.is-full .ltm-panel { padding: 0.5rem 0.65rem 0.6rem; }
-#lt-root .ltm-stage.is-full .ltm-panel-title { margin-bottom: 0.3rem; font-size: 1.15rem; }
-#lt-root .ltm-stage.is-full .ltm-panel > .ltm-group + .ltm-group,
-#lt-root .ltm-stage.is-full .ltm-panel > .ltm-group + .ltm-more { margin-top: 0.5rem; padding-top: 0.5rem; }
+#lt-root .ltm-stage.is-full .ltm-controls { flex: none; display: flex; flex-direction: column; max-height: 46vh; min-height: 0; }
+#lt-root .ltm-stage.is-full .ltm-tab { min-height: 2.6rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+#lt-root .ltm-stage.is-full .ltm-tab-name { font-size: 1.1rem; }
+#lt-root .ltm-stage.is-full .ltm-pane { min-height: 0; overflow-y: auto; }
+#lt-root .ltm-stage.is-full .ltm-row { padding: 0.45rem 0; }
 #lt-root .ltm-stage.is-full .ltm-hint { display: none; }
-#lt-root .ltm-stage.is-full .ltm-chips { display: flex; overflow-x: auto; padding-bottom: 0.15rem; }
-#lt-root .ltm-stage.is-full .ltm-chip { flex: none; min-height: 2.2rem; padding: 0.2rem 0.65rem; }
-#lt-root .ltm-stage.is-full .ltm-seg-item span { min-height: 2.3rem; }
+#lt-root .ltm-stage.is-full .ltm-tide { padding: 0.4rem 0.5rem; }
+#lt-root .ltm-stage.is-full .ltm-legend { flex: none; max-height: 4.6rem; overflow-y: auto; padding: 0.3rem 0.6rem; }
 #lt-root .ltm-stage.is-full .ltm-mapwrap { flex: 1; height: auto !important; min-height: 0; }
 #lt-root .ltm-stage.is-full .ltm-resize { display: none; }
 
@@ -139,6 +179,27 @@
 #lt-root .ltm-mapbtns a { font-size: 1.15rem; line-height: 30px; color: var(--ink); }
 #lt-root .ltm-btn-ruler svg { width: 18px; height: 18px; vertical-align: middle; }
 #lt-root .ltm-btn-ruler.is-on { background: #b23b26; color: #fff; }
+/* While the ruler is out: its units, beside the ruler button. */
+#lt-root .ltm-mapbtns { position: relative; }
+#lt-root .ltm-ruler-units { position: absolute; left: calc(100% + 8px); top: 30px; display: flex; overflow: hidden; background: #fff; border: 2px solid rgba(0, 0, 0, 0.2); border-radius: 4px; background-clip: padding-box; }
+#lt-root .ltm-ruler-units[hidden] { display: none; }
+#lt-root .ltm-ruler-units button { height: 30px; padding: 0 0.65rem; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink); background: #fff; border: 0; border-left: 1px solid #ccc; cursor: pointer; }
+#lt-root .ltm-ruler-units button:first-child { border-left: 0; }
+#lt-root .ltm-ruler-units button[aria-pressed="true"] { background: #b23b26; color: #fff; }
+#lt-root .ltm-ruler-units button:focus-visible { outline: 3px solid var(--lid); outline-offset: -3px; }
+#lt-root .leaflet-bar.ltm-resetbar a.ltm-btn-reset { width: auto; padding: 0 0.6rem; font-family: var(--body); font-size: 12.5px; font-weight: 700; line-height: 30px; white-space: nowrap; color: var(--ink); }
+
+/* Coordinates: grid values, the cross at the middle of the map, and the readout. */
+#lt-root .ltm-coords { display: grid; gap: 0.1rem; padding: 0.25rem 0.5rem; font-size: 12px; line-height: 1.35; color: var(--ink); background: rgba(255, 255, 255, 0.93); border-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); font-variant-numeric: tabular-nums; }
+#lt-root .ltm-coords b { margin-right: 0.35rem; }
+#lt-root .ltm-coords-cross {
+  position: absolute; left: 50%; top: 50%; z-index: 650; width: 24px; height: 24px; margin: -12px 0 0 -12px; pointer-events: none;
+  background: linear-gradient(#b23b26, #b23b26) center / 2px 100% no-repeat, linear-gradient(#b23b26, #b23b26) center / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+#lt-root .ltm-coords-label span { position: absolute; padding: 0 0.25rem; white-space: nowrap; font-size: 11px; font-weight: 700; color: #17384a; background: rgba(255, 255, 255, 0.88); border-radius: 3px; }
+#lt-root .ltm-coords-label.is-lat span { left: 0; top: 0; transform: translateY(-50%); }
+#lt-root .ltm-coords-label.is-lon span { left: 0; top: 0; transform: translateX(-50%); }
 
 /* The distance ruler. */
 #lt-root .ltm-ruler-line { stroke: #b23b26; stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; }
@@ -261,8 +322,17 @@
 
 /* ---------- key, count and list ---------- */
 
-#lt-root .ltm-legend { margin-top: 0.6rem; }
-#lt-root .ltm-key { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
+/* The key sits above the map, inside the stage, so it stays in view in full screen. */
+#lt-root .ltm-legend { padding: 0.45rem 0.7rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); }
+#lt-root .ltm-key { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin: 0; padding: 0; list-style: none; font-size: 0.82rem; }
+#lt-root .ltm-key-cur { flex-wrap: wrap; }
+#lt-root .ltm-key-title { font-weight: 700; }
+#lt-root .ltm-key-band { display: inline-flex; align-items: center; gap: 0.25rem; margin-right: 0.45rem; }
+#lt-root .ltm-key-cur .ltm-key-swatch { opacity: 1; }
+#lt-root .ltm-key-line { display: inline-block; width: 1.5rem; height: 0; border-top: 5px solid var(--c); border-radius: 3px; }
+#lt-root .ltm-key-line.is-thin { border-top-width: 2px; }
+#lt-root .ltm-key-line.is-dashed { border-top-width: 3px; border-top-style: dashed; border-radius: 0; }
+#lt-root .ltm-key-netdot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #555; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
 #lt-root .ltm-key li { display: inline-flex; align-items: center; gap: 0.35rem; }
 #lt-root .ltm-key-swatch { width: 1rem; height: 0.75rem; border-radius: 3px; opacity: 0.75; }
 #lt-root .ltm-key-pin { display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
@@ -294,14 +364,7 @@
 #lt-root .ltm-notes ul { margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.92rem; color: var(--ink-2); }
 #lt-root .ltm-notes li + li { margin-top: 0.45rem; }
 
-@media (min-width: 40rem) {
-  #lt-root .ltm-chips { display: flex; flex-wrap: wrap; }
-  #lt-root .ltm-chip { padding: 0.3rem 0.8rem; }
-  #lt-root .ltm-more-body { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (min-width: 52rem) {
-  #lt-root .ltm-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #lt-root .ltm-list { grid-template-columns: repeat(2, 1fr); }
   #lt-root .ltm-mapwrap { height: 70vh; }
 }
@@ -620,27 +683,25 @@
 #lt-root .ltp-card .ltp-list { font-size: 8.5pt; margin: 6pt 0 4pt; }
 #lt-root .ltp-card .ltp-table { margin-bottom: 0; }
 
-/* ---------- Net spots: the control above the map and the popup for a line (js/net-spots.js) ---------- */
-#lt-root .ltm-nets-body { margin-top: 0.4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
-#lt-root .ltm-nets-body .ltm-chips { display: flex; flex-wrap: wrap; margin-top: 0; }
-#lt-root .ltm-sublabel { margin: 0.25rem 0 0; font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
-#lt-root .ltm-net-chip { gap: 0.35rem; }
-#lt-root .ltm-net-n { font-size: 0.8em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* ---------- Net spots: the popup for a spot (js/net-spots.js). Classes start ltsp-. ---------- */
 #lt-root .ltm-net-popup .leaflet-popup-content-wrapper { border-radius: var(--radius); }
-#lt-root .ltm-net-popup .leaflet-popup-content { margin: 12px 12px 10px; width: min(306px, 78vw) !important; font-family: var(--body); font-size: 14px; line-height: 1.45; color: var(--ink); }
-#lt-root .ltn p { margin: 0 0 0.45rem; }
-#lt-root .ltn-kicker { font-size: 0.82rem; color: var(--ink-2); }
-#lt-root .ltn-dot { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.4em; border-radius: 50%; background: var(--c); vertical-align: -0.05em; }
-#lt-root .ltn-title { font-family: var(--display, var(--body)); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
-#lt-root .ltn-head { margin-top: 0.6rem; font-weight: 700; }
-#lt-root .ltn-warn { padding: 0.4rem 0.55rem; border-left: 4px solid #cf3327; background: #fdf0ee; border-radius: 4px; }
-#lt-root .ltn-note { color: var(--ink-2); }
-#lt-root .ltn ul { margin: 0 0 0.5rem; padding-left: 1.1rem; }
-#lt-root .ltn li { margin-bottom: 0.2rem; }
-#lt-root .ltn-facts { width: 100%; border-collapse: collapse; margin: 0.3rem 0 0.5rem; }
-#lt-root .ltn-facts th, #lt-root .ltn-facts td { padding: 0.22rem 0; vertical-align: top; text-align: left; border-top: 1px solid var(--line, #e3ddd0); }
-#lt-root .ltn-facts th { width: 42%; padding-right: 0.5rem; font-weight: 600; color: var(--ink-2); }
-#lt-root .ltn-src a { overflow-wrap: anywhere; }
-#lt-root .ltn-photo { margin: 0.6rem 0 0; }
-#lt-root .ltn-photo img { display: block; width: 100%; height: auto; border-radius: 6px; background: #dde3e6; }
-#lt-root .ltn-photo figcaption { margin-top: 0.3rem; font-size: 0.8rem; color: var(--ink-2); }
+#lt-root .ltm-net-popup .leaflet-popup-content { margin: 12px 12px 10px; width: min(310px, 78vw) !important; font-family: var(--body); font-size: 14px; line-height: 1.45; color: var(--ink); }
+#lt-root .ltsp p { margin: 0 0 0.45rem; }
+#lt-root .ltsp-kicker { font-size: 0.82rem; color: var(--ink-2); }
+#lt-root .ltsp-dot { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.4em; border-radius: 50%; background: var(--c); vertical-align: -0.05em; }
+#lt-root .ltsp-title { font-family: var(--display); font-size: 1.25rem; font-weight: 700; line-height: 1.15; color: var(--lid-dark); }
+#lt-root .ltsp-head { margin-top: 0.7rem; font-weight: 700; }
+#lt-root .ltsp-warn { padding: 0.4rem 0.55rem; border-left: 4px solid #cf3327; background: #fdf0ee; border-radius: 4px; }
+#lt-root .ltsp-note { color: var(--ink-2); }
+#lt-root .ltsp ul { margin: 0 0 0.5rem; padding-left: 1.1rem; }
+#lt-root .ltsp li { margin-bottom: 0.2rem; }
+#lt-root .ltsp-facts { width: 100%; margin: 0.3rem 0 0.5rem; border-collapse: collapse; }
+#lt-root .ltsp-facts th, #lt-root .ltsp-facts td { padding: 0.25rem 0; vertical-align: top; text-align: left; border-top: 1px solid var(--line); }
+#lt-root .ltsp-facts th { width: 42%; padding-right: 0.5rem; font-weight: 600; color: var(--ink-2); }
+#lt-root .ltsp-ends th { width: 30%; }
+#lt-root .ltsp-deg { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
+#lt-root .ltsp-dm { display: block; font-size: 0.85em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#lt-root .ltsp-src a { overflow-wrap: anywhere; }
+#lt-root .ltsp-photo { margin: 0.6rem 0 0; }
+#lt-root .ltsp-photo img { display: block; width: 100%; height: auto; border-radius: 6px; background: #dde3e6; }
+#lt-root .ltsp-photo figcaption { margin-top: 0.3rem; font-size: 0.8rem; color: var(--ink-2); }

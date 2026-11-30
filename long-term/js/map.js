@@ -1,4 +1,4 @@
-// The live Cobscook Bay map: Leaflet, the ring and house filters, full screen, resizing and the list.
+// The live Cobscook Bay map: Leaflet, the filter tabs, the key, full screen, resizing and the list.
 // Browser only; app.js loads it after the password is entered. Everything it adds to window or
 // document is removed again by destroy().
 
@@ -9,13 +9,14 @@ import {
 import * as POWER from "../data/power.js";
 import {
   esc, makeShoreDistance, milesBetween, ringOf, ringStyles, filterHouses, sortHouses, milesText, niceDate,
-  changesText,
+  changesText, nearestPlace,
 } from "./geo.js";
 import { popupHtml, cardHtml } from "./popup.js";
 import { createCurrents, tideLabel, CURRENT_BANDS, FLATS_COLOR } from "./currents.js";
 import { createDepth, depthChipsHtml } from "./depth.js";
-import { createRuler } from "./ruler.js";
-import { createNetSpots, netChipsHtml, defaultNetState } from "./net-spots.js";
+import { createRuler, RULER_UNITS } from "./ruler.js";
+import { createNetSpots, netChipsHtml, netKeyHtml, defaultNetState } from "./net-spots.js";
+import { createCoords, degText, degMinText } from "./coords.js";
 import { CURRENTS, DEPTH, NET_SPOTS } from "../data/plan.js";
 
 const RULER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="9" rx="1"/><path d="M7 7.5v4M12 7.5v5M17 7.5v4" stroke-width="1.6"/></g></svg>';
@@ -144,9 +145,31 @@ export function createMap(root, { L, geo }) {
         <li><span class="ltm-key-pin ltm-pin-backup">${ICONS.backup}</span>Backup power</li>
         <li><span class="ltm-key-pin ltm-pin-none"></span>No backup listed</li>
         <li><span class="ltm-key-pin ltm-pin-none is-approx"></span>Approximate pin</li>
-        ${bands}${flats}${depthKey}
+        ${bands}${flats}${depthKey}${nets?.on ? netKeyHtml(netState) : ""}
       </ul>`;
   }
+
+  // ---------- filter tabs ----------
+  // One drawer open at a time; tapping the open tab shuts it. Each tab carries a short note of what
+  // its layer is doing, so the state shows with every drawer shut.
+  function openTab(key) {
+    root.querySelectorAll("[data-tab]").forEach((t) => t.setAttribute("aria-expanded", String(t.dataset.tab === key)));
+    root.querySelectorAll("[data-pane]").forEach((p) => { p.hidden = p.dataset.pane !== key; });
+  }
+  function tabState(key, text, isOn) {
+    const el = root.querySelector(`[data-tab-state="${key}"]`);
+    if (el) el.textContent = text;
+    if (isOn !== undefined) root.querySelector(`[data-tab="${key}"]`)?.classList.toggle("is-on", isOn);
+  }
+  const CUR_WORDS = { off: "Off", peak: "Strongest", hour: "By hour" };
+  const paintCurrentsTab = () => {
+    const mode = currents?.mode || "off";
+    tabState("currents", mode === "off" && currents?.flats ? "Flats" : CUR_WORDS[mode], mode !== "off" || Boolean(currents?.flats));
+  };
+  const paintLabelsTab = () => {
+    const n = root.querySelectorAll("[data-layer]:checked").length + (coords.on ? 1 : 0);
+    tabState("labels", n ? `${n} on` : "Off");
+  };
 
   // The bay itself, and the line where it ends.
   L.geoJSON(geo.bay, { pane: "ltmBay", interactive: false, style: { color: "#164659", weight: 1.2, fillColor: "#2f7fb5", fillOpacity: 0.18 } }).addTo(map);
@@ -203,9 +226,16 @@ export function createMap(root, { L, geo }) {
     const { lat, lng } = e.latlng;
     const shore = shoreMiles(lat, lng);
     const ring = ringOf(shore);
-    const where = shore === 0 ? "This spot is on the water of Cobscook Bay." : `This spot is ${milesText(shore)} from the bay${ring <= 10 ? ` (the ${ring - 1}–${ring} mi ring)` : ", past the 10-mile ring"}.`;
+    const where = shore === 0 ? "This spot is on the water of Cobscook Bay."
+      : shore < 0.05 ? "This spot is at the edge of the bay."
+      : `This spot is ${milesText(shore)} from the bay${ring <= 10 ? ` (the ${ring - 1}–${ring} mi ring)` : ", past the 10-mile ring"}.`;
     const tide = currents ? currents.describe(lat, lng) : [];
-    const html = (depthText) => `<p class="ltm-measure">${esc(where)}<br>${esc(milesText(milesBetween({ lat, lon: lng }, DENNYSVILLE)))} from Dennysville in a straight line.</p>${depthText}${tide.length ? `<p class="ltm-measure ltm-measure-cur">${tide.map(esc).join("<br>")}</p>` : ""}`;
+    // The nearest town first, then Dennysville (the plan's home town) when that is a different place.
+    const mi = (m) => `${m.toFixed(1)} mi`;
+    const near = nearestPlace(lat, lng, TOWNS.filter((t) => t.kind === "town"));
+    const towns = [`Nearest town: ${near.place.name}, ${mi(near.miles)}.`];
+    if (near.place.name !== "Dennysville") towns.push(`Dennysville: ${mi(milesBetween({ lat, lon: lng }, DENNYSVILLE))}.`);
+    const html = (depthText) => `<p class="ltm-measure">${esc(where)}<br>${towns.map(esc).join("<br>")}</p>${depthText}${tide.length ? `<p class="ltm-measure ltm-measure-cur">${tide.map(esc).join("<br>")}</p>` : ""}<p class="ltm-measure ltm-measure-coords">${esc(degText(lat, lng))}<br>${esc(degMinText(lat, lng))}</p>`;
     const depthP = (lines) => (lines.length ? `<p class="ltm-measure ltm-measure-depth">${lines.map(esc).join("<br>")}</p>` : "");
     const popup = L.popup({ className: "ltm-popup" })
       .setLatLng(e.latlng)
@@ -227,6 +257,7 @@ export function createMap(root, { L, geo }) {
     countEl.textContent = shown.length === HOUSES.length
       ? `Showing all ${HOUSES.length} houses (checked ${niceDate(HOUSES_CHECKED)}).`
       : `Showing ${shown.length} of ${HOUSES.length} houses.`;
+    tabState("houses", shown.length === HOUSES.length ? `All ${HOUSES.length}` : `${shown.length} of ${HOUSES.length}`);
     const sorted = sortHouses(shown, state.sort, info);
     listEl.innerHTML = sorted.length
       ? sorted.map((h) => cardHtml(h, info.get(h.id), today)).join("")
@@ -245,6 +276,17 @@ export function createMap(root, { L, geo }) {
 
   // ---------- controls ----------
   on(root, "click", (e) => {
+    const tab = e.target.closest("[data-tab]");
+    if (tab) { openTab(tab.getAttribute("aria-expanded") === "true" ? null : tab.dataset.tab); return; }
+    const keyBtn = e.target.closest("[data-key-toggle]");
+    if (keyBtn) {
+      const show = legendEl.hidden;
+      legendEl.hidden = !show;
+      keyBtn.setAttribute("aria-pressed", String(show));
+      const note = root.querySelector("[data-key-state]");
+      if (note) note.textContent = show ? "Shown" : "Hidden";
+      return;
+    }
     const netChip = e.target.closest("[data-net-color], [data-net-rating]");
     if (netChip && nets) {
       const isColor = netChip.dataset.netColor !== undefined;
@@ -340,6 +382,7 @@ export function createMap(root, { L, geo }) {
     c.setMode(mode);
     if (mode === "hour") setTideStep(tideStep);
     drawRings();
+    paintCurrentsTab();
   }
 
   function setTideStep(k) {
@@ -371,6 +414,7 @@ export function createMap(root, { L, geo }) {
   const depthStatus = $("[data-depth-status]");
   const depthChips = $("[data-depth-bands]");
   const depthQuick = $("[data-depth-quick]");
+  const depthRow = $("[data-depth-row]");
 
   function drawDepthBands() {
     if (!depth) return;
@@ -380,6 +424,8 @@ export function createMap(root, { L, geo }) {
       depthChips.hidden = !depth.on;
     }
     if (depthQuick) depthQuick.hidden = !depth.on;
+    if (depthRow) depthRow.hidden = !depth.on;
+    tabState("depth", depth.on ? "On" : "Off", depth.on);
     renderLegend();
   }
 
@@ -432,6 +478,8 @@ export function createMap(root, { L, geo }) {
     if (dashedEl) dashedEl.textContent = NET_SPOTS.dashedLabel(chips.dashed);
     if (netsBody) netsBody.hidden = !nets.on;
     if (netsStatus) netsStatus.textContent = nets.on ? NET_SPOTS.shown(shown, nets.data.spots.length) : NET_SPOTS.hint;
+    tabState("nets", nets.on ? `${shown} showing` : "Off", nets.on);
+    renderLegend();
   }
 
   function loadNets() {
@@ -474,6 +522,7 @@ export function createMap(root, { L, geo }) {
     if (!c) return;
     c.setFlats(on);
     renderLegend();
+    paintCurrentsTab();
   }
 
   on(root, "change", (e) => {
@@ -490,9 +539,11 @@ export function createMap(root, { L, geo }) {
     else if (t.matches("[data-depth]")) { setDepth(t.checked); return; }
     else if (t.matches("[data-nets]")) { setNets(t.checked); return; }
     else if (t.matches("[data-net-dashed]")) { netState = { ...netState, dashed: t.checked }; drawNets(); return; }
+    else if (t.matches("[data-coords]")) { coords.setOn(t.checked); paintLabelsTab(); return; }
     else if (t.dataset.layer) {
       const layer = { towns, water, spots }[t.dataset.layer];
       t.checked ? layer.addTo(map) : map.removeLayer(layer);
+      paintLabelsTab();
       return;
     } else return;
     applyFilters();
@@ -508,21 +559,30 @@ export function createMap(root, { L, geo }) {
       const box = root.querySelector(`[data-layer="${key}"]`);
       if (box) box.checked = map.hasLayer(layer);
     }
+    paintLabelsTab();
   };
   map.on("overlayadd overlayremove", syncLayerBoxes);
 
   L.control.layers(bases, overlays, { collapsed: true, position: "topright" }).addTo(map);
   L.control.scale({ imperial: true, metric: false, position: "bottomleft" }).addTo(map);
 
-  // The ruler for measuring distances. Built now, shown only when its button is pressed.
-  const ruler = createRuler(map, L, { milesBetween });
+  // Coordinates: a grid, a cross at the middle and a readout. Off until its switch is turned on.
+  const coords = createCoords(map, L);
+
+  // The ruler for measuring distances. Built now, shown only when its button is pressed. While it is
+  // out, three buttons beside the ruler button pick its units.
+  const paintUnits = (unit) => root.querySelectorAll("[data-ruler-unit]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rulerUnit === unit)));
+  const ruler = createRuler(map, L, { milesBetween, onUnit: paintUnits });
   function toggleRuler() {
     const nowOn = ruler.toggle();
     const btn = root.querySelector(".ltm-btn-ruler");
     if (btn) { btn.setAttribute("aria-pressed", String(nowOn)); btn.classList.toggle("is-on", nowOn); }
+    const units = root.querySelector(".ltm-ruler-units");
+    if (units) units.hidden = !nowOn;
   }
 
-  // Full screen, ruler and reset buttons.
+  // Full screen and ruler buttons, and under them a button that goes back to the opening view.
+  const UNIT_WORDS = { ft: "Feet", yd: "Yards", mi: "Miles" };
   const Buttons = L.Control.extend({
     options: { position: "topleft" },
     onAdd() {
@@ -530,15 +590,28 @@ export function createMap(root, { L, geo }) {
       box.innerHTML = `
         <a href="#" role="button" class="ltm-btn-full" title="Full screen" aria-label="Full screen" aria-pressed="false"><span aria-hidden="true">⤢</span></a>
         <a href="#" role="button" class="ltm-btn-ruler" title="Measure distance" aria-label="Measure distance" aria-pressed="false">${RULER_ICON}</a>
-        <a href="#" role="button" class="ltm-btn-reset" title="Show the whole 10-mile area" aria-label="Show the whole 10-mile area"><span aria-hidden="true">⌂</span></a>`;
+        <div class="ltm-ruler-units" role="group" aria-label="Ruler units" hidden>
+          ${RULER_UNITS.map((u) => `<button type="button" data-ruler-unit="${u}" aria-pressed="${u === ruler.unit}">${UNIT_WORDS[u]}</button>`).join("")}
+        </div>`;
       L.DomEvent.disableClickPropagation(box);
       L.DomEvent.on(box.querySelector(".ltm-btn-full"), "click", (e) => { L.DomEvent.preventDefault(e); toggleFull(); });
       L.DomEvent.on(box.querySelector(".ltm-btn-ruler"), "click", (e) => { L.DomEvent.preventDefault(e); toggleRuler(); });
-      L.DomEvent.on(box.querySelector(".ltm-btn-reset"), "click", (e) => { L.DomEvent.preventDefault(e); showWholeArea(); });
+      box.querySelectorAll("[data-ruler-unit]").forEach((b) => L.DomEvent.on(b, "click", () => ruler.setUnit(b.dataset.rulerUnit)));
       return box;
     },
   });
   map.addControl(new Buttons());
+  const Reset = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd() {
+      const box = L.DomUtil.create("div", "leaflet-bar ltm-resetbar");
+      box.innerHTML = '<a href="#" role="button" class="ltm-btn-reset" title="Back to the whole 10-mile area">Reset zoom</a>';
+      L.DomEvent.disableClickPropagation(box);
+      L.DomEvent.on(box.firstChild, "click", (e) => { L.DomEvent.preventDefault(e); map.closePopup(); showWholeArea(); });
+      return box;
+    },
+  });
+  map.addControl(new Reset());
 
   // ---------- full screen ----------
   // The map and its filters fill the screen. Uses the browser's full screen where it exists (not on
@@ -605,6 +678,7 @@ export function createMap(root, { L, geo }) {
       if (nets) nets.destroy();
       nets = null;
       ruler.destroy();
+      coords.destroy();
       setFull(false);
       ro.disconnect();
       for (const off of cleanups) off();
