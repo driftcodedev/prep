@@ -106,6 +106,8 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
 
       <div class="ltm-stage" data-stage>
         <div class="ltm-controls">
+          <section class="ltm-panel ltm-panel-houses" aria-labelledby="ltm-panel-houses">
+          <h3 class="ltm-panel-title" id="ltm-panel-houses">Houses</h3>
           <div class="ltm-group" role="group" aria-labelledby="ltm-rings-label">
             <div class="ltm-group-head">
               <span id="ltm-rings-label" class="ltm-label">${esc(page.ringsLabel)}</span>
@@ -124,14 +126,8 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
             <div class="ltm-seg">${seg}</div>
           </div>
 
-          ${renderCurrentsControls()}
-
-          ${renderDepthControls()}
-
-          ${renderNetSpotControls()}
-
           <details class="ltm-more">
-            <summary>More filters and map layers</summary>
+            <summary>More house filters</summary>
             <div class="ltm-more-body">
               <fieldset class="ltm-fieldset">
                 <legend>Listing status</legend>
@@ -139,23 +135,40 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
                 <label><input type="checkbox" data-status="offer" checked> Under contract or pending</label>
                 <label><input type="checkbox" data-status="expired" checked> Expired, unsold</label>
               </fieldset>
-              <label class="field ltm-field">
-                <span class="field-label">Price</span>
-                <select data-price><option value="0">Any price</option>${prices}</select>
-              </label>
-              <fieldset class="ltm-fieldset">
-                <legend>Pins</legend>
-                <label><input type="checkbox" data-inside> Only houses inside the rings I picked</label>
-                <label><input type="checkbox" data-hide-approx> Hide approximate pins</label>
-              </fieldset>
-              <fieldset class="ltm-fieldset">
-                <legend>Labels</legend>
+              <div class="ltm-more-col">
+                <label class="field ltm-field">
+                  <span class="field-label">Price</span>
+                  <select data-price><option value="0">Any price</option>${prices}</select>
+                </label>
+                <fieldset class="ltm-fieldset">
+                  <legend>Pins</legend>
+                  <label><input type="checkbox" data-inside> Only houses inside the rings I picked</label>
+                  <label><input type="checkbox" data-hide-approx> Hide approximate pins</label>
+                </fieldset>
+              </div>
+            </div>
+          </details>
+          </section>
+
+          <section class="ltm-panel ltm-panel-bay" aria-labelledby="ltm-panel-bay">
+          <h3 class="ltm-panel-title" id="ltm-panel-bay">The bay</h3>
+          ${renderCurrentsControls()}
+
+          ${renderDepthControls()}
+
+          ${renderNetSpotControls()}
+
+          <div class="ltm-group ltm-labels">
+            <fieldset class="ltm-fieldset">
+              <legend class="ltm-label">Labels on the map</legend>
+              <div class="ltm-labels-row">
                 <label><input type="checkbox" data-layer="towns" checked> Towns and populations</label>
                 <label><input type="checkbox" data-layer="water" checked> Parts of the bay</label>
                 <label><input type="checkbox" data-layer="spots" checked> Falls, park and your plan spots</label>
-              </fieldset>
-            </div>
-          </details>
+              </div>
+            </fieldset>
+          </div>
+          </section>
         </div>
 
         <div class="ltm-mapwrap" data-mapwrap>

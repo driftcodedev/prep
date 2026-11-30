@@ -134,6 +134,11 @@ of the bay, and every house for sale with its power setup.
   It measures straight-line distance from the bay's shore in UTM 19N and writes `data/geo.json`. Each
   ring is a full closed band over land and water (`geometry`, drawn on the live map), with a land-only
   copy (`land`, `landSqmi`) that the paper map draws stronger, so the coast shows without a base map.
+- **Filters** above the map sit in two cards (`renderMap()` in `app.js`): **Houses** (distance rings,
+  houses to show, and a closed "More house filters" drawer with listing status, price and pins) and
+  **The bay** (tidal currents and flats, water depth, net spots, labels on the map). Side by side from
+  52rem wide, stacked on a phone. `js/map.js` finds each control by its `data-` attribute, so moving a
+  control between cards needs no script change. The cards are `.ltm-panel`; `.ltm-card` is the house list.
 - **Zoom:** the map zooms out only as far as the whole 10-mile ring, worked out from the map's size
   (again after full screen or the resize handle), and can't be panned far past it.
 - **Leaflet** loads only after the password (app.js imports it inside `mount`). Its CSS is scoped to
