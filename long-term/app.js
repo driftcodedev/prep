@@ -53,7 +53,7 @@ export function render(page = PAGE, context = {}, data = undefined) {
     <div class="lt-paper-top">${reportActions("top")}</div>
     <div class="lt-panel" id="lt-panel-map" role="tabpanel" aria-labelledby="lt-tab-map" data-panel="map">${renderMap(page, context, data)}</div>
     <div class="lt-panel" id="lt-panel-fish" role="tabpanel" aria-labelledby="lt-tab-fish" data-panel="fish" hidden>${renderFishing()}</div>
-    <div class="lt-panel" id="lt-panel-net" role="tabpanel" aria-labelledby="lt-tab-net" data-panel="net" hidden>${renderNetting()}<p class="muted lt-net-pointer">To see where the net could go, open the Map view and tick Net spots.</p></div>
+    <div class="lt-panel" id="lt-panel-net" role="tabpanel" aria-labelledby="lt-tab-net" data-panel="net" hidden>${renderNetting()}<p class="muted lt-net-pointer">To see where the net could go, open the Map view, tap Net spots above the map and turn it on.</p></div>
     <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>
     <div class="report-foot lt-paper-foot">
       <p>Keep a paper copy. Print everything on this tab, or save it as a PDF to print later.</p>
@@ -74,6 +74,31 @@ export function reportActions(where) {
 }
 
 const PRICE_CHOICES = [150000, 250000, 400000, 600000, 1000000];
+
+// ---------- the map view ----------
+// The filters sit in one bar of tabs above the map. One tab's drawer is open at a time; tapping the
+// open tab shuts it. Inside a drawer every line is a row: its name on the left, its controls on the
+// right. Three kinds of control only: a switch turns a layer on or off, pills pick any number of
+// things, and a split bar picks one. js/map.js finds each control by its data- attribute.
+
+export const MAP_TABS = [
+  ["houses", "Houses"],
+  ["currents", "Currents"],
+  ["depth", "Depth"],
+  ["nets", "Net spots"],
+  ["labels", "Labels"],
+];
+
+const row = (label, body, { id = "", attrs = "" } = {}) => `
+            <div class="ltm-row"${id ? ` role="group" aria-labelledby="${id}"` : ""}${attrs ? ` ${attrs}` : ""}>
+              <div class="ltm-row-label"${id ? ` id="${id}"` : ""}>${esc(label)}</div>
+              <div class="ltm-row-body">${body}</div>
+            </div>`;
+const switchHtml = (attr, text) => `<label class="ltm-switch"><input type="checkbox" ${attr}><span class="ltm-switch-track" aria-hidden="true"></span><span class="ltm-switch-text">${text}</span></label>`;
+const pickHtml = (attr, text, checked = false) => `<label class="ltm-pick"><input type="checkbox" ${attr}${checked ? " checked" : ""}><span>${esc(text)}</span></label>`;
+const pane = (key, label, body, open = false) => `
+          <div class="ltm-pane" id="ltm-pane-${key}" data-pane="${key}" role="region" aria-label="${esc(label)}"${open ? "" : " hidden"}>${body}
+          </div>`;
 
 // Data in, HTML out. Kept apart from mount() so the tests can run it without a browser.
 // context.household is the household from the Short Term tab, or null (see README.md); the map
@@ -98,6 +123,29 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
       <label class="ltm-seg-item"><input type="radio" name="ltm-power" value="${v}"${i === 0 ? " checked" : ""}><span>${esc(label)} <b>${n}</b></span></label>`).join("");
   const prices = PRICE_CHOICES.map((p) => `<option value="${p}">Up to $${p >= 1e6 ? p / 1e6 + " million" : p / 1000 + "k"}</option>`).join("");
   const notes = (page.notes || []).map((n) => `<li>${esc(n)}</li>`).join("");
+  const state0 = { houses: `All ${counts.all}`, currents: "Off", depth: "Off", nets: "Off", labels: "3 on" };
+  const tabs = MAP_TABS.map(([key, name], i) => `
+          <button type="button" class="ltm-tab" data-tab="${key}" aria-expanded="${i === 0}" aria-controls="ltm-pane-${key}"><span class="ltm-tab-name">${esc(name)}</span><span class="ltm-tab-state" data-tab-state="${key}">${esc(state0[key])}</span></button>`).join("");
+
+  const housesPane = [
+    row(page.ringsLabel, `
+                <div class="ltm-chips ltm-ring-chips">${chips}</div>
+                <div class="ltm-quick">
+                  <button type="button" class="btn-link" data-rings="1">1 mi only</button>
+                  <button type="button" class="btn-link" data-rings="all">All</button>
+                  <button type="button" class="btn-link" data-rings="none">Clear</button>
+                </div>
+                <p class="ltm-hint">${esc(page.ringsHint)}</p>`, { id: "ltm-rings-label" }),
+    row(page.powerLabel, `<div class="ltm-seg" role="radiogroup" aria-labelledby="ltm-power-label">${seg}</div>`, { id: "ltm-power-label" }),
+    row("Listing status", `<div class="ltm-picks">${pickHtml('data-status="active"', "For sale", true)}${pickHtml('data-status="offer"', "Under contract or pending", true)}${pickHtml('data-status="expired"', "Expired, unsold", true)}</div>`, { id: "ltm-status-label" }),
+    row("Price", `<label class="ltm-field"><span class="ltm-sr">Price</span><select data-price><option value="0">Any price</option>${prices}</select></label>`),
+    row("Pins", `<div class="ltm-picks">${pickHtml("data-inside", "Only houses inside the rings I picked")}${pickHtml("data-hide-approx", "Hide approximate pins")}</div>`, { id: "ltm-pins-label" }),
+  ].join("");
+  const labelsPane = [
+    row("Names on the map", `<div class="ltm-picks">${pickHtml('data-layer="towns"', "Towns and populations", true)}${pickHtml('data-layer="water"', "Parts of the bay", true)}${pickHtml('data-layer="spots"', "Falls, park and your plan spots", true)}</div>`, { id: "ltm-names-label" }),
+    row("Coordinates", `${switchHtml("data-coords", "Grid lines and a readout of the map's middle")}
+                <p class="ltm-hint">Tap the map for the coordinates of any spot. A net spot's popup gives both ends of the net.</p>`, { id: "ltm-coords-label" }),
+  ].join("");
 
   return `
     <section class="ltm" aria-labelledby="ltm-heading">
@@ -106,70 +154,17 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
 
       <div class="ltm-stage" data-stage>
         <div class="ltm-controls">
-          <section class="ltm-panel ltm-panel-houses" aria-labelledby="ltm-panel-houses">
-          <h3 class="ltm-panel-title" id="ltm-panel-houses">Houses</h3>
-          <div class="ltm-group" role="group" aria-labelledby="ltm-rings-label">
-            <div class="ltm-group-head">
-              <span id="ltm-rings-label" class="ltm-label">${esc(page.ringsLabel)}</span>
-              <span class="ltm-quick">
-                <button type="button" class="btn-link" data-rings="1">1 mi</button>
-                <button type="button" class="btn-link" data-rings="all">All</button>
-                <button type="button" class="btn-link" data-rings="none">Clear</button>
-              </span>
-            </div>
-            <div class="ltm-chips">${chips}</div>
-            <p class="ltm-hint">${esc(page.ringsHint)}</p>
+          <div class="ltm-tabs" role="group" aria-label="Map filters">${tabs}
+          <button type="button" class="ltm-tab ltm-tab-key" data-key-toggle aria-pressed="true"><span class="ltm-tab-name">Key</span><span class="ltm-tab-state" data-key-state>Shown</span></button>
           </div>
-
-          <div class="ltm-group" role="radiogroup" aria-labelledby="ltm-power-label">
-            <span id="ltm-power-label" class="ltm-label">${esc(page.powerLabel)}</span>
-            <div class="ltm-seg">${seg}</div>
-          </div>
-
-          <details class="ltm-more">
-            <summary>More house filters</summary>
-            <div class="ltm-more-body">
-              <fieldset class="ltm-fieldset">
-                <legend>Listing status</legend>
-                <label><input type="checkbox" data-status="active" checked> For sale</label>
-                <label><input type="checkbox" data-status="offer" checked> Under contract or pending</label>
-                <label><input type="checkbox" data-status="expired" checked> Expired, unsold</label>
-              </fieldset>
-              <div class="ltm-more-col">
-                <label class="field ltm-field">
-                  <span class="field-label">Price</span>
-                  <select data-price><option value="0">Any price</option>${prices}</select>
-                </label>
-                <fieldset class="ltm-fieldset">
-                  <legend>Pins</legend>
-                  <label><input type="checkbox" data-inside> Only houses inside the rings I picked</label>
-                  <label><input type="checkbox" data-hide-approx> Hide approximate pins</label>
-                </fieldset>
-              </div>
-            </div>
-          </details>
-          </section>
-
-          <section class="ltm-panel ltm-panel-bay" aria-labelledby="ltm-panel-bay">
-          <h3 class="ltm-panel-title" id="ltm-panel-bay">The bay</h3>
-          ${renderCurrentsControls()}
-
-          ${renderDepthControls()}
-
-          ${renderNetSpotControls()}
-
-          <div class="ltm-group ltm-labels">
-            <fieldset class="ltm-fieldset">
-              <legend class="ltm-label">Labels on the map</legend>
-              <div class="ltm-labels-row">
-                <label><input type="checkbox" data-layer="towns" checked> Towns and populations</label>
-                <label><input type="checkbox" data-layer="water" checked> Parts of the bay</label>
-                <label><input type="checkbox" data-layer="spots" checked> Falls, park and your plan spots</label>
-              </div>
-            </fieldset>
-          </div>
-          </section>
+${pane("houses", "House filters", housesPane, true)}
+${pane("currents", "Tidal currents", renderCurrentsControls())}
+${pane("depth", "Water depth", renderDepthControls())}
+${pane("nets", "Net spots", renderNetSpotControls())}
+${pane("labels", "Labels and coordinates", labelsPane)}
         </div>
+
+        <div class="ltm-legend" data-legend></div>
 
         <div class="ltm-mapwrap" data-mapwrap>
           <div class="ltm-map" data-map role="region" aria-label="Map of Cobscook Bay"></div>
@@ -178,7 +173,6 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
         <button type="button" class="ltm-resize" data-resize aria-label="Resize the map: drag, or use the up and down arrow keys"><span aria-hidden="true"></span></button>
       </div>
 
-      <div class="ltm-legend" data-legend></div>
       <p class="ltm-count" data-count aria-live="polite"></p>
       <p class="ltm-changes" data-changes hidden></p>
 
@@ -205,67 +199,59 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
   `;
 }
 
-// The Tidal currents control. js/map.js loads the data the first time it's used.
+// The Tidal currents rows. js/map.js loads the data the first time one is used.
 export function renderCurrentsControls(words = CURRENTS) {
   const modes = words.modes.map(([v, label]) => `
       <label class="ltm-seg-item"><input type="radio" name="ltm-cur" value="${v}"${v === "off" ? " checked" : ""}><span>${esc(label)}</span></label>`).join("");
-  return `
-          <div class="ltm-group ltm-cur" role="group" aria-labelledby="ltm-cur-label">
-            <span id="ltm-cur-label" class="ltm-label">${esc(words.label)}</span>
-            <div class="ltm-seg ltm-seg-3">${modes}</div>
-            <div class="ltm-tide" data-tide hidden>
-              <div class="ltm-tide-head">
-                <label for="ltm-tide-hour" class="ltm-tide-label">${esc(words.tideLabel)}</label>
-                <output for="ltm-tide-hour" class="ltm-tide-out" data-tide-out aria-live="polite"></output>
-              </div>
-              <div class="ltm-tide-row">
-                <button type="button" class="btn btn-quiet ltm-tide-btn" data-tide-step="-1" aria-label="An hour earlier">‹</button>
-                <input type="range" id="ltm-tide-hour" min="0" max="11" step="1" value="0" data-tide-hour>
-                <button type="button" class="btn btn-quiet ltm-tide-btn" data-tide-step="1" aria-label="An hour later">›</button>
-                <button type="button" class="btn btn-quiet ltm-tide-play" data-tide-play aria-pressed="false">Play</button>
-              </div>
-            </div>
-            <label class="ltm-check"><input type="checkbox" data-flats> ${esc(words.flatsLabel)}</label>
-            <p class="ltm-hint" data-cur-status>${esc(words.hint)}</p>
-          </div>`;
+  return [
+    row(words.label, `<div class="ltm-seg ltm-seg-3" role="radiogroup" aria-labelledby="ltm-cur-label">${modes}</div>
+                <div class="ltm-tide" data-tide hidden>
+                  <div class="ltm-tide-head">
+                    <label for="ltm-tide-hour" class="ltm-tide-label">${esc(words.tideLabel)}</label>
+                    <output for="ltm-tide-hour" class="ltm-tide-out" data-tide-out aria-live="polite"></output>
+                  </div>
+                  <div class="ltm-tide-row">
+                    <button type="button" class="btn btn-quiet ltm-tide-btn" data-tide-step="-1" aria-label="An hour earlier">‹</button>
+                    <input type="range" id="ltm-tide-hour" min="0" max="11" step="1" value="0" data-tide-hour>
+                    <button type="button" class="btn btn-quiet ltm-tide-btn" data-tide-step="1" aria-label="An hour later">›</button>
+                    <button type="button" class="btn btn-quiet ltm-tide-play" data-tide-play aria-pressed="false">Play</button>
+                  </div>
+                </div>
+                <p class="ltm-hint" data-cur-status>${esc(words.hint)}</p>`, { id: "ltm-cur-label" }),
+    row("Flats", switchHtml("data-flats", esc(words.flatsLabel))),
+  ].join("");
 }
 
-// The Water depth control. js/map.js loads data/depth.json the first time it's turned on.
+// The Water depth rows. js/map.js loads data/depth.json the first time the switch is turned on.
 export function renderDepthControls(words = DEPTH) {
-  return `
-          <div class="ltm-group ltm-depth" role="group" aria-labelledby="ltm-depth-label">
-            <div class="ltm-group-head">
-              <span id="ltm-depth-label" class="ltm-label">${esc(words.label)}</span>
-              <span class="ltm-quick" data-depth-quick hidden>
-                <button type="button" class="btn-link" data-depth-all="all">All</button>
-                <button type="button" class="btn-link" data-depth-all="none">Clear</button>
-              </span>
-            </div>
-            <label class="ltm-check"><input type="checkbox" data-depth> ${esc(words.checkLabel)}</label>
-            <div class="ltm-chips ltm-depth-chips" data-depth-bands role="group" aria-label="${esc(words.bandsLabel)}" hidden></div>
-            <p class="ltm-hint" data-depth-status>${esc(words.hint)}</p>
-          </div>`;
+  return [
+    row(words.label, `${switchHtml("data-depth", esc(words.checkLabel))}
+                <p class="ltm-hint" data-depth-status>${esc(words.hint)}</p>`, { id: "ltm-depth-label" }),
+    row("Depths to show", `<div class="ltm-chips ltm-depth-chips" data-depth-bands role="group" aria-label="${esc(words.bandsLabel)}" hidden></div>
+                <div class="ltm-quick" data-depth-quick hidden>
+                  <button type="button" class="btn-link" data-depth-all="all">All</button>
+                  <button type="button" class="btn-link" data-depth-all="none">Clear</button>
+                </div>`, { attrs: "data-depth-row hidden" }),
+  ].join("");
 }
 
-// The Net spots control: one box to show the lines, then picks by color and by spotted rating, and a
-// box for the spots where the net would show at low tide. js/map.js fills in the chips once the data loads.
+// The Net spots rows: a switch to show the lines, then picks by color and by spotted rating, and a
+// switch for the spots where the net would show at low tide. js/map.js fills in the pills once the
+// data loads.
 export function renderNetSpotControls(words = NET_SPOTS) {
-  return `
-          <div class="ltm-group ltm-nets" role="group" aria-labelledby="ltm-nets-label">
-            <div class="ltm-group-head">
-              <span id="ltm-nets-label" class="ltm-label">${esc(words.label)}</span>
-            </div>
-            <label class="ltm-check"><input type="checkbox" data-nets> ${esc(words.checkLabel)}</label>
-            <div class="ltm-nets-body" data-nets-body hidden>
-              <p class="ltm-sublabel" id="ltm-nets-colors">${esc(words.colorsLabel)}</p>
-              <div class="ltm-chips" data-net-colors role="group" aria-labelledby="ltm-nets-colors"></div>
-              <p class="ltm-sublabel" id="ltm-nets-ratings">${esc(words.ratingsLabel)}</p>
-              <div class="ltm-chips" data-net-ratings role="group" aria-labelledby="ltm-nets-ratings"></div>
-              <label class="ltm-check"><input type="checkbox" data-net-dashed> <span data-net-dashed-label></span></label>
-              <p class="ltm-hint">${esc(words.dashedNote)} ${esc(words.method)}</p>
-            </div>
-            <p class="ltm-hint" data-nets-status>${esc(words.hint)}</p>
-          </div>`;
+  return [
+    row(words.label, `${switchHtml("data-nets", esc(words.checkLabel))}
+                <p class="ltm-hint" data-nets-status>${esc(words.hint)}</p>`, { id: "ltm-nets-label" }),
+    `
+            <div class="ltm-nets-body" data-nets-body hidden>${[
+      row(words.colorsLabel, `<div class="ltm-chips" data-net-colors role="group" aria-labelledby="ltm-nets-colors"></div>`, { id: "ltm-nets-colors" }),
+      row(words.ratingsLabel, `<div class="ltm-chips" data-net-ratings role="group" aria-labelledby="ltm-nets-ratings"></div>
+                <p class="ltm-hint">${esc(words.ratingsHint)}</p>`, { id: "ltm-nets-ratings" }),
+      row("Low tide", `${switchHtml("data-net-dashed", "<span data-net-dashed-label></span>")}
+                <p class="ltm-hint">${esc(words.dashedNote)} ${esc(words.method)}</p>`),
+    ].join("")}
+            </div>`,
+  ].join("");
 }
 
 // Loads the scoped Leaflet styles and style.css from this folder the first time the plan opens.

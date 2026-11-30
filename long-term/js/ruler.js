@@ -1,6 +1,6 @@
 // A ruler for measuring distances on the map: drop it with the toolbar button, drag the middle to
-// move it, drag either end to resize or turn it, and tap the label to switch between feet, yards and
-// miles. The unit math and label text are pure so the tests can check them; createRuler() is
+// move it, drag either end to resize or turn it, and pick feet, yards or miles from the buttons that
+// open beside the ruler button (tapping the label steps through them too). The unit math and label text are pure so the tests can check them; createRuler() is
 // browser-only and js/map.js adds the toolbar button that turns it on and off.
 
 const FT_PER_MILE = 5280;
@@ -22,7 +22,7 @@ export function rulerLabel(miles, unit) {
 }
 
 // Browser only. Builds the ruler's markers and line once; setOn() adds or removes them.
-export function createRuler(map, L, { milesBetween, unit = "ft" } = {}) {
+export function createRuler(map, L, { milesBetween, unit = "ft", onUnit } = {}) {
   let curUnit = RULER_UNITS.includes(unit) ? unit : "ft";
   let shown = false;
   let a = null;
@@ -76,10 +76,16 @@ export function createRuler(map, L, { milesBetween, unit = "ft" } = {}) {
   });
   mid.on("dragend", () => { ref = null; refresh(); });
 
+  // The unit can be set from the buttons beside the ruler button (js/map.js) or by tapping the label.
+  function setUnit(next) {
+    if (!RULER_UNITS.includes(next)) return;
+    curUnit = next;
+    paintLabel();
+    onUnit?.(curUnit);
+  }
   function cycle(e) {
     if (e) L.DomEvent.stop(e);
-    curUnit = nextRulerUnit(curUnit);
-    paintLabel();
+    setUnit(nextRulerUnit(curUnit));
   }
   label.on("add", () => {
     const btn = label.getElement()?.querySelector(".ltm-ruler-label");
@@ -110,6 +116,7 @@ export function createRuler(map, L, { milesBetween, unit = "ft" } = {}) {
       else { map.removeLayer(group); }
     },
     toggle() { this.setOn(!shown); return shown; },
+    setUnit,
     destroy() { map.removeLayer(group); },
   };
 }

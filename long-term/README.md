@@ -44,6 +44,7 @@ long-term/            YOUR FOLDER
   js/currents.js      tidal currents and flats: tide clock, speeds, and the live map layers
   js/depth.js         water depth: the tile layer, tap-for-depth, popup lines
   js/ruler.js         the distance ruler: unit math (pure) and the draggable ruler
+  js/coords.js        coordinates: how a position is written (pure), and the grid and readout on the map
   js/net-spots.js     net spots on the map: filters, chips, the popup, and the lines (browser part needs Leaflet)
   js/report.js        the paper copy: one list of blocks, and the printout HTML
   js/report-pdf.js    the same blocks as a pdfmake PDF (Download PDF)
@@ -62,6 +63,7 @@ long-term/            YOUR FOLDER
   test/depth.test.js  tests for the depth decoding, tile math, popup lines and report part
   test/ruler.test.js  tests for the ruler's unit math and label text
   test/net-spots.test.js  checks the built net spots against Brett's rules, the filters, the chips and the popup
+  test/coords.test.js tests for coordinate text, the grid, the nearest town and the tabs above the map
   test/net-depth.test.js  checks the generated 3-10 ft net-depth data
   test/salting.test.js tests for the salt math, the Salting page and its paper copy
   README.md           this guide
@@ -134,11 +136,27 @@ of the bay, and every house for sale with its power setup.
   It measures straight-line distance from the bay's shore in UTM 19N and writes `data/geo.json`. Each
   ring is a full closed band over land and water (`geometry`, drawn on the live map), with a land-only
   copy (`land`, `landSqmi`) that the paper map draws stronger, so the coast shows without a base map.
-- **Filters** above the map sit in two cards (`renderMap()` in `app.js`): **Houses** (distance rings,
-  houses to show, and a closed "More house filters" drawer with listing status, price and pins) and
-  **The bay** (tidal currents and flats, water depth, net spots, labels on the map). Side by side from
-  52rem wide, stacked on a phone. `js/map.js` finds each control by its `data-` attribute, so moving a
-  control between cards needs no script change. The cards are `.ltm-panel`; `.ltm-card` is the house list.
+- **Filters** above the map are a bar of tabs with one drawer open at a time (`renderMap()` in
+  `app.js`, `MAP_TABS`): **Houses**, **Currents**, **Depth**, **Net spots**, **Labels**, and a **Key**
+  button that shows or hides the key. Brett asked for a completely new look on Nov 29, 2026. Each tab
+  says what its layer is doing ("Off", "89 showing"), so the state shows with every drawer shut. Tap
+  the open tab to shut its drawer. On a phone the drawers start shut, and going full screen shuts
+  them, so the map gets the room. Inside a drawer every line is a row (`.ltm-row`: name left,
+  controls right; stacked on a phone) and there are three kinds of control only: a switch
+  (`.ltm-switch`) turns a layer on or off, pills (`.ltm-chip`, `.ltm-pick`) pick any number of
+  things, and a split bar (`.ltm-seg`) picks one. `js/map.js` finds each control by its `data-`
+  attribute, so moving a control between drawers needs no script change. `.ltm-card` is the house list.
+- **The key** (`[data-legend]`) sits above the map, inside `.ltm-stage`, so it stays in view in full
+  screen. Brett asked for that on Nov 29, 2026. Each layer that is on adds its own line to it.
+- **Map buttons** (top left): zoom, full screen, the ruler, and **Reset zoom**, which goes back to
+  the whole 10-mile area.
+- **Tap the water or the land** for how far the spot is from the bay, the nearest town (not always
+  Dennysville) and its coordinates.
+- **Coordinates:** the switch in the Labels drawer draws a grid of latitude and longitude lines with
+  their values, a cross at the middle of the map, and a box with the middle's position (and the
+  pointer's, with a mouse). `js/coords.js`: the text and grid math are pure and tested;
+  `createCoords(map, L)` is the browser part. Positions are written two ways: decimal degrees to
+  five places (about 1 m), and degrees and decimal minutes, the form most handheld GPS units use.
 - **Zoom:** the map zooms out only as far as the whole 10-mile ring, worked out from the map's size
   (again after full screen or the resize handle), and can't be panned far past it.
 - **Leaflet** loads only after the password (app.js imports it inside `mount`). Its CSS is scoped to
@@ -149,8 +167,8 @@ of the bay, and every house for sale with its power setup.
 
 ### Tidal currents and flats
 
-The **Tidal currents** control above the map has three modes (Off, Strongest, By hour of the tide)
-and a **Flats that dry at low tide** checkbox. Nothing loads until one is used.
+The **Currents** tab above the map has three modes (Off, Strongest, By hour of the tide)
+and a **Flats that dry at low tide** switch. Nothing loads until one is used.
 
 - **Source:** NOAA's WebGNOME location file for Passamaquoddy Bay, ME, built on the Bedford
   Institute of Oceanography's QUODDY model: 12 current snapshots through one average tide on a
@@ -180,9 +198,9 @@ and a **Flats that dry at low tide** checkbox. Nothing loads until one is used.
 
 ### Water depth
 
-The **Water depth** control above the map has a **Depth at low tide** box. Nothing loads until it's
-ticked. Then a toggle shows for each depth band (Dries, 0–3, 3–6, 6–12 … 100+ ft) with All and
-Clear, like the distance rings; the key under the map lists only the bands that show. Brett asked for
+The **Depth** tab above the map has a **Depth at low tide** switch. Nothing loads until it's
+turned on. Then a pill shows for each depth band (Dries, 0–3, 3–6, 6–12 … 100+ ft) with All and
+Clear, like the distance rings; the key above the map lists only the bands that show. Brett asked for
 the layer on Nov 27, 2026 (detailed depths for Cobscook Bay that show more as you zoom in), then for
 the toggles, then on Nov 28 for a 0–3 ft band. He doesn't want it in the README button's pages.
 Don't make the bands much finer than 3 ft: NOAA rates most of the shallow water and flats as good to
@@ -228,31 +246,63 @@ about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter o
 
 ### Net spots
 
-The **Net spots** control above the map has a **Where to set the net** box. Nothing loads until it's
-ticked. Then the map closes in on the bay and draws every spot as a line with a dot on it. Brett set
-the rules on Nov 28, 2026 (`data/netting/site-selection-additions.md`, "Brett's rules for rating
-spots") and said to build it the same day.
+The **Net spots** tab above the map has a **Where to set the net** switch. Nothing loads until it's
+turned on. Then the map closes in on the bay and draws every spot. Brett set the rules on
+Nov 28, 2026 (`data/netting/site-selection-additions.md`, "Brett's rules for rating spots") and said
+to build it the same day. On Nov 29 he checked it against the ruler and asked for the fixes below.
 
 - **Data:** `data/net-spots.json`, written by `python3 tools/build_net_spots.py` from the tables in
-  `data/netting/spot-data/`. Don't edit it by hand. 193 spots: 143 bay passages, 32 stream spots and
-  18 places people have netted before. 53 more are left out, each with its reason (`leftOut`).
+  `data/netting/spot-data/`. Don't edit it by hand. 184 spots: 134 bay passages, 32 stream spots and
+  18 places people have netted before. 62 more are left out, each with its reason (`leftOut`).
+- **What is drawn for a spot.** The **thin line** runs from bank to bank at high tide (`line`,
+  `lineFt`). The **thick part** is the water at low tide (`low`, `lowFt`), on spots that stay hidden.
+  The **dot**, and the short dark bar when zoomed in close, is the net itself: 38 ft with its wings
+  (`net.shore`, `net.outer`, `at`). The line is the crossing, not the net: the net takes 38 ft of it.
+  Lengths are measured the way the ruler measures (`miles()` in the builder, `milesBetween` on the
+  map), so the ruler on a line reads the popup's figure. Before Nov 29 the line was the low-tide
+  water while the popup's headline was the high-tide width, which is why Brett's ruler read 576 ft on
+  a spot whose popup said 768 ft.
+- **Where the net goes on the line** is ours (`place_net()`), from the laser's depths every metre:
+  the shallowest 38 ft that keeps 6.5 ft of water over it at low tide, or failing that 5 ft. Where
+  the net can't stay hidden, the deepest 38 ft. Where the laser read under half of the bed (it does
+  not see through deep or muddy water), the net is marked at the middle of the water and the popup
+  says so (`net.byDepth` is false). The net is always kept between the banks.
+- **Shore end and outer end.** The shore end is the end of the net nearer a high-tide bank. The
+  popup gives both ends' coordinates, how far the shore end is from that bank and from the edge of
+  the low-tide water, and the water over the net at low tide. Where the survey found only one bank
+  (`bankOpen`, 13 spots), the width is "at least" and the popup says the line stops short.
 - **Color is only about catching fish:** green best, yellow okay, red good but not the best, purple
   for places fishermen or studies have used. The score and its cut-offs are ours and are written
-  into the file (`method`): fish that pass, times the share of the water the net covers at high
-  tide, times the share of each tide with 3 ft over the bed, times a factor for the current and for
-  any other way round. Each spot's `why` lists its own figures.
+  into the file (`method`): fish that pass, times the share of the water the net covers (38 ft over
+  the width at high tide, times 3 ft over the depth at the net at high tide), times the share of each
+  tide with 3 ft over the bed, times a factor for the current and for any other way round. So both
+  the net's share and the depth are in the color. Each spot's `why` lists its own figures.
+- **Current:** `model_knots()` takes the strongest current on NOAA's tide model along the line.
+  Spots with 2 knots or more are left out (7 of them, Reversing Falls among them): a net with wings
+  will not hold there. At 1 to 2 knots the score is halved and the popup warns. The 2-knot limit and
+  the drag arithmetic in `method.current` are ours; the sources say only that fykes are set in
+  tidal currents and that a staked research fyke works where the tide stays under 1 m/s.
 - **Hidden:** the laser decides (`netHiddenByLaser` in `lidar-lines.csv`). A spot with 5 ft or more
-  at low tide is a solid line. The rest are dashed and stay off until **Also show the spots where
-  the net would show at low tide** is ticked. Every stream spot is dashed, and all 16 green spots
-  are stream spots: no spot that stays hidden rates green. Purple spots always show.
+  at low tide is a solid line. The rest are dashed and stay off until the **Low tide** switch is
+  turned on. Every stream spot is dashed, and all 16 green spots are stream spots: no spot that
+  stays hidden rates green. Purple spots always show.
 - **Spotted rating:** 1 to 5, and 5 is least likely to be seen. Lines of sight from addresses and
   public roads count most. The reasons are in each spot's `spottedWhy`.
-- **Toggles:** a chip for each color and for each spotted rating, with the count each would show.
-- **Tapping a line or its dot** closes in on it and opens the popup: the color's reasons, width at
-  high tide and the net's share, the low-tide water and depth, whether the net stays hidden, miles
-  from the shore and to the nearest town, how to reach it by boat, the spotted rating with its
-  reasons, and an air photo. Purple spots add who netted there, the net, the season, the catch,
+- **Pills:** one for each color and for each spotted rating, with the count each would show.
+- **Tapping the line, anywhere near it, or the dot** opens the same popup, at the dot. A wide
+  see-through line on top of each spot takes the tap (`bubblingMouseEvents: false`), so a near miss
+  no longer opens the map's own "this spot is … from Dennysville" popup, which is what Brett saw.
+  The popup has: the color's reasons, where the net goes with both ends, the line's figures (bank
+  to bank, low-tide water, net's share, depth, hidden, strongest current, from the shore, nearest
+  town and a nearer village, by boat, the line's ends), the spotted rating with its reasons, and an
+  air photo. Purple spots add who netted there, the net, the season, the catch, fish a day and
   calories a day where they can be worked out, and the source links.
+- **Nearest town** is the nearest town point in `data/places.js` (`town_points()` in the builder,
+  `nearestPlace()` on the map), with a village named when one is nearer.
+- **From the shore** is measured along the line, from the net's shore end to its bank. The
+  half-mile rule still goes by the bay's outline in `data/geo.json`, at the spot's own point.
+- **Popup classes start `ltsp-`.** The Netting view owns `ltn-`; sharing that prefix once changed
+  the Netting view's tables.
 - **Brett's two calls (Nov 28):** the hidden rating goes by the laser, and the eight bay spots that
   failed the survey check only because the depth map drew them too wide are back (four as their
   matching narrow place).
@@ -265,13 +315,14 @@ spots") and said to build it the same day.
 The **Measure distance** button (the ruler icon in the top-left button bar, next to full screen) drops
 a ruler across the middle of the view. Brett asked for it on Nov 28, 2026.
 
-- Drag the middle handle (✛) to move the whole ruler; drag either red end to resize or turn it; tap
-  the red label to switch units (feet → yards → miles → feet).
+- Drag the middle handle (✛) to move the whole ruler; drag either red end to resize or turn it.
+- **Units:** while the ruler is out, Feet, Yards and Miles buttons show beside the ruler button
+  (Brett asked on Nov 29, 2026). Tapping the red label still steps through them.
 - `js/ruler.js` is the whole feature. `rulerLabel()` and `nextRulerUnit()` are pure (the tests cover
-  them); `createRuler(map, L, { milesBetween })` builds the markers once and `setOn()` shows or hides
-  them. The length is the straight-line (`milesBetween`) distance between the two ends, same as the
+  them); `createRuler(map, L, { milesBetween, onUnit })` builds the markers once, `setOn()` shows or hides
+  them and `setUnit()` changes the unit. The length is the straight-line (`milesBetween`) distance between the two ends, same as the
   rings and the tap-for-distance popup.
-- The button, its icon and label text live inline in `js/map.js`, like the full-screen and reset
+- The button, its icon and label text live inline in `js/map.js`, like the full-screen and Reset zoom
   buttons; `destroy()` removes the ruler. It isn't in the paper copy or the README button's pages.
 
 ### Net-depth data (3–10 ft, not on the map)

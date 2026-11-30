@@ -104,7 +104,7 @@ test("the map has the currents control: three modes, an hour slider, and the fla
   assert.match(html, /type="range"[^>]*min="0" max="11"/);
   assert.match(html, /data-tide hidden/);
   assert.match(html, /data-flats/);
-  assert.ok(render().includes('class="ltm-group ltm-cur"'));
+  assert.ok(render().includes('data-pane="currents"'));
 });
 
 test("the paper copy has the currents map and the places table", () => {

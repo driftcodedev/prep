@@ -622,6 +622,20 @@ A reading was taken every 1 m along the line across each spot: 466 lines and 107
 - **Left off the map:** spots the photos or the shore map show are not passages (B004, B024, B068, S004, S005, S018, S113 and others), S008 (white water), and any spot where the net would span under 1% of the water at high tide.
 - **The catch score and the spotted rating are ours.** How they are worked out is in `tools/build_net_spots.py` and in the `method` block of `data/net-spots.json`.
 
+## Changed after Brett checked the map (Nov 29, 2026)
+
+Brett put the ruler on a line and got 576 ft where the popup said 768 ft, found a spot at Reversing Falls rated yellow in a 3.8 knot current, and asked for the coordinates of both ends of the net. What changed in `tools/build_net_spots.py`:
+
+- **The line on the map is now the crossing at high tide, bank to bank**, and its length (`lineFt`) is measured the way the map's ruler measures. The low-tide water is a second, thicker stretch on the same line (`lowFt`). Before, the line was the low-tide water and the popup's headline was the high-tide width, so the two did not match on 91 of 143 bay spots.
+- **The net has its own place on the line** (`net`): two ends 38 ft apart, with coordinates, and the shore end named. The rule is ours: the shallowest 38 ft that keeps 6.5 ft over it at low tide, or failing that 5 ft; the deepest 38 ft where the net cannot stay hidden. Where the laser read under half of the bed the net is marked at the middle of the water (9 spots) and the popup says so. The net is kept between the banks.
+- **Spots with 2 knots or more on NOAA's tide model are left out:** B048, B072, B080, B084, B088, S049 and S075. At 1 to 2 knots the score is halved and the popup warns (17 spots). The cut-off is ours. What the sources say: [Seafish](https://seafish.org/responsible-sourcing/fishing-gear-database/gear/fyke-net), that fyke nets are usually set where tidal currents are strong, with wings of no more than several metres; [NIOZ](https://nioz.nl/en/expertise/wadden-delta-research-centre/facilities-technology/nioz-fyke), that its research fyke stands where tidal currents normally do not exceed 1 m/s (about 2 knots). Neither gives a limit in knots for a hoop net with 25 ft wings. The drag figures in the file's `method.current` are our arithmetic.
+- **Where the survey found only one bank** (13 spots) the width is "at least" the line drawn, and never less than that line. Two such spots, S070 and S109, turn out to have 4,900 ft and 6,198 ft of water at high tide and are left out under the 1% rule.
+- **"From the shore" is along the line,** from the net's shore end to its high-tide bank. The half-mile rule still goes by the bay's outline, at the spot's own point.
+- **The nearest town is worked out from the town points the map uses** (`data/places.js`), not copied from the tables, with a village named when one is nearer.
+- **The score uses the depth at the net** (its mean depth at low tide plus the 18.8 ft rise) on spots that stay hidden, and the line's own length as the width.
+
+The map now has 184 spots (134 bay, 32 stream, 18 past) and leaves 62 out.
+
 ## Not collected yet
 
 - **Air photos for every spot.** 78 are saved (see above). The rest can be linked from the state's server when the map is built, or saved the same way.

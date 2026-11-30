@@ -15,6 +15,16 @@ export function milesBetween(a, b) {
   return (2 * R * Math.asin(Math.sqrt(h))) / MILE;
 }
 
+// The nearest of a list of { name, lat, lon } places to a point, with its distance in miles.
+export function nearestPlace(lat, lon, places) {
+  let best = null;
+  for (const place of places) {
+    const miles = milesBetween({ lat, lon }, place);
+    if (!best || miles < best.miles) best = { place, miles };
+  }
+  return best;
+}
+
 // GeoJSON Polygon or MultiPolygon -> list of polygons, each a list of rings of [lon, lat].
 function polygonsOf(geometry) {
   if (geometry.type === "Polygon") return [geometry.coordinates];
