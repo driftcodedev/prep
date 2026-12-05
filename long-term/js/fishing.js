@@ -522,9 +522,31 @@ export function renderGathering(page = GATHER_PAGE) {
       </div>
 
       <p class="ltf-hint ltf-tbl-hint">${esc(page.hint)}</p>
-      <div class="ltf-chart" data-table></div>
+      <div class="ltf-chart" data-table></div>${gatherNotesHtml(page)}
       <p class="ltf-hint ltn-note">${esc(page.more)}</p>
     </section>`;
+}
+
+// Under the Gathering table: two collapsed sections. The three worth gathering on foot, each with
+// its facts (why, where, depths, seasons, how, nets), then the three left out and why.
+export function gatherNotesHtml(page = GATHER_PAGE, list = SPECIES) {
+  const { picked, left } = page;
+  if (!picked || !left) return "";
+  const dot = (id) => { const sp = list.find((x) => x.id === id); return sp ? swatch(sp) : ""; };
+  const chosen = picked.items.map((it) => `
+        <h3 class="ltg-name" data-gather-pick="${esc(it.id)}">${dot(it.id)}${esc(it.name)}</h3>
+        <dl class="ltn-facts">${factRows(it.facts)}</dl>`).join("");
+  const out = left.items.map((it) => `<div data-gather-left="${esc(it.id)}"><dt>${dot(it.id)}${esc(it.name)}</dt><dd>${esc(it.why)}</dd></div>`).join("");
+  return `
+      <details class="ltm-notes ltg-notes" data-gather-picked>
+        <summary>${esc(picked.title)}</summary>
+        <p>${esc(picked.lead)}</p>${chosen}
+      </details>
+      <details class="ltm-notes ltg-notes" data-gather-left-out>
+        <summary>${esc(left.title)}</summary>
+        <p>${esc(left.lead)}</p>
+        <dl class="ltn-facts">${out}</dl>
+      </details>`;
 }
 
 // ---------- browser ----------

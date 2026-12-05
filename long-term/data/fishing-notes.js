@@ -30,6 +30,64 @@ export const GATHER_PAGE = {
   hint: "Tap a season to sort by it, most to least. Tap a species for its notes. Tap a number to mark or unmark it as a target; the Aquatic life tab changes too. These species stay all year, so each season shows the same animals: don't add the seasons together.",
   more: "How these numbers were made, and the sources, are at the bottom of the Aquatic life tab.",
   rows: ["urchins", "shellfish", "scallops", "periwinkles", "cucumbers", "whelks"],
+  // Under the table, two collapsed sections (Brett, Dec 5, 2026): the three worth gathering on ground
+  // you can work on foot, with their depths, seasons, how to gather them and whether a net helps; and
+  // why the other three are left out. Brett's limit is ground that dries, or water up to 3 ft deep at
+  // low tide. Each fact is from a source in FISH_SOURCES; the site's own numbers are the table's.
+  picked: {
+    title: "Worth gathering: clams and mussels, periwinkles, urchins",
+    lead: "Picked for ground you can work on foot: flats and rocks that dry at low tide, and water up to 3 ft deep at low tide. Depths are at low tide, like the map's Depth layer.",
+    items: [
+      {
+        id: "shellfish",
+        name: "Clams and mussels",
+        facts: [
+          ["Why picked", "All of it is on ground that dries, all year, and its number is the best known of the three (3 of 5)."],
+          ["Where", "Clams are buried in mud, sand and gravel flats. Mussels sit in beds on the bottom around the low-tide line."],
+          ["Most are at", "Clams: on flats that dry at low tide, buried 8–14 in. Mussels: from a few feet above to a few feet below the low-tide line."],
+          ["Depth range", "Clams: mostly between the tide lines north of Cape Cod; farther south they also live below the tide line. Mussels: just above and below the low-tide line, and in many places only above it, because predators eat the deeper ones."],
+          ["Seasons", "All year. Clam digging peaks in spring and summer; mussel meat is best in winter. Red tide closures are worst from spring to fall."],
+          ["How to gather", "Dig clams out of the mud with a clam hoe at low tide. Pick or rake mussels off their beds by hand."],
+          ["Nets", "No help: clams are buried and mussels are stuck down. Boats tow a drag for mussels, which needs an engine."],
+        ],
+      },
+      {
+        id: "periwinkles",
+        name: "Periwinkles",
+        facts: [
+          ["Why picked", "They sit on rocks that dry, so they're the easiest to pick, all year. Their number is a 2 of 5, and shore counts elsewhere in Maine suggest it may be several times too low."],
+          ["Where", "On rocks and seaweed, where they graze the algae."],
+          ["Most are at", "Between the tide lines, so they're out of the water at low tide."],
+          ["Depth range", "From the upper shore down to about 200 ft below low tide."],
+          ["Seasons", "All year."],
+          ["How to gather", "Pick them off the rocks and seaweed by hand at low tide. They run about 100 to the pound, so it's slow."],
+          ["Nets", "Not needed by hand. Maine also allows a small drag, 6 ft wide or less, pulled over the bottom."],
+        ],
+      },
+      {
+        id: "urchins",
+        name: "Green sea urchins",
+        facts: [
+          ["Why picked", "By far the most food of the six, and the roe is best in winter. Only the top edge of their ground is within 3 ft; the biggest new-moon and full-moon low tides open up more."],
+          ["Where", "On rock, gravel and shell bottom below the low-tide line."],
+          ["Most are at", "From the low-tide line down to about 16 ft. Divers work at 10–20 ft on average."],
+          ["Depth range", "The low-tide line down to about 1,000 ft."],
+          ["Seasons", "In the bay all year. Roe is fullest from December to April and drops by half or more at spring spawning."],
+          ["How to gather", "Rake them from the shallows at the lowest tides, or dive for them. The water is 37–41°F from January to April."],
+          ["Nets", "Fish nets don't catch them. Boats tow a drag at 20–30 ft, which needs an engine."],
+        ],
+      },
+    ],
+  },
+  left: {
+    title: "Left out: scallops, sea cucumbers, whelks",
+    lead: "These three live too deep to gather on foot.",
+    items: [
+      { id: "scallops", name: "Sea scallops", why: "Good food with a solid number (3 of 5), but they live deeper: the state surveys scallop ground from 16 to 260 ft. They're taken by drag or by scuba divers. Worth another look if you decide on diving or a drag." },
+      { id: "cucumbers", name: "Sea cucumbers", why: "Nobody has counted them in the bay. The main beds are in deep, fast channels (65–330 ft), they're very lean, and they're taken by drag." },
+      { id: "whelks", name: "Whelks", why: "Nobody has counted them here either. They live below the tide line, and Maine allows taking them only with baited traps, so they belong under Trapping." },
+    ],
+  },
 };
 
 // What we find out about netting each species. Under the Netting table, each species in it gets a
@@ -182,7 +240,7 @@ export const PROFILES = {
   silverside: { best: "Sep–Oct", size: "3–5 in", yield: "about 80%, eaten whole", gear: "Fine-mesh seine in shallows", rules: "Check DMR", safety: "Fry whole" },
   urchins: { best: "Roe best Dec–Apr; lowest May–Sep", size: "2–3 in across", yield: "Roe 3–12% by season", gear: "Rake, dive or drag; some at the lowest tides", rules: "License; no urchin fishing Apr–Aug; Whiting and Dennys Bays have their own short season", safety: "Roe drops by half or more at spring spawning (April–June). The bay's urchins have dropped by about half since 2015–19" },
   cucumbers: { best: "All year", size: "About 0.4–0.5 lb next door in Canada, smaller than in 2004", yield: "Skin and muscle, about 13–32%", gear: "Drag from a boat", rules: "Closed, limited-entry drag fishery", safety: "Lean; very low calories. Most live in deep, fast channels (20–100 m)" },
-  whelks: { best: "May–Aug", size: "2–4 in", yield: "about 30% (est.)", gear: "By hand at low tide, baited trap", rules: "Check with DMR", safety: "Can carry toxins from the shellfish they eat" },
+  whelks: { best: "May–Aug", size: "2–4 in", yield: "about 30% (est.)", gear: "Baited trap", rules: "Traps only; up to half a bushel a day for yourself needs no license", safety: "Can carry toxins from the shellfish they eat" },
   pollock: { best: "June–October", size: "Mostly young in the bay, about 2–5 oz", yield: "about 40%", gear: "Rod and jig from breakwaters", rules: "No size or bag limit in Maine waters", safety: "" },
   elvers: { best: "Apr–May", size: "2–3 in, about 2,500 per lb", yield: "100%", gear: "Dip net or fyke net in rivers at night", rules: "License by lottery; quota; Mar 22–Jun 7", safety: "Worth hundreds of dollars a pound today" },
 };
@@ -310,6 +368,14 @@ export const FISH_SOURCES = [
   ["Cobscook Bay Resource Center: facts and figures", "https://cobscook.org/facts"],
   ["Cobscook Bay Resource Center: green crabs and clams", "https://cobscook.org/clams"],
   ["Maine DMR: whelks (fishery and landings)", "https://www.maine.gov/dmr/fisheries/commercial/fisheries-by-species/whelks"],
+  ["Maine DMR rules, Chapter 13: whelks and periwinkles", "https://www1.maine.gov/dmr/sites/maine.gov.dmr/files/docs/13.pdf"],
+  ["Maine Seafood Guide: periwinkles and whelks (Maine Sea Grant)", "https://seagrant.umaine.edu/maine-seafood-guide/periwinkles-whelks"],
+  ["Maine Seafood Guide: soft-shell clams (Maine Sea Grant)", "https://seagrant.umaine.edu/?p=810"],
+  ["Softshell clam culture: basic biology (NRAC publication 201, 2010)", "https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/09/NRAC-Publication-No.-201-2010-%E2%80%93-Softshell-Clam-Culture-Basic-Biology-and-General-Culture-Considerations.pdf"],
+  ["Common periwinkle: where it lives and how deep (MarLIN)", "https://www.marlin.ac.uk/species/detail/1328"],
+  ["Monitoring Maine's sea urchin resource, 2015 (Maine DMR): depths, divers, rakers and drags", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/datareport2015.pdf"],
+  ["Maine DMR scallop science program: survey depths", "https://www.maine.gov/dmr/science-research/species/scallops/index.html"],
+  ["Access to inner Cobscook Bay: Downeast Fisheries Trail panel (Maine Sea Grant)", "https://seagrant.umaine.edu/resource/access-to-inner-cobscook-bay-downeast-fisheries-trail-interpretive-panel"],
   ["Urchin roe by season in Maine, with a Lubec site (Vadas and others, 2015)", "https://bioone.org/journals/journal-of-shellfish-research/volume-34/issue-3/035.034.0337/Spatial-and-Temporal-Variability-of-Spawning-in-the-Green-Sea/10.2983/035.034.0337.full"],
   ["Maine DMR periwinkle landings", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/periwinkles_table.pdf"],
   ["Maine's elver catch limit (ASMFC, 2024)", "https://asmfc.org/news/press-releases/american-eel-board-approves-addenda-vi-and-vii/"],

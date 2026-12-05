@@ -613,6 +613,14 @@ Lobster and green crabs are left out, as are all the fish.
   calories in January–February, of the bay's 958). "% of season" is still each species' share of the
   whole bay's season, so its foot ("All of these") gives the six together (99% in January–February,
   26% in September–October). Pounds aren't added up, as on Aquatic life.
+- **Two collapsed sections under the table** (Brett, Dec 5, 2026; `gatherNotesHtml()`, words in
+  `GATHER_PAGE.picked` and `.left`). Brett's limit for gathering on foot is ground that dries, or
+  water up to 3 ft deep at low tide. On that ground three are worth gathering: clams and mussels,
+  periwinkles, and urchins. Each gets the same seven rows: why picked, where, most are at, depth
+  range, seasons, how to gather, nets. The other three (scallops, sea cucumbers, whelks) are left
+  out because they live deeper, each with one line of why. Depths are at low tide, like the map's.
+  Every fact is from a source in `FISH_SOURCES` or the table's own numbers; keep answers short.
+  The whelk species note now says traps only, as Maine's rule does (it said "by hand at low tide").
 - **Not here:** the Keep in mind, Seaweed, method and sources sections; a line points to Aquatic life
   for those. There's no "Clear targets" button, since that clears every species' targets.
 - Radio names, heading and notes-row ids start `ltg-`. Not in the paper copy, whose Aquatic life

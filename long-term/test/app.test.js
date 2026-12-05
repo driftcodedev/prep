@@ -272,7 +272,7 @@ import {
   counted, seasonTotal, adultsFed, fedText, seasonRanking, sortRows, bestOf, cellText, rankingText, donutSlices,
   meatText, round2, millions, thousands, caloriesText, poundsText, pct, drawTable, renderFishing, seasonOfDate,
   photoSrc, photoPage, photosHtml, cleanPicks, isPicked, togglePick, pickCount, pickText,
-  netRows, targetTotal, renderNetting, drawFindings, kitHtml, videoHtml, gatherRows, renderGathering,
+  netRows, targetTotal, renderNetting, drawFindings, kitHtml, videoHtml, gatherRows, renderGathering, gatherNotesHtml,
 } from "../js/fishing.js";
 
 test("the tab has twelve views, Map first, in Brett's order", () => {
@@ -744,6 +744,56 @@ test("gathering: the Aquatic life table with only the gatherables, totalled on i
   const html = render(PAGE, { household: null });
   assert.ok(html.includes(page.trim()));
   assert.match(html, /id="lt-panel-gather"[^>]*data-panel="gather" hidden>\s*<section class="ltf ltg"/);
+});
+
+test("gathering notes: the three worth gathering and the three left out, in two collapsed sections", () => {
+  const { picked, left } = GATHER_PAGE;
+  // Brett's picks (Dec 5, 2026) for ground that dries or is under 3 ft at low tide; together the two
+  // lists are the table's six rows.
+  assert.deepEqual(picked.items.map((it) => it.id), ["shellfish", "periwinkles", "urchins"]);
+  assert.deepEqual(left.items.map((it) => it.id), ["scallops", "cucumbers", "whelks"]);
+  assert.deepEqual([...picked.items, ...left.items].map((it) => it.id).sort(), [...GATHER_PAGE.rows].sort());
+  // Each pick answers the same questions, in the same order: why, where, depths, seasons, how, nets.
+  const labels = ["Why picked", "Where", "Most are at", "Depth range", "Seasons", "How to gather", "Nets"];
+  for (const it of picked.items) {
+    assert.deepEqual(it.facts.map(([k]) => k), labels, it.id);
+    for (const [, v] of it.facts) assert.ok(v.trim().length > 5 && v.length < 260, `${it.id}: short answers`);
+  }
+  for (const it of left.items) assert.ok(it.why.trim().length > 20 && it.why.length < 260, it.id);
+  assert.match(picked.lead, /dry at low tide.*3 ft deep at low tide/);
+  // Depths in feet, as the sources give them: clams buried 8–14 in, urchins thickest to 16 ft.
+  const fact = (id, k) => picked.items.find((it) => it.id === id).facts.find(([key]) => key === k)[1];
+  assert.match(fact("shellfish", "Most are at"), /buried 8–14 in/);
+  assert.match(fact("periwinkles", "Depth range"), /about 200 ft/);
+  assert.match(fact("urchins", "Most are at"), /about 16 ft.*10–20 ft/);
+  assert.match(fact("urchins", "Depth range"), /about 1,000 ft/);
+  for (const id of ["shellfish", "periwinkles", "urchins"]) assert.match(fact(id, "Nets"), /drag/, `${id}: says what a drag can do`);
+
+  const html = gatherNotesHtml();
+  assert.equal((html.match(/<details class="ltm-notes ltg-notes"/g) || []).length, 2);
+  assert.ok(!/<details[^>]*\sopen/.test(html), "both start closed");
+  assert.match(html, /<summary>Worth gathering: clams and mussels, periwinkles, urchins<\/summary>/);
+  assert.match(html, /<summary>Left out: scallops, sea cucumbers, whelks<\/summary>/);
+  assert.equal((html.match(/<h3 class="ltg-name" data-gather-pick="/g) || []).length, 3);
+  assert.equal((html.match(/data-gather-left="/g) || []).length, 3);
+  assert.equal((html.match(/<dt>Depth range<\/dt>/g) || []).length, 3);
+  // Each name carries its color from the table.
+  assert.equal((html.match(/class="ltf-swatch"/g) || []).length, 6);
+  assert.ok(html.indexOf("data-gather-picked") < html.indexOf("data-gather-left-out"));
+  // On the page: under the table, above the pointer to the method and sources.
+  const page = renderGathering();
+  assert.ok(page.includes(html.trim()));
+  assert.ok(page.indexOf("data-table") < page.indexOf("data-gather-picked") && page.indexOf("data-gather-left-out") < page.indexOf("How these numbers were made"));
+  // Text is escaped, and a page without the two lists draws nothing.
+  const odd = gatherNotesHtml({ picked: { title: "<b>", lead: "a & b", items: [{ id: "x", name: "N<i>", facts: [["K<", "V>"]] }] }, left: { title: "T", lead: "L", items: [{ id: "y", name: "M", why: "<w>" }] } });
+  assert.match(odd, /<summary>&lt;b&gt;<\/summary>/);
+  assert.match(odd, /N&lt;i&gt;/);
+  assert.match(odd, /<dt>K&lt;<\/dt><dd>V&gt;<\/dd>/);
+  assert.match(odd, /<dd>&lt;w&gt;<\/dd>/);
+  assert.equal(gatherNotesHtml({}), "");
+  // Whelks: the species note matches the rule (traps only), as the left-out line says.
+  assert.equal(PROFILES.whelks.gear, "Baited trap");
+  assert.match(PROFILES.whelks.rules, /Traps only/);
 });
 
 test("netting video: plays on the page, above the heading, and loads only when shown", () => {
