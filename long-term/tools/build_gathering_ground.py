@@ -15,6 +15,10 @@ Writes, in data/gathering/
   closures.json                the pollution areas with their names, and the red tide notice
   urchin-survey.json           the state's dive survey: sites, counts by depth, and our density arithmetic
   low-tides-daylight.json      low tides in daylight at Eastport, December 2026 to December 2027
+  tide-windows.json            how long each height is bare, or wadeable, and how fast the tide comes back
+  sightings.csv, sightings.json  iNaturalist sightings set against the ground, and one sampled site
+  rockweed-by-sector.json      harvestable rockweed by sector, per acre of rock
+  houses-to-gathering.csv      each house for sale: how near, and how much, A ground of each food
 
 Nothing here is loaded by the site. The "could suit" columns are our reading of where each food
 lives, set against old maps. They have not been checked on the ground.
@@ -23,12 +27,14 @@ import csv
 import json
 import math
 import os
+import re
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHORE = os.path.join(HERE, "..", "data", "netting", "shore-depth")
 OUT = os.path.join(HERE, "..", "data", "gathering")
 RAW = os.path.join(OUT, "raw")
+DATA = os.path.join(HERE, "..", "data")
 PULLED = "2026-12-05"
 
 # One shore-depth point stands for one cell of the grid: 0.000305 degrees of latitude by 0.000429 of
@@ -202,21 +208,38 @@ def main():
             "eel2010": t["eelgrass2010"], "eel1997": t["eelgrass1997"], "sector": t["rockweedSector"],
             "area": SECTOR_AREA.get(t["rockweedSector"], ""), "worm": t["wormFlat"], "town": t["town"],
             "clams": c, "mussels": m, "periwinkles": p, "urchins": u,
+            "chartLedge": t["chartLedge"] == "1", "fromHighWaterFt": g["toHighWaterFt"],
         })
     yn = lambda b: "yes" if b else ""
     write_csv("ground-at-shore-points.csv",
               ["lat", "lon", "band", "lowTideFt", "measuredBy", "ground", "groundCode", "seafloor", "clamArea2010",
                "musselBed2010", "scallopGround2010", "waterClass", "closedArea", "eelgrass1997", "eelgrass2010",
-               "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins"],
+               "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins",
+               "chartLedge", "fromHighWaterFt"],
               [[p["lat"], p["lon"], p["band"], p["lowTideFt"], p["measuredBy"], p["ground"], p["unit"], p["seafloor"],
                 yn(p["clam"]), yn(p["mussel"]), yn(p["scallop"]), p["cls"], p["closed"],
                 p["eel1997"] if p["eel1997"] != "0" else "", p["eel2010"] if p["eel2010"] != "0" else "",
-                p["worm"], p["town"], p["area"], p["sector"], p["clams"], p["mussels"], p["periwinkles"], p["urchins"]]
+                p["worm"], p["town"], p["area"], p["sector"], p["clams"], p["mussels"], p["periwinkles"], p["urchins"],
+                yn(p["chartLedge"]), p["fromHighWaterFt"]]
                for p in points])
 
     # ---------- urchin survey sites ----------
     sites = rows(os.path.join(RAW, "urchin-dive-survey-sites.csv"))
     site_ll = [(float(s["lat"]), float(s["lon"])) for s in sites]
+
+    # ---------- more raw pulls: roads, chart rocks, currents, rockweed, sightings ----------
+    road = {(r["row"], r["col"]): r for r in rows(os.path.join(RAW, "roads-and-chart-rocks-by-block.csv"))}
+    cur = json.load(open(os.path.join(DATA, "currents.json"), encoding="utf-8"))
+    # u and v are hundredths of a knot for 12 moments of an average tide; keep each model point's fastest
+    cur_pts = [(pt[1], pt[0], max(math.hypot(a, b) for a, b in zip(us, vs)) / 100.0)
+               for pt, us, vs in zip(cur["points"], cur["u"], cur["v"])]
+    weed = {r["sector"]: r for r in rows(os.path.join(RAW, "rockweed-harvestable-by-sector-2022.csv"))}
+    sector_rock = Counter(p["sector"] for p in points if p["band"].startswith("dries") and p["group"] in HARD)
+    sector_pts = Counter(p["sector"] for p in points)
+    weed_rate = {s: int(w["harvestableShortTons"]) / (sector_rock[s] * ACRES_PER_POINT) for s, w in weed.items() if sector_rock[s]}
+    sight = rows(os.path.join(RAW, "inaturalist-sightings.csv"))
+    SHORT = {"Littorina littorea": "periwinkle", "Strongylocentrotus droebachiensis": "urchin", "Mytilus": "mussel",
+             "Mya arenaria": "clam", "Ascophyllum nodosum": "rockweed"}
 
     # ---------- blocks ----------
     souths = sorted({float(b["south"]) for b in blocks})
@@ -254,7 +277,10 @@ def main():
             "beachDriesAcres", "hardWaterAcres", "softWaterAcres", "clamArea2010DriesAcres", "musselBed2010LowAcres",
             "closedToClamsAndMusselsAcres", "clamsAAcres", "clamsBAcres", "musselsAAcres", "musselsBAcres",
             "periwinklesAAcres", "periwinklesBAcres", "urchinsAAcres", "urchinsBAcres", "urchinSurveySitesWithin1000ft",
-            "nearestUrchinSurveySiteFt", "guessPct"]
+            "nearestUrchinSurveySiteFt", "chartLedgeDriesAcres", "chartRocks", "nearestRoadFt", "nearestPublicRoadFt",
+            "farthestFromHighWaterFt", "peakCurrentKnots", "currentModelPointFt", "rockweedSector",
+            "rockweedTonsPerRockAcre", "periwinkleSightings", "urchinSightings", "musselSightings", "clamSightings",
+            "rockweedSightings", "guessPct"]
     body = []
     block_rows = []
     for k, b in by_sw.items():
@@ -289,6 +315,17 @@ def main():
                 rec[f"{food}{tier}Acres"] = n(lambda p, food=food, tier=tier: p[food] == tier)
         rec["urchinSurveySitesWithin1000ft"] = sum(1 for x in d if x <= 1000)
         rec["nearestUrchinSurveySiteFt"] = int(round(min(d), -1))
+        rec["chartLedgeDriesAcres"] = n(lambda p: dries(p) and p["chartLedge"])
+        rd = road[(b["row"], b["col"])]
+        rec["chartRocks"], rec["nearestRoadFt"], rec["nearestPublicRoadFt"] = rd["chartRocks"], rd["nearestRoadFt"], rd["nearestPublicRoadFt"]
+        rec["farthestFromHighWaterFt"] = max((int(float(p["fromHighWaterFt"])) for p in ps), default=0)
+        cd, ck = min((haversine_ft(clat, clon, la, lo), k) for la, lo, k in cur_pts)
+        rec["peakCurrentKnots"], rec["currentModelPointFt"] = round(ck, 2), int(round(cd, -1))
+        sec = Counter(p["sector"] for p in ps if p["sector"]).most_common(1)
+        rec["rockweedSector"] = sec[0][0] if sec else ""
+        rec["rockweedTonsPerRockAcre"] = round(weed_rate[rec["rockweedSector"]], 1) if rec["rockweedSector"] in weed_rate else ""
+        for sp, short in SHORT.items():
+            rec[f"{short}Sightings"] = sum(1 for x in sight if x["species"] == sp and float(b["south"]) <= float(x["lat"]) < float(b["north"]) and float(b["west"]) <= float(x["lon"]) < float(b["east"]))
         rec["guessPct"] = b["guessPct"]
         rec["_lat"], rec["_lon"] = round(clat, 5), round(clon, 5)
         block_rows.append(rec)
@@ -512,6 +549,220 @@ def main():
         ],
         "source": ["NOAA CO-OPS tide predictions, Eastport 8410140", "https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8410140"],
     })
+
+    # ---------- sightings ----------
+    pt_ll = [(float(p["lat"]), float(p["lon"])) for p in points]
+    FOOD_OF = {"Littorina littorea": "periwinkles", "Strongylocentrotus droebachiensis": "urchins", "Mytilus": "mussels", "Mya arenaria": "clams"}
+    s_rows, s_sum = [], {}
+    for x in sight:
+        la, lo = float(x["lat"]), float(x["lon"])
+        best = None
+        for i, (a, b) in enumerate(pt_ll):
+            if abs(a - la) > 0.004 or abs(b - lo) > 0.006:
+                continue
+            d = haversine_ft(la, lo, a, b)
+            if best is None or d < best[0]:
+                best = (d, i)
+        near = points[best[1]] if best and best[0] <= 330 else None
+        k = block_of(la, lo)
+        food = FOOD_OF.get(x["species"])
+        s_rows.append([x["species"], x["name"], x["lat"], x["lon"], x["date"], x["placedWithin"], x["grade"],
+                       int(round(best[0], -1)) if best else "", near["band"] if near else "", near["ground"] if near else "",
+                       yn(near["chartLedge"]) if near else "", near["town"] if near else "", near["area"] if near else "",
+                       (near[food] if near and food else ""), by_sw[k]["row"] if k else "", by_sw[k]["col"] if k else ""])
+    write_csv("sightings.csv", ["species", "name", "lat", "lon", "date", "placedWithin", "grade", "nearestShorePointFt", "band",
+                                "ground", "chartLedge", "town", "area", "ourAOrBForThatFood", "blockRow", "blockCol"], s_rows)
+    for sp in sorted({r[0] for r in s_rows}):
+        rs = [r for r in s_rows if r[0] == sp]
+        on = [r for r in rs if r[8]]
+        good = [r for r in on if r[5] in ("30 m or better", "31 to 100 m")]
+        s_sum[sp] = {
+            "name": rs[0][1], "sightings": len(rs), "years": [min(r[4] for r in rs)[:4], max(r[4] for r in rs)[:4]],
+            "within330ftOfAShorePoint": len(on), "ofThosePlacedWithin100m": len(good),
+            "byBand": dict(Counter(BAND5[r[8]] for r in on).most_common()),
+            "byGround": dict(Counter(r[9] for r in on).most_common(8)),
+            "byTown": dict(Counter(r[11] for r in on).most_common()),
+            "byArea": dict(Counter(r[12] or "none" for r in on).most_common()),
+            **({"onOurAGround": sum(1 for r in on if r[13] == "A"), "onOurBGround": sum(1 for r in on if r[13] == "B")} if sp in FOOD_OF else {}),
+        }
+    birch = rows(os.path.join(RAW, "birch-island-samples-2007-2008.csv"))
+    write_json("sightings.json", {
+        "what": "Where people have recorded the three foods, and what lives beside them, around Cobscook Bay: iNaturalist sightings set against the shore-depth ground, and one site sampled by height. Pulled Dec 5, 2026. Not used by the site.",
+        "pulled": PULLED,
+        "iNaturalist": {
+            "note": "Every sighting with open coordinates in the box 44.78 to 44.99 N, 67.25 to 66.94 W. A sighting says someone photographed one there, not how many there are, and people photograph where they walk. band and ground are those of the nearest shore-depth point within 330 ft; farther ones are left blank (outside the bay data, or out in deeper water). No names of observers are kept.",
+            "bySpecies": s_sum,
+            "source": ["iNaturalist observations API", "https://api.inaturalist.org/v1/observations"],
+        },
+        "birchIsland2007and2008": {
+            "note": "The one place in the bay sampled by height: Birch Island in Whiting Bay (44.8706 N, 67.1492 W), by the NaGISA project in August 2007 and July 2008. Five 1 m frames and smaller 25 cm frames at each of six levels. The record says in how many frames each species was found, not how many animals.",
+            "columns": ["species", "year", "level", "frame", "framesWithIt"],
+            "rows": [[r["species"], int(r["year"]), r["level"], r["frame"], int(r["framesWithIt"])] for r in birch],
+            "whatItShows_ourReading": [
+                "Common periwinkle: in all five 1 m frames on the low shore and four or five on the middle shore, both years; in one of five on the high shore.",
+                "Mussels: on the low and middle shore and down to 10 m; in all five low-shore 1 m frames in 2008.",
+                "Green sea urchin: not recorded between the tide lines. Found from 1 m deep (three of five 1 m frames in 2007) to 10 m (all five).",
+                "Soft-shell clam: a few small frames from the middle shore down to 10 m.",
+            ],
+            "source": ["NaGISA Project, by way of OBIS", "https://obis.org/dataset/0c59dc30-cc2d-4d32-b1c0-3bd9c2b9d1b3"],
+        },
+        "otherRecordsInOBIS": [
+            "Canada's fisheries department filmed the seafloor in Head Harbour Passage, Friar Roads and Western Passage in 2016 and 2017 and logged urchins in 503 frames, all in deep channels on or by the border.",
+            "A rocky-shore survey at Hamilton Cove on Lubec's outer coast (July 2018) found the common periwinkle on the high and middle shore.",
+            "The rest are museum specimens, a bay-wide checklist and water samples read for DNA; none gives counts on the shore.",
+        ],
+    })
+
+    # ---------- rockweed by sector ----------
+    sectors = []
+    for sec in sorted(sector_pts, key=lambda x: (x == "", x == "Park", int(x.split("-")[1]) if "-" in x else 0)):
+        if not sec:
+            continue
+        w = weed.get(sec)
+        rock_acres = round(sector_rock[sec] * ACRES_PER_POINT, 1)
+        sectors.append({"sector": sec, "area": SECTOR_AREA.get(sec, ""), "ledgeAndBouldersThatDryAcres": rock_acres,
+                        "harvestableShortTons": int(w["harvestableShortTons"]) if w else None, "lastSurvey": int(w["lastSurvey"]) if w else None,
+                        "tonsPerRockAcre_ourArithmetic": round(weed_rate[sec], 1) if sec in weed_rate else None,
+                        "periwinklesAAcres": acres(sum(1 for p in points if p["sector"] == sec and p["periwinkles"] == "A"))})
+    with_fig = [x for x in sectors if x["harvestableShortTons"]]
+    write_json("rockweed-by-sector.json", {
+        "what": "Rockweed in Cobscook Bay by harvest sector: the tons one harvester may cut, set against the rock in each sector. A guide to where the weed is thick, for periwinkles. Not used by the site.",
+        "pulled": PULLED,
+        "note": "Acadian Seaplants' 2022 harvest plan gives 'total harvestable biomass' for its 21 sectors, from its own surveys of 2016 to 2021. Harvestable means the weed above the cutting height (16 inches, or the lowest branch), so the whole crop is more. The other harvester's sectors (A-10 to A-12, A-18, A-24 to A-31) have no published figures; A-9, A-32, A-33 and the park are not cut.",
+        "total": {"sectorsWithFigures": len(with_fig), "harvestableShortTons": sum(x["harvestableShortTons"] for x in with_fig),
+                  "rockAcresInThose": round(sum(x["ledgeAndBouldersThatDryAcres"] for x in with_fig), 1)},
+        "sectors": sectors,
+        "thickest_ourArithmetic": [x["sector"] for x in sorted(with_fig, key=lambda x: -x["tonsPerRockAcre_ourArithmetic"])[:8]],
+        "cautions": ["Tons per acre of rock divides one company's survey by our count of ledge and boulder points from a 1976 map; it sorts sectors, no more.",
+                     "Rockweed also grows on stones over mud, which the shore map calls flat."],
+        "sources": [["Acadian Seaplants 2022 Cobscook Bay harvest plan (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/Acadian Seaplants 2022 Cobscook Bay Harvest Plan.pdf"],
+                    ["2024 Cobscook Bay sector allocation (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/2024%20Sector%20Allocations.pdf"],
+                    ["Cobscook Bay Rockweed Management Area (Maine DMR)", "https://www.maine.gov/dmr/fisheries/commercial/fisheries-by-species/rockweed-cobscook-bay/cobscook-bay-rockweed-management-area"]],
+    })
+
+    # ---------- tide windows ----------
+    tw = json.load(open(os.path.join(RAW, "tide-windows-eastport-2027.json"), encoding="utf-8"))
+    by_h = {r[0]: r for r in tw["rows"]}
+    band_rows = []
+    for name, lo_h, hi_h in [("dries 10 ft or more", 10, 15), ("dries 6 to 10 ft", 6, 10), ("dries 3 to 6 ft", 3, 6), ("dries 0 to 3 ft", 0, 3)]:
+        band_rows.append({"band": name, "bareHoursADay": [by_h[lo_h][1], by_h[hi_h][1]], "bareDaylightHoursADay": [by_h[lo_h][2], by_h[hi_h][2]],
+                          "lowTidesAYearThatBareIt": [by_h[lo_h][3], by_h[hi_h][3]], "usualSpellHours": [by_h[lo_h][4], by_h[hi_h][4]]})
+    wade = []
+    for depth in (1, 2, 3):  # ground this many feet below the zero is under 3 ft or less while the tide is below 3 - depth
+        r = by_h[3 - depth]
+        wade.append({"groundFtBelowZero": depth, "hoursADayUnder3Ft": r[1], "daylightHoursADay": r[2], "lowTidesAYear": r[3], "usualSpellHours": r[4]})
+    write_json("tide-windows.json", {
+        "what": "How long the ground at each height is bare, how long the 0 to 3 ft water can be waded, and how fast the tide comes back, at Eastport through 2027. Not used by the site.",
+        "pulled": PULLED,
+        "from": "raw/tide-windows-eastport-2027.json (NOAA's 6-minute predictions, station 8410140)",
+        "columns": tw["columns"],
+        "byHeight": tw["rows"],
+        "daylightHoursADayBelowByMonth": tw["daylightHoursADayBelowByMonth"],
+        "bands": {"note": "Each pair is for the bottom and the top of the band.", "rows": band_rows},
+        "wading": {"note": "Ground below the chart's zero, with 3 ft of water or less over it.", "rows": wade},
+        "lowWatersFt": tw["lowWatersFt"], "highWatersFt": tw["highWatersFt"],
+        "theTideComingBack": {"minutesToRiseFromLowWater": tw["minutesToRiseFromLowWater"], "riseFtPerHour": tw["riseFtPerHour"]},
+        "whatItMeans_ourReading": [
+            "Ground 3 ft above the zero is bare on nearly every low tide, for about 2.7 hours. Ground at the zero is bare on about one low tide in four (174 of 705), for about 1.6 hours.",
+            "The water a foot deep at the zero can be waded on four low tides in five, for about 2 hours. The water 3 ft deep there can be waded only when the tide drops to the zero or below: 174 tides a year.",
+            "After low water the tide takes about an hour to come up the first foot, then quickens: 3 ft in about 1 hour 40 minutes, 6 ft in under 2 and a half hours. At mid-tide it rises more than 4 ft an hour, and nearly 6 at the fastest.",
+            "In December the ground at the zero is bare in daylight for 2 minutes a day on average; in August, 38 minutes.",
+        ],
+        "cautions": ["Eastport's tide. Up the bay low water comes up to 77 minutes later and stands about a foot higher (tides.json).", "Predicted tides; wind and weather shift them."],
+        "source": ["NOAA CO-OPS tide predictions, Eastport 8410140", "https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8410140"],
+    })
+
+    # ---------- houses ----------
+    hs = open(os.path.join(DATA, "houses.js"), encoding="utf-8").read()
+    hs = hs[hs.index("export const HOUSES"):]
+    houses = []
+    for blk in re.split(r"\n  \{\n    id: ", hs)[1:]:
+        g = lambda k, pat: (re.search(rf"\n    {k}: {pat}", blk) or [None, ""])[1]
+        la, lo = g("lat", r"([\d.-]+)"), g("lon", r"([\d.-]+)")
+        if la and lo:
+            houses.append(dict(id=blk[1:blk.index('"', 1)], address=g("address", r'"([^"]*)"'), town=g("town", r'"([^"]*)"'),
+                               price=g("price", r"(\d+)"), status=g("status", r'"([^"]*)"'), lat=float(la), lon=float(lo)))
+    food_pts = {f: [(float(p["lat"]), float(p["lon"])) for p in points if p[f] == "A"] for f in ("clams", "mussels", "periwinkles", "urchins")}
+    h_head = ["id", "address", "town", "price", "status", "lat", "lon", "nearestShoreMi"]
+    for f in ("clams", "mussels", "periwinkles", "urchins"):
+        h_head += [f"{f}NearestAMi", f"{f}AAcresWithin1Mi", f"{f}AAcresWithin2Mi"]
+    h_body = []
+    for h in houses:
+        row = [h["id"], h["address"].replace(",", ""), h["town"], h["price"], h["status"], h["lat"], h["lon"],
+               round(min(haversine_ft(h["lat"], h["lon"], a, b) for a, b in pt_ll) / 5280, 2)]
+        for f in ("clams", "mussels", "periwinkles", "urchins"):
+            d = [haversine_ft(h["lat"], h["lon"], a, b) / 5280 for a, b in food_pts[f]]
+            row += [round(min(d), 2), round(sum(1 for x in d if x <= 1) * ACRES_PER_POINT, 1), round(sum(1 for x in d if x <= 2) * ACRES_PER_POINT, 1)]
+        h_body.append(row)
+    h_body.sort(key=lambda r: r[7])
+    write_csv("houses-to-gathering.csv", h_head, h_body)
+
+    # ---------- more in the summary: getting there, currents, two maps of ledge, landings per acre ----------
+    summary = json.load(open(os.path.join(OUT, "ground-summary.json"), encoding="utf-8"))
+    def share(food, key, limit):
+        tot = sum(r[f"{food}AAcres"] for r in block_rows)
+        return round(100 * sum(r[f"{food}AAcres"] for r in block_rows if float(r[key]) <= limit) / tot)
+    summary["gettingThere"] = {
+        "note": "Straight-line distance from each block's middle to the nearest road on the state's E911 road map (any road, and town or state roads only), and the farthest any of its ground lies from the high-water line. Shares are of each food's A acres.",
+        "pctOfAAcresWithin1000ftOfARoad": {f: share(f, "nearestRoadFt", 1000) for f in ("clams", "mussels", "periwinkles", "urchins")},
+        "pctOfAAcresWithin2000ftOfARoad": {f: share(f, "nearestRoadFt", 2000) for f in ("clams", "mussels", "periwinkles", "urchins")},
+        "pctOfAAcresWithin2000ftOfAPublicRoad": {f: share(f, "nearestPublicRoadFt", 2000) for f in ("clams", "mussels", "periwinkles", "urchins")},
+        "clamAGroundByDistanceFromHighWater": {k: acres(v) for k, v in sorted(Counter(
+            ("under 300 ft" if float(p["fromHighWaterFt"]) < 300 else "300 to 1000 ft" if float(p["fromHighWaterFt"]) < 1000 else "1000 to 2000 ft" if float(p["fromHighWaterFt"]) < 2000 else "over 2000 ft")
+            for p in points if p["clams"] == "A").items())},
+        "source": ["Maine E911 roads (map layer)", "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_E911_Roads_Feature/FeatureServer/0"],
+    }
+    def cur_band(k):
+        return "under 0.5 knot" if k < 0.5 else "0.5 to 1 knot" if k < 1 else "1 to 2 knots" if k < 2 else "2 knots or more"
+    summary["currents"] = {
+        "note": "The fastest current on an average tide at the model point nearest each block (data/currents.json, NOAA's Passamaquoddy Bay model; points are about a quarter mile apart, so this is the water nearby, not on the flat itself). Acres of A ground in the wading water.",
+        **{f"{food}AAcres": {b: round(sum(r[f"{food}AAcres"] for r in block_rows if cur_band(r["peakCurrentKnots"]) == b), 1)
+                             for b in ("under 0.5 knot", "0.5 to 1 knot", "1 to 2 knots", "2 knots or more")} for food in ("urchins", "mussels")},
+        "fastestBlocksWithUrchinAGround": [{"row": int(r["row"]), "col": int(r["col"]), "lat": r["_lat"], "lon": r["_lon"], "town": r["town"], "area": r["area"], "peakKnots": r["peakCurrentKnots"], "urchinsAAcres": r["urchinsAAcres"]}
+                                           for r in sorted((r for r in block_rows if r["urchinsAAcres"] > 0), key=lambda r: -r["peakCurrentKnots"])[:10]],
+    }
+    led = lambda p: p["group"] == "ledge"
+    dry = [p for p in points if p["band"].startswith("dries")]
+    summary["twoMapsOfLedge"] = {
+        "note": "NOAA's charts mark rock that covers and uncovers; the state's 1976 shore map marks ledge. Acres of ground that dries, by which map calls it rock. Periwinkle A ground on rock both maps agree on is the surest.",
+        "bothAcres": acres(sum(1 for p in dry if led(p) and p["chartLedge"])),
+        "shoreMapOnlyAcres": acres(sum(1 for p in dry if led(p) and not p["chartLedge"])),
+        "chartOnlyAcres": acres(sum(1 for p in dry if not led(p) and p["chartLedge"])),
+        "chartOnlyIsMostlyAcres": {k: acres(v) for k, v in Counter(p["ground"] for p in dry if not led(p) and p["chartLedge"]).most_common(5)},
+        "periwinklesAOnChartLedgeAcres": acres(sum(1 for p in points if p["periwinkles"] == "A" and p["chartLedge"])),
+        "urchinsAOnChartLedgeAcres": acres(sum(1 for p in points if p["urchins"] == "A" and p["chartLedge"])),
+        "chartRocksInBlocks": sum(int(r["chartRocks"]) for r in block_rows),
+        "chartBottomNotes": dict(Counter(r["bottom"] for r in rows(os.path.join(RAW, "noaa-chart-bottom-notes.csv"))).most_common()),
+        "source": ["NOAA ENC Direct, harbour charts (layers 200, 34 and 71)", "https://encdirect.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer"],
+    }
+    harvest = json.load(open(os.path.join(OUT, "harvest-and-people.json"), encoding="utf-8"))
+    land = harvest["softClamLandingsByTown"]
+    a_town = {r["what"]: r["A"] for r in foods["clams"]["byTown"]}
+    summary["clamLandingsPerAcre_ourArithmetic"] = {
+        "note": "The latest year's landings divided by the clam A acres inside our shore data. Rough: Lubec's and Perry's landings also come from flats outside the bay data (South Lubec, Passamaquoddy Bay), so their figures are too high.",
+        "rows": [{"town": t, "year": max(land[t]), "pounds": land[t][max(land[t])], "clamsAAcres": a_town[t], "poundsPerAcre": round(land[t][max(land[t])] / a_town[t])}
+                 for t in ("Lubec", "Perry", "Pembroke") if t in land and t in a_town],
+    }
+    write_json("ground-summary.json", summary)
+
+    # ---------- more in closures: the towns' own closures, and red tide before now ----------
+    clo = json.load(open(os.path.join(OUT, "closures.json"), encoding="utf-8"))
+    clo["townConservationClosures"] = {
+        "note": "Towns with a shellfish program also close flats of their own for a season, to rest or seed them. They change year to year; the state posts each town's letter and map.",
+        "lubec": "Lubec's map of May 26, 2026 shows Lawrence Factory/Birch Point, South Lubec and The Haul Up. Its April 2025 letter also closed Pirates Creek and the ground beside the Narrows pollution closure, with dates running into 2026.",
+        "sources": [["Lubec conservation closure map (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/Lubec%20CC%20Map.pdf"],
+                    ["Lubec conservation closure letter (Maine DMR)", "https://www1.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/Lubec%20CC%20Approval%20Letter.pdf"]],
+    }
+    clo["redTide"]["before"] = {
+        "notes": ["Summer 1998: Cobscook's clams were closed for 12 days from June 27. Mussels stayed closed, as was usual there in summer; the state then let mussels be taken in Cobscook only in winter.",
+                  "In a 1998 precautionary closure the western part of the bay, South Bay, Straight Bay and Whiting Bay among it, stayed open.",
+                  "Mussels take up the poison first, because they pump more water than clams.",
+                  "A study of the state's 1985 to 2005 tests around Cobscook found the worst years were the clearer, drier ones, and found no tie to water temperature or river flow."],
+        "sources": [["Bangor Daily News, July 11, 1998, kept by Woods Hole", "https://www.whoi.edu/science/B/redtide/notedevents/Northeast/Maine987-11.html"],
+                    ["Bangor Daily News, June 1998, kept by Woods Hole", "https://www.whoi.edu/science/B/redtide/notedevents/Northeast/Maine986-30.html"],
+                    ["Environmental factors linked to shellfish toxicity in Cobscook Bay", "https://core.ac.uk/works/63092058"]],
+    }
+    write_json("closures.json", clo)
 
     print("points", len(points), "blocks", len(body), "points outside any block", missed)
     for food, v in foods.items():

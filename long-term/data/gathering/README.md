@@ -28,6 +28,16 @@ Brett wants to find the best spots to gather three foods on ground he can work o
   - Clam counts, landings, closures, red tide notices and a year of daylight low tides were
     gathered.
   - A first cut of where each food could be (A and B) was worked out for every point and block.
+- **Dec 5, 2026, third pass, at Brett's word ("is there any other helpful data"):** more was found
+  and added.
+  - 389 iNaturalist sightings of the three foods and what lives beside them, set against the ground.
+  - The one site in the bay sampled by height (Birch Island, 2007 and 2008).
+  - Rockweed tons by sector, for 21 of the 36 sectors.
+  - NOAA's charts as a second map of ledge, with charted rocks and bottom notes.
+  - How long each height is bare or wadeable, and how fast the tide comes back.
+  - Each block's distance to a road, its nearby current, and how far its ground lies from the
+    high-water line. Each house for sale set against the A ground.
+  - Red tide before now, Lubec's own closures, and clams landed per acre.
 - **Not done, at Brett's word:** nothing is on the map or the site. The map's **Gathering spots**
   tab is still empty. Shading, and filters for the three, come later.
 - **Not checked on the ground.** A and B come from old maps. No one has counted any of the three
@@ -58,6 +68,18 @@ data. `findings.md` and this README are kept by hand.
   and the dive spots agree.
 - `low-tides-daylight.json`: low tides in daylight at Eastport by month, December 2026 to December
   2027, and every daylight low a foot or more below the chart's zero.
+- `tide-windows.json`: for every foot of height, how many low tides bare it, for how long, and in
+  daylight by month; the same for wading the 0 to 3 ft water; and how fast the tide comes back.
+- `sightings.csv` and `sightings.json`: each iNaturalist sighting with the band, ground and block it
+  falls on; totals by species; and the Birch Island samples by height.
+- `rockweed-by-sector.json`: harvestable rockweed in each sector, and tons per acre of rock.
+- `houses-to-gathering.csv`: each of the 97 houses for sale, with miles to the nearest A ground of
+  each food and the acres within 1 and 2 miles.
+- Added to the tables in the third pass: `ground-at-shore-points.csv` has `chartLedge` and
+  `fromHighWaterFt`; `ground-by-block.csv` has chart ledge and rocks, road distances, the nearby
+  current, rockweed and sightings; `ground-summary.json` has `gettingThere`, `currents`,
+  `twoMapsOfLedge` and `clamLandingsPerAcre_ourArithmetic`; `closures.json` has the towns' own
+  closures and red tide before now.
 - `raw/`: what was pulled, as pulled. Its README says where each file came from. The build machine
   cannot reach those servers, so these files are the record.
 
@@ -143,13 +165,14 @@ Sources: [About the bay (Cobscook Bay Resource Center)](https://cobscook.org/abo
 
 Looked for on Dec 5, 2026 and not found. `findings.md` section 8 has the list.
 
-1. **Periwinkle counts** for Cobscook's shores. None exist that we could find.
+1. **Periwinkle counts** for Cobscook's shores. None exist that we could find. Birch Island gives
+   frames with periwinkles in them, not numbers.
 2. **Urchin counts in water under 3 ft**, or between the tide lines. The state's shallowest dive
    band runs to 16 ft.
 3. **A survey of the mussel beds**, or anything newer than the 2010 sketches.
 4. **Clam counts flat by flat.** Four flats in or beside the bay were sampled in 2024.
 5. **Which heights on the shore clams favor here.** Only southern Maine has been studied.
-6. **Where the rockweed is thick.**
+6. **Rockweed figures** for fifteen of the 36 sectors, The Falls and Dennys Bay among them.
 
 Found, and no longer missing: closures, the bottom for the whole shore, the 2010 clam areas and
 mussel beds at every point, the urchin dive sites and counts, and daylight low tides for a year.
@@ -164,3 +187,6 @@ mussel beds at every point, the urchin dive sites and counts, and daylight low t
 - The eelgrass maps are from 1997 and 2009.
 - Closures change. The state's notices and its hotline (1-800-232-4733) are the word on any day.
 - The urchin densities worked out from the state's counts are ours, and low if dives were cut short.
+- A sighting is a photograph. It shows where people walk as much as where the animals are.
+- Road distances are straight lines from a block's middle, and say nothing of who owns the land.
+- The current is the model's nearest point, about a quarter mile apart, on an average tide.

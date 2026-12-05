@@ -1,0 +1,794 @@
+{
+ "what": "Where people have recorded the three foods, and what lives beside them, around Cobscook Bay: iNaturalist sightings set against the shore-depth ground, and one site sampled by height. Pulled Dec 5, 2026. Not used by the site.",
+ "pulled": "2026-12-05",
+ "iNaturalist": {
+  "note": "Every sighting with open coordinates in the box 44.78 to 44.99 N, 67.25 to 66.94 W. A sighting says someone photographed one there, not how many there are, and people photograph where they walk. band and ground are those of the nearest shore-depth point within 330 ft; farther ones are left blank (outside the bay data, or out in deeper water). No names of observers are kept.",
+  "bySpecies": {
+   "Ascophyllum nodosum": {
+    "name": "rockweed",
+    "sightings": 68,
+    "years": [
+     "2016",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 29,
+    "ofThosePlacedWithin100m": 21,
+    "byBand": {
+     "dries 10 ft or more": 18,
+     "dries 6 to 10 ft": 6,
+     "dries 3 to 6 ft": 2,
+     "dries 0 to 3 ft": 2,
+     "water 0 to 3 ft": 1
+    },
+    "byGround": {
+     "ledge": 10,
+     "mud flat": 7,
+     "tidal channel over 4 knots": 3,
+     "boulder ramp": 2,
+     "not mapped": 2,
+     "man-made land": 1,
+     "algal flat": 1,
+     "river channel between the tide lines": 1
+    },
+    "byTown": {
+     "Edmunds Twp": 10,
+     "Lubec": 8,
+     "Perry": 4,
+     "Pembroke": 3,
+     "Eastport": 2,
+     "Trescott Twp": 2
+    },
+    "byArea": {
+     "Dennys Bay": 5,
+     "Cobscook Bay State Park": 4,
+     "South Bay": 4,
+     "Bar Harbor": 4,
+     "none": 3,
+     "Johnson Bay": 3,
+     "Whiting Bay": 3,
+     "The Falls": 3
+    }
+   },
+   "Carcinus maenas": {
+    "name": "green crab",
+    "sightings": 90,
+    "years": [
+     "2015",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 43,
+    "ofThosePlacedWithin100m": 29,
+    "byBand": {
+     "dries 10 ft or more": 21,
+     "dries 6 to 10 ft": 11,
+     "dries 0 to 3 ft": 8,
+     "dries 3 to 6 ft": 3
+    },
+    "byGround": {
+     "ledge": 10,
+     "not mapped": 8,
+     "tidal channel 2 to 4 knots": 8,
+     "mud flat": 5,
+     "low-energy beach": 4,
+     "mixed sand and gravel beach": 2,
+     "tidal channel over 4 knots": 2,
+     "boulder ramp": 2
+    },
+    "byTown": {
+     "Edmunds Twp": 27,
+     "Eastport": 7,
+     "Pembroke": 4,
+     "Perry": 2,
+     "Washington County Island": 1,
+     "Trescott Twp": 1,
+     "Lubec": 1
+    },
+    "byArea": {
+     "Dennys Bay": 13,
+     "Bar Harbor": 8,
+     "none": 7,
+     "Cobscook Bay State Park": 7,
+     "The Falls": 4,
+     "Whiting Bay": 3,
+     "East Bay": 1
+    }
+   },
+   "Ensis leei": {
+    "name": "razor clam",
+    "sightings": 3,
+    "years": [
+     "2024",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 3,
+    "ofThosePlacedWithin100m": 2,
+    "byBand": {
+     "dries 6 to 10 ft": 1,
+     "dries 10 ft or more": 1,
+     "dries 3 to 6 ft": 1
+    },
+    "byGround": {
+     "ledge": 1,
+     "mixed sand and gravel beach": 1,
+     "boulder ramp": 1
+    },
+    "byTown": {
+     "Edmunds Twp": 1,
+     "Perry": 1,
+     "Pembroke": 1
+    },
+    "byArea": {
+     "Dennys Bay": 1,
+     "none": 1,
+     "The Falls": 1
+    }
+   },
+   "Euspira heros": {
+    "name": "moon snail",
+    "sightings": 8,
+    "years": [
+     "2009",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 5,
+    "ofThosePlacedWithin100m": 4,
+    "byBand": {
+     "dries 3 to 6 ft": 3,
+     "dries 0 to 3 ft": 2
+    },
+    "byGround": {
+     "tidal channel 2 to 4 knots": 2,
+     "boulder ramp": 2,
+     "low-energy beach": 1
+    },
+    "byTown": {
+     "Edmunds Twp": 3,
+     "Trescott Twp": 1,
+     "Pembroke": 1
+    },
+    "byArea": {
+     "Dennys Bay": 3,
+     "Whiting Bay": 1,
+     "The Falls": 1
+    }
+   },
+   "Fucus vesiculosus": {
+    "name": "bladderwrack",
+    "sightings": 29,
+    "years": [
+     "2010",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 11,
+    "ofThosePlacedWithin100m": 9,
+    "byBand": {
+     "dries 6 to 10 ft": 5,
+     "dries 10 ft or more": 4,
+     "dries 0 to 3 ft": 2
+    },
+    "byGround": {
+     "ledge": 5,
+     "mud flat": 4,
+     "mixed sand and gravel beach": 1,
+     "tidal channel 2 to 4 knots": 1
+    },
+    "byTown": {
+     "Edmunds Twp": 6,
+     "Eastport": 3,
+     "Perry": 2
+    },
+    "byArea": {
+     "Bar Harbor": 3,
+     "Dennys Bay": 3,
+     "Cobscook Bay State Park": 2,
+     "none": 1,
+     "Whiting Bay": 1,
+     "East Bay": 1
+    }
+   },
+   "Littorina littorea": {
+    "name": "common periwinkle",
+    "sightings": 55,
+    "years": [
+     "2016",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 17,
+    "ofThosePlacedWithin100m": 9,
+    "byBand": {
+     "dries 6 to 10 ft": 6,
+     "dries 3 to 6 ft": 4,
+     "dries 0 to 3 ft": 4,
+     "dries 10 ft or more": 3
+    },
+    "byGround": {
+     "ledge": 5,
+     "tidal channel 2 to 4 knots": 3,
+     "eelgrass flat": 3,
+     "mud flat": 3,
+     "algal flat": 1,
+     "coarse-grained flat": 1,
+     "mixed sand and gravel beach": 1
+    },
+    "byTown": {
+     "Edmunds Twp": 6,
+     "Pembroke": 4,
+     "Eastport": 3,
+     "Perry": 2,
+     "Lubec": 2
+    },
+    "byArea": {
+     "Dennys Bay": 4,
+     "The Falls": 3,
+     "none": 3,
+     "Bar Harbor": 2,
+     "Johnson Bay": 2,
+     "Cobscook Bay State Park": 1,
+     "Pennamaquan": 1,
+     "Whiting Bay": 1
+    },
+    "onOurAGround": 2,
+    "onOurBGround": 3
+   },
+   "Modiolus modiolus": {
+    "name": "horse mussel",
+    "sightings": 21,
+    "years": [
+     "2016",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 4,
+    "ofThosePlacedWithin100m": 3,
+    "byBand": {
+     "dries 0 to 3 ft": 2,
+     "water 0 to 3 ft": 1,
+     "dries 10 ft or more": 1
+    },
+    "byGround": {
+     "tidal channel 2 to 4 knots": 2,
+     "not mapped": 1,
+     "ledge": 1
+    },
+    "byTown": {
+     "Edmunds Twp": 3,
+     "Pembroke": 1
+    },
+    "byArea": {
+     "Dennys Bay": 2,
+     "none": 1,
+     "Pennamaquan": 1
+    }
+   },
+   "Mya arenaria": {
+    "name": "soft-shell clam",
+    "sightings": 14,
+    "years": [
+     "2018",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 8,
+    "ofThosePlacedWithin100m": 3,
+    "byBand": {
+     "dries 0 to 3 ft": 3,
+     "dries 6 to 10 ft": 2,
+     "dries 3 to 6 ft": 2,
+     "dries 10 ft or more": 1
+    },
+    "byGround": {
+     "ledge": 4,
+     "mud flat": 2,
+     "not mapped": 1,
+     "tidal channel 2 to 4 knots": 1
+    },
+    "byTown": {
+     "Lubec": 2,
+     "Edmunds Twp": 2,
+     "Eastport": 2,
+     "Pembroke": 2
+    },
+    "byArea": {
+     "Johnson Bay": 2,
+     "none": 2,
+     "Cobscook Bay State Park": 1,
+     "The Falls": 1,
+     "Whiting Bay": 1,
+     "Pennamaquan": 1
+    },
+    "onOurAGround": 2,
+    "onOurBGround": 0
+   },
+   "Mytilus": {
+    "name": "blue mussel and its kin",
+    "sightings": 23,
+    "years": [
+     "2007",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 11,
+    "ofThosePlacedWithin100m": 7,
+    "byBand": {
+     "dries 3 to 6 ft": 7,
+     "dries 6 to 10 ft": 4
+    },
+    "byGround": {
+     "eelgrass flat": 3,
+     "low-energy beach": 2,
+     "ledge": 2,
+     "gravel beach": 1,
+     "mixed sand and gravel beach": 1,
+     "tidal channel 2 to 4 knots": 1,
+     "coarse-grained flat": 1
+    },
+    "byTown": {
+     "Eastport": 4,
+     "Pembroke": 3,
+     "Trescott Twp": 2,
+     "Edmunds Twp": 1,
+     "Lubec": 1
+    },
+    "byArea": {
+     "Bar Harbor": 3,
+     "The Falls": 3,
+     "Whiting Bay": 2,
+     "Dennys Bay": 1,
+     "none": 1,
+     "Johnson Bay": 1
+    },
+    "onOurAGround": 0,
+    "onOurBGround": 0
+   },
+   "Nucella lapillus": {
+    "name": "dog whelk",
+    "sightings": 13,
+    "years": [
+     "2016",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 6,
+    "ofThosePlacedWithin100m": 2,
+    "byBand": {
+     "dries 6 to 10 ft": 3,
+     "dries 0 to 3 ft": 2,
+     "water 0 to 3 ft": 1
+    },
+    "byGround": {
+     "ledge": 5,
+     "eelgrass flat": 1
+    },
+    "byTown": {
+     "Lubec": 2,
+     "Pembroke": 2,
+     "Eastport": 1,
+     "Edmunds Twp": 1
+    },
+    "byArea": {
+     "Johnson Bay": 2,
+     "Pennamaquan": 2,
+     "none": 1,
+     "Dennys Bay": 1
+    }
+   },
+   "Strongylocentrotus droebachiensis": {
+    "name": "green sea urchin",
+    "sightings": 65,
+    "years": [
+     "2007",
+     "2026"
+    ],
+    "within330ftOfAShorePoint": 42,
+    "ofThosePlacedWithin100m": 26,
+    "byBand": {
+     "dries 10 ft or more": 13,
+     "dries 0 to 3 ft": 10,
+     "dries 3 to 6 ft": 8,
+     "dries 6 to 10 ft": 7,
+     "water 0 to 3 ft": 4
+    },
+    "byGround": {
+     "ledge": 8,
+     "tidal channel 2 to 4 knots": 7,
+     "eelgrass flat": 7,
+     "mud flat": 4,
+     "boulder ramp": 4,
+     "low-energy beach": 3,
+     "mixed sand and gravel beach": 2,
+     "algal flat": 2
+    },
+    "byTown": {
+     "Edmunds Twp": 18,
+     "Lubec": 8,
+     "Pembroke": 7,
+     "Eastport": 5,
+     "Trescott Twp": 3,
+     "Perry": 1
+    },
+    "byArea": {
+     "Dennys Bay": 13,
+     "The Falls": 9,
+     "Whiting Bay": 5,
+     "none": 5,
+     "Johnson Bay": 5,
+     "Cobscook Bay State Park": 2,
+     "Bar Harbor": 2,
+     "South Bay": 1
+    },
+    "onOurAGround": 2,
+    "onOurBGround": 2
+   }
+  },
+  "source": [
+   "iNaturalist observations API",
+   "https://api.inaturalist.org/v1/observations"
+  ]
+ },
+ "birchIsland2007and2008": {
+  "note": "The one place in the bay sampled by height: Birch Island in Whiting Bay (44.8706 N, 67.1492 W), by the NaGISA project in August 2007 and July 2008. Five 1 m frames and smaller 25 cm frames at each of six levels. The record says in how many frames each species was found, not how many animals.",
+  "columns": [
+   "species",
+   "year",
+   "level",
+   "frame",
+   "framesWithIt"
+  ],
+  "rows": [
+   [
+    "Littorina littorea",
+    2007,
+    "high shore",
+    "1 m square",
+    1
+   ],
+   [
+    "Littorina littorea",
+    2007,
+    "high shore",
+    "25 cm square",
+    2
+   ],
+   [
+    "Littorina littorea",
+    2007,
+    "high shore",
+    "not given",
+    1
+   ],
+   [
+    "Littorina littorea",
+    2007,
+    "middle shore",
+    "1 m square",
+    5
+   ],
+   [
+    "Littorina littorea",
+    2007,
+    "middle shore",
+    "not given",
+    1
+   ],
+   [
+    "Littorina littorea",
+    2007,
+    "low shore",
+    "1 m square",
+    5
+   ],
+   [
+    "Littorina littorea",
+    2007,
+    "low shore",
+    "25 cm square",
+    6
+   ],
+   [
+    "Littorina littorea",
+    2007,
+    "low shore",
+    "not given",
+    2
+   ],
+   [
+    "Littorina littorea",
+    2007,
+    "1 m deep",
+    "25 cm square",
+    2
+   ],
+   [
+    "Littorina littorea",
+    2008,
+    "high shore",
+    "1 m square",
+    1
+   ],
+   [
+    "Littorina littorea",
+    2008,
+    "middle shore",
+    "1 m square",
+    5
+   ],
+   [
+    "Littorina littorea",
+    2008,
+    "middle shore",
+    "25 cm square",
+    2
+   ],
+   [
+    "Littorina littorea",
+    2008,
+    "low shore",
+    "1 m square",
+    5
+   ],
+   [
+    "Littorina littorea",
+    2008,
+    "low shore",
+    "25 cm square",
+    5
+   ],
+   [
+    "Mya arenaria",
+    2007,
+    "middle shore",
+    "25 cm square",
+    1
+   ],
+   [
+    "Mya arenaria",
+    2007,
+    "low shore",
+    "25 cm square",
+    1
+   ],
+   [
+    "Mya arenaria",
+    2007,
+    "1 m deep",
+    "25 cm square",
+    2
+   ],
+   [
+    "Mya arenaria",
+    2007,
+    "5 m deep",
+    "25 cm square",
+    1
+   ],
+   [
+    "Mya arenaria",
+    2008,
+    "middle shore",
+    "25 cm square",
+    3
+   ],
+   [
+    "Mya arenaria",
+    2008,
+    "1 m deep",
+    "25 cm square",
+    3
+   ],
+   [
+    "Mya arenaria",
+    2008,
+    "5 m deep",
+    "25 cm square",
+    3
+   ],
+   [
+    "Mya arenaria",
+    2008,
+    "10 m deep",
+    "25 cm square",
+    1
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "high shore",
+    "25 cm square",
+    1
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "middle shore",
+    "1 m square",
+    1
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "middle shore",
+    "25 cm square",
+    1
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "middle shore",
+    "not given",
+    1
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "low shore",
+    "1 m square",
+    2
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "low shore",
+    "25 cm square",
+    4
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "low shore",
+    "not given",
+    2
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "1 m deep",
+    "25 cm square",
+    3
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "5 m deep",
+    "25 cm square",
+    1
+   ],
+   [
+    "Mytilus edulis",
+    2007,
+    "10 m deep",
+    "25 cm square",
+    1
+   ],
+   [
+    "Mytilus edulis",
+    2008,
+    "high shore",
+    "25 cm square",
+    3
+   ],
+   [
+    "Mytilus edulis",
+    2008,
+    "middle shore",
+    "1 m square",
+    3
+   ],
+   [
+    "Mytilus edulis",
+    2008,
+    "middle shore",
+    "25 cm square",
+    8
+   ],
+   [
+    "Mytilus edulis",
+    2008,
+    "low shore",
+    "1 m square",
+    5
+   ],
+   [
+    "Mytilus edulis",
+    2008,
+    "low shore",
+    "25 cm square",
+    5
+   ],
+   [
+    "Mytilus edulis",
+    2008,
+    "1 m deep",
+    "25 cm square",
+    4
+   ],
+   [
+    "Mytilus edulis",
+    2008,
+    "5 m deep",
+    "25 cm square",
+    4
+   ],
+   [
+    "Mytilus edulis",
+    2008,
+    "10 m deep",
+    "25 cm square",
+    3
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2007,
+    "1 m deep",
+    "1 m square",
+    3
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2007,
+    "1 m deep",
+    "25 cm square",
+    1
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2007,
+    "5 m deep",
+    "25 cm square",
+    1
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2007,
+    "10 m deep",
+    "1 m square",
+    5
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2007,
+    "10 m deep",
+    "voucher",
+    1
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2008,
+    "1 m deep",
+    "1 m square",
+    1
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2008,
+    "1 m deep",
+    "25 cm square",
+    1
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2008,
+    "10 m deep",
+    "1 m square",
+    1
+   ],
+   [
+    "Strongylocentrotus droebachiensis",
+    2008,
+    "10 m deep",
+    "25 cm square",
+    1
+   ]
+  ],
+  "whatItShows_ourReading": [
+   "Common periwinkle: in all five 1 m frames on the low shore and four or five on the middle shore, both years; in one of five on the high shore.",
+   "Mussels: on the low and middle shore and down to 10 m; in all five low-shore 1 m frames in 2008.",
+   "Green sea urchin: not recorded between the tide lines. Found from 1 m deep (three of five 1 m frames in 2007) to 10 m (all five).",
+   "Soft-shell clam: a few small frames from the middle shore down to 10 m."
+  ],
+  "source": [
+   "NaGISA Project, by way of OBIS",
+   "https://obis.org/dataset/0c59dc30-cc2d-4d32-b1c0-3bd9c2b9d1b3"
+  ]
+ },
+ "otherRecordsInOBIS": [
+  "Canada's fisheries department filmed the seafloor in Head Harbour Passage, Friar Roads and Western Passage in 2016 and 2017 and logged urchins in 503 frames, all in deep channels on or by the border.",
+  "A rocky-shore survey at Hamilton Cove on Lubec's outer coast (July 2018) found the common periwinkle on the high and middle shore.",
+  "The rest are museum specimens, a bay-wide checklist and water samples read for DNA; none gives counts on the shore."
+ ]
+}

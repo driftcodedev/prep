@@ -681,6 +681,8 @@ Lobster and green crabs are left out, as are all the fish.
     (`ground-by-block.csv`), with closures, the state's urchin dive survey and a year of daylight
     low tides. Each point carries an A or B for clams, mussels, periwinkles and urchins: our
     reading from old maps, not checked on the ground.
+  - Third pass, the same day: sightings, one site sampled by height, rockweed by sector, a second
+    map of ledge, tide windows, roads, currents and `houses-to-gathering.csv`.
   - Brett said to collect first and build later. Nothing from it is on the map or the site. He
     has in mind shading the spots, better ground over worse, with filters for the three.
 - There's no "Clear targets" button, since that clears every species' targets.

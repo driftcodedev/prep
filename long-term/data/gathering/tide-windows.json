@@ -1,0 +1,561 @@
+{
+ "what": "How long the ground at each height is bare, how long the 0 to 3 ft water can be waded, and how fast the tide comes back, at Eastport through 2027. Not used by the site.",
+ "pulled": "2026-12-05",
+ "from": "raw/tide-windows-eastport-2027.json (NOAA's 6-minute predictions, station 8410140)",
+ "columns": [
+  "heightFt",
+  "hoursADayBelow",
+  "daylightHoursADayBelow",
+  "spellsInYear",
+  "medianSpellHours",
+  "longestSpellHours"
+ ],
+ "byHeight": [
+  [
+   -3,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   -2,
+   0.04,
+   0.02,
+   20,
+   0.7,
+   1.2
+  ],
+  [
+   -1,
+   0.27,
+   0.15,
+   79,
+   1.2,
+   2
+  ],
+  [
+   0,
+   0.73,
+   0.39,
+   174,
+   1.6,
+   2.6
+  ],
+  [
+   1,
+   1.75,
+   0.89,
+   378,
+   1.7,
+   3.1
+  ],
+  [
+   2,
+   3.21,
+   1.62,
+   560,
+   2.1,
+   3.5
+  ],
+  [
+   3,
+   4.83,
+   2.45,
+   674,
+   2.7,
+   3.9
+  ],
+  [
+   4,
+   6.21,
+   3.16,
+   706,
+   3.3,
+   4.3
+  ],
+  [
+   5,
+   7.36,
+   3.74,
+   706,
+   3.9,
+   4.7
+  ],
+  [
+   6,
+   8.41,
+   4.27,
+   706,
+   4.4,
+   5
+  ],
+  [
+   7,
+   9.4,
+   4.77,
+   706,
+   4.9,
+   5.4
+  ],
+  [
+   8,
+   10.35,
+   5.26,
+   706,
+   5.4,
+   5.8
+  ],
+  [
+   9,
+   11.29,
+   5.74,
+   706,
+   5.9,
+   6.2
+  ],
+  [
+   10,
+   12.22,
+   6.21,
+   706,
+   6.3,
+   6.7
+  ],
+  [
+   11,
+   13.15,
+   6.69,
+   706,
+   6.8,
+   7.4
+  ],
+  [
+   12,
+   14.11,
+   7.18,
+   706,
+   7.3,
+   8
+  ],
+  [
+   13,
+   15.1,
+   7.68,
+   706,
+   7.8,
+   8.8
+  ],
+  [
+   14,
+   16.14,
+   8.21,
+   706,
+   8.3,
+   9.6
+  ],
+  [
+   15,
+   17.28,
+   8.79,
+   706,
+   8.9,
+   10.7
+  ],
+  [
+   16,
+   18.62,
+   9.48,
+   690,
+   9.5,
+   23.9
+  ],
+  [
+   17,
+   20.23,
+   10.3,
+   595,
+   10.1,
+   135.6
+  ],
+  [
+   18,
+   21.78,
+   11.09,
+   442,
+   10.7,
+   186
+  ],
+  [
+   19,
+   23.05,
+   11.75,
+   229,
+   11.3,
+   483.1
+  ],
+  [
+   20,
+   23.65,
+   12.06,
+   101,
+   23,
+   595.7
+  ],
+  [
+   21,
+   23.95,
+   12.2,
+   23,
+   24,
+   3178.3
+  ]
+ ],
+ "daylightHoursADayBelowByMonth": {
+  "columns": [
+   "heightFt",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "rows": [
+   [
+    -2,
+    0,
+    0.03,
+    0,
+    0,
+    0,
+    0,
+    0.03,
+    0.08,
+    0.06,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    0.09,
+    0.19,
+    0.2,
+    0.07,
+    0.08,
+    0.18,
+    0.24,
+    0.33,
+    0.31,
+    0.09,
+    0,
+    0
+   ],
+   [
+    0,
+    0.24,
+    0.39,
+    0.51,
+    0.56,
+    0.43,
+    0.43,
+    0.56,
+    0.63,
+    0.54,
+    0.25,
+    0.1,
+    0.03
+   ],
+   [
+    1,
+    0.48,
+    0.8,
+    1.1,
+    1.36,
+    1.23,
+    1.11,
+    1.09,
+    1.17,
+    0.95,
+    0.57,
+    0.35,
+    0.46
+   ],
+   [
+    2,
+    1.23,
+    1.56,
+    1.76,
+    2.14,
+    2.14,
+    2.16,
+    2,
+    1.99,
+    1.56,
+    1.1,
+    0.91,
+    0.86
+   ],
+   [
+    3,
+    1.9,
+    2.24,
+    2.5,
+    2.98,
+    3.22,
+    3.35,
+    3.23,
+    2.99,
+    2.36,
+    1.8,
+    1.43,
+    1.38
+   ],
+   [
+    4,
+    2.37,
+    2.76,
+    3.2,
+    3.72,
+    3.99,
+    4.19,
+    4.08,
+    3.82,
+    3.18,
+    2.48,
+    2.06,
+    1.98
+   ],
+   [
+    6,
+    3.17,
+    3.61,
+    4.29,
+    4.92,
+    5.32,
+    5.6,
+    5.46,
+    5.12,
+    4.35,
+    3.55,
+    3,
+    2.82
+   ],
+   [
+    8,
+    3.89,
+    4.38,
+    5.25,
+    6.02,
+    6.53,
+    6.87,
+    6.72,
+    6.24,
+    5.38,
+    4.47,
+    3.79,
+    3.53
+   ],
+   [
+    10,
+    4.58,
+    5.14,
+    6.21,
+    7.09,
+    7.71,
+    8.1,
+    7.93,
+    7.33,
+    6.34,
+    5.3,
+    4.55,
+    4.22
+   ]
+  ]
+ },
+ "bands": {
+  "note": "Each pair is for the bottom and the top of the band.",
+  "rows": [
+   {
+    "band": "dries 10 ft or more",
+    "bareHoursADay": [
+     12.22,
+     17.28
+    ],
+    "bareDaylightHoursADay": [
+     6.21,
+     8.79
+    ],
+    "lowTidesAYearThatBareIt": [
+     706,
+     706
+    ],
+    "usualSpellHours": [
+     6.3,
+     8.9
+    ]
+   },
+   {
+    "band": "dries 6 to 10 ft",
+    "bareHoursADay": [
+     8.41,
+     12.22
+    ],
+    "bareDaylightHoursADay": [
+     4.27,
+     6.21
+    ],
+    "lowTidesAYearThatBareIt": [
+     706,
+     706
+    ],
+    "usualSpellHours": [
+     4.4,
+     6.3
+    ]
+   },
+   {
+    "band": "dries 3 to 6 ft",
+    "bareHoursADay": [
+     4.83,
+     8.41
+    ],
+    "bareDaylightHoursADay": [
+     2.45,
+     4.27
+    ],
+    "lowTidesAYearThatBareIt": [
+     674,
+     706
+    ],
+    "usualSpellHours": [
+     2.7,
+     4.4
+    ]
+   },
+   {
+    "band": "dries 0 to 3 ft",
+    "bareHoursADay": [
+     0.73,
+     4.83
+    ],
+    "bareDaylightHoursADay": [
+     0.39,
+     2.45
+    ],
+    "lowTidesAYearThatBareIt": [
+     174,
+     674
+    ],
+    "usualSpellHours": [
+     1.6,
+     2.7
+    ]
+   }
+  ]
+ },
+ "wading": {
+  "note": "Ground below the chart's zero, with 3 ft of water or less over it.",
+  "rows": [
+   {
+    "groundFtBelowZero": 1,
+    "hoursADayUnder3Ft": 3.21,
+    "daylightHoursADay": 1.62,
+    "lowTidesAYear": 560,
+    "usualSpellHours": 2.1
+   },
+   {
+    "groundFtBelowZero": 2,
+    "hoursADayUnder3Ft": 1.75,
+    "daylightHoursADay": 0.89,
+    "lowTidesAYear": 378,
+    "usualSpellHours": 1.7
+   },
+   {
+    "groundFtBelowZero": 3,
+    "hoursADayUnder3Ft": 0.73,
+    "daylightHoursADay": 0.39,
+    "lowTidesAYear": 174,
+    "usualSpellHours": 1.6
+   }
+  ]
+ },
+ "lowWatersFt": {
+  "count": 705,
+  "lowest": -2.622,
+  "lowestTenth": -1.198,
+  "median": 0.885,
+  "highestTenth": 2.469,
+  "highest": 3.872
+ },
+ "highWatersFt": {
+  "lowest": 15.337,
+  "median": 18.416,
+  "highest": 21.778
+ },
+ "theTideComingBack": {
+  "minutesToRiseFromLowWater": {
+   "columns": [
+    "riseFt",
+    "medianMinutes",
+    "quickestTenthMinutes"
+   ],
+   "rows": [
+    [
+     1,
+     60,
+     54
+    ],
+    [
+     2,
+     78,
+     72
+    ],
+    [
+     3,
+     102,
+     90
+    ],
+    [
+     4,
+     114,
+     102
+    ],
+    [
+     6,
+     144,
+     132
+    ]
+   ]
+  },
+  "riseFtPerHour": {
+   "median": -0.18,
+   "p90": 4.14,
+   "p99": 5.32,
+   "fastestRise": 5.93,
+   "fastestFall": -5.57
+  }
+ },
+ "whatItMeans_ourReading": [
+  "Ground 3 ft above the zero is bare on nearly every low tide, for about 2.7 hours. Ground at the zero is bare on about one low tide in four (174 of 705), for about 1.6 hours.",
+  "The water a foot deep at the zero can be waded on four low tides in five, for about 2 hours. The water 3 ft deep there can be waded only when the tide drops to the zero or below: 174 tides a year.",
+  "After low water the tide takes about an hour to come up the first foot, then quickens: 3 ft in about 1 hour 40 minutes, 6 ft in under 2 and a half hours. At mid-tide it rises more than 4 ft an hour, and nearly 6 at the fastest.",
+  "In December the ground at the zero is bare in daylight for 2 minutes a day on average; in August, 38 minutes."
+ ],
+ "cautions": [
+  "Eastport's tide. Up the bay low water comes up to 77 minutes later and stands about a foot higher (tides.json).",
+  "Predicted tides; wind and weather shift them."
+ ],
+ "source": [
+  "NOAA CO-OPS tide predictions, Eastport 8410140",
+  "https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8410140"
+ ]
+}

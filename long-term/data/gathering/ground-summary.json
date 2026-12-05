@@ -2844,5 +2844,223 @@
   "The 2010 clam areas and mussel beds are harvesters' and towns' sketches around whole coves, not counts.",
   "The band comes from a laser flown in October 2022, good to about 3 ft; about 5% of the ground is a guess.",
   "No one has counted clams, mussels, periwinkles or urchins on this ground. A and B say where to look first."
- ]
+ ],
+ "gettingThere": {
+  "note": "Straight-line distance from each block's middle to the nearest road on the state's E911 road map (any road, and town or state roads only), and the farthest any of its ground lies from the high-water line. Shares are of each food's A acres.",
+  "pctOfAAcresWithin1000ftOfARoad": {
+   "clams": 57,
+   "mussels": 29,
+   "periwinkles": 40,
+   "urchins": 33
+  },
+  "pctOfAAcresWithin2000ftOfARoad": {
+   "clams": 89,
+   "mussels": 70,
+   "periwinkles": 79,
+   "urchins": 71
+  },
+  "pctOfAAcresWithin2000ftOfAPublicRoad": {
+   "clams": 80,
+   "mussels": 62,
+   "periwinkles": 65,
+   "urchins": 53
+  },
+  "clamAGroundByDistanceFromHighWater": {
+   "1000 to 2000 ft": 37.1,
+   "300 to 1000 ft": 861.5,
+   "over 2000 ft": 0.3,
+   "under 300 ft": 1878.7
+  },
+  "source": [
+   "Maine E911 roads (map layer)",
+   "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_E911_Roads_Feature/FeatureServer/0"
+  ]
+ },
+ "currents": {
+  "note": "The fastest current on an average tide at the model point nearest each block (data/currents.json, NOAA's Passamaquoddy Bay model; points are about a quarter mile apart, so this is the water nearby, not on the flat itself). Acres of A ground in the wading water.",
+  "urchinsAAcres": {
+   "under 0.5 knot": 154.2,
+   "0.5 to 1 knot": 113.8,
+   "1 to 2 knots": 51.5,
+   "2 knots or more": 11.0
+  },
+  "musselsAAcres": {
+   "under 0.5 knot": 473.6,
+   "0.5 to 1 knot": 151.3,
+   "1 to 2 knots": 46.7,
+   "2 knots or more": 2.8
+  },
+  "fastestBlocksWithUrchinAGround": [
+   {
+    "row": 48,
+    "col": 41,
+    "lat": 44.88604,
+    "lon": -67.12234,
+    "town": "Trescott Twp",
+    "area": "The Falls",
+    "peakKnots": 3.82,
+    "urchinsAAcres": 0.28
+   },
+   {
+    "row": 50,
+    "col": 38,
+    "lat": 44.88214,
+    "lon": -67.13058,
+    "town": "Pembroke",
+    "area": "The Falls",
+    "peakKnots": 3.06,
+    "urchinsAAcres": 0.57
+   },
+   {
+    "row": 51,
+    "col": 34,
+    "lat": 44.8802,
+    "lon": -67.14157,
+    "town": "Pembroke",
+    "area": "Dennys Bay",
+    "peakKnots": 2.88,
+    "urchinsAAcres": 0.28
+   },
+   {
+    "row": 51,
+    "col": 38,
+    "lat": 44.8802,
+    "lon": -67.13058,
+    "town": "Pembroke",
+    "area": "The Falls",
+    "peakKnots": 2.78,
+    "urchinsAAcres": 0.28
+   },
+   {
+    "row": 52,
+    "col": 38,
+    "lat": 44.87825,
+    "lon": -67.13058,
+    "town": "Trescott Twp",
+    "area": "The Falls",
+    "peakKnots": 2.78,
+    "urchinsAAcres": 1.13
+   },
+   {
+    "row": 42,
+    "col": 46,
+    "lat": 44.89772,
+    "lon": -67.10862,
+    "town": "Pembroke",
+    "area": "Pennamaquan",
+    "peakKnots": 2.53,
+    "urchinsAAcres": 0.57
+   },
+   {
+    "row": 43,
+    "col": 45,
+    "lat": 44.89577,
+    "lon": -67.11136,
+    "town": "Pembroke",
+    "area": "The Falls",
+    "peakKnots": 2.53,
+    "urchinsAAcres": 0.57
+   },
+   {
+    "row": 44,
+    "col": 47,
+    "lat": 44.89382,
+    "lon": -67.10586,
+    "town": "Lubec",
+    "area": "The Falls",
+    "peakKnots": 2.53,
+    "urchinsAAcres": 0.28
+   },
+   {
+    "row": 50,
+    "col": 36,
+    "lat": 44.88214,
+    "lon": -67.13608,
+    "town": "Pembroke",
+    "area": "Dennys Bay",
+    "peakKnots": 2.45,
+    "urchinsAAcres": 0.57
+   },
+   {
+    "row": 50,
+    "col": 37,
+    "lat": 44.88214,
+    "lon": -67.13333,
+    "town": "Pembroke",
+    "area": "Dennys Bay",
+    "peakKnots": 2.45,
+    "urchinsAAcres": 0.28
+   }
+  ]
+ },
+ "twoMapsOfLedge": {
+  "note": "NOAA's charts mark rock that covers and uncovers; the state's 1976 shore map marks ledge. Acres of ground that dries, by which map calls it rock. Periwinkle A ground on rock both maps agree on is the surest.",
+  "bothAcres": 1023.1,
+  "shoreMapOnlyAcres": 661.2,
+  "chartOnlyAcres": 1195.9,
+  "chartOnlyIsMostlyAcres": {
+   "mud flat": 346.0,
+   "algal flat": 312.0,
+   "boulder ramp": 81.9,
+   "not mapped": 79.9,
+   "eelgrass flat": 78.8
+  },
+  "periwinklesAOnChartLedgeAcres": 698.3,
+  "urchinsAOnChartLedgeAcres": 57.5,
+  "chartRocksInBlocks": 402,
+  "chartBottomNotes": {
+   "rock": 30,
+   "mud": 15,
+   "mud and sand": 5,
+   "sand": 5,
+   "pebbles and shells": 4,
+   "clay": 4,
+   "boulder": 3,
+   "mud and gravel": 2,
+   "sand and mud": 1,
+   "mud and pebbles and shells": 1,
+   "mud and pebbles": 1,
+   "sand and pebbles": 1,
+   "sand and shells": 1,
+   "pebbles": 1,
+   "silt": 1,
+   "clay and silt": 1,
+   "gravel and pebbles": 1,
+   "shells": 1,
+   "pebbles and mud": 1,
+   "gravel and shells": 1,
+   "gravel": 1,
+   "sand and gravel": 1
+  },
+  "source": [
+   "NOAA ENC Direct, harbour charts (layers 200, 34 and 71)",
+   "https://encdirect.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer"
+  ]
+ },
+ "clamLandingsPerAcre_ourArithmetic": {
+  "note": "The latest year's landings divided by the clam A acres inside our shore data. Rough: Lubec's and Perry's landings also come from flats outside the bay data (South Lubec, Passamaquoddy Bay), so their figures are too high.",
+  "rows": [
+   {
+    "town": "Lubec",
+    "year": "2025",
+    "pounds": 403088,
+    "clamsAAcres": 916.5,
+    "poundsPerAcre": 440
+   },
+   {
+    "town": "Perry",
+    "year": "2025",
+    "pounds": 183619,
+    "clamsAAcres": 488.6,
+    "poundsPerAcre": 376
+   },
+   {
+    "town": "Pembroke",
+    "year": "2024",
+    "pounds": 27446,
+    "clamsAAcres": 574.2,
+    "poundsPerAcre": 48
+   }
+  ]
+ }
 }

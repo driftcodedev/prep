@@ -1,0 +1,373 @@
+{
+ "what": "Rockweed in Cobscook Bay by harvest sector: the tons one harvester may cut, set against the rock in each sector. A guide to where the weed is thick, for periwinkles. Not used by the site.",
+ "pulled": "2026-12-05",
+ "note": "Acadian Seaplants' 2022 harvest plan gives 'total harvestable biomass' for its 21 sectors, from its own surveys of 2016 to 2021. Harvestable means the weed above the cutting height (16 inches, or the lowest branch), so the whole crop is more. The other harvester's sectors (A-10 to A-12, A-18, A-24 to A-31) have no published figures; A-9, A-32, A-33 and the park are not cut.",
+ "total": {
+  "sectorsWithFigures": 21,
+  "harvestableShortTons": 17980,
+  "rockAcresInThose": 785.8
+ },
+ "sectors": [
+  {
+   "sector": "A-1",
+   "area": "Johnson Bay",
+   "ledgeAndBouldersThatDryAcres": 23.2,
+   "harvestableShortTons": 392,
+   "lastSurvey": 2019,
+   "tonsPerRockAcre_ourArithmetic": 16.9,
+   "periwinklesAAcres": 17.6
+  },
+  {
+   "sector": "A-2",
+   "area": "Johnson Bay",
+   "ledgeAndBouldersThatDryAcres": 42.5,
+   "harvestableShortTons": 626,
+   "lastSurvey": 2019,
+   "tonsPerRockAcre_ourArithmetic": 14.7,
+   "periwinklesAAcres": 26.9
+  },
+  {
+   "sector": "A-3",
+   "area": "Johnson Bay",
+   "ledgeAndBouldersThatDryAcres": 8.2,
+   "harvestableShortTons": 543,
+   "lastSurvey": 2019,
+   "tonsPerRockAcre_ourArithmetic": 66.1,
+   "periwinklesAAcres": 6.5
+  },
+  {
+   "sector": "A-4",
+   "area": "Johnson Bay",
+   "ledgeAndBouldersThatDryAcres": 28.9,
+   "harvestableShortTons": 1185,
+   "lastSurvey": 2021,
+   "tonsPerRockAcre_ourArithmetic": 41.0,
+   "periwinklesAAcres": 24.1
+  },
+  {
+   "sector": "A-5",
+   "area": "Johnson Bay",
+   "ledgeAndBouldersThatDryAcres": 16.2,
+   "harvestableShortTons": 246,
+   "lastSurvey": 2019,
+   "tonsPerRockAcre_ourArithmetic": 15.2,
+   "periwinklesAAcres": 14.5
+  },
+  {
+   "sector": "A-6",
+   "area": "South Bay",
+   "ledgeAndBouldersThatDryAcres": 17.0,
+   "harvestableShortTons": 184,
+   "lastSurvey": 2020,
+   "tonsPerRockAcre_ourArithmetic": 10.8,
+   "periwinklesAAcres": 13.0
+  },
+  {
+   "sector": "A-7",
+   "area": "South Bay",
+   "ledgeAndBouldersThatDryAcres": 36.6,
+   "harvestableShortTons": 712,
+   "lastSurvey": 2020,
+   "tonsPerRockAcre_ourArithmetic": 19.5,
+   "periwinklesAAcres": 24.7
+  },
+  {
+   "sector": "A-8",
+   "area": "South Bay",
+   "ledgeAndBouldersThatDryAcres": 28.1,
+   "harvestableShortTons": 669,
+   "lastSurvey": 2020,
+   "tonsPerRockAcre_ourArithmetic": 23.8,
+   "periwinklesAAcres": 19.6
+  },
+  {
+   "sector": "A-9",
+   "area": "South Bay",
+   "ledgeAndBouldersThatDryAcres": 14.7,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 11.6
+  },
+  {
+   "sector": "A-10",
+   "area": "South Bay",
+   "ledgeAndBouldersThatDryAcres": 13.6,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 8.8
+  },
+  {
+   "sector": "A-11",
+   "area": "South Bay",
+   "ledgeAndBouldersThatDryAcres": 22.7,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 14.5
+  },
+  {
+   "sector": "A-12",
+   "area": "South Bay",
+   "ledgeAndBouldersThatDryAcres": 22.7,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 17.6
+  },
+  {
+   "sector": "A-13",
+   "area": "Johnson Bay",
+   "ledgeAndBouldersThatDryAcres": 9.9,
+   "harvestableShortTons": 465,
+   "lastSurvey": 2018,
+   "tonsPerRockAcre_ourArithmetic": 46.9,
+   "periwinklesAAcres": 6.2
+  },
+  {
+   "sector": "A-14",
+   "area": "Bar Harbor",
+   "ledgeAndBouldersThatDryAcres": 18.4,
+   "harvestableShortTons": 481,
+   "lastSurvey": 2019,
+   "tonsPerRockAcre_ourArithmetic": 26.1,
+   "periwinklesAAcres": 12.5
+  },
+  {
+   "sector": "A-15",
+   "area": "Bar Harbor",
+   "ledgeAndBouldersThatDryAcres": 9.1,
+   "harvestableShortTons": 249,
+   "lastSurvey": 2019,
+   "tonsPerRockAcre_ourArithmetic": 27.5,
+   "periwinklesAAcres": 5.1
+  },
+  {
+   "sector": "A-16",
+   "area": "Bar Harbor",
+   "ledgeAndBouldersThatDryAcres": 38.3,
+   "harvestableShortTons": 1658,
+   "lastSurvey": 2016,
+   "tonsPerRockAcre_ourArithmetic": 43.3,
+   "periwinklesAAcres": 32.0
+  },
+  {
+   "sector": "A-17",
+   "area": "Bar Harbor",
+   "ledgeAndBouldersThatDryAcres": 72.3,
+   "harvestableShortTons": 1194,
+   "lastSurvey": 2021,
+   "tonsPerRockAcre_ourArithmetic": 16.5,
+   "periwinklesAAcres": 47.6
+  },
+  {
+   "sector": "A-18",
+   "area": "Bar Harbor",
+   "ledgeAndBouldersThatDryAcres": 58.7,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 36.0
+  },
+  {
+   "sector": "A-19",
+   "area": "Bar Harbor",
+   "ledgeAndBouldersThatDryAcres": 40.2,
+   "harvestableShortTons": 1024,
+   "lastSurvey": 2021,
+   "tonsPerRockAcre_ourArithmetic": 25.4,
+   "periwinklesAAcres": 25.2
+  },
+  {
+   "sector": "A-20",
+   "area": "East Bay",
+   "ledgeAndBouldersThatDryAcres": 45.1,
+   "harvestableShortTons": 2528,
+   "lastSurvey": 2019,
+   "tonsPerRockAcre_ourArithmetic": 56.1,
+   "periwinklesAAcres": 32.9
+  },
+  {
+   "sector": "A-21",
+   "area": "East Bay",
+   "ledgeAndBouldersThatDryAcres": 75.4,
+   "harvestableShortTons": 2027,
+   "lastSurvey": 2019,
+   "tonsPerRockAcre_ourArithmetic": 26.9,
+   "periwinklesAAcres": 45.3
+  },
+  {
+   "sector": "A-22",
+   "area": "Pennamaquan",
+   "ledgeAndBouldersThatDryAcres": 64.0,
+   "harvestableShortTons": 458,
+   "lastSurvey": 2020,
+   "tonsPerRockAcre_ourArithmetic": 7.2,
+   "periwinklesAAcres": 38.5
+  },
+  {
+   "sector": "A-23",
+   "area": "Pennamaquan",
+   "ledgeAndBouldersThatDryAcres": 77.1,
+   "harvestableShortTons": 1111,
+   "lastSurvey": 2020,
+   "tonsPerRockAcre_ourArithmetic": 14.4,
+   "periwinklesAAcres": 49.3
+  },
+  {
+   "sector": "A-24",
+   "area": "The Falls",
+   "ledgeAndBouldersThatDryAcres": 314.3,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 199.8
+  },
+  {
+   "sector": "A-25",
+   "area": "Dennys Bay",
+   "ledgeAndBouldersThatDryAcres": 83.9,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 60.1
+  },
+  {
+   "sector": "A-26",
+   "area": "Dennys Bay",
+   "ledgeAndBouldersThatDryAcres": 73.1,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 46.8
+  },
+  {
+   "sector": "A-27",
+   "area": "Dennys Bay",
+   "ledgeAndBouldersThatDryAcres": 35.1,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 19.0
+  },
+  {
+   "sector": "A-28",
+   "area": "Dennys Bay",
+   "ledgeAndBouldersThatDryAcres": 37.1,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 24.7
+  },
+  {
+   "sector": "A-29",
+   "area": "Dennys Bay",
+   "ledgeAndBouldersThatDryAcres": 88.7,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 51.0
+  },
+  {
+   "sector": "A-30",
+   "area": "Dennys Bay",
+   "ledgeAndBouldersThatDryAcres": 98.6,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 75.1
+  },
+  {
+   "sector": "A-31",
+   "area": "Whiting Bay",
+   "ledgeAndBouldersThatDryAcres": 57.2,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 35.4
+  },
+  {
+   "sector": "A-32",
+   "area": "Whiting Bay",
+   "ledgeAndBouldersThatDryAcres": 14.7,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 7.9
+  },
+  {
+   "sector": "A-33",
+   "area": "Whiting Bay",
+   "ledgeAndBouldersThatDryAcres": 14.5,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 8.2
+  },
+  {
+   "sector": "A-34",
+   "area": "Whiting Bay",
+   "ledgeAndBouldersThatDryAcres": 51.9,
+   "harvestableShortTons": 468,
+   "lastSurvey": 2020,
+   "tonsPerRockAcre_ourArithmetic": 9.0,
+   "periwinklesAAcres": 37.1
+  },
+  {
+   "sector": "A-35",
+   "area": "Whiting Bay",
+   "ledgeAndBouldersThatDryAcres": 57.0,
+   "harvestableShortTons": 1135,
+   "lastSurvey": 2020,
+   "tonsPerRockAcre_ourArithmetic": 19.9,
+   "periwinklesAAcres": 39.7
+  },
+  {
+   "sector": "A-36",
+   "area": "Whiting Bay",
+   "ledgeAndBouldersThatDryAcres": 26.4,
+   "harvestableShortTons": 625,
+   "lastSurvey": 2020,
+   "tonsPerRockAcre_ourArithmetic": 23.7,
+   "periwinklesAAcres": 19.6
+  },
+  {
+   "sector": "Park",
+   "area": "Cobscook Bay State Park",
+   "ledgeAndBouldersThatDryAcres": 37.1,
+   "harvestableShortTons": null,
+   "lastSurvey": null,
+   "tonsPerRockAcre_ourArithmetic": null,
+   "periwinklesAAcres": 22.4
+  }
+ ],
+ "thickest_ourArithmetic": [
+  "A-3",
+  "A-20",
+  "A-13",
+  "A-16",
+  "A-4",
+  "A-15",
+  "A-21",
+  "A-14"
+ ],
+ "cautions": [
+  "Tons per acre of rock divides one company's survey by our count of ledge and boulder points from a 1976 map; it sorts sectors, no more.",
+  "Rockweed also grows on stones over mud, which the shore map calls flat."
+ ],
+ "sources": [
+  [
+   "Acadian Seaplants 2022 Cobscook Bay harvest plan (Maine DMR)",
+   "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/Acadian Seaplants 2022 Cobscook Bay Harvest Plan.pdf"
+  ],
+  [
+   "2024 Cobscook Bay sector allocation (Maine DMR)",
+   "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/2024%20Sector%20Allocations.pdf"
+  ],
+  [
+   "Cobscook Bay Rockweed Management Area (Maine DMR)",
+   "https://www.maine.gov/dmr/fisheries/commercial/fisheries-by-species/rockweed-cobscook-bay/cobscook-bay-rockweed-management-area"
+  ]
+ ]
+}

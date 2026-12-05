@@ -675,7 +675,43 @@
     "Closure notices and hotline (Maine DMR)",
     "https://www.maine.gov/dmr/fisheries/shellfish/closures"
    ]
-  ]
+  ],
+  "before": {
+   "notes": [
+    "Summer 1998: Cobscook's clams were closed for 12 days from June 27. Mussels stayed closed, as was usual there in summer; the state then let mussels be taken in Cobscook only in winter.",
+    "In a 1998 precautionary closure the western part of the bay, South Bay, Straight Bay and Whiting Bay among it, stayed open.",
+    "Mussels take up the poison first, because they pump more water than clams.",
+    "A study of the state's 1985 to 2005 tests around Cobscook found the worst years were the clearer, drier ones, and found no tie to water temperature or river flow."
+   ],
+   "sources": [
+    [
+     "Bangor Daily News, July 11, 1998, kept by Woods Hole",
+     "https://www.whoi.edu/science/B/redtide/notedevents/Northeast/Maine987-11.html"
+    ],
+    [
+     "Bangor Daily News, June 1998, kept by Woods Hole",
+     "https://www.whoi.edu/science/B/redtide/notedevents/Northeast/Maine986-30.html"
+    ],
+    [
+     "Environmental factors linked to shellfish toxicity in Cobscook Bay",
+     "https://core.ac.uk/works/63092058"
+    ]
+   ]
+  }
  },
- "hotline": "Biotoxin and shellfish sanitation hotline: 1-800-232-4733 or 207-624-7727."
+ "hotline": "Biotoxin and shellfish sanitation hotline: 1-800-232-4733 or 207-624-7727.",
+ "townConservationClosures": {
+  "note": "Towns with a shellfish program also close flats of their own for a season, to rest or seed them. They change year to year; the state posts each town's letter and map.",
+  "lubec": "Lubec's map of May 26, 2026 shows Lawrence Factory/Birch Point, South Lubec and The Haul Up. Its April 2025 letter also closed Pirates Creek and the ground beside the Narrows pollution closure, with dates running into 2026.",
+  "sources": [
+   [
+    "Lubec conservation closure map (Maine DMR)",
+    "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/Lubec%20CC%20Map.pdf"
+   ],
+   [
+    "Lubec conservation closure letter (Maine DMR)",
+    "https://www1.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/Lubec%20CC%20Approval%20Letter.pdf"
+   ]
+  ]
+ }
 }

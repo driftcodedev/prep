@@ -21,6 +21,7 @@ box (44.80679 to 44.96911 N, 67.2243 to 66.98437 W) from
 | `rockweedSector` | MaineDMR_Cobscook_Rockweed_Sectors, layer 10 | 37 |
 | `wormFlat` | Marine_Worms, layer 0 (2005) | 20 |
 | `town` | MaineDMR_Maine_Coastal_Zone_Water_Towns, layer 0 | 10 |
+| `chartLedge` | NOAA ENC Direct, harbour charts, layer 200 (rock that covers and uncovers) | 805 |
 
 - A 1 in a shellfish column means the point is inside one of that kind's 2010 areas.
 - `pollutionArea` reads growing area, section, class: `ET P1 P` is area ET, section P1, prohibited.
@@ -47,6 +48,25 @@ box (44.80679 to 44.96911 N, 67.2243 to 66.98437 W) from
 - `daylight-low-tides-eastport.csv` and `daylight-lows-below-minus-1ft.csv`: from NOAA's high and
   low predictions for Eastport (station 8410140), December 2026 to December 2027. A low is "in
   daylight" when the sun is above the horizon at that minute; the sun arithmetic is ours.
+
+## Added in the third pass
+
+- `inaturalist-sightings.csv`: 389 sightings of eleven kinds from iNaturalist's API, box 44.78 to
+  44.99 N, 67.25 to 66.94 W, open coordinates only. Rounded to four decimals. No observers' names.
+- `birch-island-samples-2007-2008.csv`: the NaGISA project's records at Birch Island, read from
+  OBIS (api.obis.org): the number of sample frames in which each of four species was recorded, by
+  year, level and frame size. Levels and frame sizes come from each record's field number.
+- `rockweed-harvestable-by-sector-2022.csv`: the table in Acadian Seaplants' 2022 Cobscook Bay
+  harvest plan, as a search engine showed it (the file itself would not load). The six subtotals and
+  the grand total of 17,980 tons add up. Sector A-6 to A-8 are South Bay on the state's map; the
+  plan lists them under Johnson Bay.
+- `roads-and-chart-rocks-by-block.csv`: for each shore-depth block, the distance from its middle to
+  the nearest road and the nearest town or state road (Maine_E911_Roads_Feature, layer 0; 938 road
+  lines in the box; rounded to 100 ft and capped at 9,900), and the charted rocks inside it (ENC
+  Direct layer 34; capped at 9).
+- `noaa-chart-bottom-notes.csv`: the 82 bottom notes on the harbour charts (ENC Direct layer 71).
+- `tide-windows-eastport-2027.json`: worked out in the browser from NOAA's 6-minute predictions for
+  2027 (87,600 readings).
 
 ## Not kept
 

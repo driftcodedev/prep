@@ -5,7 +5,7 @@ dries or is under 3 ft of water at low tide. Nothing here is on the site or the 
 
 **How to read this.** "Acres" are counted from the shore-depth points (one every 34 m, 0.28 acres
 each). "A" and "B" are our reading of where each food could be: A is the better guess, B the weaker
-one. The rules are in section 7. No one has counted any of the three on this ground; the maps say
+one. The rules are in section 8. No one has counted any of the three on this ground; the maps say
 what the ground is, not what lives on it.
 
 ## 1. The short version
@@ -23,6 +23,12 @@ what the ground is, not what lives on it.
   tests find poison. Periwinkles and urchins are not in the notice.
 - **Tides:** 2027 has 88 daylight low tides at or below the chart's zero, 43 at a foot or more
   below it and 10 at two feet or more below. The best are early mornings from June to September.
+- **Time on the ground:** ground 3 ft above the zero is bare on nearly every low tide, for about
+  2.7 hours. Ground at the zero is bare on one tide in four, for about 1.6 hours. The tide comes
+  back 3 ft in about 1 hour 40 minutes.
+- **One site sampled by height** (Birch Island, 2007 and 2008): periwinkles in nearly every frame on
+  the middle and low shore; urchins only from just below low water.
+- **Reach:** 89% of the clam A ground is within 2,000 ft of a road. Section 7 has this and more.
 
 ## 2. What the ground is
 
@@ -284,7 +290,131 @@ At Eastport, in feet against the chart's zero (`low-tides-daylight.json`).
 - Each foot below the zero bares about 550 to 590 acres more of the bay's bed.
 - Up the bay, low water is up to 77 minutes later and about a foot higher than at Eastport.
 
-## 7. The rules behind A and B
+## 7. More to go on
+
+Added in a second look on Dec 5, 2026.
+
+### One place sampled by height: Birch Island
+
+The NaGISA project sampled Birch Island in Whiting Bay (44.8706, -67.1492) in August 2007 and July
+2008: five 1 m frames, and smaller 25 cm frames, at the high, middle and low shore and at 3, 16 and
+33 ft deep. The record says how many frames held each species, not how many animals
+(`sightings.json`, `raw/birch-island-samples-2007-2008.csv`).
+
+| 1 m frames with it, of five (2007, 2008) | High shore | Middle shore | Low shore | 3 ft deep | 33 ft deep |
+|---|---|---|---|---|---|
+| Common periwinkle | 1, 1 | 5, 5 | 5, 5 | none | none |
+| Mussels | none | 1, 3 | 2, 5 | none | none |
+| Green sea urchin | none | none | none | 3, 1 | 5, 1 |
+
+- In the small frames, mussels turned up at every level down to 33 ft, periwinkles down to 3 ft
+  deep, and clams from the middle shore down.
+- So at this inner-bay point periwinkles fill the middle and low shore, mussels thicken toward the
+  low-tide line, and urchins start just below low water and were not found between the tide lines.
+- It is one site, sampled twice, nearly 20 years ago.
+
+### Sightings
+
+iNaturalist holds 389 sightings of eleven kinds in and beside the bay, 2007 to 2026 (`sightings.csv`).
+A sighting is a photograph: it shows one was there, and where people walk. It is not a count.
+
+| | Sightings | Inside the bay's shore data | Where those fall |
+|---|---|---|---|
+| Green sea urchin | 65 | 42 | Dennys Bay 13, The Falls 9, Whiting Bay 5, Johnson Bay 5 |
+| Common periwinkle | 55 | 17 | Every band from the low-tide line to above 10 ft |
+| Mussels | 23 | 11 | All 3 to 10 ft above low tide; none inside a 2010 bed |
+| Soft-shell clam | 14 | 8 | Scattered |
+| Rockweed | 68 | 29 | Most 6 ft or more above low tide |
+| Green crab | 90 | 43 | All round the bay |
+
+- Urchin pins sit on every band, even high ground, so many are likely shells, washed-up animals or
+  loosely placed pins. Still, people on foot do meet urchins around the inner bay.
+- Mussels are seen higher than the 2010 beds: scattered mussels on middle-shore rock and gravel.
+- Green crabs are plainly here, though none turned up in the 2024 clam boxes.
+- Also recorded: bladderwrack 29, horse mussel 21, dog whelk 13, moon snail 8, razor clam 3.
+
+### Rockweed by sector
+
+One harvester's 2022 plan gives the rockweed it may cut in 21 of the 36 sectors: 17,980 short tons
+in all. Set against the ledge and boulders in each sector (our count), that sorts where the weed is
+thick (`rockweed-by-sector.json`).
+
+- **Thickest, in tons to the acre of rock:** East Bay A-20 (56), Johnson Bay A-13 (47), "Bar
+  Harbor" A-16 (43), Johnson Bay A-4 (41). A-3 reads 66 but has only 8 acres of rock.
+- **Thinnest:** Pennamaquan A-22 (7), Whiting Bay A-34 (9), South Bay A-6 (11).
+- **Most weed in all:** East Bay, 4,555 tons in two sectors.
+- The other fifteen sectors, among them The Falls and all of Dennys Bay, have no published figures.
+
+### A second map of ledge
+
+NOAA's charts mark rock that covers and uncovers (805 areas), 454 single rocks and 82 notes on the
+bottom. Set against the state's shore map on the ground that dries:
+
+- Both maps call 1,023 acres ledge. The shore map alone adds 661; the chart alone adds 1,196, most
+  of it what the shore map calls mud or algal flat. The chart draws ledge with a broad brush.
+- 698 of the 1,231 acres of periwinkle A ground are rock on both maps. That is the surest of it.
+- The points carry a `chartLedge` column and the blocks a count of charted rocks.
+
+### How long you have
+
+From NOAA's predictions for every six minutes of 2027 at Eastport (`tide-windows.json`).
+
+| Ground | Low tides a year that bare it (of 705) | Usual spell | Hours a day, on average |
+|---|---|---|---|
+| 10 ft above the zero | all | 6.3 hours | 12.2 |
+| 6 ft above | all | 4.4 hours | 8.4 |
+| 3 ft above | 674 | 2.7 hours | 4.8 |
+| 2 ft above | 560 | 2.1 hours | 3.2 |
+| 1 ft above | 378 | 1.7 hours | 1.8 |
+| At the zero | 174 | 1.6 hours | 0.7 |
+| 1 ft below | 79 | 1.2 hours | 0.3 |
+| 2 ft below | 20 | 0.7 hours | 0.04 |
+
+- **Wading.** Ground 1 ft below the zero has 3 ft of water or less on 560 tides a year, for about
+  2.1 hours. Ground 2 ft below: 378 tides, 1.7 hours. Ground 3 ft below: 174 tides, 1.6 hours.
+- **The tide coming back.** From low water it takes about an hour to rise the first foot, 1 hour 40
+  minutes for 3 ft and under 2 and a half hours for 6 ft. At mid-tide it rises more than 4 ft an
+  hour, and nearly 6 at the fastest.
+- The usual low tide stands 0.9 ft above the zero. The lowest of 2027 is 2.6 ft below it and the
+  highest low 3.9 ft above.
+- **Daylight.** Ground at the zero is bare in daylight about 38 minutes a day in August and 2
+  minutes a day in December.
+
+### Getting there
+
+- **Roads.** Share of each food's A ground within 1,000 ft and 2,000 ft of a road: clams 57% and
+  89%, periwinkles 40% and 79%, urchins 33% and 71%, mussels 29% and 70%. Each block carries its
+  distance to the nearest road and the nearest town or state road.
+- **Walking out.** Of the clam A ground, 1,879 acres lie within 300 ft of the high-water line, 862
+  between 300 and 1,000 ft and 37 farther out.
+- **Houses.** `houses-to-gathering.csv` gives, for each of the 97 houses for sale, the miles to the
+  nearest A ground of each food and the acres within 1 and 2 miles. 59 are within a mile of the
+  shore. Several Eastport houses have 320 to 350 acres of clam A ground within a mile. 125 Coffins
+  Neck Road in Lubec has the most across all four: 337 acres of clam, 145 of mussel, 102 of
+  periwinkle and 18 of urchin ground within a mile.
+
+### Currents
+
+The map's current model, read at the point nearest each block. Of the urchin A ground, 154 acres
+have a fastest current under half a knot nearby, 114 half to 1 knot, 52 1 to 2 knots and 11 over 2
+knots. The fastest, 3 to 3.8 knots on an average tide, are by Reversing Falls: not water to wade.
+
+### Closures, further
+
+- **Red tide before now.** In summer 1998 Cobscook's clams were closed for 12 days from June 27.
+  Mussels stayed closed, as was usual in summer; the state then allowed them only in winter. In
+  one 1998 closure the western bay, South Bay, Straight Bay and Whiting Bay among it, stayed open.
+  A study of the state's 1985 to 2005 tests found the worst years were the clearer, drier ones.
+- **The towns' own closures.** Lubec closes flats of its own for a season to rest or seed them. Its
+  May 2026 map shows Lawrence Factory/Birch Point, South Lubec and The Haul Up.
+
+### Clams landed per acre
+
+Rough arithmetic: the latest landings over the clam A acres in our shore data. Lubec 440 lb an
+acre, Perry 376, Pembroke 48. Lubec's and Perry's landings also come from flats outside the bay
+data, so their figures run high. Pembroke's low figure fits the few clams counted on inner-bay flats.
+
+## 8. The rules behind A and B
 
 Ours, from the facts above. They are in `ground-summary.json` and in the last four columns of
 `ground-at-shore-points.csv`.
@@ -296,20 +426,21 @@ Ours, from the facts above. They are in `ground-summary.json` and in the last fo
 | Periwinkles | Ledge or boulders; low-tide line to 10 ft above it | Ledge or boulders 10 to 15 ft up or under 0 to 3 ft of water; gravel beach or coarse flat, low-tide line to 10 ft |
 | Urchins | Water 0 to 3 ft over ledge, boulders, gravel or coarse flat; or over rock or gravel on the seafloor map where the shore map shows a channel or nothing | Ledge or boulders in the lowest drying band |
 
-## 8. What does not exist, as far as we found
+## 9. What does not exist, as far as we found
 
-- Counts of periwinkles anywhere in Cobscook.
+- Counts of periwinkles anywhere in Cobscook. Birch Island gives frames with periwinkles in them,
+  not numbers.
 - Counts of urchins in water under 3 ft, or between the tide lines.
 - A survey of the mussel beds, or anything newer than the 2010 sketches.
 - Clam counts flat by flat. Only four flats in or beside the bay were sampled, in 2024.
 - Which height on Cobscook's shore holds the most clams.
-- Where the rockweed is thick. The sectors say who may cut, not where it grows.
+- Rockweed figures for fifteen of the 36 sectors.
 - A map of the bottom newer than 1976 for the ground between the tide lines.
 
 Where there is nothing, the ground that dries and the 0 to 3 ft water are the map to use, sorted by
 what the ground is made of.
 
-## 9. For the Gathering tab (nothing was changed)
+## 10. For the Gathering tab (nothing was changed)
 
 - The urchin note there says the bay's urchins have dropped by about half since 2015-19. The
   state's counts say more: 2024 and 2025 averaged 1,656 a year against 7,129 a year for 2016-20,
@@ -358,3 +489,14 @@ what the ground is made of.
 
 **Tides**
 - [NOAA tide predictions, Eastport 8410140](https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8410140)
+
+**Added in the second look**
+- [iNaturalist observations](https://www.inaturalist.org/observations?nelat=44.99&nelng=-66.94&swlat=44.78&swlng=-67.25)
+- [NaGISA Project, by way of OBIS](https://obis.org/dataset/0c59dc30-cc2d-4d32-b1c0-3bd9c2b9d1b3)
+- [Acadian Seaplants 2022 Cobscook Bay harvest plan (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/Acadian%20Seaplants%202022%20Cobscook%20Bay%20Harvest%20Plan.pdf)
+- [2024 Cobscook Bay sector allocation (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/2024%20Sector%20Allocations.pdf)
+- [NOAA ENC Direct, harbour charts](https://encdirect.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer)
+- [Maine E911 roads](https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_E911_Roads_Feature/FeatureServer/0)
+- [Bangor Daily News on red tide, July 11, 1998 (kept by Woods Hole)](https://www.whoi.edu/science/B/redtide/notedevents/Northeast/Maine987-11.html) and [June 1998](https://www.whoi.edu/science/B/redtide/notedevents/Northeast/Maine986-30.html)
+- [Environmental factors linked to shellfish toxicity in Cobscook Bay](https://core.ac.uk/works/63092058)
+- [Lubec conservation closure map (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/Lubec%20CC%20Map.pdf)

@@ -1,0 +1,50 @@
+species,year,level,frame,framesWithIt
+Littorina littorea,2007,high shore,1 m square,1
+Littorina littorea,2007,high shore,25 cm square,2
+Littorina littorea,2007,high shore,not given,1
+Littorina littorea,2007,middle shore,1 m square,5
+Littorina littorea,2007,middle shore,not given,1
+Littorina littorea,2007,low shore,1 m square,5
+Littorina littorea,2007,low shore,25 cm square,6
+Littorina littorea,2007,low shore,not given,2
+Littorina littorea,2007,1 m deep,25 cm square,2
+Littorina littorea,2008,high shore,1 m square,1
+Littorina littorea,2008,middle shore,1 m square,5
+Littorina littorea,2008,middle shore,25 cm square,2
+Littorina littorea,2008,low shore,1 m square,5
+Littorina littorea,2008,low shore,25 cm square,5
+Mya arenaria,2007,middle shore,25 cm square,1
+Mya arenaria,2007,low shore,25 cm square,1
+Mya arenaria,2007,1 m deep,25 cm square,2
+Mya arenaria,2007,5 m deep,25 cm square,1
+Mya arenaria,2008,middle shore,25 cm square,3
+Mya arenaria,2008,1 m deep,25 cm square,3
+Mya arenaria,2008,5 m deep,25 cm square,3
+Mya arenaria,2008,10 m deep,25 cm square,1
+Mytilus edulis,2007,high shore,25 cm square,1
+Mytilus edulis,2007,middle shore,1 m square,1
+Mytilus edulis,2007,middle shore,25 cm square,1
+Mytilus edulis,2007,middle shore,not given,1
+Mytilus edulis,2007,low shore,1 m square,2
+Mytilus edulis,2007,low shore,25 cm square,4
+Mytilus edulis,2007,low shore,not given,2
+Mytilus edulis,2007,1 m deep,25 cm square,3
+Mytilus edulis,2007,5 m deep,25 cm square,1
+Mytilus edulis,2007,10 m deep,25 cm square,1
+Mytilus edulis,2008,high shore,25 cm square,3
+Mytilus edulis,2008,middle shore,1 m square,3
+Mytilus edulis,2008,middle shore,25 cm square,8
+Mytilus edulis,2008,low shore,1 m square,5
+Mytilus edulis,2008,low shore,25 cm square,5
+Mytilus edulis,2008,1 m deep,25 cm square,4
+Mytilus edulis,2008,5 m deep,25 cm square,4
+Mytilus edulis,2008,10 m deep,25 cm square,3
+Strongylocentrotus droebachiensis,2007,1 m deep,1 m square,3
+Strongylocentrotus droebachiensis,2007,1 m deep,25 cm square,1
+Strongylocentrotus droebachiensis,2007,5 m deep,25 cm square,1
+Strongylocentrotus droebachiensis,2007,10 m deep,1 m square,5
+Strongylocentrotus droebachiensis,2007,10 m deep,voucher,1
+Strongylocentrotus droebachiensis,2008,1 m deep,1 m square,1
+Strongylocentrotus droebachiensis,2008,1 m deep,25 cm square,1
+Strongylocentrotus droebachiensis,2008,10 m deep,1 m square,1
+Strongylocentrotus droebachiensis,2008,10 m deep,25 cm square,1
