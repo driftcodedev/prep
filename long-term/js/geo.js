@@ -114,8 +114,9 @@ export const priceOf = (h) => (isSold(h) && h.soldPrice ? h.soldPrice : h.price)
 
 // Which houses pass the filters. info: Map of id -> { shore, ring }.
 //   f.market   "sale" (for sale, the default), "sold" or "both"
-//   f.power    "all", "solar" (off-grid solar) or "stove" (a wood stove; with f.woodFuel also the
-//              houses that list wood as a fuel without naming a stove)
+//   f.power    "all", "solar" (off-grid solar), "panels" (solar panels, off-grid unknown) or "stove"
+//              (a wood stove; with f.woodFuel also the houses that list wood as a fuel without
+//              naming a stove)
 //   f.statuses the for-sale statuses to keep; sold houses are not filtered by it
 export function filterHouses(houses, f, info) {
   const maxRing = f.picked?.length ? Math.max(...f.picked) : 10;
@@ -123,6 +124,7 @@ export function filterHouses(houses, f, info) {
     const sold = isSold(h);
     if (f.market === "sold" ? !sold : f.market === "both" ? false : sold) return false;
     if (f.power === "solar" && h.power !== "offgrid-solar") return false;
+    if (f.power === "panels" && h.power !== "solar") return false;
     if (f.power === "stove" && !(hasWoodStove(h) || (f.woodFuel && burnsWood(h)))) return false;
     if (!sold && f.statuses && !f.statuses.has(statusGroup(h.status))) return false;
     if (f.maxPrice && priceOf(h) > f.maxPrice) return false;
@@ -147,6 +149,7 @@ export const STATUS_LABEL = {
 
 export const POWER_LABEL = {
   "offgrid-solar": "Off-grid solar",
+  solar: "Solar, off-grid unknown",
   backup: "Backup power",
   none: "No backup power listed",
 };
@@ -161,8 +164,8 @@ export function sortHouses(list, by, info) {
     // newest listings; for sold houses, the latest sales
     newest: (h) => -(Date.parse(soldDate(h) || h.listed || "") || 0),
   }[by] || ((h) => info.get(h.id).shore);
-  // Off-grid solar first, then the rest; then by the chosen key.
-  const rank = { "offgrid-solar": 0, backup: 1, none: 1 };
+  // Off-grid solar first, then other solar, then the rest; then by the chosen key.
+  const rank = { "offgrid-solar": 0, solar: 1, backup: 2, none: 2 };
   return out.sort((a, b) => (by === "power" ? rank[a.power] - rank[b.power] : 0) || key(a) - key(b));
 }
 

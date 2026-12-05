@@ -96,7 +96,7 @@ test("every house has the fields the map needs", () => {
     assert.ok(h.address && h.town && h.mls && h.office, h.id);
     assert.ok(h.price > 10000, `${h.id} price`);
     assert.ok(["active", "under-contract", "pending", "expired"].includes(h.status), `${h.id} status`);
-    assert.ok(["offgrid-solar", "backup", "none"].includes(h.power), `${h.id} power`);
+    assert.ok(["offgrid-solar", "solar", "backup", "none"].includes(h.power), `${h.id} power`);
     assert.ok(h.lat > s && h.lat < n && h.lon > w && h.lon < e, `${h.id} is off the map`);
     assert.match(h.listing, /^https:\/\//, `${h.id} listing link`);
     if (h.compass) assert.match(h.compass, /^https:\/\/www\.compass\.com\//);

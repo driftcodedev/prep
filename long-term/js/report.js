@@ -47,7 +47,7 @@ export const COLORS = {
 
 // ---------- small helpers ----------
 
-const SHORT_POWER = { none: "None listed", backup: "Backup", "offgrid-solar": "Off-grid solar" };
+const SHORT_POWER = { none: "None listed", backup: "Backup", solar: "Solar, off-grid unknown", "offgrid-solar": "Off-grid solar" };
 
 const p = (runs) => ({ t: "p", runs });
 const h3 = (text) => ({ t: "h3", text });
@@ -162,7 +162,7 @@ export function mapSvg(geo, items, { width = 720, towns = TOWNS, colors = RING_C
       + `<text x="${f(tx)}" y="${f(y + 3.5)}" ${font} font-size="10" font-weight="bold" text-anchor="${anchor}" fill="${COLORS.ink}">${esc(label)}</text>`;
   }).join("");
 
-  const order = { none: 0, backup: 1, "offgrid-solar": 2 };
+  const order = { none: 0, backup: 1, solar: 1, "offgrid-solar": 2 };
   const pins = [...items].sort((a, b) => order[a.power] - order[b.power]).map((h) => {
     const x = X(h.lon), y = Y(h.lat);
     const style = h.power === "offgrid-solar" ? [4.6, COLORS.solar] : h.power === "backup" ? [3.6, COLORS.backup] : [2, COLORS.plain];

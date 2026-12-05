@@ -302,7 +302,7 @@ export function createMap(root, { L, geo }) {
     // The Houses tab also says when every home is marked.
     tabState("houses", `${shown.length === pool.length ? `All ${pool.length}${state.market === "sold" ? " sold" : ""}` : `${shown.length} of ${pool.length}`}${homes?.on ? " + homes" : ""}`);
     // The counts on the Houses to show choices follow the For sale or sold pick.
-    const n = { all: pool.length, solar: pool.filter((h) => h.power === "offgrid-solar").length, stove: pool.filter(hasWoodStove).length };
+    const n = { all: pool.length, solar: pool.filter((h) => h.power === "offgrid-solar").length, panels: pool.filter((h) => h.power === "solar").length, stove: pool.filter(hasWoodStove).length };
     for (const [k, v] of Object.entries(n)) { const el = root.querySelector(`[data-power-n="${k}"]`); if (el) el.textContent = v; }
     const woodN = root.querySelector("[data-wood-fuel-n]");
     if (woodN) woodN.textContent = pool.filter((h) => burnsWood(h) && !hasWoodStove(h)).length;

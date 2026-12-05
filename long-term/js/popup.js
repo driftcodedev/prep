@@ -6,8 +6,9 @@ import {
 } from "./geo.js";
 
 const newBadge = (h, today) => (!isSold(h) && isNew(h, today) ? ' <span class="ltm-badge ltm-badge-new">New</span>' : "");
-// What sets a house apart: off-grid solar, a wood stove. Other houses get no badge.
-const featureBadges = (h) => `${h.power === "offgrid-solar" ? '<span class="ltm-badge ltm-badge-offgrid-solar">Off-grid solar</span> ' : ""}${hasWoodStove(h) ? '<span class="ltm-badge ltm-badge-stove">Wood stove</span> ' : ""}`;
+// What sets a house apart: off-grid solar, solar panels where off-grid isn't known, a wood stove.
+// Other houses get no badge.
+const featureBadges = (h) => `${h.power === "offgrid-solar" ? '<span class="ltm-badge ltm-badge-offgrid-solar">Off-grid solar</span> ' : h.power === "solar" ? '<span class="ltm-badge ltm-badge-solar">Solar, off-grid unknown</span> ' : ""}${hasWoodStove(h) ? '<span class="ltm-badge ltm-badge-stove">Wood stove</span> ' : ""}`;
 const statusBadge = (h) => `<span class="ltm-status ltm-status-${esc(h.status)}">${esc(STATUS_LABEL[h.status])}</span>`;
 
 // The heat line, with a plain word on what "wood" means when no stove is named.

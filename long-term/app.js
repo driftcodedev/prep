@@ -113,7 +113,7 @@ export const MAP_TABS = [["houses", "Houses"], ["currents", "Currents"], ["depth
 // How many houses each "Houses to show" choice would leave, for a set of houses.
 export function houseCounts(list) {
   const stove = list.filter(hasWoodStove).length;
-  return { all: list.length, solar: list.filter((h) => h.power === "offgrid-solar").length, stove, wood: list.filter(burnsWood).length - stove };
+  return { all: list.length, solar: list.filter((h) => h.power === "offgrid-solar").length, panels: list.filter((h) => h.power === "solar").length, stove, wood: list.filter(burnsWood).length - stove };
 }
 
 const row = (label, body, { id = "", attrs = "" } = {}) => `
@@ -148,6 +148,7 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, so
   const seg = [
     ["all", `All houses`, counts.all],
     ["solar", `Off-grid solar`, counts.solar],
+    ["panels", `Solar, off-grid unknown`, counts.panels],
     ["stove", `Wood stove`, counts.stove],
   ].map(([v, label, n], i) => `
       <label class="ltm-seg-item"><input type="radio" name="ltm-power" value="${v}"${i === 0 ? " checked" : ""}><span>${esc(label)} <b data-power-n="${v}">${n}</b></span></label>`).join("");
@@ -170,8 +171,9 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, so
                 <p class="ltm-hint">${esc(page.ringsHint)}</p>`, { id: "ltm-rings-label" }),
     row("For sale or sold", `<div class="ltm-seg" role="radiogroup" aria-labelledby="ltm-market-label">${market}</div>
                 <p class="ltm-hint">${esc(page.soldHint)}</p>`, { id: "ltm-market-label" }),
-    row(page.powerLabel, `<div class="ltm-seg" role="radiogroup" aria-labelledby="ltm-power-label">${seg}</div>
-                <div class="ltm-picks" data-wood-fuel-row hidden>${woodPick}</div>`, { id: "ltm-power-label" }),
+    row(page.powerLabel, `<div class="ltm-seg ltm-seg-quad" role="radiogroup" aria-labelledby="ltm-power-label">${seg}</div>
+                <div class="ltm-picks" data-wood-fuel-row hidden>${woodPick}</div>
+                <p class="ltm-hint">${esc(page.powerHint)}</p>`, { id: "ltm-power-label" }),
     row("Listing status", `<div class="ltm-picks">${pickHtml('data-status="active"', "For sale", true)}${pickHtml('data-status="offer"', "Under contract or pending", true)}${pickHtml('data-status="expired"', "Expired, unsold", true)}</div>`, { id: "ltm-status-label", attrs: "data-status-row" }),
     row("Price", `<label class="ltm-field"><span class="ltm-sr">Price</span><select data-price><option value="0">Any price</option>${prices}</select></label>`),
     row("Pins", `<div class="ltm-picks">${pickHtml("data-inside", "Only houses inside the rings I picked")}${pickHtml("data-hide-approx", "Hide approximate pins")}</div>`, { id: "ltm-pins-label" }),

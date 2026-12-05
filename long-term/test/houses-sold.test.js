@@ -8,6 +8,7 @@ import { MAP_VIEW, DENNYSVILLE } from "../data/places.js";
 import * as POWER from "../data/power.js";
 import {
   makeShoreDistance, ringOf, milesBetween, filterHouses, sortHouses, hasWoodStove, burnsWood, isSold, soldDate, soldText, priceOf, STATUS_LABEL,
+  POWER_LABEL,
 } from "../js/geo.js";
 import { popupHtml, cardHtml, listedText, heatHtml } from "../js/popup.js";
 import { renderMap, houseCounts } from "../app.js";
@@ -32,7 +33,7 @@ test("every sold house has what the map needs, and is within 10 miles of the bay
     assert.ok(h.soldPrice > 10000 && h.price > 10000, `${h.id} prices`);
     assert.ok(h.sold ? /^\d{4}-\d{2}-\d{2}$/.test(h.sold) : h.soldBetween?.length === 2 && h.soldBetween[0] < h.soldBetween[1], `${h.id} sale date`);
     assert.ok(soldDate(h) >= SOLD_SINCE && soldDate(h) <= SOLD_CHECKED, `${h.id} sold outside the list's dates`);
-    assert.ok(["offgrid-solar", "backup", "none"].includes(h.power), h.id);
+    assert.ok(["offgrid-solar", "solar", "backup", "none"].includes(h.power), h.id);
     assert.equal(typeof h.heat, "string", `${h.id} heat`);
     assert.ok(h.lat > s && h.lat < n && h.lon > w && h.lon < e, `${h.id} is off the map`);
     assert.ok(info.get(h.id).shore <= 10, `${h.id} is ${info.get(h.id).shore.toFixed(1)} mi from the bay`);
@@ -110,4 +111,32 @@ test("the Houses drawer has the For sale or sold choice and the wood stove filte
   assert.ok(html.includes('name="ltm-power" value="stove"') && !html.includes('value="backup"'));
   assert.match(html, /data-wood-fuel-row hidden/);
   assert.match(html, /data-status-row/);
+});
+
+test("Solar, off-grid unknown is its own choice, apart from off-grid solar", () => {
+  // A made-up pair: one house the listing calls off grid, one with panels and nothing said about the grid.
+  const offgrid = { ...HOUSES.find((h) => h.power === "offgrid-solar"), id: "t-offgrid" };
+  const panels = { ...HOUSES.find((h) => h.power === "none"), id: "t-panels", power: "solar", status: "active" };
+  const plain = { ...panels, id: "t-plain", power: "none" };
+  const list = [offgrid, panels, plain].map((h) => ({ ...h, status: "active" }));
+  const info = new Map(list.map((h) => [h.id, { shore: 1, ring: 1, dennysville: 1 }]));
+  const pick = (power) => filterHouses(list, { market: "sale", power }, info).map((h) => h.id);
+  assert.deepEqual(pick("panels"), ["t-panels"]);
+  assert.deepEqual(pick("solar"), ["t-offgrid"]);
+  assert.equal(pick("all").length, 3);
+  assert.deepEqual(houseCounts(list), { all: 3, solar: 1, panels: 1, stove: houseCounts(list).stove, wood: houseCounts(list).wood });
+  assert.equal(POWER_LABEL.solar, "Solar, off-grid unknown");
+  assert.deepEqual(sortHouses([plain, panels, offgrid], "power", info).map((h) => h.id), ["t-offgrid", "t-panels", "t-plain"]);
+  assert.match(cardHtml(panels, { shore: 1, dennysville: 1 }, "2026-12-05"), /ltm-badge-solar">Solar, off-grid unknown/);
+  assert.ok(!cardHtml(plain, { shore: 1, dennysville: 1 }, "2026-12-05").includes("ltm-badge-solar"));
+
+  const html = renderMap();
+  const order = [...html.matchAll(/name="ltm-power" value="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ["all", "solar", "panels", "stove"]);
+  assert.match(html, /Solar, off-grid unknown <b data-power-n="panels">\d+<\/b>/);
+  assert.match(html, /class="ltm-seg ltm-seg-quad"/);
+  // A solar water heater or a claim the MLS record contradicts is not counted as solar power.
+  for (const h of [...HOUSES, ...SOLD]) {
+    if (h.power === "solar") assert.ok((h.facts || []).some((f) => /solar/i.test(f)), `${h.id} says where the solar is listed`);
+  }
 });

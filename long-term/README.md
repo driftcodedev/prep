@@ -153,7 +153,36 @@ of the bay, and every house for sale or sold since June 2026, with its power and
   filter (`burnsWood`). A fireplace is not a wood stove and isn't counted as one.
 - **Backup power is no longer its own kind of house** (Brett, Dec 5, 2026). Houses with a generator
   still carry `power: "backup"` and say so in their popup, but they draw and filter as ordinary
-  houses. The two house filters are **Off-grid solar** and **Wood stove**.
+  houses. The house filters are **Off-grid solar**, **Solar, off-grid unknown** and **Wood stove**.
+- **Solar, off-grid unknown** (`power: "solar"`, filter value `panels`; Brett, Dec 5, 2026: "just so
+  we know that it's filtering for just solar panels and off-grid capability is unknown"). A house
+  gets it when its listing shows solar panels that make electricity and nothing says it is off the
+  grid. A solar water heater doesn't count, nor does a solar claim the MLS record contradicts. On
+  Dec 5, 2026 no listed or sold house fit (46 Lyons Road, Lubec has a solar water heater; 128
+  Havenhurst Road, Trescott has a claim the MLS contradicts), so the choice shows 0 until the weekly
+  check finds one. These houses get a badge but an ordinary pin.
+- **Where home solar was looked for, Dec 5, 2026** (so nobody repeats it). Nothing public lists home
+  solar by address, and nothing at all records off-grid:
+  - Maine E911 address list: it has a "Solar Site" type, but no address near the bay uses it.
+  - Town tax books online (they print each property's exemptions): Whiting 2025, Perry 2025 and
+    Eastport FY2023 read in full, no solar exemption line in any. Lubec's files wouldn't load. The
+    state's book for the townships is too long for WebFetch (it stops at 500,000 characters, before
+    Edmunds, Trescott and Marion). Pembroke, Dennysville, Charlotte and Robbinston post none.
+  - OpenStreetMap solar tags: two solar farms and no houses. One farm is in Pembroke at 44.96378,
+    -67.15015, 1.2 miles from the bay; the other is near East Machias, 10.35 miles out.
+  - Maine DEP's solar sites service now asks for a login. A public 2021 copy (Maine Audubon) shows
+    only the East Machias farm.
+  - Berkeley Lab's Tracking the Sun (2024 edition) has a Maine file, but it places systems by zip
+    code and covers grid-connected systems only. It was not opened: reading it in the browser needs
+    an outside code library, which isn't allowed.
+  - The solar tax exemption applications held by each town office would need a records request.
+- **Air photos, timed but not done** (Brett: don't scan all 4,590 without asking). Esri World
+  Imagery here is satellite, 30 cm, dated April to September 2025. Twelve houses fit one screenshot
+  at about 45 seconds each, and 3 of 12 sample dots sat on the road with the house out of frame, so
+  all 4,590 would take about 7 hours of working time (about 4 hours for the 2,682 dots within 1
+  mile), with Brett's computer on the whole time. Solar farms show clearly; small roof arrays likely
+  won't; anything installed after the photo won't. The state's own orthophoto services for 2012 to
+  2022 have no data here.
 - **Sold houses** live in `data/sold.js`, in the same shape plus `status: "sold"`, `sold` (the date),
   `soldPrice` and `soldPage`. They come from Coldwell Banker's "recent sales" pages for Washington
   County, which reach back about six months; `SOLD_SINCE` says how far. When a stored page didn't

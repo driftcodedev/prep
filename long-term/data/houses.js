@@ -21,8 +21,11 @@
 //   approx    set when no point was found for the address: the pin was placed at this spot instead
 //             (the nearest numbered address on the same road, or the village)
 //   pinNote   set when the address point spells the road differently from the listing
-//   power     "offgrid-solar": off grid with solar per the MLS; "backup": a generator, backup battery or
-//             an unconfirmed solar claim; "none": nothing listed. Since Dec 5, 2026 the map shows
+//   power     "offgrid-solar": off grid with solar per the MLS; "solar": the listing shows solar panels
+//             that make electricity, but nothing says the house is off the grid (the map calls this
+//             "Solar, off-grid unknown"; a solar water heater doesn't count, nor does a claim the MLS
+//             record contradicts); "backup": a generator, backup battery or an unconfirmed solar
+//             claim; "none": nothing listed. Since Dec 5, 2026 the map shows
 //             "backup" houses as ordinary houses (Brett's call); the facts still say what they have.
 //   heat      how the house is heated, from the listing's heating fields, in plain words; "" when the
 //             listing gives none. "wood stove" is written only when the listing names one (in its
