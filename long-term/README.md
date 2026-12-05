@@ -365,7 +365,7 @@ is shown, so opening straight to Fishing doesn't download it.
   added together. `HERRING_CATCH` holds the bay's 1947–58 herring catches, which set herring's
   seasons. Active adults fed a year = calories ÷ 3,000 a day ÷ 365.
 - **Words:** `data/fishing-notes.js` holds the page text, the 1–5 confidence scale, species notes
-  (size, gear, rules, safety), one color per species, the herring methods, the method and the sources.
+  (size, gear, rules, safety), one color per species, the method and the sources.
 - **Pictures:** `PHOTOS` in `data/fishing-notes.js` gives each species one or more pictures from
   Wikimedia Commons (the cod family and the shellfish row have several). They're hotlinked as Commons'
   500 px copies, not stored here, and load only when a species' notes are opened (`loading="lazy"`,

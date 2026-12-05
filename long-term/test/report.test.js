@@ -52,8 +52,7 @@ test("the fishing part: calories and pounds by season, a ring per season, and ev
   assert.equal(lb.rows.length, SPECIES.length);
   const order = blocks.find((b) => b.t === "table" && b.head[2] === "Order");
   assert.equal(order.rows.length, SEASONS.length);
-  assert.ok(blocks.find((b) => b.t === "h3" && b.text === "Herring: three ways to measure it"));
-  assert.ok(blocks.find((b) => b.t === "h3" && b.text === "Herring caught in Cobscook, 1947–58"));
+  assert.ok(!blocks.find((b) => b.t === "h3" && /three ways to measure|Herring caught in Cobscook/.test(b.text)));
   const notes = blocks.find((b) => b.t === "table" && b.head[1] === "Best season");
   assert.equal(notes.rows.length, SPECIES.length);
   assert.doesNotMatch(JSON.stringify(fishingBlocks()), /One trip|People it could feed|undefined|NaN/);

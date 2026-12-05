@@ -14,9 +14,9 @@
 // down to the species you can net (NET_GEAR) that have a season marked as a target. Both views
 // share the saved state, so a target marked in one shows in the other.
 
-import { SEASONS, SPECIES, ADULT_KCAL_YEAR, HERRING_CATCH } from "../data/fishing.js";
+import { SEASONS, SPECIES, ADULT_KCAL_YEAR } from "../data/fishing.js";
 import {
-  FISH_PAGE, SPECIES_COLORS, OTHER_COLOR, MEASURES, NUMBER_VIEWS, CONFIDENCE, PROFILES, HERRING_METHODS, HERRING_CATCH_NOTE,
+  FISH_PAGE, SPECIES_COLORS, OTHER_COLOR, MEASURES, NUMBER_VIEWS, CONFIDENCE, PROFILES,
   METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_PAGE, NET_GEAR, NET_FINDINGS, NET_KIT, NET_STUDIES,
 } from "../data/fishing-notes.js";
 import { esc } from "./geo.js";
@@ -59,7 +59,6 @@ export const pickText = (picks) => {
   return n ? `${n} target${n === 1 ? "" : "s"} picked` : "No targets picked yet";
 };
 const STORE = "prep-lt-fish";
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 // ---------- numbers ----------
 
@@ -144,18 +143,6 @@ export function donutSlices(shares, top = 4) {
     });
   }
   return slices;
-}
-
-// The 1947–58 herring record as table rows (two years a row), its average and its months.
-export function herringCatch(data = HERRING_CATCH) {
-  const half = Math.ceil(data.years.length / 2);
-  const rows = data.years.slice(0, half).map(([y, lb], i) => {
-    const other = data.years[i + half];
-    return [String(y), commas(lb), other ? String(other[0]) : "", other ? commas(other[1]) : ""];
-  });
-  const average = data.years.reduce((s, [, lb]) => s + lb, 0) / data.years.length;
-  const months = data.monthPct.map((v, i) => [MONTHS[i], v]).filter(([, v]) => v >= 0.5).map(([m, v]) => `${m} ${v}%`).join(", ");
-  return { rows, average, months };
 }
 
 // ---------- words for numbers ----------
@@ -334,28 +321,6 @@ export function drawTable(state, season, open = new Set(), list = SPECIES, seaso
     </div>`;
 }
 
-function herringHtml() {
-  const hc = herringCatch();
-  return `
-      <details class="ltm-notes">
-        <summary>Herring: three ways to measure it</summary>
-        <p>${esc(HERRING_METHODS.lead)}</p>
-        <div class="table-scroll"><table class="data ltf-table">
-          <thead><tr><th scope="col">Method</th><th scope="col">Herring in the bay</th><th scope="col">How it was made</th></tr></thead>
-          <tbody>${HERRING_METHODS.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>
-        </table></div>
-        <p class="ltf-hint">${esc(HERRING_METHODS.after)}</p>
-      </details>
-      <details class="ltm-notes">
-        <summary>Herring caught in Cobscook, 1947–58</summary>
-        <div class="table-scroll"><table class="data ltf-table ltf-herring">
-          <thead><tr><th scope="col">Year</th><th scope="col">Pounds</th><th scope="col">Year</th><th scope="col">Pounds</th></tr></thead>
-          <tbody>${hc.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
-        </table></div>
-        <p class="ltf-hint">Average ${esc(commas(hc.average))} lb a year. By month: ${esc(hc.months)} of the catch. ${esc(HERRING_CATCH_NOTE)}</p>
-      </details>`;
-}
-
 // The static page: heading, controls, the empty table area, notes.
 export function renderFishing(page = FISH_PAGE) {
   const seg = (name, options) => options.map(([v, label], i) => `
@@ -384,7 +349,7 @@ export function renderFishing(page = FISH_PAGE) {
       <details class="ltm-notes" open>
         <summary>Keep in mind</summary>
         <ul>${FISH_NOTES.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
-      </details>${herringHtml()}
+      </details>
       <details class="ltm-notes">
         <summary>Seaweed (not counted above)</summary>
         <div class="table-scroll"><table class="data ltf-table">

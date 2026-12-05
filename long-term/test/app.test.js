@@ -266,7 +266,7 @@ import { SEASONS, SPECIES, ADULT_KCAL_YEAR, HERRING_CATCH } from "../data/fishin
 import { SPECIES_COLORS, PROFILES, CONFIDENCE, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_GEAR, NET_PAGE, NET_FINDINGS, NET_KIT, NET_STUDIES } from "../data/fishing-notes.js";
 import { NET_ART } from "../js/net-art.js";
 import {
-  counted, seasonTotal, adultsFed, fedText, seasonRanking, sortRows, bestOf, cellText, rankingText, donutSlices, herringCatch,
+  counted, seasonTotal, adultsFed, fedText, seasonRanking, sortRows, bestOf, cellText, rankingText, donutSlices,
   meatText, round2, millions, thousands, caloriesText, poundsText, pct, drawTable, renderFishing, seasonOfDate,
   photoSrc, photoPage, photosHtml, cleanPicks, isPicked, togglePick, pickCount, pickText,
   netRows, targetTotal, renderNetting, drawFindings, kitHtml, drawStudies, videoHtml,
@@ -416,15 +416,6 @@ test("rings fold small species into Other and keep the total", () => {
   assert.ok(Math.abs(slices.reduce((s, x) => s + x.share, 0) - 100) < 1e-6);
 });
 
-test("the 1947–58 herring record: twelve years, the doc's average and months", () => {
-  const hc = herringCatch();
-  assert.equal(hc.rows.length, 6);
-  assert.deepEqual(hc.rows[0], ["1947", "49,000", "1953", "6,289,150"]);
-  assert.equal(Math.round(hc.average), 2877423);
-  assert.equal(hc.months, "June 5.5%, July 6.7%, August 13.8%, September 30.1%, October 36.2%, November 6.9%, December 0.7%");
-  assert.equal(HERRING_CATCH.monthPct.length, 12);
-});
-
 test("fishing numbers read plainly", () => {
   assert.equal(millions(1540202000), "1,540");
   assert.equal(millions(7400000), "7.4");
@@ -474,8 +465,7 @@ test("fishing table: a row per species with its notes, sorted by the picked seas
   const page = renderFishing();
   assert.match(page, /name="ltf-measure"/);
   assert.match(page, /name="ltf-view" value="row"/);
-  assert.match(page, /Herring: three ways to measure it/);
-  assert.match(page, /Herring caught in Cobscook, 1947–58/);
+  assert.doesNotMatch(page, /three ways to measure|Herring caught in Cobscook/);
   assert.equal((page.match(/<li><a href=/g) || []).length, FISH_SOURCES.length);
   assert.doesNotMatch(page, /One trip|a trip|ltf-row/);
 });

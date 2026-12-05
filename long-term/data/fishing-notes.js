@@ -336,25 +336,11 @@ export const PHOTO_LICENSES = {
   "Public domain": "",
 };
 
-// Herring: three separate ways to measure it (year-round average in the bay).
-export const HERRING_METHODS = {
-  lead: "Three methods that share no data land between about 0.45 and 1.6 million lb. The numbers above use the middle, 0.9 million lb, which is within about 2 times of each. That earns herring a 3.",
-  rows: [
-    ["Food-web model", "1.6 million lb", "Built from the 2011–13 bay net survey (Chapman and others 2020)"],
-    ["Sonar, 2010", "About 0.45 million lb (0.06–0.65 by site)", "Echo strength at two outer-bay sites (Viehman 2012), counted as 15 cm herring and spread over 70 sq km, plus 30% for the top layer the sonar missed"],
-    ["1950s catches × today's weirs", "0.43–2.2 million lb", "The bay's 1947–58 average catch (2.9 million lb a year) times the drop in New Brunswick weir catches next door, from about 25,000 tonnes a year in the 1970s–90s to about 3,800 recently (DFO 2016, 2025). The high end allows for fewer weirs fished now"],
-    ["Used", "0.9 million lb", "The middle of the three"],
-  ],
-  after: "The sonar counts every fish, not just herring, at two spots in a fast channel. The weir method assumes Cobscook rose and fell with the New Brunswick shore. Mackerel has no second method yet, so it stays at 2.",
-};
-
-export const HERRING_CATCH_NOTE = "Caught by weirs and stop seines in the \"low pool\": Cobscook Bay and its shores to West Quoddy Head (NOAA SSRF 476). Herring's seasons above follow these months. Nothing was recorded in January–April, partly because weirs weren't fished then and Maine banned sardine canning from December 1 to April 15, so some herring may be there.";
-
 export const METHOD = [
   "Every number is the whole amount in the bay in that season, before anyone fishes. For species that stay all year (periwinkles, clams, scallops, urchins, flounder), each season assumes nothing was taken earlier, so don't add their seasons together.",
   "Mackerel, periwinkles and green crabs: the year-round average weight from the bay food-web model (Chapman and others 2020), split into seasons by when each is in the bay. Season pounds = average × that season's share ÷ the average share. Each is one rounded model figure with no second count, so each is a 2. Periwinkles cite a Cobscook rockweed study; shore counts elsewhere in Maine would suggest several times more.",
   "Clams, mussels and other shellfish: 1.6 million lb a year on average, the least today's clam harvest needs. Lubec, Perry, Pembroke and Whiting land about 510,000 lb of legal clams a year; in the food-web model shellfish add 0.7 of their weight a year and other animals eat 46% of that, so supplying both takes at least 1.4–1.6 million lb. The model itself gives 0.87 million lb in one table and 2.5 million in another.",
-  "Herring: the middle of three separate methods, split into seasons by the bay's own 1947–58 catches (see above).",
+  "Herring: the middle of three separate methods (a food-web model, 2010 sonar, and the 1950s catches scaled to today's weirs), split into seasons by the bay's own 1947–58 catches.",
   "Flounder, the cod family (silver hake, white hake, haddock) and sculpin: swept area from the bay's own 2011–13 net survey. Its bottom trawl made 112 tows, about 28 for each month it fished. Fish per tow × the 6,200 tow paths that fit in the bay below low tide (70 sq km ÷ a path of about 1.41 km × 8 m) × the average weight of that fish in the Canadian trawl next door. Every size counts; most are young fish of 2–4 oz (the survey caught only 75 fish over 12 in). The survey didn't publish its tow speed or net spread, so the Canadian trawl's path is used.",
   "Flounder: 8,291 were caught, all in the bottom trawl (120 a tow in May, 29 in September). The number allows for the 60–90% of flounder in its path that a survey trawl catches. The Canadian trawl next door, sized the same way, finds 1.5 times as much in July–August and 7 times in September–October, when flounder move to deeper water. January–April are 0: adults were rare in Passamaquoddy Bay in winter and seldom present below 43°F, and Eastport's water averages 37–41°F then. November–December take September's level.",
   "Cod family and sculpin: only a few fish a tow, with no allowance for fish the net misses (trawls catch only 20–40% of red hake in their path), so these are floors, and 2s. Next door the Canadian trawl catches about as many white hake and haddock a tow, but 30 times more silver hake and 5–30 times more sculpin.",

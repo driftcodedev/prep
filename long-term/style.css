@@ -518,7 +518,6 @@
 #lt-root .ltf .ltm-notes ol { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 0.92rem; color: var(--ink-2); }
 #lt-root .ltf .ltm-notes ol li + li { margin-top: 0.45rem; }
 #lt-root .ltf-table { margin-top: 0.6rem; font-size: 0.88rem; }
-#lt-root .ltf-herring td { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- Salting view ---------- */
 

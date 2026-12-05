@@ -22,7 +22,7 @@ import { PAGE, CURRENTS, DEPTH } from "../data/plan.js";
 import * as POWER from "../data/power.js";
 import { SEASONS, SPECIES, FISH_CHECKED } from "../data/fishing.js";
 import {
-  FISH_PAGE, CONFIDENCE, HERRING_METHODS, HERRING_CATCH_NOTE, METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PROFILES,
+  FISH_PAGE, CONFIDENCE, METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PROFILES,
 } from "../data/fishing-notes.js";
 import {
   esc, makeShoreDistance, milesBetween, money, niceDate, milesText, shoreText, precisionOf, STATUS_LABEL, POWER_LABEL,
@@ -30,7 +30,7 @@ import {
 } from "./geo.js";
 import { listedText } from "./popup.js";
 import {
-  seasonTotal, seasonRanking, rankingText, fedText, donutSlices, herringCatch, meatText, millions, thousands, caloriesText,
+  seasonTotal, seasonRanking, rankingText, fedText, donutSlices, meatText, millions, thousands, caloriesText,
   commas, pct,
 } from "./fishing.js";
 import { tideLabel } from "./currents.js";
@@ -394,16 +394,6 @@ export function fishingBlocks(list = SPECIES, seasons = SEASONS) {
     widths: [86, 62, "*"],
     size: "s",
   });
-
-  out.push(h3("Herring: three ways to measure it"));
-  out.push(p(HERRING_METHODS.lead));
-  out.push({ t: "table", head: ["Method", "Herring in the bay", "How it was made"], rows: HERRING_METHODS.rows.map((r) => [{ text: r[0], b: true }, r[1], r[2]]), widths: [96, 100, "*"], size: "s" });
-  out.push({ t: "note", runs: HERRING_METHODS.after });
-
-  const hc = herringCatch();
-  out.push(h3("Herring caught in Cobscook, 1947–58"));
-  out.push({ t: "table", head: ["Year", "Pounds", "Year", "Pounds"], rows: hc.rows, widths: [50, 80, 50, 80], align: ["left", "right", "left", "right"], size: "s" });
-  out.push({ t: "note", runs: `Average ${commas(hc.average)} lb a year. By month: ${hc.months} of the catch. ${HERRING_CATCH_NOTE}` });
 
   out.push(h3("Species notes"));
   out.push({
