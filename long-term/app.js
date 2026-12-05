@@ -5,12 +5,13 @@
 // locks (switching tabs, the Lock button, or reloading). Each unlock calls mount() again, so
 // mount() must draw from scratch. See README.md in this folder.
 //
-// The tab has four views, picked with the Map / Fishing / Netting / Salting switch at the top:
+// The tab has five views, picked with the Map / Aquatic life / Netting / Gathering / Salting switch:
 //   Map      the Cobscook Bay map. renderMap() draws the controls, list and notes as plain HTML
 //            (the tests run it in Node); the first time the map is shown, mount() loads Leaflet
 //            and js/map.js to bring it to life.
-//   Fishing  how much food is in the bay, season by season (js/fishing.js).
-//   Netting  the Fishing table cut down to the targets you can catch with a net (js/fishing.js).
+//   Aquatic life  how much food is in the bay, season by season (js/fishing.js; its id is still "fish").
+//   Netting  the Aquatic life table cut down to the targets you can catch with a net (js/fishing.js).
+//   Gathering  food taken by hand, rake or diving (js/gathering.js). Only its heading so far.
 //   Salting  a salt calculator (catch → salt → bay water → boiling and fuel) and how-to (js/salting.js).
 // The last view picked is remembered in this browser (localStorage "prep-lt-view").
 //
@@ -26,14 +27,16 @@ import { RING_COLORS, DEFAULT_RINGS } from "./data/places.js";
 import { esc, hasWoodStove, burnsWood } from "./js/geo.js";
 import { styleRows } from "./js/style.js";
 import { renderFishing, renderNetting } from "./js/fishing.js";
+import { renderGathering } from "./js/gathering.js";
 import { renderSalting, initialInput } from "./js/salting.js";
 
 export { esc };
 
 export const VIEWS = [
   ["map", "Map", "Houses for sale and distance rings"],
-  ["fish", "Fishing", "Food in the bay, by season"],
+  ["fish", "Aquatic life", "Food in the bay, by season"],
   ["net", "Netting", "Targets you can catch with a net"],
+  ["gather", "Gathering", "Food you pick, dig or dive for"],
   ["salt", "Salting", "Salt for fish and game"],
 ];
 const VIEW_KEY = "prep-lt-view";
@@ -41,10 +44,12 @@ const ICONS = {
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
   fish: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4.5 7-6 11-4.5 2 .8 3.5 2.3 4.5 4.5-1 2.2-2.5 3.7-4.5 4.5C10 18 6 16.5 3 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 12 22 8.5v7L18.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="13.5" cy="11" r="1.1" fill="currentColor"/></svg>',
   net: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9 9 3.5M3.5 15 15 3.5M3.5 20.5l17-17M9 20.5 20.5 9M15 20.5l5.5-5.5M9 3.5 20.5 15M3.5 3.5l17 17M3.5 9l11.5 11.5M15 3.5l5.5 5.5M3.5 15 9 20.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>',
+  gather: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19 4.3 9.6C5.6 5.9 8.6 3.5 12 3.5s6.4 2.4 7.7 6.1L12 19Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 19 8.2 4.7M12 19V3.5M12 19l3.8-14.3M12 19 5.6 6.8M12 19l6.4-12.2" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M12 19H8.3l1.4-2.6M12 19h3.7l-1.4-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
   salt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9.5h7l1.2 10.2a1.2 1.2 0 0 1-1.2 1.3h-7a1.2 1.2 0 0 1-1.2-1.3L8.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9.5C8.5 5.5 10 3 12 3s3.5 2.5 3.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11" cy="6.2" r=".9" fill="currentColor"/><circle cx="13.2" cy="5.6" r=".9" fill="currentColor"/><circle cx="12.4" cy="7.6" r=".9" fill="currentColor"/></svg>',
 };
 
-// The Map / Fishing / Netting / Salting switch, then the views (all but Map hidden until picked).
+// The Map / Aquatic life / Netting / Gathering / Salting switch, then the views (all but Map hidden
+// until picked). The Aquatic life view keeps the id "fish", so a saved pick still opens it.
 export function render(page = PAGE, context = {}, data = undefined) {
   const tabs = VIEWS.map(([id, label, sub], i) => `
       <button type="button" role="tab" class="lt-view-tab" id="lt-tab-${id}" data-view="${id}" aria-controls="lt-panel-${id}" aria-selected="${i === 0}"${i === 0 ? "" : ' tabindex="-1"'}>
@@ -56,6 +61,7 @@ export function render(page = PAGE, context = {}, data = undefined) {
     <div class="lt-panel" id="lt-panel-map" role="tabpanel" aria-labelledby="lt-tab-map" data-panel="map">${renderMap(page, context, data)}</div>
     <div class="lt-panel" id="lt-panel-fish" role="tabpanel" aria-labelledby="lt-tab-fish" data-panel="fish" hidden>${renderFishing()}</div>
     <div class="lt-panel" id="lt-panel-net" role="tabpanel" aria-labelledby="lt-tab-net" data-panel="net" hidden>${renderNetting()}<p class="muted lt-net-pointer">To see where the net could go, open the Map view, tap Net spots above the map and turn it on.</p></div>
+    <div class="lt-panel" id="lt-panel-gather" role="tabpanel" aria-labelledby="lt-tab-gather" data-panel="gather" hidden>${renderGathering()}</div>
     <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>
     <div class="report-foot lt-paper-foot">
       <p>Keep a paper copy. Print everything on this tab, or save it as a PDF to print later.</p>
@@ -279,7 +285,7 @@ function loadCss(href, key) {
 }
 
 let view = null;     // the live map, once it has been shown
-let fishing = null;  // the live Fishing view, once it has been shown
+let fishing = null;  // the live Aquatic life view, once it has been shown
 let netting = null;  // the live Netting view, once it has been shown
 let salting = null;  // the live Salting calculator, once it has been shown
 let mapStarted = false;
@@ -335,7 +341,7 @@ async function showView(root, id, { focus = false } = {}) {
   for (const panel of root.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== id;
   saveView(id);
   if (id === "map" && !mapStarted) await startMap(root);
-  // Fishing and Netting share the targets, so each redraws from the saved state when shown again.
+  // Aquatic life and Netting share the targets, so each redraws from the saved state when shown again.
   if (id === "fish") {
     if (fishing) fishing.refresh();
     else {

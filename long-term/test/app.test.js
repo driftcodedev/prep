@@ -265,18 +265,27 @@ test("the weekly change record matches the house list", () => {
 
 import { VIEWS } from "../app.js";
 import { SEASONS, SPECIES, ADULT_KCAL_YEAR, HERRING_CATCH } from "../data/fishing.js";
-import { SPECIES_COLORS, PROFILES, CONFIDENCE, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_GEAR, NET_PAGE, NET_FINDINGS, NET_KIT, NET_STUDIES } from "../data/fishing-notes.js";
+import { SPECIES_COLORS, PROFILES, CONFIDENCE, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_GEAR, NET_PAGE, NET_FINDINGS, NET_KIT } from "../data/fishing-notes.js";
 import { NET_ART } from "../js/net-art.js";
 import {
   counted, seasonTotal, adultsFed, fedText, seasonRanking, sortRows, bestOf, cellText, rankingText, donutSlices,
   meatText, round2, millions, thousands, caloriesText, poundsText, pct, drawTable, renderFishing, seasonOfDate,
   photoSrc, photoPage, photosHtml, cleanPicks, isPicked, togglePick, pickCount, pickText,
-  netRows, targetTotal, renderNetting, drawFindings, kitHtml, drawStudies, videoHtml,
+  netRows, targetTotal, renderNetting, drawFindings, kitHtml, videoHtml,
 } from "../js/fishing.js";
 
-test("the tab has Map, Fishing, Netting and Salting views, Map first", () => {
+test("the tab has Map, Aquatic life, Netting, Gathering and Salting views, Map first", () => {
   const html = render(PAGE, { household: null });
-  assert.deepEqual(VIEWS.map((v) => v[0]), ["map", "fish", "net", "salt"]);
+  assert.deepEqual(VIEWS.map((v) => v[0]), ["map", "fish", "net", "gather", "salt"]);
+  assert.deepEqual(VIEWS.map((v) => v[1]), ["Map", "Aquatic life", "Netting", "Gathering", "Salting"]);
+  // Aquatic life keeps the fish icon and the "fish" id, so a saved pick still opens it.
+  assert.match(html, /id="lt-tab-fish"[^>]*>\s*<svg[^>]*>.*?<circle cx="13\.5"/s);
+  assert.match(html, /id="lt-tab-fish"[^>]*>[\s\S]*?Aquatic life/);
+  assert.ok(!/class="lt-view-label">Fishing</.test(html));
+  // Gathering: its own icon and an empty panel with only its heading for now.
+  assert.match(html, /id="lt-tab-gather"[^>]*>\s*<svg[^>]*>[\s\S]*?Gathering/);
+  assert.match(html, /id="lt-panel-gather"[^>]*data-panel="gather" hidden>\s*<section class="ltg" aria-labelledby="ltg-heading">\s*<h2 id="ltg-heading" class="section-title">Gathering<\/h2>\s*<\/section>\s*<\/div>/);
+  assert.ok(html.indexOf('id="lt-tab-net"') < html.indexOf('id="lt-tab-gather"') && html.indexOf('id="lt-tab-gather"') < html.indexOf('id="lt-tab-salt"'));
   assert.match(html, /id="lt-panel-salt"[^>]*data-panel="salt" hidden/);
   assert.match(html, /id="lt-tab-salt"[^>]*>[\s\S]*?Salting/);
   assert.match(html, /role="tablist"/);
@@ -566,7 +575,7 @@ test("netting: only species you can net with a target season, every season shown
   assert.equal(targetTotal(rows, picks, "kcal", 0), 0);
   assert.match(tbl, /Your netting targets<\/th><td>–<\/td><td>–<\/td><td>190<\/td><td>907<\/td><td class="is-on">1,842<\/td><td>177<\/td>/);
   assert.match(tbl, /Active adults fed a year, if all were caught/);
-  // % of season is still the share of the whole bay's season, as on the Fishing tab.
+  // % of season is still the share of the whole bay's season, as on the Aquatic life tab.
   const col = drawTable({ measure: "kcal", view: "col", picks }, 4, new Set(), SPECIES, SEASONS, { rows, idPrefix: "ltn-d-", sub: NET_GEAR, foot: "targets" });
   const full = drawTable({ measure: "kcal", view: "col", picks }, 4);
   const herringCells = (h) => h.match(/data-pick="herring" data-b="\d" aria-pressed="\w+" title="[^"]+">([^<]+)</g).join("|");
@@ -581,27 +590,27 @@ test("netting: only species you can net with a target season, every season shown
   assert.match(page, /Nets and traps page/);
 });
 
-test("netting findings: a collapsed section per species in the table, titled with its name and netting", () => {
+test("netting findings: a collapsed section only for species with something to show", () => {
   // Every species you can net has a findings list, and nothing else does.
   assert.deepEqual(Object.keys(NET_FINDINGS).sort(), Object.keys(NET_GEAR).sort());
   const rows = netRows({ herring: [3], mackerel: [3], alewives: [2], lobster: [3] });
   const html = drawFindings(rows);
-  assert.equal((html.match(/<details class="ltm-notes ltn-findings"/g) || []).length, 3);
+  // Herring and mackerel have no gear or findings yet, so no section (Brett, Dec 5, 2026). Alewives
+  // show the net we picked, under Brett's title.
+  assert.equal((html.match(/<details class="ltm-notes ltn-findings"/g) || []).length, 1);
   assert.ok(!/<details[^>]*\sopen/.test(html), "sections start closed");
-  assert.match(html, /<summary>Atlantic herring netting<\/summary>/);
-  assert.match(html, /<summary>Atlantic mackerel netting<\/summary>/);
-  assert.match(html, /<summary>Alewives netting<\/summary>/);
-  assert.ok(html.indexOf("Atlantic herring netting") < html.indexOf("Alewives netting"), "in the species list's order");
-  // Empty for now: each says so, except alewives, which shows its gear instead. Findings, once
-  // added, are escaped paragraphs.
-  assert.equal((html.match(/No findings yet\./g) || []).length, 2);
-  assert.equal((drawFindings(rows, NET_FINDINGS, NET_PAGE, {}).match(/No findings yet\./g) || []).length, 3);
+  assert.match(html, /<summary>Choosing A Net<\/summary>/);
+  assert.ok(!/herring netting|mackerel netting|Alewives netting|No findings yet/.test(html));
+  // With no gear at all, nothing draws. Findings, once added, are escaped paragraphs under the
+  // species' name and "netting".
+  assert.equal(drawFindings(rows, NET_FINDINGS, {}), "");
   const filled = drawFindings(rows.slice(0, 1), { herring: ["Cast net <b>"] });
+  assert.match(filled, /<summary>Atlantic herring netting<\/summary>/);
   assert.match(filled, /<p>Cast net &lt;b&gt;<\/p>/);
-  assert.ok(!filled.includes("No findings yet"));
   assert.equal(drawFindings([]), "");
   // The page has a place for them under the table, before the notes.
   const page = renderNetting();
+  assert.ok(!/Study:|ltn-study|data-studies/.test(page), "the two study sections are gone (Brett, Dec 5, 2026)");
   assert.ok(page.indexOf("data-table") < page.indexOf("data-findings") && page.indexOf("data-findings") < page.indexOf("Not shown here"));
 });
 
@@ -627,7 +636,7 @@ test("netting gear: the alewives section shows the net we picked, two pictures s
   const kit = NET_KIT.alewives;
   assert.deepEqual(kit.items.map((it) => it.id), ["hoop-net", "wings"]);
   const html = drawFindings(netRows({ alewives: [2] }));
-  assert.match(html, /<details class="ltm-notes ltn-findings" data-findings-for="alewives">\s*<summary>Alewives netting<\/summary>\s*<div class="ltn-kit">/);
+  assert.match(html, /<details class="ltm-notes ltn-findings" data-findings-for="alewives">\s*<summary>Choosing A Net<\/summary>\s*<div class="ltn-kit">/);
   assert.ok(!/<details[^>]*\sopen/.test(html), "the section starts closed");
   assert.ok(!html.includes("No findings yet"));
   // Two pieces in one side-by-side grid, the hoop net first, each a picture with its details under it.
@@ -682,52 +691,6 @@ test("netting gear: the alewives section shows the net we picked, two pictures s
   assert.ok(!odd.includes("<svg") && !odd.includes("<dt>Link</dt>") && !odd.includes("ltn-kit-open"));
   assert.equal(kitHtml(undefined), "");
   assert.equal(kitHtml({ items: [] }), "");
-});
-
-test("netting studies: a collapsed section per fyke net study, under the species sections", () => {
-  assert.deepEqual(NET_STUDIES.map((s) => s.id), ["smelt-survey", "cobscook-finfish"]);
-  const html = drawStudies();
-  assert.equal((html.match(/<details class="ltm-notes ltn-study"/g) || []).length, 2);
-  assert.ok(!/<details[^>]*\sopen/.test(html), "sections start closed");
-  assert.match(html, /<summary>Study: Gulf of Maine smelt fyke survey, 2008–2011<\/summary>/);
-  assert.match(html, /<summary>Study: Cobscook Bay finfish survey, 2011–2013 \(Vieser thesis\)<\/summary>/);
-  // Each covers the net, its size, wings, length, where, season and time in the water, has a
-  // well-formed table and https links that open in a new tab.
-  for (const s of NET_STUDIES) {
-    const labels = [...s.facts, ...(s.after || [])].map(([k]) => k);
-    for (const need of ["Who", "Net", "Net size", "Wings", "Net length", "Time in the water", "Season", "Years"]) {
-      assert.ok(labels.includes(need), `${s.id} has ${need}`);
-    }
-    assert.ok(labels.some((k) => k.startsWith("Where")), `${s.id} says where`);
-    assert.equal(new Set(labels).size, labels.length, `${s.id} labels are unique`);
-    assert.ok(s.tables.length);
-    for (const t of s.tables) assert.ok(t.caption && t.rows.length && t.rows.every((r) => r.length === t.head.length), `${s.id} table rows fit the header`);
-    assert.ok(s.links.length >= 2);
-    for (const [title, url] of s.links) { assert.ok(title); assert.match(url, /^https:\/\/[^\s"<>]+$/); }
-  }
-  assert.equal((html.match(/target="_blank" rel="noopener"/g) || []).length, NET_STUDIES.reduce((n, s) => n + s.links.length, 0));
-  // East Bay Brook, the Cobscook stream, leads the smelt survey's table.
-  assert.match(html, /<th scope="row">East Bay Brook \(Cobscook\)<\/th><td>15\.48<\/td><td>4\.42<\/td><td>21\.66<\/td><td>11\.86<\/td><td>13\.35<\/td>/);
-  assert.match(html, /<th scope="row">Atlantic tomcod<\/th><td>121<\/td><td>274<\/td>/);
-  // The 2012 fyke counts: one herring in 25 sets, and the month columns add up.
-  const fyke2012 = NET_STUDIES[1].tables[0];
-  assert.match(html, /<th scope="row">Atlantic herring<\/th><td>0<\/td><td>0<\/td><td>0<\/td><td>1<\/td><td>1<\/td>/);
-  const num = (r) => r.slice(1).map((c) => Number(c));
-  const fish = fyke2012.rows.filter(([n]) => n !== "Sets" && n !== "All fish");
-  const all = num(fyke2012.rows.find(([n]) => n === "All fish"));
-  all.forEach((v, i) => assert.equal(fish.reduce((t, r) => t + num(r)[i], 0), v, `column ${i} adds up`));
-  for (const r of fyke2012.rows) { const v = num(r); assert.equal(v.slice(0, 4).reduce((a, b) => a + b, 0), v[4], `${r[0]} months add to its total`); }
-  assert.ok(!html.includes("None for the fykes"), "no wording that reads as an empty catch");
-  // Text is escaped; a study without a table, later rows or links still draws.
-  const odd = drawStudies([{ id: "x", title: "<b>", about: "a & b", facts: [["k", "<i>"]] }]);
-  assert.match(odd, /<summary>&lt;b&gt;<\/summary>/);
-  assert.match(odd, /<dd>&lt;i&gt;<\/dd>/);
-  assert.ok(!odd.includes("<table") && !odd.includes("Links"));
-  assert.equal(drawStudies([]), "");
-  // On the page: drawn once, after the species sections and before the notes.
-  const page = renderNetting();
-  assert.ok(page.indexOf("data-findings") < page.indexOf("data-studies") && page.indexOf("data-studies") < page.indexOf("Not shown here"));
-  assert.ok(page.includes(html.trim()));
 });
 
 test("netting video: plays on the page, above the heading, and loads only when shown", () => {

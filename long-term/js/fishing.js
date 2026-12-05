@@ -1,4 +1,4 @@
-// The Fishing view: how much food is in Cobscook Bay in each two-month season.
+// The Aquatic life view (once called Fishing): how much food is in Cobscook Bay in each two-month season.
 //
 // Every number is the whole amount in the bay before anyone fishes: no cutoffs and no fishing
 // method yet. Pure functions first (the tests run them in Node), then createFishing(), which wires
@@ -17,7 +17,7 @@
 import { SEASONS, SPECIES, ADULT_KCAL_YEAR } from "../data/fishing.js";
 import {
   FISH_PAGE, SPECIES_COLORS, OTHER_COLOR, MEASURES, NUMBER_VIEWS, CONFIDENCE, PROFILES,
-  METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_PAGE, NET_GEAR, NET_FINDINGS, NET_KIT, NET_STUDIES,
+  METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_PAGE, NET_GEAR, NET_FINDINGS, NET_KIT,
 } from "../data/fishing-notes.js";
 import { esc } from "./geo.js";
 import { NET_ART } from "./net-art.js";
@@ -414,42 +414,20 @@ export function kitHtml(kit, art = NET_ART) {
         </div>`;
 }
 
-// Under the Netting table: one collapsed section per species in it, "Atlantic herring netting",
-// holding the gear picked for it (NET_KIT), then what we've found out about netting it (NET_FINDINGS).
-export function drawFindings(rows, findings = NET_FINDINGS, page = NET_PAGE, kits = NET_KIT) {
+// Under the Netting table: a collapsed section for each species in it that has something to show,
+// the gear picked for it (NET_KIT), then what we've found out about netting it (NET_FINDINGS).
+// A species with neither gets no section. The title is the kit's own (alewives: "Choosing A Net",
+// Brett's wording), or else the species' name and "netting".
+export function drawFindings(rows, findings = NET_FINDINGS, kits = NET_KIT) {
   return rows.map((sp) => {
     const items = findings[sp.id] || [];
     const kit = kitHtml(kits[sp.id]);
-    const body = items.length ? items.map((p) => `<p>${esc(p)}</p>`).join("") : kit ? "" : `<p class="muted">${esc(page.noFindings)}</p>`;
+    if (!items.length && !kit) return "";
+    const title = (kits[sp.id] && kits[sp.id].section) || `${sp.name} netting`;
     return `
       <details class="ltm-notes ltn-findings" data-findings-for="${esc(sp.id)}">
-        <summary>${esc(`${sp.name} netting`)}</summary>${kit}
-        ${body}
-      </details>`;
-  }).join("");
-}
-
-// Under the species sections: one collapsed section per fyke net study (NET_STUDIES), with its facts
-// as label and text rows, its catch tables and its links. These don't depend on your targets, so
-// they're drawn once with the page and stay open while you work the table.
-export function drawStudies(studies = NET_STUDIES) {
-  return studies.map((s) => {
-    const table = (s.tables || []).map((t) => `
-        <div class="ltn-study-tbl-wrap"><table class="ltn-study-tbl">
-          <caption>${esc(t.caption)}</caption>
-          <thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
-          <tbody>${t.rows.map(([name, ...cells]) => `<tr><th scope="row">${esc(name)}</th>${cells.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
-        </table></div>`).join("");
-    const links = s.links && s.links.length
-      ? `<div><dt>Links</dt><dd><ul>${s.links.map(([title, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a></li>`).join("")}</ul></dd></div>`
-      : "";
-    const after = factRows(s.after) + links;
-    return `
-      <details class="ltm-notes ltn-study" data-study="${esc(s.id)}">
-        <summary>${esc(s.title)}</summary>
-        <p>${esc(s.about)}</p>
-        <dl class="ltn-facts">${factRows(s.facts)}</dl>${table}${after ? `
-        <dl class="ltn-facts">${after}</dl>` : ""}
+        <summary>${esc(title)}</summary>${kit}
+        ${items.map((p) => `<p>${esc(p)}</p>`).join("")}
       </details>`;
   }).join("");
 }
@@ -492,7 +470,6 @@ export function renderNetting(page = NET_PAGE) {
       <p class="ltf-hint ltf-tbl-hint">${esc(page.hint)}</p>
       <div class="ltf-chart" data-table></div>
       <div class="ltn-findings-list" data-findings></div>
-      <div class="ltn-studies" data-studies>${drawStudies()}</div>
       <p class="ltf-hint ltn-note">${esc(page.notShown)}</p>
       <p class="ltf-hint ltn-note">${esc(page.more)}</p>
     </section>`;
