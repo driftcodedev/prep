@@ -114,61 +114,45 @@ test("the report's depth part: map, place table and the datum note", () => {
   assert.equal(depthBlocks({ ...data, areas: [] }).some((b) => b.t === "table"), false);
 });
 
-// ---------- how far to trust a depth (data/depth-trust.json) ----------
-import { trustAt, isGuess, trustLines } from "../js/depth.js";
+// ---------- how far to trust a depth (the source in each band tile's byte) ----------
+import { bandOf, sourceOf, isGuess, trustLines } from "../js/depth.js";
 
-test("the trust grid matches the survey check it was built from", () => {
-  const trust = JSON.parse(readFileSync(new URL("../data/depth-trust.json", import.meta.url), "utf8"));
-  assert.equal(trust.rows.length, trust.rowNorth.length);
-  assert.equal(trust.rowSouth.length, trust.rowNorth.length);
-  assert.equal(trust.colEast.length, trust.colWest.length);
-  for (const row of trust.rows) {
-    assert.equal(row.length, trust.colWest.length);
-    assert.match(row, /^[.lsofLSOF]+$/);
-  }
-  const all = trust.rows.join("");
-  const count = (re) => (all.match(re) || []).length;
-  assert.equal(count(/[^.]/g), trust.blocks.all);
-  assert.equal(count(/[ofOF]/g), trust.blocks.filledIn);
-  assert.equal(count(/[LSOF]/g), trust.blocks.falseWater);
-  assert.equal(trust.blocks.measured + trust.blocks.filledIn, trust.blocks.all);
-
-  // Every block in the survey check reads back the same from the grid.
-  // The file has Windows line ends, and quotes around "filled in, no survey".
-  const csv = readFileSync(new URL("../data/netting/spot-data/depth-map-trust.csv", import.meta.url), "utf8").trim().split(/\r?\n/).slice(1);
-  assert.equal(csv.length, trust.blocks.all);
-  const FROM = { "airborne laser": "laser", "multibeam sonar": "sonar", "filled in between old soundings": "old", "filled in, no survey": "none" };
-  for (const line of csv) {
-    const [, , south, west, north, east, from, , falseWater] = line.match(/("[^"]*"|[^,]+)/g).map((v) => v.replace(/^"|"$/g, ""));
-    const t = trustAt(trust, (Number(south) + Number(north)) / 2, (Number(west) + Number(east)) / 2);
-    assert.deepEqual(t, { from: FROM[from], falseWater: falseWater === "yes" }, line);
-  }
-  assert.equal(trustAt(trust, 10, 10), null, "nothing far from the bay");
-  assert.equal(trustAt(null, 44.9, -67.1), null, "no grid loaded");
-
-  // Most of the two shallow bands is measured, and a real share is not.
-  for (const band of ["dries", "0-3"]) {
-    const b = trust.bands[band];
-    const sum = b.laserPct + b.sonarPct + b.betweenOldSoundingsPct + b.noSurveyPct;
-    assert.ok(sum > 99 && sum < 100.5, `${band} adds up`);
-    assert.ok(b.laserPct + b.sonarPct > 70, `${band} is mostly measured`);
-    assert.ok(b.noSurveyPct > 5, `${band} has a share that was never surveyed`);
-  }
+test("a band tile's byte gives the band and where the depth came from", () => {
+  assert.equal(bandOf(255), 255, "no depth");
+  assert.equal(sourceOf(255), null);
+  assert.equal(sourceOf(undefined), null);
+  assert.equal(bandOf(0), 0); assert.equal(sourceOf(0), 0);          // dries, laser at 1 m
+  assert.equal(bandOf(21), 1); assert.equal(sourceOf(21), 1);        // 0-3 ft, sonar
+  assert.equal(bandOf(69), 9); assert.equal(sourceOf(69), 3);        // over 100 ft, old soundings
+  assert.equal(bandOf(80), 0); assert.equal(sourceOf(80), 4);        // dries, no survey
+  assert.ok(!isGuess(0) && !isGuess(1) && !isGuess(2), "measured");
+  assert.ok(isGuess(3) && isGuess(4), "filled in");
+  assert.ok(!isGuess(null) && !isGuess(undefined));
 });
 
-test("the popup says how a depth was measured, and the map hatches the guesses", () => {
-  assert.ok(isGuess({ from: "none", falseWater: false }));
-  assert.ok(isGuess({ from: "old", falseWater: false }));
-  assert.ok(isGuess({ from: "laser", falseWater: true }), "measured, but the land survey disagrees");
-  assert.ok(!isGuess({ from: "laser", falseWater: false }));
-  assert.ok(!isGuess({ from: "sonar", falseWater: false }));
-  assert.ok(!isGuess(null));
+test("the depth file says how each shallow band was measured, and most of it is the laser survey", () => {
+  const data = JSON.parse(readFileSync(new URL("../data/depth.json", import.meta.url), "utf8"));
+  assert.equal(data.sources.length, 5);
+  assert.equal(data.guessFrom, 3);
+  assert.ok(data.bands.length < 20, "a band number fits under the source in one byte");
+  assert.ok(data.laserFiles >= 16, "built with the laser survey's files");
+  for (const band of ["dries", "0-3"]) {
+    const b = data.sourceShare[band];
+    const sum = b.laser1mPct + b.sonarPct + b.blendedSurveyPct + b.oldSoundingsPct + b.noSurveyPct;
+    assert.ok(sum > 99.5 && sum < 100.5, `${band} adds up`);
+    assert.ok(b.laser1mPct > 90, `${band} is mostly the laser survey read at 1 m`);
+    assert.ok(b.oldSoundingsPct + b.noSurveyPct < 6, `${band}: under 6% is a guess`);
+  }
+  assert.deepEqual(new Set(data.tiles["14"]), new Set(data.tiles.v), "a band tile for every value tile, for the popup");
+});
+
+test("the popup says how a depth was measured, and the guesses are named as guesses", () => {
   assert.deepEqual(trustLines(null), []);
-  assert.match(trustLines({ from: "laser", falseWater: false })[0], /laser survey in October 2022\. Good to about 3 ft/);
-  assert.match(trustLines({ from: "sonar", falseWater: false })[0], /sonar survey in 2010\. Good to about 1 ft/);
-  assert.match(trustLines({ from: "none", falseWater: false })[0], /Not surveyed here.*guess/);
-  assert.match(trustLines({ from: "old", falseWater: true })[0], /soundings from the 1800s.*guess/);
-  assert.equal(trustLines({ from: "laser", falseWater: true }).length, 2);
+  assert.match(trustLines(0)[0], /laser survey in October 2022\. Good to about 3 ft/);
+  assert.match(trustLines(1)[0], /sonar survey in 2010\. Good to about 1 ft/);
+  assert.match(trustLines(2)[0], /Measured by survey/);
+  assert.match(trustLines(3)[0], /soundings of the 1800s.*guess/);
+  assert.match(trustLines(4)[0], /Not surveyed here.*guess/);
   assert.match(DEPTH.hint, /Hatched areas were never surveyed/);
   assert.equal(DEPTH.guessKey, "Not surveyed: a guess");
 });

@@ -2,12 +2,25 @@
 
 Not run by the site. Run it by hand from long-term/ when the source files change:
     pip install rasterio numpy pillow shapely matplotlib
-    python3 tools/build_depth.py /path/to/BlueTopo_*.tiff
+    python3 tools/build_depth.py /path/to/BlueTopo_*.tiff --laser "/path/to/2022_*_dem.tif"
 
 Source: NOAA Office of Coast Survey, BlueTopo: the National Bathymetric Source's compilation of the
 best depth data it has (NOAA multibeam surveys, lidar and older surveys). Get the GeoTIFF tiles that
 cover Cobscook Bay as the README says. They are too big for the repo, so keep them outside it.
-Band 1 is elevation in meters above NAVD88 (negative under water).
+Band 1 is elevation in meters above NAVD88 (negative under water), band 2 NOAA's uncertainty for it
+and band 3 the survey each depth came from.
+
+--laser: NOAA's 2022-2023 NGS Topobathy Lidar DEM for coastal Maine, block01_01, 1 m cells (flown
+October 8 to 23, 2022). BlueTopo blends this survey in at 4 m but leaves out the tiles over the
+south and west of the bay, where it fills the depths in with no survey. With --laser the build
+reads the laser survey itself: wherever at least half of a map cell has laser readings, and
+BlueTopo's depth there is not sonar, the cell takes the laser's average. Since Dec 5, 2026.
+
+Each band tile's byte is band + 20 x source (255 = no depth). Sources:
+  0 the 2022 laser survey, read at 1 m     3 old soundings (1866 to 1890) and NOAA's filling between them
+  1 sonar (2010)                            4 filled in by NOAA with no survey
+  2 a survey as blended in BlueTopo (mostly the same laser survey)
+The map hatches sources 3 and 4: there the depth is a guess.
 
 Depths here are at low tide, below mean lower low water (MLLW), the datum nautical charts use. At
 Eastport, NAVD88 is 3.029 m above MLLW, mean high water 5.729 m and mean higher high water 5.874 m
@@ -24,6 +37,7 @@ Writes, in long-term/data/:
 Options:
   --zmax N     finest zoom (default: from the source cell size: 15 for 4 m, 14 for 8 m, 16 for 2 m)
   --source S   words for the "source" line in depth.json (default: NOAA BlueTopo)
+  --laser G    the laser survey's files (a glob, in quotes)
 """
 import argparse, glob, json, math, os, re, shutil, sys
 import numpy as np
@@ -54,7 +68,7 @@ ZMIN = 11
 BUFFER_M = 900                # keep this much past the bay outline: it's rough, and flats run past it
 MOUTH_ALLOW_M = 300           # ...but only this much past the mouth line, into Friar Roads
 PASSY_EDGE = [(-66.984, 44.897)]  # nothing east of here and north of this (the Passamaquoddy side of Eastport)
-CHECKED = "2026-11-28"
+CHECKED = "2026-12-05"
 
 # Depth at low tide, feet: upper edge of each band, color, key label, toggle label. The map reads
 # these from depth.json. The first band is ground that dries at low tide (above MLLW, below MHHW).
@@ -132,10 +146,72 @@ def grid_for(bounds_m, z):
 
 
 # ---------- reading the sources ----------
+def classify(con, unc):
+    """BlueTopo's contributor number and uncertainty (m) for each cell -> a source number (see the
+    top of this file). The contributor numbers are NOAA's own and may change with a new release, so
+    check the table main() prints. As read on Dec 5, 2026: 0 is 'NBS Generalization' (no survey);
+    124xxx the 2010 multibeam surveys; 94xxx the 2022 laser tiles and 41xxx the 2014 laser;
+    43xxx, 129xxx and 130xxx the soundings of 1866 to 1890 and the filling between them. Any other
+    survey counts as measured when NOAA's uncertainty for the cell is under 2 m."""
+    c = np.nan_to_num(con, nan=-1).astype(np.int64)
+    fam = c // 1000
+    out = np.where(unc < 2.0, 2, 3).astype(np.uint8)
+    out[fam == 124] = 1
+    out[(fam == 94) | (fam == 41)] = 2
+    out[(fam == 43) | (fam == 129) | (fam == 130)] = 3
+    out[c == 0] = 4
+    return out
+
+
+def read_laser(paths, tfm, shape_hw):
+    """The laser survey's 1 m cells averaged onto the grid: elevation above MLLW (m), and the share
+    of each grid cell that has laser readings (0 to 1)."""
+    total = np.zeros(shape_hw, np.float64)
+    weight = np.zeros(shape_hw, np.float32)
+    for p in sorted(paths):
+        with rasterio.open(p) as src:
+            band = src.read(1)
+            ok = np.isfinite(band) & (band != src.nodata)
+            if not ok.any():
+                continue
+            w, s_, e, n = transform_bounds(src.crs, "EPSG:3857", *src.bounds)
+            # The part of the grid this file covers, a cell wider all round.
+            c0 = max(0, int(math.floor((w - tfm.c) / tfm.a)) - 1)
+            c1 = min(shape_hw[1], int(math.ceil((e - tfm.c) / tfm.a)) + 1)
+            r0 = max(0, int(math.floor((n - tfm.f) / tfm.e)) - 1)
+            r1 = min(shape_hw[0], int(math.ceil((s_ - tfm.f) / tfm.e)) + 1)
+            if r1 <= r0 or c1 <= c0:
+                continue
+            sub_tfm = tfm * rasterio.Affine.translation(c0, r0)
+            mean = np.full((r1 - r0, c1 - c0), np.nan, np.float32)
+            frac = np.zeros((r1 - r0, c1 - c0), np.float32)
+            reproject(np.where(ok, band, np.nan).astype(np.float32), mean, src_transform=src.transform, src_crs=src.crs,
+                      src_nodata=np.nan, dst_transform=sub_tfm, dst_crs="EPSG:3857", dst_nodata=np.nan, resampling=Resampling.average)
+            reproject(ok.astype(np.float32), frac, src_transform=src.transform, src_crs=src.crs,
+                      dst_transform=sub_tfm, dst_crs="EPSG:3857", resampling=Resampling.average)
+            good = np.isfinite(mean) & (frac > 0)
+            total[r0:r1, c0:c1][good] += mean[good].astype(np.float64) * frac[good]
+            weight[r0:r1, c0:c1][good] += frac[good]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        elev = np.where(weight > 0, total / weight, np.nan).astype(np.float32)
+    return elev + NAVD88_ABOVE_MLLW, np.clip(weight, 0, 1)
+
+
+def resample_source(src, src_tfm, bounds_m, z):
+    """The source numbers on a coarser zoom's grid: the commonest one in each cell."""
+    _, tfm, shape_hw = grid_for(bounds_m, z)
+    dst = np.full(shape_hw, 255, np.uint8)
+    reproject(src, dst, src_transform=src_tfm, src_crs="EPSG:3857", src_nodata=255,
+              dst_transform=tfm, dst_crs="EPSG:3857", dst_nodata=255, resampling=Resampling.mode)
+    return dst
+
+
 def read_sources(paths, bounds_m, z):
-    """Elevation above MLLW (m) on the zoom-z grid, finest source first, NaN where there is none."""
+    """Elevation above MLLW (m) on the zoom-z grid, finest source first, NaN where there is none.
+    Also the source number of each cell (classify), 255 where there is no depth."""
     tiles, tfm, shape_hw = grid_for(bounds_m, z)
     out = np.full(shape_hw, np.nan, np.float32)
+    kind = np.full(shape_hw, 255, np.uint8)
     infos = []
     for p in paths:
         with rasterio.open(p) as src:
@@ -149,7 +225,18 @@ def read_sources(paths, bounds_m, z):
                       resampling=Resampling.bilinear)
             fill = np.isnan(out) & np.isfinite(dst)
             out[fill] = dst[fill]
-    return tiles, tfm, out + NAVD88_ABOVE_MLLW
+            if src.count >= 3:
+                near = []
+                for b in (2, 3):
+                    one = np.full(shape_hw, np.nan, np.float32)
+                    reproject(src.read(b).astype(np.float32), one, src_transform=src.transform, src_crs=src.crs, src_nodata=np.nan,
+                              dst_transform=tfm, dst_crs="EPSG:3857", dst_nodata=np.nan, resampling=Resampling.nearest)
+                    near.append(one)
+                cls = classify(near[1], np.nan_to_num(near[0], nan=99.0))
+                kind[fill] = np.where(np.isfinite(near[1]), cls, 3)[fill]
+            else:
+                kind[fill] = 2
+    return tiles, tfm, out + NAVD88_ABOVE_MLLW, kind
 
 
 def resample(src, src_tfm, bounds_m, z):
@@ -343,8 +430,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("sources", nargs="+")
     ap.add_argument("--zmax", type=int, default=0)
-    ap.add_argument("--source", default="NOAA BlueTopo (NOAA surveys, lidar and older soundings).")
+    ap.add_argument("--source", default="NOAA BlueTopo and NOAA's 2022 laser survey (1 m).")
+    ap.add_argument("--laser", default="")
     args = ap.parse_args()
+    laser_paths = sorted(glob.glob(args.laser)) if args.laser else []
     paths = sorted({p for s in args.sources for p in glob.glob(s)})
     if not paths:
         sys.exit("No source files found.")
@@ -357,22 +446,38 @@ def main():
     zmax = args.zmax or (16 if cell <= 2.5 else 15 if cell <= 5 else 14 if cell <= 10 else 13)
     print(f"{len(paths)} source files, finest cell {cell:g} m, building zoom {ZMIN}-{zmax}")
 
-    tiles_max, tfm_max, elev = read_sources(paths, bounds_m, zmax)
+    tiles_max, tfm_max, elev, source = read_sources(paths, bounds_m, zmax)
     inside_max = bay_mask(geo, tfm_max, elev.shape)
+    if laser_paths:
+        laser, cover = read_laser(laser_paths, tfm_max, elev.shape)
+        use = (cover >= 0.5) & np.isfinite(laser) & (source != 1)
+        before = elev.copy()
+        elev[use] = laser[use]
+        source[use] = 0
+        both = use & np.isfinite(before) & inside_max
+        if both.any():
+            diff = (elev[both] - before[both]) * FT
+            print(f"laser survey: {len(laser_paths)} files; used on {int((use & inside_max).sum()):,} cells; where BlueTopo also had a depth, "
+                  f"the laser bed is a middle {np.median(diff):+.1f} ft from it (5th to 95th: {np.percentile(diff, 5):+.1f} to {np.percentile(diff, 95):+.1f})")
     elev[~inside_max] = np.nan
+    source[~np.isfinite(elev)] = 255
 
     if os.path.isdir(OUT_TILES):
         shutil.rmtree(OUT_TILES)
     listing = {}
     stats = {}
+    share = {}
     areas = []
     for z in range(ZMIN, zmax + 1):
         if z == zmax:
-            tiles, tfm, e = tiles_max, tfm_max, elev
+            tiles, tfm, e, src_z = tiles_max, tfm_max, elev, source
         else:
             tiles, tfm, e = resample(elev, tfm_max, bounds_m, z)
+            src_z = resample_source(source, tfm_max, bounds_m, z)
         inside = bay_mask(geo, tfm, e.shape)
         rgba, valid, depth_ft, bands = colorize(e, inside, res_at(z), z)
+        # The band tile's byte carries the source too: band + 20 x source.
+        bands = np.where(bands != NO_BAND, bands + 20 * np.where(src_z > 4, 2, src_z), NO_BAND).astype(np.uint8)
         listing[str(z)] = write_tiles(rgba, tiles, os.path.join(OUT_TILES, str(z)), "RGBA", lambda p: p[..., 3].any())
         written = write_tiles(bands, tiles, os.path.join(OUT_TILES, "b", str(z)), "L", lambda p: (p != NO_BAND).any())
         assert written == listing[str(z)], "band tiles must match the color tiles"
@@ -389,6 +494,14 @@ def main():
                 "deepestFt": round(float(np.nanmax(d)), 1),
                 "driesSqmi": round(float((d < 0).sum()) * (res_at(z) * math.cos(math.radians(44.9))) ** 2 / 2.59e6, 2),
             }
+            # How each shallow band was measured, by area.
+            km2 = (res_at(z) * math.cos(math.radians(44.9))) ** 2 / 1e6
+            for name, sel in (("dries", valid & (depth_ft < 0)), ("0-3", valid & (depth_ft >= 0) & (depth_ft < 3)),
+                              ("3-6", valid & (depth_ft >= 3) & (depth_ft < 6)), ("all", valid)):
+                n = int(sel.sum())
+                share[name] = {"km2": round(n * km2, 1), **{k: round(100 * int((sel & (src_z == i)).sum()) / max(n, 1), 1)
+                                                            for i, k in enumerate(("laser1mPct", "sonarPct", "blendedSurveyPct", "oldSoundingsPct", "noSurveyPct"))}}
+                print(name, share[name])
 
     to_ll = Transformer.from_crs(3857, 4326, always_xy=True).transform
     w, s = to_ll(bounds_m[0], bounds_m[1])
@@ -406,6 +519,12 @@ def main():
         "valueZoom": zmax - 1,
         "bands": [{"maxFt": b[0], "color": b[1], "label": b[2], "short": b[3]} for b in BANDS],
         "noBand": NO_BAND,
+        "bandByte": "band + 20 x source; 255 = no depth",
+        "sources": ["NOAA's laser survey of October 2022, read at 1 m", "NOAA sonar survey, 2010", "a survey as blended in NOAA BlueTopo",
+                    "soundings of 1866 to 1890 and NOAA's filling between them", "filled in by NOAA with no survey"],
+        "guessFrom": 3,
+        "laserFiles": len(laser_paths),
+        "sourceShare": share,
         "stats": stats,
         "areas": areas,
         "tiles": listing,

@@ -33,7 +33,6 @@ long-term/            YOUR FOLDER
   data/depth.json     water depth layer: tile list, color bands, datum, depths by place (tools/build_depth.py)
   data/depth/         depth map tiles (zoom 11-15), their band tiles (depth/b/) and the tap-for-depth value tiles (depth/v/)
   data/depth-print.png the printed depth map
-  data/depth-trust.json where the depth map is measured and where NOAA filled it in, by 217 m block (tools/build_depth_trust.py)
   data/net-spots.json every net spot the map draws: line, color, reasons, spotted rating (tools/build_net_spots.py)
   data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map
   data/netting/       netting research notes, key numbers and a copy of the fyke calculator (not used by the site)
@@ -59,8 +58,7 @@ long-term/            YOUR FOLDER
   tools/build_geo.py  rebuilds data/geo.json (Python; not used by the site)
   tools/fishing_model.py  the seasonal quantity model; rebuilds data/fishing.js
   tools/build_currents.py rebuilds the currents data and pictures from tools/source/
-  tools/build_depth.py rebuilds the depth tiles and printed map from NOAA BlueTopo files
-  tools/build_depth_trust.py rebuilds data/depth-trust.json from the survey check in data/netting/spot-data/
+  tools/build_depth.py rebuilds the depth tiles and printed map from NOAA BlueTopo files and NOAA's 2022 laser survey
   tools/build_net_depth.py rebuilds data/net-depth/ (3-10 ft detail) from the same BlueTopo files
   tools/build_net_spots.py rebuilds data/net-spots.json (the map's net spots) from data/netting/spot-data/
   tools/homes_browser.js  how the state's address points were read in a browser tab (the method, to run again)
@@ -318,7 +316,8 @@ about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter o
 
 - **Source:** NOAA Office of Coast Survey **BlueTopo**, the National Bathymetric Source's compilation
   of the best depth data it has: NOAA's 2010 multibeam surveys of the bay (H12258, H12259, H12270),
-  lidar along the shore, and older soundings elsewhere. 4 m cells. Elevation is in meters above
+  lidar along the shore, and older soundings elsewhere. 4 m cells. Since Dec 5, 2026 the build also
+  reads NOAA's 2022 laser survey itself at 1 m (see "The laser survey" below). Elevation is in meters above
   NAVD88; the build converts it to depth below mean lower low water (MLLW, the chart datum) with
   Eastport's numbers (NOAA station 8410140: NAVD88 is 3.029 m above MLLW, MHW 5.729 m, MHHW 5.874 m),
   one offset for the whole bay.
@@ -346,26 +345,45 @@ about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter o
   `recolor` list and paints that band's pixels flat in the new color (the shading and depth lines
   inside a changed band are lost; the other bands keep theirs). `createDepth().setColors(list)`
   redraws the loaded tiles, and the band's pill and key swatch change with it.
-- **How far to trust it** (Brett asked on Dec 5, 2026 whether Dries and 0–3 ft are accurate, for
-  gathering on the flats).
-  - **The zero is right for Eastport.** NOAA's datums for station 8410140, read again that day:
-    NAVD88 is 9.93 ft (3.027 m) above MLLW, mean high water 18.79 ft, mean higher high water
-    19.27 ft. The build uses 3.029 m, 18.8 and 19.3.
-  - **Most of the two bands is measured.** By area, in blocks of about 217 m (`bands` in
-    `data/depth-trust.json`): Dries (32.7 km²) is 72% NOAA's October 2022 laser survey, 1% sonar, 5%
-    filled in between soundings of 1866 to 1890 and 22% filled in with no survey. 0–3 ft (6.9 km²)
-    is 80%, 2%, 6% and 12%.
-  - **Measured parts hold; filled-in parts don't.** Set against the USGS elevation survey over the
-    whole bay (`data/netting/spot-data/survey-check.json`), laser cells were wrong on wet or dry
-    about 1% of the time, and cells filled in with no survey more than a third of the time. NOAA's
-    own uncertainty is about 3 ft for the laser, 1 ft for sonar and 7 ft or more for filled-in cells.
-  - **The map hatches the guesses.** `data/depth-trust.json` has one letter per block (see
-    `tools/build_depth_trust.py`). With Depth on, the 401 blocks that are filled in, or where the
-    elevation survey found ground on a tenth of the water, get thin diagonal lines, cut to the shape
-    of the depths (`createDepth` in `js/depth.js`), and the key gains "Not surveyed: a guess". They
-    are in and west of South Bay, at the head of Whiting Bay, up the Dennys River and at the heads
-    of the Pennamaquan and East Bay. A tap's popup says how that depth was measured (`trustAt`,
-    `trustLines`).
+- **The laser survey, read at full detail (Dec 5, 2026).** Brett asked whether Dries and 0–3 ft
+  are accurate, for gathering on the flats. They weren't everywhere: BlueTopo blends NOAA's October
+  2022 laser survey in at 4 m, but leaves out the survey's tiles over the south and west of the bay
+  and fills the depths in there with no survey. A check against the USGS elevation survey
+  (`data/netting/spot-data/survey-check.json`) had found those filled-in cells wrong more than a
+  third of the time. So the build now also reads the laser survey itself: the 2022-2023 NOAA NGS
+  Topobathy Lidar DEM for coastal Maine, block01_01, 1 m cells, 20 files of 5 km (505 MB),
+  `2022_{640,645,650,655}000e_{4965..4985}000n_dem.tif` under
+  `https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/NGS_CoastalMaine_Topobathy_2022_10422/block01_01/`.
+  Wherever at least half of a map cell has laser readings, and BlueTopo's depth there is not
+  sonar, the cell takes the laser's average (`read_laser` and `main` in the build).
+  - **Run it:** `python3 tools/build_depth.py "/path/BlueTopo_*.tiff" --laser "/path/2022_*_dem.tif"`.
+    Neither set is in the repo. This workspace can't reach NOAA's servers: on Dec 5, 2026 the files
+    were downloaded through the built-in browser to Brett's `Downloads/prep-depth-source` (with his
+    OK) and copied in over the device bridge.
+  - **What it changed** (old map against new): about 1.0 km² drawn as Dries is really under 0 to 3
+    ft at low tide, 0.3 km² drawn as deeper water is ground that dries, 2.7 km² drawn as Dries is
+    above the highest tides, and 1.9 km² with no depth before now has one. South Bay now shows its
+    real channel. Where both had a depth, the laser's bed is a middle 0.4 ft lower than BlueTopo's
+    (5th to 95th percentile: 5.0 ft lower to 1.9 ft higher).
+  - **How each band is measured now** (`sourceShare` in `data/depth.json`, by area): Dries (32.1
+    km²) is 94.7% the laser at 1 m, 1.7% a survey as blended in BlueTopo, 2.5% old soundings and the
+    filling between them, 1.2% no survey. 0–3 ft (6.8 km²) is 95.0%, 0.3% sonar, 1.5%, 2.2% and 1.0%.
+    Before, 27% of Dries and 18% of 0–3 ft were filled in. The whole map is 65% laser, 29% sonar,
+    3% blended, 2% old soundings, 1% no survey.
+  - **Each cell's source is in the band tile.** A band tile's byte is band + 20 × source, 255 for no
+    depth (`bandOf`, `sourceOf` in `js/depth.js`). Sources: 0 the laser at 1 m, 1 sonar (2010), 2 a
+    survey as blended in BlueTopo, 3 soundings of 1866 to 1890 and the filling between them, 4
+    filled in with no survey. `classify()` in the build turns BlueTopo's contributor numbers and
+    uncertainty into these; the numbers are NOAA's and may change with a new release, so check.
+  - **The map hatches the guesses.** With Depth on, cells of source 3 and 4 get thin diagonal lines
+    (`createDepth`: its own canvas tiles, cut with the band tile, so the lines stay thin at any
+    zoom), and the key gains "Not surveyed: a guess". A tap's popup ends with how that depth was
+    measured (`trustLines`).
+  - **NOAA's own uncertainty:** about 3 ft for the laser, 1 ft for sonar, 7 ft or more for the rest.
+    Don't make the bands finer than 3 ft.
+  - **The zero is right for Eastport.** NOAA's datums for station 8410140, read Dec 5, 2026: NAVD88
+    is 9.93 ft (3.027 m) above MLLW, mean high water 18.79 ft, mean higher high water 19.27 ft. The
+    build uses 3.029 m, 18.8 and 19.3.
   - **One zero for the whole bay.** Inside the bay the tide doesn't fall as far: an average low
     tide stands about 0.7 to 1.0 ft above the map's zero at Coffins Point, Birch Islands and
     Gravelly Point (`water-and-tide.json`). So on an average low the lowest foot of Dries there is
@@ -373,10 +391,8 @@ about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter o
   - **"Low tide" is an average.** Eastport's lows run from 3.5 ft below the zero to about 3.5 ft
     above it, so part of the 0–3 ft band dries on the biggest lows, and part of Dries stays covered
     on the weakest.
-  - **What would make it better (not done; needs Brett's OK to download files to his computer).**
-    Redraw the unsurveyed flats from the USGS 3DEP elevation survey, 1 m cells, which saw the bare
-    flats at tides of 0.8 to 3.7 ft. The BlueTopo files are no longer in the workspace either, so
-    any rebuild starts with getting them again.
+  - **Not rebuilt:** `data/net-depth/` and the net spot tables still come from BlueTopo alone. The
+    net spots already go by the laser survey along each line (`lidar-lines.csv`).
 - **Tap for depth:** one-byte value tiles at zoom 14 (`depth/v/`), read with a canvas when someone
   taps the water. The code is in `encode()` in the build and `decodeDepth()` in `js/depth.js`; keep
   the two in step (the tests check the decoding). The popup gives the depth at low tide and at an

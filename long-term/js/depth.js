@@ -53,32 +53,24 @@ export function depthLines(ft, datum) {
 }
 
 // ---------- how far to trust a depth ----------
-// data/depth-trust.json (tools/build_depth_trust.py) says, for each block of about 217 m, where most
-// of its depths came from: l laser, s sonar, o filled in between soundings of the 1800s, f filled in
-// with no survey. A capital letter means a land survey found bare ground on a tenth or more of the
-// block's water. Where NOAA filled a depth in, the Dries and 0-3 ft bands are a guess.
-const TRUST_FROM = { l: "laser", s: "sonar", o: "old", f: "none" };
-
-// What the trust grid says about a spot: { from, falseWater }, or null where it has nothing.
-export function trustAt(trust, lat, lon) {
-  if (!trust) return null;
-  const i = trust.rowNorth.findIndex((n, k) => lat <= n && lat >= trust.rowSouth[k]);
-  const j = trust.colWest.findIndex((w, k) => lon >= w && lon < trust.colEast[k]);
-  const c = i < 0 || j < 0 ? "." : trust.rows[i][j];
-  if (!c || c === ".") return null;
-  return { from: TRUST_FROM[c.toLowerCase()], falseWater: c !== c.toLowerCase() };
-}
-
-// True where the map hatches: the depth was filled in, or the land survey disagrees with it.
-export const isGuess = (t) => Boolean(t) && (t.from === "old" || t.from === "none" || t.falseWater);
+// A band tile's byte is band + 20 x source, 255 where there is no depth (tools/build_depth.py).
+// Sources: 0 NOAA's 2022 laser survey read at 1 m, 1 sonar, 2 a survey as blended into NOAA's depth
+// files, 3 soundings of the 1800s and the filling between them, 4 filled in with no survey.
+// From source 3 up the depth is a guess, and the map hatches it.
+export const bandOf = (byte, noBand = 255) => (byte === noBand ? noBand : byte % 20);
+export const sourceOf = (byte, noBand = 255) => (byte === noBand || byte === undefined ? null : Math.floor(byte / 20));
+export const isGuess = (source, guessFrom = 3) => source !== null && source !== undefined && source >= guessFrom;
 
 // The line for the popup about how good the depth at a spot is.
-export function trustLines(t) {
-  if (!t) return [];
-  if (t.from === "none") return ["Not surveyed here. NOAA filled this depth in, so treat it as a guess."];
-  if (t.from === "old") return ["Not surveyed here. NOAA filled this depth in between soundings from the 1800s, so treat it as a guess."];
-  const how = t.from === "sonar" ? "Measured by NOAA's sonar survey in 2010. Good to about 1 ft." : "Measured by NOAA's laser survey in October 2022. Good to about 3 ft.";
-  return t.falseWater ? [how, "A land survey found bare ground in parts of this block where the map shows water."] : [how];
+export function trustLines(source) {
+  switch (source) {
+    case 0: return ["Measured by NOAA's laser survey in October 2022. Good to about 3 ft."];
+    case 1: return ["Measured by NOAA's sonar survey in 2010. Good to about 1 ft."];
+    case 2: return ["Measured by survey, as blended into NOAA's depth files. Good to about 3 ft."];
+    case 3: return ["Not surveyed in modern times. NOAA filled this depth in from soundings of the 1800s, so treat it as a guess."];
+    case 4: return ["Not surveyed here. NOAA filled this depth in, so treat it as a guess."];
+    default: return [];
+  }
 }
 
 export const depthTileUrl = (base, z, x, y) => `${base}/${z}/${x}/${y}.png`;
@@ -116,7 +108,7 @@ export function depthChipsHtml(bands, hidden = new Set()) {
 
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
-export function createDepth(map, L, { data, base, trust = null }) {
+export function createDepth(map, L, { data, base }) {
   const pane = map.getPane("ltmDepth") || map.createPane("ltmDepth");
   pane.style.zIndex = 361;
   pane.style.pointerEvents = "none";
@@ -154,7 +146,7 @@ export function createDepth(map, L, { data, base, trust = null }) {
           g.drawImage(bandImg, 0, 0);
           const bandPx = g.getImageData(0, 0, 256, 256).data;
           const band = new Uint8Array(256 * 256);
-          for (let i = 0; i < band.length; i++) band[i] = bandPx[i * 4];
+          for (let i = 0; i < band.length; i++) band[i] = bandOf(bandPx[i * 4], noBand);
           g.clearRect(0, 0, 256, 256);
           g.drawImage(colorImg, 0, 0);
           tile._depth = { color: g.getImageData(0, 0, 256, 256).data.slice(), band };
@@ -179,73 +171,68 @@ export function createDepth(map, L, { data, base, trust = null }) {
   });
   layer.on("tileunload", (e) => { live.delete(e.tile); e.tile._depth = null; });
 
-  // The hatch over the blocks where the depth is a guess. It is drawn on its own canvas tiles so
-  // the lines stay thin at any zoom, then cut to the shape of the depths with the color tile.
+  // The hatch over the depths that are a guess (source 3 and up). It is drawn on its own canvas
+  // tiles, so the lines stay thin at any zoom, and cut to the guessed cells with the band tile.
+  const guessFrom = data.guessFrom ?? 99;
   let guessLayer = null;
-  if (trust) {
+  if (data.guessFrom !== undefined) {
     const gPane = map.getPane("ltmDepthGuess") || map.createPane("ltmDepthGuess");
     gPane.style.zIndex = 362;
     gPane.style.pointerEvents = "none";
-    const worldX = (lon) => (lon + 180) / 360;
-    const worldY = (lat) => { const sn = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI); };
-    const colX = trust.colWest.map(worldX), colX2 = trust.colEast.map(worldX);
-    const rowY = trust.rowNorth.map(worldY), rowY2 = trust.rowSouth.map(worldY);
-    const hatched = trust.rows.map((row) => [...row].map((ch) => ch === "o" || ch === "f" || (ch !== "." && ch !== ch.toLowerCase())));
     const GuessLayer = L.GridLayer.extend({
       createTile(c, done) {
         const ratio = Math.min(2, window.devicePixelRatio || 1);
         const size = 256 * ratio;
         const tile = document.createElement("canvas");
         tile.width = size; tile.height = size;
-        // The depth tile this one sits over. Past the finest depth zoom it is a part of one.
+        // The band tile this one sits over. Past the finest depth zoom it is a part of one.
         const up = Math.max(0, c.z - data.zmax);
         const pz = c.z - up, pxT = c.x >> up, pyT = c.y >> up;
         if (!have[String(pz)]?.has(`${pxT},${pyT}`)) { setTimeout(() => done(null, tile), 0); return tile; }
-        const g = tile.getContext("2d");
-        // Thin diagonal lines 8 pixels apart, so they join up from one tile to the next.
-        const p = document.createElement("canvas");
-        p.width = 8; p.height = 8;
-        const pg = p.getContext("2d");
-        pg.strokeStyle = "rgba(40, 46, 50, 0.62)";
-        pg.lineWidth = 1.3;
-        pg.beginPath(); pg.moveTo(-2, 10); pg.lineTo(10, -2); pg.moveTo(-6, 6); pg.lineTo(6, -6); pg.moveTo(2, 14); pg.lineTo(14, 2); pg.stroke();
-        const lines = g.createPattern(p, "repeat");
-        const scale = 256 * 2 ** c.z * ratio, ox = c.x * size, oy = c.y * size;
-        let any = false;
-        for (let i = 0; i < rowY.length; i++) {
-          const y1 = Math.floor(rowY[i] * scale - oy), y2 = Math.ceil(rowY2[i] * scale - oy);
-          if (y2 < 0 || y1 > size) continue;
-          for (let j = 0; j < colX.length; j++) {
-            if (!hatched[i][j]) continue;
-            const x1 = Math.floor(colX[j] * scale - ox), x2 = Math.ceil(colX2[j] * scale - ox);
-            if (x2 < 0 || x1 > size) continue;
-            g.fillStyle = "rgba(255, 255, 255, 0.3)";
-            g.fillRect(x1, y1, x2 - x1, y2 - y1);
-            g.fillStyle = lines;
-            g.fillRect(x1, y1, x2 - x1, y2 - y1);
-            any = true;
+        loadImg(bandTileUrl(base, pz, pxT, pyT)).then((img) => {
+          const m = document.createElement("canvas");
+          m.width = 256; m.height = 256;
+          const mg = m.getContext("2d", { willReadFrequently: true });
+          mg.drawImage(img, 0, 0);
+          const px = mg.getImageData(0, 0, 256, 256);
+          let any = false;
+          for (let i = 0; i < 256 * 256; i++) {
+            const guess = isGuess(sourceOf(px.data[i * 4], noBand), guessFrom);
+            px.data[i * 4 + 3] = guess ? 255 : 0;
+            if (guess) any = true;
           }
-        }
-        if (!any) { setTimeout(() => done(null, tile), 0); return tile; }
-        // Keep the hatch only where the depth tile has a depth.
-        loadImg(depthTileUrl(base, pz, pxT, pyT)).then((img) => {
+          if (!any) { done(null, tile); return; }
+          mg.putImageData(px, 0, 0);
+          const g = tile.getContext("2d");
           const part = 256 / 2 ** up;
-          g.globalCompositeOperation = "destination-in";
           g.imageSmoothingEnabled = false;
-          g.drawImage(img, (c.x - (pxT << up)) * part, (c.y - (pyT << up)) * part, part, part, 0, 0, size, size);
+          g.drawImage(m, (c.x - (pxT << up)) * part, (c.y - (pyT << up)) * part, part, part, 0, 0, size, size);
+          // Thin diagonal lines 8 pixels apart, so they join up from one tile to the next.
+          const p = document.createElement("canvas");
+          p.width = 8; p.height = 8;
+          const pg = p.getContext("2d");
+          pg.strokeStyle = "rgba(40, 46, 50, 0.62)";
+          pg.lineWidth = 1.3;
+          pg.beginPath(); pg.moveTo(-2, 10); pg.lineTo(10, -2); pg.moveTo(-6, 6); pg.lineTo(6, -6); pg.moveTo(2, 14); pg.lineTo(14, 2); pg.stroke();
+          g.globalCompositeOperation = "source-in";
+          g.fillStyle = "rgba(255, 255, 255, 0.3)";
+          g.fillRect(0, 0, size, size);
+          g.globalCompositeOperation = "source-atop";
+          g.fillStyle = g.createPattern(p, "repeat");
+          g.fillRect(0, 0, size, size);
           done(null, tile);
-        }).catch((err) => { g.clearRect(0, 0, size, size); done(err, tile); });
+        }).catch((err) => done(err, tile));
         return tile;
       },
     });
     guessLayer = new GuessLayer({ pane: "ltmDepthGuess", tileSize: 256, minNativeZoom: data.zmin, bounds: L.latLngBounds(data.bounds), updateWhenZooming: false, keepBuffer: 1 });
   }
 
-  // Value tiles, decoded once each.
+  // Value tiles (the depth) and band tiles (where it came from) at the value zoom, decoded once each.
   const cache = new Map();
-  function valueTile(x, y) {
-    const key = `${x},${y}`;
-    if (!have.v?.has(key)) return Promise.resolve(null);
+  function valueTile(x, y, kind = "v") {
+    const key = `${kind}/${x},${y}`;
+    if (!have.v?.has(`${x},${y}`)) return Promise.resolve(null);
     if (!cache.has(key)) {
       cache.set(key, new Promise((resolve) => {
         const img = new Image();
@@ -262,17 +249,18 @@ export function createDepth(map, L, { data, base, trust = null }) {
           } catch (err) { console.error("Depth value tile failed:", err); resolve(null); }
         };
         img.onerror = () => { cache.delete(key); resolve(null); };
-        img.src = `${base}/v/${x}/${y}.png`;
+        img.src = kind === "v" ? `${base}/v/${x}/${y}.png` : bandTileUrl(base, data.valueZoom, x, y);
       }));
     }
     return cache.get(key);
   }
 
-  async function depthAt(lat, lon) {
+  // The depth at a spot and where it came from: { ft, source }, or null. It reads the spot itself,
+  // or the nearest spot with data within 2 pixels (taps right at the shore).
+  async function spotAt(lat, lon) {
     const t = tileAt(lat, lon, data.valueZoom);
-    const codes = await valueTile(t.x, t.y);
+    const [codes, bytes] = await Promise.all([valueTile(t.x, t.y), valueTile(t.x, t.y, "b")]);
     if (!codes) return null;
-    // The spot itself, or the nearest spot with data within 2 pixels (taps right at the shore).
     for (let r = 0; r <= 2; r++) {
       for (let dy = -r; dy <= r; dy++) {
         for (let dx = -r; dx <= r; dx++) {
@@ -280,12 +268,13 @@ export function createDepth(map, L, { data, base, trust = null }) {
           const px = t.px + dx; const py = t.py + dy;
           if (px < 0 || py < 0 || px > 255 || py > 255) continue;
           const ft = decodeDepth(codes[py * 256 + px]);
-          if (ft !== null) return ft;
+          if (ft !== null) return { ft, source: bytes ? sourceOf(bytes[py * 256 + px], noBand) : null };
         }
       }
     }
     return null;
   }
+  const depthAt = async (lat, lon) => (await spotAt(lat, lon))?.ft ?? null;
 
   let on = false;
   return {
@@ -311,11 +300,12 @@ export function createDepth(map, L, { data, base, trust = null }) {
     // The depth at a spot, then how far to trust it.
     async describe(lat, lon) {
       if (!on) return [];
-      const lines = depthLines(await depthAt(lat, lon), data.datum);
-      return lines.length ? [...lines, ...trustLines(trustAt(trust, lat, lon))] : lines;
+      const spot = await spotAt(lat, lon);
+      const lines = depthLines(spot ? spot.ft : null, data.datum);
+      return lines.length ? [...lines, ...trustLines(spot.source)] : lines;
     },
     depthAt,
-    trust,
+    hatched: Boolean(guessLayer),
     destroy() { layer.remove(); if (guessLayer) guessLayer.remove(); cache.clear(); live.clear(); },
   };
 }
