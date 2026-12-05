@@ -184,7 +184,7 @@ def main():
     # ---------- the map layers behind those readings, for pulling the whole shore later ----------
     base = "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/"
     write_json("layers-to-pull.json", {
-        "what": "The map layers the netting research read at its net spots. For gathering they are wanted for the whole shore, and none has been pulled yet. Layer names are as the netting research recorded them (tools/net_spot_browser_survey.js); the netting research read them in a browser. Not used by the site.",
+        "what": "The map layers the netting research read at its net spots. For gathering they were wanted for the whole shore: the first five were pulled for every shore point on Dec 5, 2026 (raw/state-layers-at-shore-points.csv, built into ground-at-shore-points.csv). The air photos were not. Layer names are as the netting research recorded them (tools/net_spot_browser_survey.js); the netting research read them in a browser. Not used by the site.",
         "recorded": COPIED,
         "base": base,
         "layers": [

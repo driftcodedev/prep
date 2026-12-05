@@ -37,7 +37,7 @@ long-term/            YOUR FOLDER
   data/net-spots.json every net spot the map draws: line, color, reasons, spotted rating (tools/build_net_spots.py)
   data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map. STILL THE OLD DEPTH DATA (BlueTopo alone, Nov 28)
   data/netting/       netting research notes, key numbers and a copy of the fyke calculator (not used by the site)
-  data/gathering/     gathering research (clams and mussels, periwinkles, urchins): what bears on it from the netting research, and what's still missing (not used by the site)
+  data/gathering/     gathering research (clams and mussels, periwinkles, urchins): findings.md, the ground at every shore point and block, closures, the urchin survey, daylight low tides, raw pulls, and what's still missing (not used by the site)
   data/netting/shore-depth/  the ground that dries and the water 0-3 ft deep at low tide, from the rebuilt depth map (tools/build_shore_depth.py); for the gathering work
   data/netting/spot-data/  measured net spots: stream widths, bay narrows, bottom type, fish by stream, sight lines, wind, tides, 1880 records, miles by water, stream beds, chart features, the survey check of the bay spots, where each depth came from, narrow places found on the survey, people, eelgrass, current direction and wind reach, NOAA's laser survey at 1 m along every spot's line, the same layers for the new narrow places, sight lines from addresses, 78 air photos (feeds data/net-spots.json; the photos show in the net spots' popups)
   js/geo.js           pure helpers: distances, ring colors, filters, formatting
@@ -67,6 +67,7 @@ long-term/            YOUR FOLDER
   tools/build_shore_depth.py rebuilds data/netting/shore-depth/ (drying ground and 0-3 ft) from the same merged surveys as the map
   tools/build_net_spots.py rebuilds data/net-spots.json (the map's net spots) from data/netting/spot-data/
   tools/build_gathering_data.py rebuilds the copies in data/gathering/ from data/netting/
+  tools/build_gathering_ground.py rebuilds the ground tables and summaries in data/gathering/ from its raw/ pulls and the shore-depth data
   tools/homes_browser.js  how the state's address points were read in a browser tab (the method, to run again)
   tools/build_homes.mjs   rebuilds data/homes.json from tools/source/homes-raw.txt
   tools/source/       NOAA's WebGNOME Passamaquoddy Bay save file (the currents' source), and homes-raw.txt
@@ -81,7 +82,7 @@ long-term/            YOUR FOLDER
   test/salting.test.js tests for the salt math, the Salting page and its paper copy
   test/houses-sold.test.js  sold houses, heat and wood stoves, the For sale or sold filter
   test/style.test.js  the Style drawer: safe saved styles, pin and town-mark drawing, depth recolor
-  test/gathering-data.test.js  checks the gathering research copies and their pointer to the shore-depth data
+  test/gathering-data.test.js  checks the gathering research: the copies, the raw pulls, the ground tables and that the site doesn't load them
   test/homes.test.js  every home: the data's rules (10 miles, positions only), tile math, the row, the dot's style
   todo/               jobs Brett has parked for later: what each is, how long, how to do it (not used by the site)
   README.md           this guide
@@ -668,11 +669,19 @@ Lobster and green crabs are left out, as are all the fish.
   The whelk species note now says traps only, as Maine's rule does (it said "by hand at low tide").
 - **Not here:** the Keep in mind, Seaweed, method and sources sections; a line points to Aquatic life
   for those.
-- **Research folder:** `data/gathering/` (started Dec 5, 2026; not used by the site). It holds what
-  the netting research already found that bears on gathering, a pointer to the shore-depth data
-  (`data/netting/shore-depth/`: the ground that dries and the water 0 to 3 ft deep), and the list of
-  what's still missing. Start with its README. Brett said to wait before looking up where the three
-  are most plentiful, and before building anything from it. There's no "Clear targets" button, since that clears every species' targets.
+- **Research folder:** `data/gathering/` (started Dec 5, 2026; not used by the site). Start with
+  its `findings.md`, then its README.
+  - First pass: what the netting research already found that bears on gathering, and a pointer to
+    the shore-depth data (`data/netting/shore-depth/`: the ground that dries and the water 0 to 3 ft
+    deep).
+  - Second pass, the same day, at Brett's word: where the three could be. The state's map layers
+    read at every shore point (`ground-at-shore-points.csv`), added up by block
+    (`ground-by-block.csv`), with closures, the state's urchin dive survey and a year of daylight
+    low tides. Each point carries an A or B for clams, mussels, periwinkles and urchins: our
+    reading from old maps, not checked on the ground.
+  - Brett said to collect first and build later. Nothing from it is on the map or the site. He
+    has in mind shading the spots, better ground over worse, with filters for the three.
+- There's no "Clear targets" button, since that clears every species' targets.
 - Radio names, heading and notes-row ids start `ltg-`. Not in the paper copy, whose Aquatic life
   table already has these rows.
 

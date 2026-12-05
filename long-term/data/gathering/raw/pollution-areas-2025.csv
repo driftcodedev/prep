@@ -1,0 +1,17 @@
+area,section,name,class,kind,acres,detail,inForceSince,south,west,north,east
+EU,P3,Kendall Head (Eastport),Prohibited,,452,,2012-10-15,44.9352,-67.0307,44.9546,-67.0103
+ET,P1,Pennamaquan River (Pembroke),Prohibited,,127,,2013-02-19,44.9366,-67.1761,44.9561,-67.1587
+ET,P2,Johnson Bay and Lubec Narrows (Lubec),Prohibited,,212,,2013-02-19,44.8517,-67.0017,44.8688,-66.9780
+ET,P3,Pirates Creek in Johnson Bay (Lubec),Prohibited,seasonal,7,closed July 1 to November 30; the April 2025 notice lists it as conditionally approved (CA3),2013-02-19,44.8445,-67.0216,44.8484,-67.0163
+ET,R3,Crane Mill Brook (Edmunds),Restricted,,21,,2012-02-09,44.8214,-67.1609,44.8292,-67.1560
+ET,CA1,Hobart Stream (Edmunds),Conditionally approved,seasonal,14,closed June 1 to December 31,2016-06-23,44.8785,-67.2061,44.8876,-67.2002
+ET,R2,Dennys River and Hardscrabble River,Restricted,,168,,2017-06-15,44.8961,-67.2281,44.9135,-67.2053
+EU,P2,Sipayik (Pleasant Point),Prohibited,,235,,2012-10-15,44.9540,-67.0448,44.9639,-67.0254
+ET,R1,Half Moon Cove (Eastport),Restricted,,6,,2017-06-29,44.9284,-67.0382,44.9295,-67.0346
+EU,P4,Eastport waterfront,Prohibited,,644,,2012-10-15,44.8912,-66.9994,44.9186,-66.9700
+EU,P5,Near Shackford Head (Eastport),Prohibited,,12,,2012-10-15,44.9042,-67.0125,44.9064,-67.0064
+ES,CA2,Carrying Place Cove at West Quoddy Head (Lubec),Conditionally approved,seasonal,69,closed July to October; east edge 600 yards east of West Quoddy Head Rd and Carrying Place Cove Rd,2018-05-03,44.8108,-66.9924,44.8239,-66.9780
+ET,CA2,Globe Cove (Lubec),Conditionally approved,rainfall,43,closes after 0.75 inch of rain in 24 hours,,44.8625,-67.0152,44.8681,-67.0095
+ES,A,,Approved,,101435,,,,,,
+ET,A,,Approved,,24492,,,,,,
+EU,A,,Approved,,7077,,,,,,

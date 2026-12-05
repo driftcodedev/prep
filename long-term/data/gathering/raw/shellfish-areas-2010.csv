@@ -1,0 +1,89 @@
+kind,town,acres,source,south,west,north,east
+mussel,Lubec,1733,Harvester,44.8247,-67.0930,44.9008,-67.0230
+mussel,Lubec,25,Harvester,44.8478,-67.1121,44.8558,-67.1072
+mussel,Lubec,461,Harvester,44.8523,-67.1153,44.8916,-67.0932
+mussel,Lubec,10,Harvester,44.8700,-67.1009,44.8740,-67.0970
+mussel,Lubec,71,Harvester,44.8732,-67.0252,44.8900,-67.0133
+mussel,Lubec,9,Harvester,44.8904,-67.1033,44.8940,-67.0968
+mussel,Lubec,3,Harvester,44.8874,-67.0186,44.8889,-67.0167
+mussel,Lubec,4,Harvester,44.8803,-67.0144,44.8824,-67.0131
+mussel,Lubec,10,Harvester,44.8746,-67.0128,44.8772,-67.0096
+mussel,Lubec,4,Harvester,44.8721,-67.0067,44.8736,-67.0045
+mussel,Lubec,5,Harvester,44.8706,-67.0129,44.8724,-67.0096
+mussel,Lubec,35,Harvester,44.8672,-67.0095,44.8721,-67.0023
+mussel,Lubec,263,Harvester,44.8496,-67.0151,44.8707,-66.9931
+mussel,Lubec,9,Harvester,44.8658,-67.0135,44.8678,-67.0110
+mussel,Lubec,8,Harvester,44.8708,-67.0182,44.8748,-67.0163
+mussel,Lubec,11,Harvester,44.9010,-67.0479,44.9038,-67.0450
+mussel,Lubec,9,Harvester,44.8895,-67.0369,44.8932,-67.0344
+mussel,Lubec,7,Harvester,44.8867,-67.0292,44.8884,-67.0266
+mussel,Lubec,8,Harvester,44.8944,-67.1028,44.8956,-67.0981
+mussel,Pembroke,24,Harvester,44.8901,-67.1161,44.8930,-67.1109
+mussel,Trescott Twp,55,Harvester,44.8703,-67.1182,44.8853,-67.1111
+mussel,Trescott Twp,32,Harvester,44.8582,-67.1188,44.8700,-67.1136
+mussel,Trescott Twp,24,Harvester,44.8504,-67.1155,44.8553,-67.1096
+mussel,Trescott Twp,156,Harvester,44.7983,-67.1699,44.8193,-67.1487
+mussel,Edmunds Twp,79,Harvester,44.7996,-67.1695,44.8202,-67.1516
+mussel,Edmunds Twp,26,Harvester,44.8445,-67.1466,44.8516,-67.1441
+mussel,Trescott Twp,25,Harvester,44.8446,-67.1446,44.8519,-67.1416
+mussel,Eastport,93,Harvester,44.9232,-67.0509,44.9324,-67.0418
+mussel,Perry,15,Harvester,44.9268,-67.0535,44.9322,-67.0505
+mussel,Perry,17,Harvester,44.9213,-67.0729,44.9260,-67.0706
+mussel,Pembroke,134,Harvester,44.9155,-67.1351,44.9225,-67.1156
+mussel,Pembroke,60,Harvester,44.9197,-67.1253,44.9239,-67.1091
+mussel,Dennysville,24,Harvester,44.9051,-67.2234,44.9083,-67.2133
+mussel,Edmunds Twp,22,Harvester,44.9045,-67.2229,44.9083,-67.2125
+mussel,Pembroke,19,Town,44.9350,-67.1656,44.9432,-67.1606
+mussel,Pembroke,46,Town,44.9070,-67.2023,44.9154,-67.1798
+razor clam,Lubec,88,Harvester,44.8626,-67.0459,44.8711,-67.0383
+clam,Trescott Twp,114,Harvester,44.8306,-67.1383,44.8430,-67.1235
+clam,Edmunds Twp,234,Harvester,44.8867,-67.2006,44.9000,-67.1807
+clam,Pembroke,66,Harvester,44.8820,-67.1513,44.8921,-67.1344
+clam,Pembroke,12,Harvester,44.8822,-67.1461,44.8846,-67.1413
+clam,Edmunds Twp,277,Harvester,44.8445,-67.1659,44.8860,-67.1455
+clam,Edmunds Twp,81,Harvester,44.8355,-67.1559,44.8487,-67.1474
+clam,Eastport,246,Harvester,44.9284,-67.0457,44.9479,-67.0286
+clam,Eastport,199,Harvester,44.9241,-67.0391,44.9489,-67.0091
+clam,Eastport,291,DMR Specialist,44.9137,-67.0335,44.9256,-67.0139
+clam,Perry,216,DMR Marine Patrol,44.9643,-67.0835,44.9777,-67.0483
+clam,Perry,79,Harvester,44.9558,-67.0731,44.9634,-67.0497
+clam,Perry,233,Harvester,44.9303,-67.0562,44.9547,-67.0393
+clam,Perry,35,Harvester,44.9479,-67.0392,44.9545,-67.0351
+clam,Perry,126,Harvester,44.9208,-67.0793,44.9360,-67.0641
+clam,Eastport,4,Harvester,44.9361,-67.0502,44.9389,-67.0485
+clam,Perry,439,Harvester,44.9367,-67.1370,44.9568,-67.0978
+clam,Pembroke,260,Harvester,44.9326,-67.1472,44.9502,-67.1122
+clam,Pembroke,408,Town,44.9211,-67.1646,44.9449,-67.1090
+clam,Pembroke,269,Harvester,44.9168,-67.1759,44.9481,-67.1229
+clam,Pembroke,6,Harvester,44.8939,-67.1206,44.8976,-67.1189
+clam,Trescott Twp,15,Harvester,44.8779,-67.1252,44.8804,-67.1195
+clam,Pembroke,288,Harvester,44.8923,-67.1658,44.9071,-67.1470
+clam,Edmunds Twp,22,Harvester,44.9045,-67.2229,44.9084,-67.2125
+clam,Dennysville,24,Harvester,44.9051,-67.2235,44.9085,-67.2132
+clam,Pembroke,57,Town,44.9070,-67.1220,44.9141,-67.1133
+clam,Pembroke,142,Town,44.9031,-67.1905,44.9148,-67.1650
+clam,Perry,9,Town,44.9169,-67.0838,44.9200,-67.0813
+clam,Perry,99,Town,44.9266,-67.1026,44.9379,-67.0880
+clam,Lubec,998,Harvester,44.8180,-67.0695,44.9017,-67.0174
+clam,Lubec,141,Harvester,44.8490,-67.0800,44.8642,-67.0586
+clam,Lubec,54,Harvester,44.8542,-67.1131,44.8668,-67.1051
+clam,Lubec,260,Harvester,44.8390,-67.1123,44.8692,-67.0911
+clam,Lubec,686,Harvester,44.8590,-67.1123,44.8957,-67.0597
+clam,Lubec,15,Harvester,44.8737,-67.1062,44.8775,-67.1007
+clam,Lubec,835,Harvester,44.8445,-67.0628,44.9070,-66.9902
+clam,Lubec,13,Harvester,44.8656,-67.0608,44.8695,-67.0559
+clam,Lubec,81,Harvester,44.8480,-67.0551,44.8642,-67.0423
+clam,Lubec,7,Harvester,44.8853,-67.0599,44.8877,-67.0568
+clam,Trescott Twp,197,Harvester,44.8390,-67.1192,44.8597,-67.1031
+clam,Pembroke,386,Harvester,44.8833,-67.1347,44.9077,-67.1003
+clam,Lubec,34,Harvester,44.9001,-67.0811,44.9047,-67.0745
+clam,Lubec,26,Harvester,44.8946,-67.0769,44.8990,-67.0720
+clam,Eastport,14,Harvester,44.8789,-66.9922,44.8837,-66.9865
+clam,Eastport,11,Harvester,44.8766,-66.9952,44.8813,-66.9901
+clam,Trescott Twp,34,Harvester,44.8668,-67.1188,44.8760,-67.1137
+clam,Lubec,13,Harvester,44.8732,-67.1094,44.8764,-67.1057
+clam,Trescott Twp,32,Harvester,44.8753,-67.1170,44.8848,-67.1117
+clam,Lubec,7,Harvester,44.8844,-67.1148,44.8864,-67.1109
+clam,Lubec,17,Harvester,44.8563,-66.9833,44.8629,-66.9796
+clam,Lubec,958,Harvester,44.8115,-66.9969,44.8560,-66.9604
+clam,Eastport,75,DMR Specialist,44.9142,-67.0048,44.9221,-66.9859

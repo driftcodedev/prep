@@ -1,0 +1,56 @@
+# Raw pulls for the gathering research
+
+Pulled on Dec 5, 2026, in a browser, because the build machine cannot reach these servers. The files
+here are the record: `tools/build_gathering_ground.py` reads them and cannot fetch them again.
+Nothing here is loaded by the site.
+
+## state-layers-at-shore-points.csv
+
+One row for each of the 33,973 points in `data/netting/shore-depth/grid.csv`, in the same order,
+saying which shape of each state map layer the point falls in. The layers were fetched for the bay
+box (44.80679 to 44.96911 N, 67.2243 to 66.98437 W) from
+`https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/`.
+
+| Column | Layer | Shapes in the box |
+|---|---|---|
+| `shoreUnit` | MGS_Coastal_Marine_Geologic_Environment_24K_Map_Data, layer 1 (`UNIT`) | 5,254 |
+| `seafloor` | MGS_Surficial_ICS_Map_Data, layer 10 (`POLYTYPE`) | 294 |
+| `clam2010`, `mussel2010`, `scallop2010`, `razorClam2010` | MolluscanShellfish, layer 1 (`SPECIES`) | 51 clam, 36 mussel, 95 scallop, 1 razor clam |
+| `pollutionArea` | MaineDMR_Public_Health_2025_NSSP_Classifications, layer 81 (area, section, class) | 16 |
+| `eelgrass2010`, `eelgrass1997` | MaineDMR_Eelgrass, layers 2 and 3 (`COVER`, 1 to 4) | 54 and 554 |
+| `rockweedSector` | MaineDMR_Cobscook_Rockweed_Sectors, layer 10 | 37 |
+| `wormFlat` | Marine_Worms, layer 0 (2005) | 20 |
+| `town` | MaineDMR_Maine_Coastal_Zone_Water_Towns, layer 0 | 10 |
+
+- A 1 in a shellfish column means the point is inside one of that kind's 2010 areas.
+- `pollutionArea` reads growing area, section, class: `ET P1 P` is area ET, section P1, prohibited.
+  A is approved, CA conditionally approved, R restricted, P prohibited.
+- The key to `shoreUnit` and `seafloor` is `../bottom-key.json`.
+- Where shapes overlap, the smallest one wins.
+- Checked: twelve counts by band matched the browser's own tallies, and the transfer was checked by
+  checksum.
+
+## The smaller files
+
+- `shellfish-areas-2010.csv`: the 51 clam areas, 36 mussel beds and 1 razor clam area in the box,
+  with town, acres, who drew each and its bounding box. Same layer as above.
+- `pollution-areas-2025.csv`: the 16 pollution areas, with class, acres, date in force and
+  bounding box from the layer. The names come from the state's notices for growing areas ET (April
+  9, 2025) and EU (June 10, 2026), matched by place.
+- `water-quality-stations-2025.csv`: the state's 35 water-test stations in the box
+  (MaineDMR_Public_Health_P90_Scores_2025, layer 16).
+- `urchin-dive-survey-sites.csv`: every Region 9 dive site the state's data app shows for 2001 to
+  2025: 252 spots from 360 site-years. Read off the app's map (https://mainedmr.shinyapps.io/UrchinDiveShiny/).
+- `urchin-dive-survey-region9-counts.csv`: urchins counted in Region 9, by five-year span and depth
+  band, and by year for 2016 to 2025. Read off the same app's region map. The app shows no Region 9
+  dives for 2021 to 2023.
+- `daylight-low-tides-eastport.csv` and `daylight-lows-below-minus-1ft.csv`: from NOAA's high and
+  low predictions for Eastport (station 8410140), December 2026 to December 2027. A low is "in
+  daylight" when the sun is above the horizon at that minute; the sun arithmetic is ours.
+
+## Not kept
+
+- Fish farm leases: already in `../places.json`.
+- Five small licensed sites (three kelp sites near Sipayik, two oyster and clam tray sites
+  northeast of Cat Island, Pembroke). Their holders are private people and are not recorded.
+- The scallop tow notes in the 2010 shellfish layer.

@@ -3,6 +3,8 @@
 Started Dec 5, 2026. Findings and data for gathering food by hand on Cobscook Bay. Nothing here is
 loaded by the site.
 
+**Start with `findings.md`.** It says what was found, in plain words, with sources.
+
 ## What this is for
 
 Brett wants to find the best spots to gather three foods on ground he can work on foot.
@@ -16,16 +18,56 @@ Brett wants to find the best spots to gather three foods on ground he can work o
 
 ## Where things stand
 
-- **Dec 5, 2026:** this folder was made. The netting research (`data/netting/`) was gone through and
-  what bears on gathering was copied here.
-- **Not done yet, at Brett's word:** looking up where each of the three is most plentiful. Nothing
-  about them has been searched for online, and nothing is built on the site from this folder.
-- The map has a **Gathering spots** tab, empty, waiting for results.
+- **Dec 5, 2026, first pass:** this folder was made. The netting research (`data/netting/`) was gone
+  through and what bears on gathering was copied here.
+- **Dec 5, 2026, second pass, at Brett's word:** everything findable on where the three are was
+  collected.
+  - The state's map layers were pulled for every shore point: what the ground is, the 2010 clam
+    areas and mussel beds, what is closed, eelgrass, worm flats, rockweed sectors and towns.
+  - The state's urchin dive survey was read: 210 dive spots in the bay and the counts by depth.
+  - Clam counts, landings, closures, red tide notices and a year of daylight low tides were
+    gathered.
+  - A first cut of where each food could be (A and B) was worked out for every point and block.
+- **Not done, at Brett's word:** nothing is on the map or the site. The map's **Gathering spots**
+  tab is still empty. Shading, and filters for the three, come later.
+- **Not checked on the ground.** A and B come from old maps. No one has counted any of the three
+  on this ground.
 
 ## What's here
 
-All copied from the netting research by `tools/build_gathering_data.py` (run from `long-term/`). Each
-file names the file and key it came from. This README is kept by hand.
+### Findings and the ground (second pass)
+
+Built by `tools/build_gathering_ground.py` (run from `long-term/`) from `raw/` and the shore-depth
+data. `findings.md` and this README are kept by hand.
+
+- `findings.md`: the write-up. Where each of the three could be, what is known about numbers,
+  closures, tides, what does not exist, and every source.
+- `ground-at-shore-points.csv` (3.7 MB): one row for each of the 33,973 shore-depth points. Its
+  band, what the ground is, the seafloor, whether it is in a 2010 clam area or mussel bed, the water
+  class and any closed area, eelgrass, worm flat, town, stretch of shore, and A or B for each of
+  clams, mussels, periwinkles and urchins. This is the base for any shading.
+- `ground-by-block.csv`: the same added up in the 2,154 shore-depth blocks (about 217 m across):
+  acres of each kind of ground, acres of A and B for each food, closed acres, and how near the
+  state's urchin dive sites are.
+- `ground-summary.json`: bay-wide totals, the A and B rules, totals by town and stretch, and the 25
+  leading blocks for each food.
+- `closures.json`: the eleven pollution areas with names and shore acres, the 35 water-test
+  stations, and the red tide notice.
+- `urchin-survey.json`: the state's dive counts by depth and span of years, our density arithmetic,
+  every dive spot with its distance to wading-depth ground, and the blocks where our urchin ground
+  and the dive spots agree.
+- `low-tides-daylight.json`: low tides in daylight at Eastport by month, December 2026 to December
+  2027, and every daylight low a foot or more below the chart's zero.
+- `raw/`: what was pulled, as pulled. Its README says where each file came from. The build machine
+  cannot reach those servers, so these files are the record.
+
+**Acres here are counted points** at 0.2834 acres each. They run about 1% above the shore-depth
+band totals. In a single block they are coarse (a point is a quarter acre);
+`ground-by-block.csv` carries the shore-depth acres beside them.
+
+### Copied from the netting research (first pass)
+
+By `tools/build_gathering_data.py`. Each file names the file and key it came from.
 
 - `tides.json`: NOAA's five tide stations inside the bay (how much later and how much higher low
   water is up the bay), the lowest tides, and the acres of the bay's bed that are bare at each tide
@@ -39,12 +81,10 @@ file names the file and key it came from. This README is kept by hand.
   and parks see visitors.
 - `bottom-key.json`: the key to the two state maps of the bottom (mud flat, ledge, boulder ramp,
   gravel, rock and so on), with our reading of which ground suits which of the three.
-- `bottom-at-net-spots.csv`: the bottom type, the metres to the nearest mapped clam area, mussel bed
-  and scallop ground, eelgrass and the rockweed sector at the netting research's 237 spots in the
-  bay. `shoreBand` is new: the band of the nearest shore-depth point within 30 m. 135 of the 237 fall
-  on ground that dries or under 0 to 3 ft of water. These are a sample, picked for nets, not a map.
-- `layers-to-pull.json`: the six map layers behind those readings. For gathering they are wanted for
-  the whole shore; none has been pulled yet.
+- `bottom-at-net-spots.csv`: the bottom and nearby shellfish areas at the netting research's 237
+  spots. A sample picked for nets; `ground-at-shore-points.csv` now covers the whole shore.
+- `layers-to-pull.json`: the six map layers behind those readings. Five are now pulled for the whole
+  shore; the air photos are not.
 
 ## Use from the netting folder, not copied
 
@@ -52,24 +92,24 @@ file names the file and key it came from. This README is kept by hand.
 water 0 to 3 ft deep at an average low tide, rebuilt on Dec 5, 2026 from NOAA's 2022 laser survey.
 Start with its README.
 
-- `blocks.csv`: acres of each band in blocks about 217 m across. Use it for "how much, and where".
+- `blocks.csv`: acres of each band in blocks about 217 m across.
 - `grid.csv`: a point every 34 m with its depth, band and whether it was measured or guessed.
 - `bands/`: shapes for drawing.
 
-| Band at an average low tide | Acres | Which of the three (our reading) |
+| Band at an average low tide | Acres | Which of the three (A ground, from findings.md) |
 |---|---|---|
-| Dries, 10 ft or more above low tide | 2,026 | Periwinkles, on rock |
-| Dries, 6 to 10 ft above | 2,125 | Periwinkles on rock; clams in mud |
-| Dries, 3 to 6 ft above | 1,837 | Clams in mud; periwinkles on rock |
-| Dries, 0 to 3 ft above | 1,944 | Clams in mud; mussels; periwinkles on rock |
-| Water 0 to 3 ft deep | 1,686 | Mussels; urchins on rock, gravel and shell |
+| Dries, 10 ft or more above low tide | 2,026 | Clams 374 |
+| Dries, 6 to 10 ft above | 2,125 | Clams 1,018; periwinkles 538 |
+| Dries, 3 to 6 ft above | 1,837 | Clams 777; periwinkles 375 |
+| Dries, 0 to 3 ft above | 1,944 | Clams 609; mussels 339; periwinkles 318 |
+| Water 0 to 3 ft deep | 1,686 | Mussels 336; urchins 331 |
 
 - The ground that dries comes to 7,932 acres. At a big spring low, 3.5 ft lower, 9,864 acres are bare.
 - About 95% of both was measured by laser; the rest is a guess and is marked.
-- The "which of the three" column is our reading of where each lives. It has not been checked on the
-  ground, and which heights clams favor here is still to be found.
 
 ## What the netting notes already say
+
+The first pass. `findings.md` now goes further on each point.
 
 From section 10 of `data/netting/findings.md`, with its sources.
 
@@ -101,19 +141,26 @@ Sources: [About the bay (Cobscook Bay Resource Center)](https://cobscook.org/abo
 
 ## Still missing
 
-1. **Closures.** Which flats are closed for red tide or pollution. Nothing in the netting folder.
-2. **The bottom, for the whole shore.** The two bottom maps were read at 237 net spots only.
-3. **The state's 2010 clam areas and mussel beds as shapes.** Only acres by town are kept.
-4. **Urchin survey sites** inside the bay, with depths and counts.
-5. **Periwinkle counts** for Cobscook's shores.
-6. **Low tides in daylight, all year.** The saved calendar covers nights from April 20 to June 30, 2027.
-7. **Which heights on the shore clams and mussels favor here.**
+Looked for on Dec 5, 2026 and not found. `findings.md` section 8 has the list.
+
+1. **Periwinkle counts** for Cobscook's shores. None exist that we could find.
+2. **Urchin counts in water under 3 ft**, or between the tide lines. The state's shallowest dive
+   band runs to 16 ft.
+3. **A survey of the mussel beds**, or anything newer than the 2010 sketches.
+4. **Clam counts flat by flat.** Four flats in or beside the bay were sampled in 2024.
+5. **Which heights on the shore clams favor here.** Only southern Maine has been studied.
+6. **Where the rockweed is thick.**
+
+Found, and no longer missing: closures, the bottom for the whole shore, the 2010 clam areas and
+mussel beds at every point, the urchin dive sites and counts, and daylight low tides for a year.
 
 ## Cautions
 
 - The state's 2010 shellfish areas are harvesters' sketches, drawn around whole coves.
-- The shore map of the bottom is a 1976 series; mud and sand move.
+- The shore map of the bottom is a 1976 series; mud, sand and weed move.
 - A laser depth is good to about 3 ft, and the laser was flown in October 2022.
 - Low tide stands about a foot higher in the inner bay than at Eastport, and comes up to 77 minutes
   later.
 - The eelgrass maps are from 1997 and 2009.
+- Closures change. The state's notices and its hotline (1-800-232-4733) are the word on any day.
+- The urchin densities worked out from the state's counts are ours, and low if dives were cut short.

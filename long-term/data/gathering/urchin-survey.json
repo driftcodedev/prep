@@ -1,0 +1,2301 @@
+{
+ "what": "The state's dive survey of green sea urchins in its Region 9, Cobscook Bay and Passamaquoddy Bay: where it dived and how many urchins it counted at each depth. Read from the state's data app and reports on Dec 5, 2026. Not used by the site.",
+ "pulled": "2026-12-05",
+ "how": "Since 2001, each spring, 16 sites a region: 5 fixed (sentinel) and 11 picked at random on hard bottom. Two divers each lay ten 1 sq m frames in each of three depth bands and count every urchin 10 mm or wider.",
+ "regionHardBottomSqM": 52000000,
+ "regionHardBottomNote": "Rock and gravel 0 to 15 m deep in Region 9, the state's figure. About 12,800 acres (ourArithmetic).",
+ "countsByPeriodAndDepth": [
+  {
+   "years": "2001-2005",
+   "depthM": "0-5",
+   "depthFt": "0 to 16",
+   "urchinsCounted": 70118,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 43.8,
+   "perSqFt_ourArithmetic": 4.07,
+   "note": ""
+  },
+  {
+   "years": "2001-2005",
+   "depthM": "5-10",
+   "depthFt": "16 to 33",
+   "urchinsCounted": 56695,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 35.4,
+   "perSqFt_ourArithmetic": 3.29,
+   "note": ""
+  },
+  {
+   "years": "2001-2005",
+   "depthM": "10-15",
+   "depthFt": "33 to 49",
+   "urchinsCounted": 42279,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 26.4,
+   "perSqFt_ourArithmetic": 2.45,
+   "note": ""
+  },
+  {
+   "years": "2006-2010",
+   "depthM": "0-5",
+   "depthFt": "0 to 16",
+   "urchinsCounted": 49892,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 31.2,
+   "perSqFt_ourArithmetic": 2.9,
+   "note": ""
+  },
+  {
+   "years": "2006-2010",
+   "depthM": "5-10",
+   "depthFt": "16 to 33",
+   "urchinsCounted": 32263,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 20.2,
+   "perSqFt_ourArithmetic": 1.87,
+   "note": ""
+  },
+  {
+   "years": "2006-2010",
+   "depthM": "10-15",
+   "depthFt": "33 to 49",
+   "urchinsCounted": 20525,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 12.8,
+   "perSqFt_ourArithmetic": 1.19,
+   "note": ""
+  },
+  {
+   "years": "2011-2015",
+   "depthM": "0-5",
+   "depthFt": "0 to 16",
+   "urchinsCounted": 37302,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 23.3,
+   "perSqFt_ourArithmetic": 2.17,
+   "note": ""
+  },
+  {
+   "years": "2011-2015",
+   "depthM": "5-10",
+   "depthFt": "16 to 33",
+   "urchinsCounted": 21275,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 13.3,
+   "perSqFt_ourArithmetic": 1.24,
+   "note": ""
+  },
+  {
+   "years": "2011-2015",
+   "depthM": "10-15",
+   "depthFt": "33 to 49",
+   "urchinsCounted": 13509,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 8.4,
+   "perSqFt_ourArithmetic": 0.78,
+   "note": ""
+  },
+  {
+   "years": "2016-2020",
+   "depthM": "0-5",
+   "depthFt": "0 to 16",
+   "urchinsCounted": 24571,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 15.4,
+   "perSqFt_ourArithmetic": 1.43,
+   "note": ""
+  },
+  {
+   "years": "2016-2020",
+   "depthM": "5-10",
+   "depthFt": "16 to 33",
+   "urchinsCounted": 7506,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 4.7,
+   "perSqFt_ourArithmetic": 0.44,
+   "note": ""
+  },
+  {
+   "years": "2016-2020",
+   "depthM": "10-15",
+   "depthFt": "33 to 49",
+   "urchinsCounted": 3568,
+   "yearsWithDives": 5,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 1600,
+   "perSqM_ourArithmetic": 2.2,
+   "perSqFt_ourArithmetic": 0.21,
+   "note": ""
+  },
+  {
+   "years": "2021-2025",
+   "depthM": "0-5",
+   "depthFt": "0 to 16",
+   "urchinsCounted": 2388,
+   "yearsWithDives": 2,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 640,
+   "perSqM_ourArithmetic": 3.7,
+   "perSqFt_ourArithmetic": 0.35,
+   "note": "only 2024 and 2025 have dives"
+  },
+  {
+   "years": "2021-2025",
+   "depthM": "5-10",
+   "depthFt": "16 to 33",
+   "urchinsCounted": 720,
+   "yearsWithDives": 2,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 640,
+   "perSqM_ourArithmetic": 1.1,
+   "perSqFt_ourArithmetic": 0.1,
+   "note": "only 2024 and 2025 have dives"
+  },
+  {
+   "years": "2021-2025",
+   "depthM": "10-15",
+   "depthFt": "33 to 49",
+   "urchinsCounted": 204,
+   "yearsWithDives": 2,
+   "sqMIfEveryFrameWasDone_ourArithmetic": 640,
+   "perSqM_ourArithmetic": 0.3,
+   "perSqFt_ourArithmetic": 0.03,
+   "note": "only 2024 and 2025 have dives"
+  }
+ ],
+ "shareInShallowestBandPct": {
+  "2001-2005": 41,
+  "2006-2010": 49,
+  "2011-2015": 52,
+  "2016-2020": 69,
+  "2021-2025": 72
+ },
+ "countsByYear": [
+  {
+   "year": "2016",
+   "urchinsCounted": 10157,
+   "note": ""
+  },
+  {
+   "year": "2017",
+   "urchinsCounted": 6957,
+   "note": "16 sites"
+  },
+  {
+   "year": "2018",
+   "urchinsCounted": 6515,
+   "note": ""
+  },
+  {
+   "year": "2019",
+   "urchinsCounted": 5236,
+   "note": ""
+  },
+  {
+   "year": "2020",
+   "urchinsCounted": 6780,
+   "note": ""
+  },
+  {
+   "year": "2022",
+   "urchinsCounted": 0,
+   "note": "no sites shown"
+  },
+  {
+   "year": "2024",
+   "urchinsCounted": 1899,
+   "note": "16 sites"
+  },
+  {
+   "year": "2025",
+   "urchinsCounted": 1413,
+   "note": "15 sites"
+  }
+ ],
+ "densityNote": "The app gives counts, not densities. Ours divide by the frames a full survey lays (16 sites, 20 frames a depth band, each year with dives), so they are low if dives were cut short. The state's own area-weighted figures follow.",
+ "stateDensityPerSqM": {
+  "2001": 38.72,
+  "2005": 28.42,
+  "2010": 25.62,
+  "2014": 29.31,
+  "2016": 16.34,
+  "2017": 11.73,
+  "note": "Region 9, all depths, from the state's 2020 report (Table 15b). 2016 and 2017 were read by a tool from a garbled table and are less sure."
+ },
+ "biomass2014ByDepthGPerSqM": {
+  "0-5 m": 813.9,
+  "5-10 m": 464.0,
+  "10-15 m": 274.7,
+  "note": "Region 9, spring 2014 (Table 16 of the 2020 report)."
+ },
+ "sites": {
+  "note": "Every Region 9 dive site the app shows for 2001 to 2025, inside the bay box. timesShown counts the years a spot appears. nearestWadingGroundFt is the distance to the nearest shore-depth point under 0 to 3 ft of water at low tide; nearestUrchinAGroundFt, to the nearest such point over hard ground (urchins A in ground-at-shore-points.csv).",
+  "columns": [
+   "lat",
+   "lon",
+   "siteType",
+   "timesShown",
+   "nearestWadingGroundFt",
+   "nearestUrchinAGroundFt"
+  ],
+  "count": 210,
+  "within500ftOfWadingGround": 151,
+  "within500ftOfUrchinAGround": 125,
+  "list": [
+   [
+    44.9664,
+    -67.0371,
+    "sentinel",
+    1,
+    3280,
+    3610
+   ],
+   [
+    44.9576,
+    -67.0368,
+    "sentinel",
+    3,
+    480,
+    490
+   ],
+   [
+    44.9574,
+    -67.0374,
+    "sentinel",
+    9,
+    320,
+    360
+   ],
+   [
+    44.95739,
+    -67.03736,
+    "sentinel",
+    7,
+    330,
+    360
+   ],
+   [
+    44.95738,
+    -67.0373,
+    "sentinel",
+    2,
+    350,
+    360
+   ],
+   [
+    44.901,
+    -67.0664,
+    "sentinel",
+    10,
+    150,
+    150
+   ],
+   [
+    44.90098,
+    -67.06644,
+    "sentinel",
+    7,
+    140,
+    140
+   ],
+   [
+    44.90097,
+    -67.0664,
+    "sentinel",
+    2,
+    150,
+    150
+   ],
+   [
+    44.9008,
+    -67.0661,
+    "sentinel",
+    3,
+    90,
+    90
+   ],
+   [
+    44.8821,
+    -67.1099,
+    "sentinel",
+    3,
+    220,
+    220
+   ],
+   [
+    44.8821,
+    -67.1097,
+    "sentinel",
+    10,
+    250,
+    250
+   ],
+   [
+    44.88209,
+    -67.10968,
+    "sentinel",
+    7,
+    250,
+    250
+   ],
+   [
+    44.88209,
+    -67.1096,
+    "sentinel",
+    2,
+    270,
+    270
+   ],
+   [
+    44.87593,
+    -67.01075,
+    "sentinel",
+    7,
+    110,
+    110
+   ],
+   [
+    44.87592,
+    -67.0107,
+    "sentinel",
+    2,
+    100,
+    100
+   ],
+   [
+    44.8759,
+    -67.0109,
+    "sentinel",
+    3,
+    150,
+    150
+   ],
+   [
+    44.8759,
+    -67.0107,
+    "sentinel",
+    10,
+    100,
+    100
+   ],
+   [
+    44.8623,
+    -66.9903,
+    "sentinel",
+    2,
+    180,
+    220
+   ],
+   [
+    44.8621,
+    -66.9903,
+    "sentinel",
+    10,
+    190,
+    190
+   ],
+   [
+    44.86208,
+    -66.9903,
+    "sentinel",
+    7,
+    190,
+    190
+   ],
+   [
+    44.86207,
+    -66.9903,
+    "sentinel",
+    2,
+    190,
+    190
+   ],
+   [
+    44.9665,
+    -67.0435,
+    "random",
+    1,
+    1630,
+    1960
+   ],
+   [
+    44.9483,
+    -67.0313,
+    "random",
+    1,
+    1250,
+    1310
+   ],
+   [
+    44.9399,
+    -67.025,
+    "random",
+    1,
+    100,
+    1310
+   ],
+   [
+    44.93897,
+    -67.01268,
+    "random",
+    1,
+    3280,
+    4500
+   ],
+   [
+    44.93053,
+    -67.04635,
+    "random",
+    2,
+    350,
+    770
+   ],
+   [
+    44.9305,
+    -67.0463,
+    "random",
+    3,
+    360,
+    760
+   ],
+   [
+    44.92362,
+    -67.00747,
+    "random",
+    1,
+    1460,
+    5180
+   ],
+   [
+    44.9236,
+    -67.0075,
+    "random",
+    1,
+    1450,
+    5170
+   ],
+   [
+    44.923,
+    -67.1094,
+    "random",
+    1,
+    240,
+    240
+   ],
+   [
+    44.9229,
+    -67.1096,
+    "random",
+    1,
+    180,
+    180
+   ],
+   [
+    44.9227,
+    -67.0044,
+    "random",
+    1,
+    2320,
+    5900
+   ],
+   [
+    44.9224,
+    -67.1086,
+    "random",
+    1,
+    330,
+    330
+   ],
+   [
+    44.92195,
+    -67.00428,
+    "random",
+    1,
+    2470,
+    5900
+   ],
+   [
+    44.9219,
+    -67.0043,
+    "random",
+    1,
+    2480,
+    5900
+   ],
+   [
+    44.92171,
+    -67.11366,
+    "random",
+    1,
+    150,
+    150
+   ],
+   [
+    44.9217,
+    -67.1137,
+    "random",
+    1,
+    140,
+    140
+   ],
+   [
+    44.9217,
+    -67.0707,
+    "random",
+    1,
+    270,
+    280
+   ],
+   [
+    44.92169,
+    -67.11328,
+    "random",
+    1,
+    120,
+    120
+   ],
+   [
+    44.92161,
+    -67.0002,
+    "random",
+    1,
+    3470,
+    6900
+   ],
+   [
+    44.92111,
+    -67.03933,
+    "random",
+    2,
+    230,
+    290
+   ],
+   [
+    44.9211,
+    -67.1383,
+    "random",
+    1,
+    200,
+    200
+   ],
+   [
+    44.9211,
+    -67.0393,
+    "random",
+    3,
+    230,
+    290
+   ],
+   [
+    44.9209,
+    -67.1295,
+    "random",
+    1,
+    30,
+    280
+   ],
+   [
+    44.92009,
+    -67.00153,
+    "random",
+    2,
+    3440,
+    6250
+   ],
+   [
+    44.91914,
+    -66.99632,
+    "random",
+    2,
+    4770,
+    6640
+   ],
+   [
+    44.9191,
+    -66.9963,
+    "random",
+    1,
+    4780,
+    6630
+   ],
+   [
+    44.919,
+    -66.9986,
+    "random",
+    1,
+    4290,
+    6260
+   ],
+   [
+    44.9189,
+    -67.0384,
+    "random",
+    1,
+    240,
+    240
+   ],
+   [
+    44.9188,
+    -67.1256,
+    "random",
+    1,
+    270,
+    340
+   ],
+   [
+    44.91805,
+    -67.12101,
+    "random",
+    1,
+    600,
+    600
+   ],
+   [
+    44.91747,
+    -67.0835,
+    "random",
+    1,
+    190,
+    340
+   ],
+   [
+    44.9174,
+    -67.0708,
+    "random",
+    1,
+    180,
+    440
+   ],
+   [
+    44.91733,
+    -67.0644,
+    "random",
+    1,
+    810,
+    810
+   ],
+   [
+    44.9171,
+    -66.9947,
+    "random",
+    1,
+    5450,
+    6340
+   ],
+   [
+    44.9166,
+    -67.0261,
+    "random",
+    1,
+    650,
+    650
+   ],
+   [
+    44.9164,
+    -67.0755,
+    "random",
+    1,
+    230,
+    230
+   ],
+   [
+    44.9157,
+    -67.1176,
+    "random",
+    1,
+    90,
+    230
+   ],
+   [
+    44.91517,
+    -67.0382,
+    "random",
+    1,
+    120,
+    120
+   ],
+   [
+    44.9151,
+    -67.0377,
+    "random",
+    1,
+    160,
+    160
+   ],
+   [
+    44.9132,
+    -67.0836,
+    "random",
+    1,
+    350,
+    350
+   ],
+   [
+    44.91293,
+    -67.02495,
+    "random",
+    1,
+    270,
+    590
+   ],
+   [
+    44.9129,
+    -67.025,
+    "random",
+    1,
+    280,
+    600
+   ],
+   [
+    44.91243,
+    -67.03895,
+    "random",
+    2,
+    110,
+    110
+   ],
+   [
+    44.9122,
+    -67.0237,
+    "random",
+    1,
+    290,
+    590
+   ],
+   [
+    44.91219,
+    -67.0237,
+    "random",
+    1,
+    280,
+    590
+   ],
+   [
+    44.9113,
+    -67.0226,
+    "random",
+    1,
+    170,
+    370
+   ],
+   [
+    44.9112,
+    -67.0227,
+    "random",
+    1,
+    170,
+    330
+   ],
+   [
+    44.9109,
+    -67.1121,
+    "random",
+    1,
+    1290,
+    1590
+   ],
+   [
+    44.91075,
+    -67.11115,
+    "random",
+    1,
+    1380,
+    1690
+   ],
+   [
+    44.9107,
+    -67.1111,
+    "random",
+    1,
+    1380,
+    1680
+   ],
+   [
+    44.9095,
+    -67.0234,
+    "random",
+    1,
+    270,
+    400
+   ],
+   [
+    44.9076,
+    -67.0193,
+    "random",
+    1,
+    340,
+    840
+   ],
+   [
+    44.90758,
+    -67.0177,
+    "random",
+    1,
+    100,
+    1240
+   ],
+   [
+    44.90754,
+    -67.1008,
+    "random",
+    1,
+    1060,
+    1270
+   ],
+   [
+    44.90752,
+    -67.02113,
+    "random",
+    1,
+    270,
+    460
+   ],
+   [
+    44.9074,
+    -67.0981,
+    "random",
+    1,
+    1570,
+    1570
+   ],
+   [
+    44.9058,
+    -67.0186,
+    "random",
+    1,
+    570,
+    700
+   ],
+   [
+    44.90576,
+    -67.1008,
+    "random",
+    1,
+    670,
+    670
+   ],
+   [
+    44.9049,
+    -67.0183,
+    "random",
+    1,
+    400,
+    400
+   ],
+   [
+    44.90469,
+    -67.0183,
+    "random",
+    1,
+    330,
+    330
+   ],
+   [
+    44.90454,
+    -67.01763,
+    "random",
+    1,
+    400,
+    400
+   ],
+   [
+    44.90454,
+    -67.0176,
+    "random",
+    1,
+    410,
+    410
+   ],
+   [
+    44.9045,
+    -67.0176,
+    "random",
+    1,
+    400,
+    400
+   ],
+   [
+    44.90313,
+    -67.04569,
+    "random",
+    1,
+    70,
+    170
+   ],
+   [
+    44.90219,
+    -67.02112,
+    "random",
+    1,
+    610,
+    850
+   ],
+   [
+    44.90187,
+    -67.03951,
+    "random",
+    1,
+    260,
+    260
+   ],
+   [
+    44.90184,
+    -67.04075,
+    "random",
+    1,
+    170,
+    170
+   ],
+   [
+    44.90096,
+    -67.06697,
+    "random",
+    1,
+    40,
+    40
+   ],
+   [
+    44.90071,
+    -66.98662,
+    "random",
+    1,
+    3230,
+    3810
+   ],
+   [
+    44.9007,
+    -66.9864,
+    "random",
+    1,
+    3260,
+    3840
+   ],
+   [
+    44.8995,
+    -67.1772,
+    "random",
+    1,
+    190,
+    1210
+   ],
+   [
+    44.89908,
+    -67.03875,
+    "random",
+    1,
+    320,
+    320
+   ],
+   [
+    44.89859,
+    -67.02031,
+    "random",
+    1,
+    100,
+    100
+   ],
+   [
+    44.89824,
+    -67.01133,
+    "random",
+    1,
+    190,
+    190
+   ],
+   [
+    44.89821,
+    -67.07551,
+    "random",
+    1,
+    360,
+    360
+   ],
+   [
+    44.8982,
+    -67.0113,
+    "random",
+    1,
+    210,
+    210
+   ],
+   [
+    44.8982,
+    -66.9848,
+    "random",
+    2,
+    2920,
+    3440
+   ],
+   [
+    44.898,
+    -67.0753,
+    "random",
+    1,
+    290,
+    290
+   ],
+   [
+    44.8979,
+    -67.0158,
+    "random",
+    1,
+    210,
+    210
+   ],
+   [
+    44.8977,
+    -67.0136,
+    "random",
+    1,
+    190,
+    190
+   ],
+   [
+    44.8977,
+    -67.01358,
+    "random",
+    1,
+    180,
+    180
+   ],
+   [
+    44.8968,
+    -67.0105,
+    "random",
+    1,
+    570,
+    570
+   ],
+   [
+    44.89667,
+    -67.07556,
+    "random",
+    1,
+    20,
+    20
+   ],
+   [
+    44.8958,
+    -67.0105,
+    "random",
+    1,
+    810,
+    810
+   ],
+   [
+    44.89471,
+    -66.99098,
+    "random",
+    1,
+    890,
+    1400
+   ],
+   [
+    44.89471,
+    -66.9909,
+    "random",
+    1,
+    910,
+    1410
+   ],
+   [
+    44.8944,
+    -67.00184,
+    "random",
+    1,
+    470,
+    810
+   ],
+   [
+    44.8944,
+    -66.9937,
+    "random",
+    1,
+    320,
+    910
+   ],
+   [
+    44.8943,
+    -67.1028,
+    "random",
+    1,
+    280,
+    280
+   ],
+   [
+    44.89423,
+    -67.02879,
+    "random",
+    1,
+    110,
+    510
+   ],
+   [
+    44.8939,
+    -67.0291,
+    "random",
+    1,
+    100,
+    520
+   ],
+   [
+    44.8935,
+    -66.9991,
+    "random",
+    1,
+    130,
+    130
+   ],
+   [
+    44.8925,
+    -67.1012,
+    "random",
+    1,
+    560,
+    560
+   ],
+   [
+    44.8924,
+    -67.1666,
+    "random",
+    1,
+    30,
+    30
+   ],
+   [
+    44.89211,
+    -66.99447,
+    "random",
+    1,
+    100,
+    100
+   ],
+   [
+    44.89208,
+    -67.16014,
+    "random",
+    1,
+    360,
+    370
+   ],
+   [
+    44.8919,
+    -67.1744,
+    "random",
+    1,
+    410,
+    530
+   ],
+   [
+    44.8918,
+    -67.1779,
+    "random",
+    1,
+    140,
+    210
+   ],
+   [
+    44.89157,
+    -67.09779,
+    "random",
+    1,
+    140,
+    170
+   ],
+   [
+    44.8914,
+    -67.1543,
+    "random",
+    2,
+    170,
+    420
+   ],
+   [
+    44.8897,
+    -67.027,
+    "random",
+    1,
+    600,
+    600
+   ],
+   [
+    44.8897,
+    -67.0269,
+    "random",
+    1,
+    570,
+    570
+   ],
+   [
+    44.88958,
+    -67.02081,
+    "random",
+    1,
+    780,
+    780
+   ],
+   [
+    44.8894,
+    -67.0274,
+    "random",
+    1,
+    500,
+    590
+   ],
+   [
+    44.8878,
+    -67.1534,
+    "random",
+    1,
+    120,
+    120
+   ],
+   [
+    44.8867,
+    -67.0262,
+    "random",
+    1,
+    50,
+    280
+   ],
+   [
+    44.8861,
+    -67.166,
+    "random",
+    2,
+    140,
+    150
+   ],
+   [
+    44.88607,
+    -67.16094,
+    "random",
+    1,
+    450,
+    450
+   ],
+   [
+    44.886,
+    -67.1655,
+    "random",
+    2,
+    200,
+    280
+   ],
+   [
+    44.8859,
+    -67.1615,
+    "random",
+    2,
+    300,
+    300
+   ],
+   [
+    44.88543,
+    -67.01818,
+    "random",
+    1,
+    210,
+    210
+   ],
+   [
+    44.885,
+    -67.09029,
+    "random",
+    1,
+    70,
+    240
+   ],
+   [
+    44.8849,
+    -67.0573,
+    "random",
+    1,
+    630,
+    740
+   ],
+   [
+    44.8849,
+    -67.0146,
+    "random",
+    1,
+    780,
+    830
+   ],
+   [
+    44.8848,
+    -67.0906,
+    "random",
+    1,
+    90,
+    340
+   ],
+   [
+    44.8846,
+    -67.1514,
+    "random",
+    1,
+    340,
+    720
+   ],
+   [
+    44.88389,
+    -67.05888,
+    "random",
+    1,
+    910,
+    1150
+   ],
+   [
+    44.88344,
+    -66.99346,
+    "random",
+    1,
+    270,
+    270
+   ],
+   [
+    44.88333,
+    -66.98833,
+    "random",
+    1,
+    810,
+    810
+   ],
+   [
+    44.8831,
+    -66.9973,
+    "random",
+    1,
+    230,
+    320
+   ],
+   [
+    44.883,
+    -66.9946,
+    "random",
+    1,
+    360,
+    360
+   ],
+   [
+    44.88292,
+    -67.15843,
+    "random",
+    1,
+    150,
+    170
+   ],
+   [
+    44.8829,
+    -67.1584,
+    "random",
+    1,
+    160,
+    160
+   ],
+   [
+    44.88284,
+    -67.1477,
+    "random",
+    1,
+    80,
+    80
+   ],
+   [
+    44.8826,
+    -67.1413,
+    "random",
+    1,
+    180,
+    250
+   ],
+   [
+    44.8826,
+    -67.0567,
+    "random",
+    1,
+    570,
+    880
+   ],
+   [
+    44.8824,
+    -67.0536,
+    "random",
+    1,
+    300,
+    630
+   ],
+   [
+    44.8823,
+    -67.0581,
+    "random",
+    1,
+    900,
+    1210
+   ],
+   [
+    44.8819,
+    -67.0894,
+    "random",
+    1,
+    80,
+    80
+   ],
+   [
+    44.88143,
+    -66.99968,
+    "random",
+    1,
+    570,
+    570
+   ],
+   [
+    44.8813,
+    -67.0868,
+    "random",
+    1,
+    200,
+    320
+   ],
+   [
+    44.8808,
+    -66.9875,
+    "random",
+    1,
+    1420,
+    1420
+   ],
+   [
+    44.88069,
+    -67.08645,
+    "random",
+    1,
+    190,
+    410
+   ],
+   [
+    44.8806,
+    -67.0141,
+    "random",
+    1,
+    590,
+    690
+   ],
+   [
+    44.8805,
+    -67.0143,
+    "random",
+    1,
+    540,
+    630
+   ],
+   [
+    44.88043,
+    -67.01086,
+    "random",
+    1,
+    830,
+    830
+   ],
+   [
+    44.8802,
+    -66.9959,
+    "random",
+    1,
+    190,
+    190
+   ],
+   [
+    44.8802,
+    -66.9958,
+    "random",
+    1,
+    170,
+    170
+   ],
+   [
+    44.88011,
+    -66.98704,
+    "random",
+    3,
+    1550,
+    1550
+   ],
+   [
+    44.88011,
+    -66.987,
+    "random",
+    1,
+    1560,
+    1560
+   ],
+   [
+    44.87991,
+    -66.98559,
+    "random",
+    1,
+    1790,
+    1860
+   ],
+   [
+    44.8793,
+    -66.9858,
+    "random",
+    1,
+    1620,
+    1740
+   ],
+   [
+    44.87887,
+    -66.99221,
+    "random",
+    1,
+    150,
+    150
+   ],
+   [
+    44.8787,
+    -66.9924,
+    "random",
+    1,
+    80,
+    80
+   ],
+   [
+    44.878,
+    -67.0842,
+    "random",
+    1,
+    30,
+    550
+   ],
+   [
+    44.87743,
+    -67.08475,
+    "random",
+    1,
+    50,
+    630
+   ],
+   [
+    44.87685,
+    -67.07969,
+    "random",
+    1,
+    230,
+    230
+   ],
+   [
+    44.8767,
+    -67.1406,
+    "random",
+    1,
+    160,
+    160
+   ],
+   [
+    44.8767,
+    -67.0798,
+    "random",
+    1,
+    170,
+    170
+   ],
+   [
+    44.8766,
+    -66.9856,
+    "random",
+    1,
+    1310,
+    1310
+   ],
+   [
+    44.876,
+    -67.0141,
+    "random",
+    1,
+    540,
+    540
+   ],
+   [
+    44.8757,
+    -66.9949,
+    "random",
+    1,
+    670,
+    670
+   ],
+   [
+    44.87559,
+    -66.99149,
+    "random",
+    2,
+    260,
+    260
+   ],
+   [
+    44.87361,
+    -67.1407,
+    "random",
+    1,
+    320,
+    410
+   ],
+   [
+    44.8735,
+    -67.1409,
+    "random",
+    1,
+    360,
+    430
+   ],
+   [
+    44.8735,
+    -67.1357,
+    "random",
+    1,
+    20,
+    480
+   ],
+   [
+    44.87321,
+    -67.1494,
+    "random",
+    1,
+    350,
+    350
+   ],
+   [
+    44.8732,
+    -67.1494,
+    "random",
+    1,
+    350,
+    350
+   ],
+   [
+    44.87274,
+    -66.9908,
+    "random",
+    1,
+    400,
+    400
+   ],
+   [
+    44.8727,
+    -66.9908,
+    "random",
+    1,
+    390,
+    390
+   ],
+   [
+    44.8722,
+    -66.9942,
+    "random",
+    1,
+    160,
+    160
+   ],
+   [
+    44.872,
+    -67.0087,
+    "random",
+    1,
+    270,
+    720
+   ],
+   [
+    44.87196,
+    -67.00874,
+    "random",
+    1,
+    260,
+    710
+   ],
+   [
+    44.87192,
+    -66.99431,
+    "random",
+    1,
+    230,
+    230
+   ],
+   [
+    44.8717,
+    -67.0148,
+    "random",
+    1,
+    60,
+    730
+   ],
+   [
+    44.8715,
+    -66.9891,
+    "random",
+    1,
+    80,
+    400
+   ],
+   [
+    44.8708,
+    -66.992,
+    "random",
+    1,
+    680,
+    680
+   ],
+   [
+    44.8703,
+    -67.0037,
+    "random",
+    1,
+    580,
+    700
+   ],
+   [
+    44.87028,
+    -67.00374,
+    "random",
+    1,
+    570,
+    690
+   ],
+   [
+    44.87013,
+    -67.14073,
+    "random",
+    1,
+    120,
+    160
+   ],
+   [
+    44.8701,
+    -67.1407,
+    "random",
+    1,
+    130,
+    160
+   ],
+   [
+    44.8701,
+    -67.0097,
+    "random",
+    1,
+    250,
+    410
+   ],
+   [
+    44.8692,
+    -67.1491,
+    "random",
+    1,
+    50,
+    50
+   ],
+   [
+    44.8679,
+    -67.0041,
+    "random",
+    1,
+    70,
+    170
+   ],
+   [
+    44.8677,
+    -67.00376,
+    "random",
+    1,
+    80,
+    230
+   ],
+   [
+    44.8657,
+    -67.1525,
+    "random",
+    1,
+    160,
+    850
+   ],
+   [
+    44.8649,
+    -67.149,
+    "random",
+    1,
+    80,
+    80
+   ],
+   [
+    44.8626,
+    -67.03902,
+    "random",
+    1,
+    180,
+    220
+   ],
+   [
+    44.8607,
+    -67.1484,
+    "random",
+    1,
+    30,
+    340
+   ],
+   [
+    44.86067,
+    -67.14844,
+    "random",
+    1,
+    20,
+    330
+   ],
+   [
+    44.86046,
+    -67.1483,
+    "random",
+    1,
+    110,
+    240
+   ],
+   [
+    44.8601,
+    -67.1421,
+    "random",
+    1,
+    450,
+    870
+   ],
+   [
+    44.8588,
+    -66.9927,
+    "random",
+    1,
+    140,
+    140
+   ],
+   [
+    44.85876,
+    -66.99267,
+    "random",
+    1,
+    140,
+    140
+   ],
+   [
+    44.8583,
+    -67.0401,
+    "random",
+    1,
+    230,
+    280
+   ],
+   [
+    44.8569,
+    -66.9946,
+    "random",
+    1,
+    180,
+    510
+   ],
+   [
+    44.854,
+    -67.0407,
+    "random",
+    1,
+    150,
+    150
+   ],
+   [
+    44.8537,
+    -66.9974,
+    "random",
+    1,
+    10,
+    10
+   ],
+   [
+    44.85113,
+    -67.1423,
+    "random",
+    1,
+    550,
+    1060
+   ]
+  ]
+ },
+ "urchinGroundNearDiveSites": {
+  "note": "Blocks with wading-depth urchin ground (A, our reading) that have a state dive site within 1,000 ft of the block's middle. The state dives only where it expects hard bottom, so these are the blocks where two sources agree.",
+  "blocks": 200,
+  "aAcres": 113.7,
+  "leading": [
+   {
+    "row": 52,
+    "col": 81,
+    "lat": 44.87825,
+    "lon": -67.01248,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 8
+   },
+   {
+    "row": 42,
+    "col": 81,
+    "lat": 44.89772,
+    "lon": -67.01248,
+    "town": "Eastport",
+    "area": "Bar Harbor",
+    "aAcres": 0.85,
+    "bAcres": 0.28,
+    "diveSitesWithin1000ft": 7
+   },
+   {
+    "row": 35,
+    "col": 77,
+    "lat": 44.91133,
+    "lon": -67.02347,
+    "town": "Eastport",
+    "area": "Bar Harbor",
+    "aAcres": 0.28,
+    "bAcres": 0.28,
+    "diveSitesWithin1000ft": 7
+   },
+   {
+    "row": 39,
+    "col": 79,
+    "lat": 44.90355,
+    "lon": -67.01798,
+    "town": "Eastport",
+    "area": "Bar Harbor",
+    "aAcres": 0.28,
+    "bAcres": 0.85,
+    "diveSitesWithin1000ft": 7
+   },
+   {
+    "row": 61,
+    "col": 88,
+    "lat": 44.86074,
+    "lon": -66.99326,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.85,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 6
+   },
+   {
+    "row": 50,
+    "col": 87,
+    "lat": 44.88214,
+    "lon": -66.996,
+    "town": "Eastport",
+    "area": "Johnson Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.57,
+    "diveSitesWithin1000ft": 6
+   },
+   {
+    "row": 61,
+    "col": 89,
+    "lat": 44.86074,
+    "lon": -66.99051,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 6
+   },
+   {
+    "row": 30,
+    "col": 45,
+    "lat": 44.92105,
+    "lon": -67.11136,
+    "town": "Pembroke",
+    "area": "East Bay",
+    "aAcres": 0.28,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 6
+   },
+   {
+    "row": 55,
+    "col": 89,
+    "lat": 44.87242,
+    "lon": -66.99051,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.28,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 6
+   },
+   {
+    "row": 41,
+    "col": 62,
+    "lat": 44.89966,
+    "lon": -67.06466,
+    "town": "Lubec",
+    "area": "South Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.57,
+    "diveSitesWithin1000ft": 5
+   },
+   {
+    "row": 55,
+    "col": 88,
+    "lat": 44.87242,
+    "lon": -66.99326,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 5
+   },
+   {
+    "row": 56,
+    "col": 83,
+    "lat": 44.87047,
+    "lon": -67.00699,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.85,
+    "diveSitesWithin1000ft": 5
+   },
+   {
+    "row": 40,
+    "col": 61,
+    "lat": 44.90161,
+    "lon": -67.06742,
+    "town": "Lubec",
+    "area": "South Bay",
+    "aAcres": 0.28,
+    "bAcres": 0.28,
+    "diveSitesWithin1000ft": 5
+   },
+   {
+    "row": 41,
+    "col": 61,
+    "lat": 44.89966,
+    "lon": -67.06742,
+    "town": "Lubec",
+    "area": "South Bay",
+    "aAcres": 0.28,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 5
+   },
+   {
+    "row": 45,
+    "col": 75,
+    "lat": 44.89187,
+    "lon": -67.02896,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.28,
+    "bAcres": 0.57,
+    "diveSitesWithin1000ft": 5
+   },
+   {
+    "row": 53,
+    "col": 81,
+    "lat": 44.87631,
+    "lon": -67.01248,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.28,
+    "bAcres": 0.28,
+    "diveSitesWithin1000ft": 5
+   },
+   {
+    "row": 55,
+    "col": 35,
+    "lat": 44.87242,
+    "lon": -67.13882,
+    "town": "Trescott Twp",
+    "area": "Whiting Bay",
+    "aAcres": 0.28,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 5
+   },
+   {
+    "row": 12,
+    "col": 72,
+    "lat": 44.95605,
+    "lon": -67.0372,
+    "town": "Perry",
+    "area": "",
+    "aAcres": 1.13,
+    "bAcres": 0.28,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 41,
+    "col": 81,
+    "lat": 44.89966,
+    "lon": -67.01248,
+    "town": "Eastport",
+    "area": "Bar Harbor",
+    "aAcres": 1.13,
+    "bAcres": 0.57,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 50,
+    "col": 88,
+    "lat": 44.88214,
+    "lon": -66.99326,
+    "town": "Eastport",
+    "area": "Johnson Bay",
+    "aAcres": 1.13,
+    "bAcres": 0.28,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 47,
+    "col": 76,
+    "lat": 44.88799,
+    "lon": -67.02622,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.85,
+    "bAcres": 0.28,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 48,
+    "col": 26,
+    "lat": 44.88604,
+    "lon": -67.16354,
+    "town": "Edmunds Twp",
+    "area": "Dennys Bay",
+    "aAcres": 0.85,
+    "bAcres": 0.28,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 53,
+    "col": 82,
+    "lat": 44.87631,
+    "lon": -67.00974,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.85,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 57,
+    "col": 84,
+    "lat": 44.86853,
+    "lon": -67.00424,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.85,
+    "bAcres": 0.85,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 49,
+    "col": 27,
+    "lat": 44.8841,
+    "lon": -67.1608,
+    "town": "Edmunds Twp",
+    "area": "Dennys Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 49,
+    "col": 46,
+    "lat": 44.8841,
+    "lon": -67.10862,
+    "town": "Lubec",
+    "area": "The Falls",
+    "aAcres": 0.57,
+    "bAcres": 1.13,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 52,
+    "col": 87,
+    "lat": 44.87825,
+    "lon": -66.996,
+    "town": "Eastport",
+    "area": "Johnson Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 52,
+    "col": 88,
+    "lat": 44.87825,
+    "lon": -66.99326,
+    "town": "Eastport",
+    "area": "Johnson Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 60,
+    "col": 31,
+    "lat": 44.86268,
+    "lon": -67.14981,
+    "town": "Edmunds Twp",
+    "area": "Whiting Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.57,
+    "diveSitesWithin1000ft": 4
+   },
+   {
+    "row": 60,
+    "col": 90,
+    "lat": 44.86268,
+    "lon": -66.98776,
+    "town": "Lubec",
+    "area": "Johnson Bay",
+    "aAcres": 0.57,
+    "bAcres": 0.0,
+    "diveSitesWithin1000ft": 4
+   }
+  ]
+ },
+ "whatTheStateSays": [
+  "Region 9 has consistently had the highest urchin biomass in Zone 2 (eastern Maine).",
+  "Some Region 9 sites turned out to have a soft, muddy bottom with urchins present; this usually only happened in Region 9.",
+  "Region 9 has the least seaweed cover and the fewest Jonah and rock crabs of any region, which the state ties partly to frequent dragging there.",
+  "A few rakers stand in the shallows and rake urchins at low tide. Divers in Zone 2 worked a median of 6 to 18 ft deep in 2019-20.",
+  "Urchins run smaller in Cobscook Bay than on the Jonesport to Cutler shore."
+ ],
+ "sources": [
+  [
+   "Maine BEACON survey data explorer (Maine DMR)",
+   "https://mainedmr.shinyapps.io/UrchinDiveShiny/"
+  ],
+  [
+   "Monitoring and assessment of Maine's sea urchin resource, 2014-2020 (Maine DMR)",
+   "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/2020ij.pdf"
+  ],
+  [
+   "2025 spring dive survey report (Maine DMR)",
+   "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/2025%20MEDMR%20Spring%20Dive%20Survey%20Report.pdf"
+  ],
+  [
+   "Monitoring Maine's sea urchin resource, 2015 data report (Maine DMR)",
+   "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/datareport2015.pdf"
+  ],
+  [
+   "Sea urchin monitoring 2005-2009 (Maine DMR)",
+   "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/2009ij.pdf"
+  ]
+ ]
+}

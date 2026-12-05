@@ -1,0 +1,2848 @@
+{
+ "what": "Cobscook Bay's shore, added up: what the ground is in each band, where the state's clam areas and mussel beds fall, what is closed, and where each of the three foods could be. Built from the shore-depth points and the state layers pulled on Dec 5, 2026. Not used by the site.",
+ "built": "2026-12-05",
+ "from": [
+  "data/netting/shore-depth/grid.csv",
+  "data/netting/shore-depth/blocks.csv",
+  "data/gathering/raw/state-layers-at-shore-points.csv",
+  "data/gathering/raw/pollution-areas-2025.csv",
+  "data/gathering/raw/urchin-dive-survey-sites.csv"
+ ],
+ "acresPerPoint": 0.2834,
+ "acresNote": "Acres are counted points times 0.2834 (ourArithmetic). They run about 1% above the shore-depth band totals, which were added up from finer cells.",
+ "points": 33973,
+ "bandAcres": {
+  "dries 10 ft or more": 2047.3,
+  "dries 6 to 10 ft": 2106.2,
+  "dries 3 to 6 ft": 1823.7,
+  "dries 0 to 3 ft": 1953.5,
+  "water 0 to 3 ft": 1697.3
+ },
+ "groundByBand": [
+  {
+   "what": "ledge",
+   "dries 10 ft or more": 627.2,
+   "dries 6 to 10 ft": 484.6,
+   "dries 3 to 6 ft": 317.4,
+   "dries 0 to 3 ft": 255.1,
+   "water 0 to 3 ft": 125.0,
+   "total": 1809.2
+  },
+  {
+   "what": "boulders",
+   "dries 10 ft or more": 50.2,
+   "dries 6 to 10 ft": 53.6,
+   "dries 3 to 6 ft": 57.8,
+   "dries 0 to 3 ft": 62.6,
+   "water 0 to 3 ft": 55.5,
+   "total": 279.7
+  },
+  {
+   "what": "gravel beach",
+   "dries 10 ft or more": 15.3,
+   "dries 6 to 10 ft": 2.3,
+   "dries 3 to 6 ft": 3.1,
+   "dries 0 to 3 ft": 3.4,
+   "water 0 to 3 ft": 4.0,
+   "total": 28.1
+  },
+  {
+   "what": "sand or mixed beach and bars",
+   "dries 10 ft or more": 279.7,
+   "dries 6 to 10 ft": 61.8,
+   "dries 3 to 6 ft": 32.6,
+   "dries 0 to 3 ft": 26.6,
+   "water 0 to 3 ft": 11.9,
+   "total": 412.6
+  },
+  {
+   "what": "mud flat",
+   "dries 10 ft or more": 391.9,
+   "dries 6 to 10 ft": 526.3,
+   "dries 3 to 6 ft": 416.0,
+   "dries 0 to 3 ft": 332.4,
+   "water 0 to 3 ft": 180.5,
+   "total": 1847.2
+  },
+  {
+   "what": "algal flat",
+   "dries 10 ft or more": 202.6,
+   "dries 6 to 10 ft": 811.4,
+   "dries 3 to 6 ft": 736.6,
+   "dries 0 to 3 ft": 526.8,
+   "water 0 to 3 ft": 117.6,
+   "total": 2395.0
+  },
+  {
+   "what": "veneered ramp",
+   "dries 10 ft or more": 9.4,
+   "dries 6 to 10 ft": 4.5,
+   "dries 3 to 6 ft": 4.3,
+   "dries 0 to 3 ft": 6.5,
+   "water 0 to 3 ft": 5.7,
+   "total": 30.3
+  },
+  {
+   "what": "coarse flat",
+   "dries 10 ft or more": 36.3,
+   "dries 6 to 10 ft": 46.5,
+   "dries 3 to 6 ft": 51.0,
+   "dries 0 to 3 ft": 65.5,
+   "water 0 to 3 ft": 50.7,
+   "total": 250.0
+  },
+  {
+   "what": "mussel bar",
+   "dries 10 ft or more": 0.0,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.6,
+   "dries 0 to 3 ft": 3.7,
+   "water 0 to 3 ft": 2.3,
+   "total": 6.8
+  },
+  {
+   "what": "eelgrass flat",
+   "dries 10 ft or more": 15.0,
+   "dries 6 to 10 ft": 20.7,
+   "dries 3 to 6 ft": 69.4,
+   "dries 0 to 3 ft": 350.0,
+   "water 0 to 3 ft": 506.4,
+   "total": 961.6
+  },
+  {
+   "what": "mud below low tide",
+   "dries 10 ft or more": 6.5,
+   "dries 6 to 10 ft": 6.0,
+   "dries 3 to 6 ft": 14.5,
+   "dries 0 to 3 ft": 51.3,
+   "water 0 to 3 ft": 317.7,
+   "total": 395.9
+  },
+  {
+   "what": "coarse flat below low tide",
+   "dries 10 ft or more": 0.6,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.3,
+   "dries 0 to 3 ft": 1.4,
+   "water 0 to 3 ft": 16.7,
+   "total": 19.3
+  },
+  {
+   "what": "channel",
+   "dries 10 ft or more": 24.4,
+   "dries 6 to 10 ft": 43.1,
+   "dries 3 to 6 ft": 103.7,
+   "dries 0 to 3 ft": 256.2,
+   "water 0 to 3 ft": 294.7,
+   "total": 722.1
+  },
+  {
+   "what": "marsh",
+   "dries 10 ft or more": 124.1,
+   "dries 6 to 10 ft": 11.6,
+   "dries 3 to 6 ft": 5.4,
+   "dries 0 to 3 ft": 2.8,
+   "water 0 to 3 ft": 0.6,
+   "total": 144.5
+  },
+  {
+   "what": "other or not mapped",
+   "dries 10 ft or more": 264.1,
+   "dries 6 to 10 ft": 33.4,
+   "dries 3 to 6 ft": 11.1,
+   "dries 0 to 3 ft": 9.1,
+   "water 0 to 3 ft": 7.9,
+   "total": 325.6
+  }
+ ],
+ "groundUnitsByBand": [
+  {
+   "what": "algal flat",
+   "dries 10 ft or more": 202.6,
+   "dries 6 to 10 ft": 811.4,
+   "dries 3 to 6 ft": 736.6,
+   "dries 0 to 3 ft": 526.8,
+   "water 0 to 3 ft": 117.6,
+   "total": 2395.0
+  },
+  {
+   "what": "mud flat",
+   "dries 10 ft or more": 391.9,
+   "dries 6 to 10 ft": 526.3,
+   "dries 3 to 6 ft": 416.0,
+   "dries 0 to 3 ft": 332.4,
+   "water 0 to 3 ft": 180.5,
+   "total": 1847.2
+  },
+  {
+   "what": "ledge",
+   "dries 10 ft or more": 627.2,
+   "dries 6 to 10 ft": 484.6,
+   "dries 3 to 6 ft": 317.4,
+   "dries 0 to 3 ft": 255.1,
+   "water 0 to 3 ft": 125.0,
+   "total": 1809.2
+  },
+  {
+   "what": "eelgrass flat",
+   "dries 10 ft or more": 15.0,
+   "dries 6 to 10 ft": 20.7,
+   "dries 3 to 6 ft": 69.4,
+   "dries 0 to 3 ft": 350.0,
+   "water 0 to 3 ft": 506.4,
+   "total": 961.6
+  },
+  {
+   "what": "tidal channel 2 to 4 knots",
+   "dries 10 ft or more": 12.2,
+   "dries 6 to 10 ft": 23.8,
+   "dries 3 to 6 ft": 72.0,
+   "dries 0 to 3 ft": 133.8,
+   "water 0 to 3 ft": 181.9,
+   "total": 423.7
+  },
+  {
+   "what": "mud flat below low tide",
+   "dries 10 ft or more": 6.5,
+   "dries 6 to 10 ft": 6.0,
+   "dries 3 to 6 ft": 14.5,
+   "dries 0 to 3 ft": 51.3,
+   "water 0 to 3 ft": 317.7,
+   "total": 395.9
+  },
+  {
+   "what": "not mapped",
+   "dries 10 ft or more": 259.3,
+   "dries 6 to 10 ft": 31.7,
+   "dries 3 to 6 ft": 9.1,
+   "dries 0 to 3 ft": 7.7,
+   "water 0 to 3 ft": 6.5,
+   "total": 314.3
+  },
+  {
+   "what": "boulder ramp",
+   "dries 10 ft or more": 50.2,
+   "dries 6 to 10 ft": 53.6,
+   "dries 3 to 6 ft": 57.8,
+   "dries 0 to 3 ft": 62.6,
+   "water 0 to 3 ft": 55.5,
+   "total": 279.7
+  },
+  {
+   "what": "coarse-grained flat",
+   "dries 10 ft or more": 36.3,
+   "dries 6 to 10 ft": 46.5,
+   "dries 3 to 6 ft": 51.0,
+   "dries 0 to 3 ft": 65.5,
+   "water 0 to 3 ft": 50.7,
+   "total": 250.0
+  },
+  {
+   "what": "low-energy beach",
+   "dries 10 ft or more": 156.7,
+   "dries 6 to 10 ft": 23.0,
+   "dries 3 to 6 ft": 5.1,
+   "dries 0 to 3 ft": 2.0,
+   "water 0 to 3 ft": 0.9,
+   "total": 187.6
+  },
+  {
+   "what": "mixed sand and gravel beach",
+   "dries 10 ft or more": 109.4,
+   "dries 6 to 10 ft": 28.1,
+   "dries 3 to 6 ft": 12.8,
+   "dries 0 to 3 ft": 9.1,
+   "water 0 to 3 ft": 8.5,
+   "total": 167.8
+  },
+  {
+   "what": "tidal channel under 2 knots",
+   "dries 10 ft or more": 0.6,
+   "dries 6 to 10 ft": 2.3,
+   "dries 3 to 6 ft": 7.1,
+   "dries 0 to 3 ft": 56.7,
+   "water 0 to 3 ft": 52.1,
+   "total": 118.7
+  },
+  {
+   "what": "estuarine channel",
+   "dries 10 ft or more": 3.1,
+   "dries 6 to 10 ft": 9.4,
+   "dries 3 to 6 ft": 15.9,
+   "dries 0 to 3 ft": 43.9,
+   "water 0 to 3 ft": 40.2,
+   "total": 112.5
+  },
+  {
+   "what": "high salt marsh",
+   "dries 10 ft or more": 86.7,
+   "dries 6 to 10 ft": 6.8,
+   "dries 3 to 6 ft": 4.3,
+   "dries 0 to 3 ft": 1.7,
+   "water 0 to 3 ft": 0.3,
+   "total": 99.8
+  },
+  {
+   "what": "low salt marsh",
+   "dries 10 ft or more": 36.0,
+   "dries 6 to 10 ft": 4.5,
+   "dries 3 to 6 ft": 1.1,
+   "dries 0 to 3 ft": 0.9,
+   "water 0 to 3 ft": 0.3,
+   "total": 42.8
+  },
+  {
+   "what": "fan delta",
+   "dries 10 ft or more": 6.2,
+   "dries 6 to 10 ft": 6.2,
+   "dries 3 to 6 ft": 7.9,
+   "dries 0 to 3 ft": 12.2,
+   "water 0 to 3 ft": 1.1,
+   "total": 33.7
+  },
+  {
+   "what": "veneered ramp",
+   "dries 10 ft or more": 9.4,
+   "dries 6 to 10 ft": 4.5,
+   "dries 3 to 6 ft": 4.3,
+   "dries 0 to 3 ft": 6.5,
+   "water 0 to 3 ft": 5.7,
+   "total": 30.3
+  },
+  {
+   "what": "river channel between the tide lines",
+   "dries 10 ft or more": 6.8,
+   "dries 6 to 10 ft": 6.5,
+   "dries 3 to 6 ft": 5.4,
+   "dries 0 to 3 ft": 11.1,
+   "water 0 to 3 ft": 0.3,
+   "total": 30.0
+  },
+  {
+   "what": "gravel beach",
+   "dries 10 ft or more": 15.3,
+   "dries 6 to 10 ft": 2.3,
+   "dries 3 to 6 ft": 3.1,
+   "dries 0 to 3 ft": 3.4,
+   "water 0 to 3 ft": 4.0,
+   "total": 28.1
+  },
+  {
+   "what": "estuarine flood channel",
+   "dries 10 ft or more": 0.0,
+   "dries 6 to 10 ft": 0.0,
+   "dries 3 to 6 ft": 2.3,
+   "dries 0 to 3 ft": 7.7,
+   "water 0 to 3 ft": 11.9,
+   "total": 21.8
+  },
+  {
+   "what": "coarse-grained flat below low tide",
+   "dries 10 ft or more": 0.6,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.3,
+   "dries 0 to 3 ft": 1.4,
+   "water 0 to 3 ft": 16.7,
+   "total": 19.3
+  },
+  {
+   "what": "tidal channel over 4 knots",
+   "dries 10 ft or more": 1.7,
+   "dries 6 to 10 ft": 1.1,
+   "dries 3 to 6 ft": 1.1,
+   "dries 0 to 3 ft": 3.1,
+   "water 0 to 3 ft": 4.5,
+   "total": 11.6
+  },
+  {
+   "what": "man-made land",
+   "dries 10 ft or more": 3.7,
+   "dries 6 to 10 ft": 1.7,
+   "dries 3 to 6 ft": 2.0,
+   "dries 0 to 3 ft": 1.4,
+   "water 0 to 3 ft": 1.4,
+   "total": 10.2
+  },
+  {
+   "what": "flood-tidal delta",
+   "dries 10 ft or more": 0.9,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 3.4,
+   "dries 0 to 3 ft": 2.3,
+   "water 0 to 3 ft": 0.6,
+   "total": 7.4
+  },
+  {
+   "what": "swash bar",
+   "dries 10 ft or more": 0.9,
+   "dries 6 to 10 ft": 1.7,
+   "dries 3 to 6 ft": 2.6,
+   "dries 0 to 3 ft": 1.1,
+   "water 0 to 3 ft": 0.9,
+   "total": 7.1
+  },
+  {
+   "what": "mussel bar",
+   "dries 10 ft or more": 0.0,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.6,
+   "dries 0 to 3 ft": 3.7,
+   "water 0 to 3 ft": 2.3,
+   "total": 6.8
+  },
+  {
+   "what": "sand beach",
+   "dries 10 ft or more": 4.8,
+   "dries 6 to 10 ft": 1.1,
+   "dries 3 to 6 ft": 0.6,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 6.5
+  },
+  {
+   "what": "abandoned tidal channel",
+   "dries 10 ft or more": 0.0,
+   "dries 6 to 10 ft": 0.0,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 3.7,
+   "total": 3.7
+  },
+  {
+   "what": "salt pannes and ponds",
+   "dries 10 ft or more": 1.4,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.3,
+   "water 0 to 3 ft": 0.0,
+   "total": 2.0
+  },
+  {
+   "what": "spit",
+   "dries 10 ft or more": 0.6,
+   "dries 6 to 10 ft": 1.4,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 2.0
+  },
+  {
+   "what": "dunes",
+   "dries 10 ft or more": 1.1,
+   "dries 6 to 10 ft": 0.0,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 1.1
+  },
+  {
+   "what": "point or lateral bar",
+   "dries 10 ft or more": 0.0,
+   "dries 6 to 10 ft": 0.0,
+   "dries 3 to 6 ft": 0.3,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 0.3
+  },
+  {
+   "what": "washover fan",
+   "dries 10 ft or more": 0.3,
+   "dries 6 to 10 ft": 0.0,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 0.3
+  }
+ ],
+ "seafloorByBand": [
+  {
+   "what": "Mm",
+   "dries 10 ft or more": 845.7,
+   "dries 6 to 10 ft": 1419.8,
+   "dries 3 to 6 ft": 1224.0,
+   "dries 0 to 3 ft": 1164.5,
+   "water 0 to 3 ft": 861.5,
+   "total": 5515.5
+  },
+  {
+   "what": "Rr",
+   "dries 10 ft or more": 398.5,
+   "dries 6 to 10 ft": 338.7,
+   "dries 3 to 6 ft": 354.2,
+   "dries 0 to 3 ft": 465.9,
+   "water 0 to 3 ft": 441.3,
+   "total": 1998.5
+  },
+  {
+   "what": "Gg",
+   "dries 10 ft or more": 127.8,
+   "dries 6 to 10 ft": 142.8,
+   "dries 3 to 6 ft": 115.6,
+   "dries 0 to 3 ft": 146.2,
+   "water 0 to 3 ft": 178.5,
+   "total": 711.1
+  },
+  {
+   "what": "LAND",
+   "dries 10 ft or more": 534.5,
+   "dries 6 to 10 ft": 81.3,
+   "dries 3 to 6 ft": 20.7,
+   "dries 0 to 3 ft": 11.3,
+   "water 0 to 3 ft": 5.7,
+   "total": 653.5
+  },
+  {
+   "what": "Ss",
+   "dries 10 ft or more": 113.6,
+   "dries 6 to 10 ft": 96.6,
+   "dries 3 to 6 ft": 80.5,
+   "dries 0 to 3 ft": 118.7,
+   "water 0 to 3 ft": 163.0,
+   "total": 572.5
+  },
+  {
+   "what": "unmapped",
+   "dries 10 ft or more": 23.5,
+   "dries 6 to 10 ft": 25.2,
+   "dries 3 to 6 ft": 25.8,
+   "dries 0 to 3 ft": 43.6,
+   "water 0 to 3 ft": 43.1,
+   "total": 161.3
+  },
+  {
+   "what": "R",
+   "dries 10 ft or more": 3.1,
+   "dries 6 to 10 ft": 1.4,
+   "dries 3 to 6 ft": 2.6,
+   "dries 0 to 3 ft": 2.0,
+   "water 0 to 3 ft": 3.7,
+   "total": 12.8
+  },
+  {
+   "what": "Gs",
+   "dries 10 ft or more": 0.6,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.3,
+   "dries 0 to 3 ft": 1.1,
+   "water 0 to 3 ft": 0.6,
+   "total": 2.8
+  }
+ ],
+ "clamArea2010ByBand": [
+  {
+   "what": "ledge",
+   "dries 10 ft or more": 308.1,
+   "dries 6 to 10 ft": 264.1,
+   "dries 3 to 6 ft": 167.8,
+   "dries 0 to 3 ft": 131.5,
+   "water 0 to 3 ft": 57.8,
+   "total": 929.3
+  },
+  {
+   "what": "boulders",
+   "dries 10 ft or more": 23.8,
+   "dries 6 to 10 ft": 25.8,
+   "dries 3 to 6 ft": 30.0,
+   "dries 0 to 3 ft": 33.7,
+   "water 0 to 3 ft": 26.1,
+   "total": 139.4
+  },
+  {
+   "what": "gravel beach",
+   "dries 10 ft or more": 8.8,
+   "dries 6 to 10 ft": 1.1,
+   "dries 3 to 6 ft": 1.1,
+   "dries 0 to 3 ft": 1.7,
+   "water 0 to 3 ft": 1.4,
+   "total": 14.2
+  },
+  {
+   "what": "sand or mixed beach and bars",
+   "dries 10 ft or more": 142.3,
+   "dries 6 to 10 ft": 36.8,
+   "dries 3 to 6 ft": 24.1,
+   "dries 0 to 3 ft": 19.0,
+   "water 0 to 3 ft": 8.8,
+   "total": 231.0
+  },
+  {
+   "what": "mud flat",
+   "dries 10 ft or more": 229.6,
+   "dries 6 to 10 ft": 358.5,
+   "dries 3 to 6 ft": 267.0,
+   "dries 0 to 3 ft": 221.6,
+   "water 0 to 3 ft": 86.2,
+   "total": 1162.8
+  },
+  {
+   "what": "algal flat",
+   "dries 10 ft or more": 120.4,
+   "dries 6 to 10 ft": 629.1,
+   "dries 3 to 6 ft": 476.1,
+   "dries 0 to 3 ft": 346.3,
+   "water 0 to 3 ft": 81.9,
+   "total": 1653.9
+  },
+  {
+   "what": "veneered ramp",
+   "dries 10 ft or more": 6.5,
+   "dries 6 to 10 ft": 3.4,
+   "dries 3 to 6 ft": 2.3,
+   "dries 0 to 3 ft": 3.4,
+   "water 0 to 3 ft": 2.0,
+   "total": 17.6
+  },
+  {
+   "what": "coarse flat",
+   "dries 10 ft or more": 17.6,
+   "dries 6 to 10 ft": 26.6,
+   "dries 3 to 6 ft": 31.2,
+   "dries 0 to 3 ft": 38.0,
+   "water 0 to 3 ft": 28.9,
+   "total": 142.3
+  },
+  {
+   "what": "mussel bar",
+   "dries 10 ft or more": 0.0,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.6,
+   "dries 0 to 3 ft": 3.7,
+   "water 0 to 3 ft": 0.9,
+   "total": 5.4
+  },
+  {
+   "what": "eelgrass flat",
+   "dries 10 ft or more": 6.8,
+   "dries 6 to 10 ft": 8.5,
+   "dries 3 to 6 ft": 28.1,
+   "dries 0 to 3 ft": 163.2,
+   "water 0 to 3 ft": 170.9,
+   "total": 377.5
+  },
+  {
+   "what": "mud below low tide",
+   "dries 10 ft or more": 3.1,
+   "dries 6 to 10 ft": 3.1,
+   "dries 3 to 6 ft": 9.6,
+   "dries 0 to 3 ft": 30.0,
+   "water 0 to 3 ft": 114.5,
+   "total": 160.4
+  },
+  {
+   "what": "coarse flat below low tide",
+   "dries 10 ft or more": 0.3,
+   "dries 6 to 10 ft": 0.0,
+   "dries 3 to 6 ft": 0.3,
+   "dries 0 to 3 ft": 0.3,
+   "water 0 to 3 ft": 7.4,
+   "total": 8.2
+  },
+  {
+   "what": "channel",
+   "dries 10 ft or more": 8.5,
+   "dries 6 to 10 ft": 18.4,
+   "dries 3 to 6 ft": 69.4,
+   "dries 0 to 3 ft": 138.3,
+   "water 0 to 3 ft": 110.2,
+   "total": 344.9
+  },
+  {
+   "what": "marsh",
+   "dries 10 ft or more": 52.1,
+   "dries 6 to 10 ft": 4.8,
+   "dries 3 to 6 ft": 1.1,
+   "dries 0 to 3 ft": 1.7,
+   "water 0 to 3 ft": 0.3,
+   "total": 60.1
+  },
+  {
+   "what": "other or not mapped",
+   "dries 10 ft or more": 90.4,
+   "dries 6 to 10 ft": 13.9,
+   "dries 3 to 6 ft": 6.2,
+   "dries 0 to 3 ft": 4.5,
+   "water 0 to 3 ft": 2.0,
+   "total": 117.0
+  }
+ ],
+ "musselBed2010ByBand": [
+  {
+   "what": "ledge",
+   "dries 10 ft or more": 58.7,
+   "dries 6 to 10 ft": 58.4,
+   "dries 3 to 6 ft": 47.0,
+   "dries 0 to 3 ft": 42.8,
+   "water 0 to 3 ft": 25.2,
+   "total": 232.1
+  },
+  {
+   "what": "boulders",
+   "dries 10 ft or more": 4.5,
+   "dries 6 to 10 ft": 4.5,
+   "dries 3 to 6 ft": 7.7,
+   "dries 0 to 3 ft": 10.2,
+   "water 0 to 3 ft": 13.3,
+   "total": 40.2
+  },
+  {
+   "what": "gravel beach",
+   "dries 10 ft or more": 1.7,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.6,
+   "dries 0 to 3 ft": 0.6,
+   "water 0 to 3 ft": 1.1,
+   "total": 4.3
+  },
+  {
+   "what": "sand or mixed beach and bars",
+   "dries 10 ft or more": 22.7,
+   "dries 6 to 10 ft": 7.1,
+   "dries 3 to 6 ft": 4.3,
+   "dries 0 to 3 ft": 4.5,
+   "water 0 to 3 ft": 1.7,
+   "total": 40.2
+  },
+  {
+   "what": "mud flat",
+   "dries 10 ft or more": 26.4,
+   "dries 6 to 10 ft": 46.2,
+   "dries 3 to 6 ft": 63.5,
+   "dries 0 to 3 ft": 91.8,
+   "water 0 to 3 ft": 55.0,
+   "total": 282.8
+  },
+  {
+   "what": "algal flat",
+   "dries 10 ft or more": 6.2,
+   "dries 6 to 10 ft": 44.2,
+   "dries 3 to 6 ft": 55.0,
+   "dries 0 to 3 ft": 57.0,
+   "water 0 to 3 ft": 12.2,
+   "total": 174.6
+  },
+  {
+   "what": "veneered ramp",
+   "dries 10 ft or more": 1.1,
+   "dries 6 to 10 ft": 2.6,
+   "dries 3 to 6 ft": 1.1,
+   "dries 0 to 3 ft": 2.8,
+   "water 0 to 3 ft": 2.3,
+   "total": 9.9
+  },
+  {
+   "what": "coarse flat",
+   "dries 10 ft or more": 3.1,
+   "dries 6 to 10 ft": 7.4,
+   "dries 3 to 6 ft": 10.5,
+   "dries 0 to 3 ft": 13.9,
+   "water 0 to 3 ft": 19.0,
+   "total": 53.8
+  },
+  {
+   "what": "mussel bar",
+   "dries 10 ft or more": 0.0,
+   "dries 6 to 10 ft": 0.0,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.3,
+   "water 0 to 3 ft": 0.9,
+   "total": 1.1
+  },
+  {
+   "what": "eelgrass flat",
+   "dries 10 ft or more": 2.0,
+   "dries 6 to 10 ft": 2.3,
+   "dries 3 to 6 ft": 7.1,
+   "dries 0 to 3 ft": 35.7,
+   "water 0 to 3 ft": 77.7,
+   "total": 124.7
+  },
+  {
+   "what": "mud below low tide",
+   "dries 10 ft or more": 0.6,
+   "dries 6 to 10 ft": 0.6,
+   "dries 3 to 6 ft": 1.1,
+   "dries 0 to 3 ft": 4.0,
+   "water 0 to 3 ft": 18.4,
+   "total": 24.7
+  },
+  {
+   "what": "channel",
+   "dries 10 ft or more": 1.7,
+   "dries 6 to 10 ft": 7.1,
+   "dries 3 to 6 ft": 20.7,
+   "dries 0 to 3 ft": 69.7,
+   "water 0 to 3 ft": 105.7,
+   "total": 204.9
+  },
+  {
+   "what": "marsh",
+   "dries 10 ft or more": 3.4,
+   "dries 6 to 10 ft": 1.4,
+   "dries 3 to 6 ft": 0.3,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 5.1
+  },
+  {
+   "what": "other or not mapped",
+   "dries 10 ft or more": 17.3,
+   "dries 6 to 10 ft": 1.7,
+   "dries 3 to 6 ft": 0.6,
+   "dries 0 to 3 ft": 2.6,
+   "water 0 to 3 ft": 1.7,
+   "total": 23.8
+  }
+ ],
+ "softFlatsThatDry": {
+  "note": "Mud flat, algal flat, coarse-grained flat and veneered ramp that dry: how much lies inside the 2010 clam areas.",
+  "acres": 4168.0,
+  "insideClamArea2010": 2777.6,
+  "byGround": [
+   {
+    "what": "mud flat",
+    "acres": 1666.7,
+    "insideClamArea2010": 1076.6
+   },
+   {
+    "what": "algal flat",
+    "acres": 2277.4,
+    "insideClamArea2010": 1572.0
+   },
+   {
+    "what": "coarse flat",
+    "acres": 199.2,
+    "insideClamArea2010": 113.4
+   },
+   {
+    "what": "veneered ramp",
+    "acres": 24.7,
+    "insideClamArea2010": 15.6
+   }
+  ]
+ },
+ "waterClassByBand": [
+  {
+   "what": "approved",
+   "dries 10 ft or more": 1639.2,
+   "dries 6 to 10 ft": 2018.7,
+   "dries 3 to 6 ft": 1749.1,
+   "dries 0 to 3 ft": 1845.5,
+   "water 0 to 3 ft": 1659.9,
+   "total": 8912.4
+  },
+  {
+   "what": "conditionally approved",
+   "dries 10 ft or more": 5.4,
+   "dries 6 to 10 ft": 4.8,
+   "dries 3 to 6 ft": 2.8,
+   "dries 0 to 3 ft": 3.7,
+   "water 0 to 3 ft": 4.3,
+   "total": 21.0
+  },
+  {
+   "what": "restricted",
+   "dries 10 ft or more": 25.8,
+   "dries 6 to 10 ft": 21.3,
+   "dries 3 to 6 ft": 26.9,
+   "dries 0 to 3 ft": 57.5,
+   "water 0 to 3 ft": 7.9,
+   "total": 139.4
+  },
+  {
+   "what": "prohibited",
+   "dries 10 ft or more": 64.3,
+   "dries 6 to 10 ft": 40.2,
+   "dries 3 to 6 ft": 41.4,
+   "dries 0 to 3 ft": 45.6,
+   "water 0 to 3 ft": 23.8,
+   "total": 215.4
+  },
+  {
+   "what": "not classed",
+   "dries 10 ft or more": 312.6,
+   "dries 6 to 10 ft": 21.3,
+   "dries 3 to 6 ft": 3.4,
+   "dries 0 to 3 ft": 1.1,
+   "water 0 to 3 ft": 1.4,
+   "total": 339.8
+  }
+ ],
+ "closedAreasByBand": [
+  {
+   "what": "Dennys River and Hardscrabble River",
+   "dries 10 ft or more": 8.5,
+   "dries 6 to 10 ft": 13.6,
+   "dries 3 to 6 ft": 26.6,
+   "dries 0 to 3 ft": 57.5,
+   "water 0 to 3 ft": 7.9,
+   "total": 114.2
+  },
+  {
+   "what": "Pennamaquan River (Pembroke)",
+   "dries 10 ft or more": 27.5,
+   "dries 6 to 10 ft": 21.3,
+   "dries 3 to 6 ft": 26.1,
+   "dries 0 to 3 ft": 30.0,
+   "water 0 to 3 ft": 8.2,
+   "total": 113.1
+  },
+  {
+   "what": "Johnson Bay and Lubec Narrows (Lubec)",
+   "dries 10 ft or more": 14.2,
+   "dries 6 to 10 ft": 6.0,
+   "dries 3 to 6 ft": 7.4,
+   "dries 0 to 3 ft": 6.2,
+   "water 0 to 3 ft": 9.1,
+   "total": 42.8
+  },
+  {
+   "what": "Kendall Head (Eastport)",
+   "dries 10 ft or more": 9.1,
+   "dries 6 to 10 ft": 5.1,
+   "dries 3 to 6 ft": 3.7,
+   "dries 0 to 3 ft": 3.4,
+   "water 0 to 3 ft": 2.0,
+   "total": 23.2
+  },
+  {
+   "what": "Globe Cove (Lubec)",
+   "dries 10 ft or more": 5.4,
+   "dries 6 to 10 ft": 4.8,
+   "dries 3 to 6 ft": 2.8,
+   "dries 0 to 3 ft": 3.7,
+   "water 0 to 3 ft": 4.3,
+   "total": 21.0
+  },
+  {
+   "what": "Crane Mill Brook (Edmunds)",
+   "dries 10 ft or more": 12.8,
+   "dries 6 to 10 ft": 7.4,
+   "dries 3 to 6 ft": 0.3,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 20.4
+  },
+  {
+   "what": "Sipayik (Pleasant Point)",
+   "dries 10 ft or more": 5.7,
+   "dries 6 to 10 ft": 4.8,
+   "dries 3 to 6 ft": 2.6,
+   "dries 0 to 3 ft": 1.7,
+   "water 0 to 3 ft": 2.6,
+   "total": 17.3
+  },
+  {
+   "what": "Near Shackford Head (Eastport)",
+   "dries 10 ft or more": 2.3,
+   "dries 6 to 10 ft": 2.0,
+   "dries 3 to 6 ft": 1.4,
+   "dries 0 to 3 ft": 3.4,
+   "water 0 to 3 ft": 1.7,
+   "total": 10.8
+  },
+  {
+   "what": "Pirates Creek in Johnson Bay (Lubec)",
+   "dries 10 ft or more": 5.1,
+   "dries 6 to 10 ft": 0.9,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 6.0
+  },
+  {
+   "what": "Half Moon Cove (Eastport)",
+   "dries 10 ft or more": 4.5,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 4.8
+  },
+  {
+   "what": "Eastport waterfront",
+   "dries 10 ft or more": 0.6,
+   "dries 6 to 10 ft": 0.3,
+   "dries 3 to 6 ft": 0.3,
+   "dries 0 to 3 ft": 0.9,
+   "water 0 to 3 ft": 0.3,
+   "total": 2.3
+  }
+ ],
+ "byTown": [
+  {
+   "what": "Lubec",
+   "dries 10 ft or more": 569.1,
+   "dries 6 to 10 ft": 560.0,
+   "dries 3 to 6 ft": 436.4,
+   "dries 0 to 3 ft": 493.4,
+   "water 0 to 3 ft": 389.4,
+   "total": 2448.3
+  },
+  {
+   "what": "Pembroke",
+   "dries 10 ft or more": 383.4,
+   "dries 6 to 10 ft": 323.4,
+   "dries 3 to 6 ft": 341.2,
+   "dries 0 to 3 ft": 399.9,
+   "water 0 to 3 ft": 334.4,
+   "total": 1782.3
+  },
+  {
+   "what": "Trescott Twp",
+   "dries 10 ft or more": 287.7,
+   "dries 6 to 10 ft": 330.2,
+   "dries 3 to 6 ft": 274.6,
+   "dries 0 to 3 ft": 259.9,
+   "water 0 to 3 ft": 257.9,
+   "total": 1410.2
+  },
+  {
+   "what": "Edmunds Twp",
+   "dries 10 ft or more": 266.4,
+   "dries 6 to 10 ft": 287.4,
+   "dries 3 to 6 ft": 267.8,
+   "dries 0 to 3 ft": 289.9,
+   "water 0 to 3 ft": 254.2,
+   "total": 1365.7
+  },
+  {
+   "what": "Perry",
+   "dries 10 ft or more": 273.8,
+   "dries 6 to 10 ft": 308.1,
+   "dries 3 to 6 ft": 265.8,
+   "dries 0 to 3 ft": 258.7,
+   "water 0 to 3 ft": 232.1,
+   "total": 1338.5
+  },
+  {
+   "what": "Eastport",
+   "dries 10 ft or more": 224.7,
+   "dries 6 to 10 ft": 278.6,
+   "dries 3 to 6 ft": 169.2,
+   "dries 0 to 3 ft": 182.2,
+   "water 0 to 3 ft": 201.8,
+   "total": 1056.5
+  },
+  {
+   "what": "Dennysville",
+   "dries 10 ft or more": 15.9,
+   "dries 6 to 10 ft": 15.9,
+   "dries 3 to 6 ft": 66.3,
+   "dries 0 to 3 ft": 67.2,
+   "water 0 to 3 ft": 18.1,
+   "total": 183.4
+  },
+  {
+   "what": "Washington County Island",
+   "dries 10 ft or more": 19.6,
+   "dries 6 to 10 ft": 2.0,
+   "dries 3 to 6 ft": 2.3,
+   "dries 0 to 3 ft": 2.3,
+   "water 0 to 3 ft": 9.4,
+   "total": 35.4
+  },
+  {
+   "what": "Pleasant Point",
+   "dries 10 ft or more": 6.8,
+   "dries 6 to 10 ft": 0.9,
+   "dries 3 to 6 ft": 0.0,
+   "dries 0 to 3 ft": 0.0,
+   "water 0 to 3 ft": 0.0,
+   "total": 7.7
+  }
+ ],
+ "byArea": [
+  {
+   "what": "Dennys Bay",
+   "dries 10 ft or more": 241.5,
+   "dries 6 to 10 ft": 340.1,
+   "dries 3 to 6 ft": 422.5,
+   "dries 0 to 3 ft": 464.2,
+   "water 0 to 3 ft": 308.6,
+   "total": 1776.9
+  },
+  {
+   "what": "Bar Harbor",
+   "dries 10 ft or more": 313.4,
+   "dries 6 to 10 ft": 468.2,
+   "dries 3 to 6 ft": 299.6,
+   "dries 0 to 3 ft": 296.7,
+   "water 0 to 3 ft": 298.1,
+   "total": 1676.0
+  },
+  {
+   "what": "The Falls",
+   "dries 10 ft or more": 350.3,
+   "dries 6 to 10 ft": 448.1,
+   "dries 3 to 6 ft": 305.5,
+   "dries 0 to 3 ft": 303.5,
+   "water 0 to 3 ft": 201.2,
+   "total": 1608.6
+  },
+  {
+   "what": "Whiting Bay",
+   "dries 10 ft or more": 182.2,
+   "dries 6 to 10 ft": 231.3,
+   "dries 3 to 6 ft": 232.1,
+   "dries 0 to 3 ft": 240.6,
+   "water 0 to 3 ft": 280.3,
+   "total": 1166.5
+  },
+  {
+   "what": "South Bay",
+   "dries 10 ft or more": 157.3,
+   "dries 6 to 10 ft": 194.1,
+   "dries 3 to 6 ft": 170.9,
+   "dries 0 to 3 ft": 208.6,
+   "water 0 to 3 ft": 178.3,
+   "total": 909.1
+  },
+  {
+   "what": "East Bay",
+   "dries 10 ft or more": 135.5,
+   "dries 6 to 10 ft": 127.5,
+   "dries 3 to 6 ft": 137.7,
+   "dries 0 to 3 ft": 121.6,
+   "water 0 to 3 ft": 107.7,
+   "total": 630.0
+  },
+  {
+   "what": "Pennamaquan",
+   "dries 10 ft or more": 136.6,
+   "dries 6 to 10 ft": 99.2,
+   "dries 3 to 6 ft": 108.3,
+   "dries 0 to 3 ft": 128.4,
+   "water 0 to 3 ft": 139.7,
+   "total": 612.1
+  },
+  {
+   "what": "none",
+   "dries 10 ft or more": 362.8,
+   "dries 6 to 10 ft": 53.0,
+   "dries 3 to 6 ft": 31.7,
+   "dries 0 to 3 ft": 49.6,
+   "water 0 to 3 ft": 47.6,
+   "total": 544.7
+  },
+  {
+   "what": "Johnson Bay",
+   "dries 10 ft or more": 140.0,
+   "dries 6 to 10 ft": 86.4,
+   "dries 3 to 6 ft": 78.8,
+   "dries 0 to 3 ft": 108.8,
+   "water 0 to 3 ft": 118.2,
+   "total": 532.2
+  },
+  {
+   "what": "Cobscook Bay State Park",
+   "dries 10 ft or more": 27.8,
+   "dries 6 to 10 ft": 58.4,
+   "dries 3 to 6 ft": 36.6,
+   "dries 0 to 3 ft": 31.5,
+   "water 0 to 3 ft": 17.6,
+   "total": 171.7
+  }
+ ],
+ "wormFlats2005ByBand": [
+  {
+   "what": "blood",
+   "dries 10 ft or more": 2.3,
+   "dries 6 to 10 ft": 57.5,
+   "dries 3 to 6 ft": 38.3,
+   "dries 0 to 3 ft": 49.0,
+   "water 0 to 3 ft": 77.1,
+   "total": 224.2
+  },
+  {
+   "what": "sand",
+   "dries 10 ft or more": 2.8,
+   "dries 6 to 10 ft": 35.4,
+   "dries 3 to 6 ft": 43.6,
+   "dries 0 to 3 ft": 43.6,
+   "water 0 to 3 ft": 26.9,
+   "total": 152.5
+  }
+ ],
+ "eelgrass1997ByBand": [
+  {
+   "what": "3",
+   "dries 10 ft or more": 2.0,
+   "dries 6 to 10 ft": 2.0,
+   "dries 3 to 6 ft": 21.0,
+   "dries 0 to 3 ft": 150.8,
+   "water 0 to 3 ft": 248.3,
+   "total": 424.0
+  },
+  {
+   "what": "2",
+   "dries 10 ft or more": 0.3,
+   "dries 6 to 10 ft": 2.0,
+   "dries 3 to 6 ft": 7.7,
+   "dries 0 to 3 ft": 129.5,
+   "water 0 to 3 ft": 154.2,
+   "total": 293.6
+  },
+  {
+   "what": "1",
+   "dries 10 ft or more": 0.0,
+   "dries 6 to 10 ft": 1.4,
+   "dries 3 to 6 ft": 1.7,
+   "dries 0 to 3 ft": 28.6,
+   "water 0 to 3 ft": 39.1,
+   "total": 70.8
+  },
+  {
+   "what": "4",
+   "dries 10 ft or more": 0.9,
+   "dries 6 to 10 ft": 1.1,
+   "dries 3 to 6 ft": 4.0,
+   "dries 0 to 3 ft": 42.2,
+   "water 0 to 3 ft": 21.8,
+   "total": 70.0
+  }
+ ],
+ "rules": {
+  "note": "Our reading of where each food lives, set against the state's maps. Not checked on the ground. A is the better guess, B the weaker one. The facts behind the rules are in findings.md.",
+  "clams": {
+   "A": "Ground that dries, mapped as mud flat, algal flat, coarse-grained flat or veneered ramp, inside a clam area harvesters and towns drew in 2010.",
+   "B": "Ground that dries and is one of those four flats but outside the 2010 clam areas; or inside a 2010 clam area on a beach, bar, eelgrass flat or other soft ground."
+  },
+  "mussels": {
+   "A": "Inside a 2010 mussel bed, or mapped as a mussel bar, in the lowest drying band (0 to 3 ft above low tide) or the water 0 to 3 ft deep.",
+   "B": "Inside a 2010 mussel bed, or mapped as a mussel bar, 3 to 6 ft above low tide."
+  },
+  "periwinkles": {
+   "A": "Ledge or boulders that dry, from the low-tide line to 10 ft above it.",
+   "B": "Ledge or boulders 10 to 15 ft above low tide or under 0 to 3 ft of water; or gravel beach and coarse-grained flat from the low-tide line to 10 ft above it."
+  },
+  "urchins": {
+   "A": "Water 0 to 3 ft deep over ledge, boulders, gravel or a coarse flat on the shore map; or over rock or gravel on the seafloor map where the shore map shows a channel or nothing.",
+   "B": "Ledge or boulders in the lowest drying band (0 to 3 ft above low tide), bare only near low water."
+  }
+ },
+ "foods": {
+  "clams": {
+   "rule": {
+    "A": "Ground that dries, mapped as mud flat, algal flat, coarse-grained flat or veneered ramp, inside a clam area harvesters and towns drew in 2010.",
+    "B": "Ground that dries and is one of those four flats but outside the 2010 clam areas; or inside a 2010 clam area on a beach, bar, eelgrass flat or other soft ground."
+   },
+   "aAcres": 2777.6,
+   "bAcres": 1883.2,
+   "aAcresInClosedWater": 71.7,
+   "bAcresInClosedWater": 102.9,
+   "aByBand": {
+    "dries 10 ft or more": 374.1,
+    "dries 6 to 10 ft": 1017.7,
+    "dries 3 to 6 ft": 776.5,
+    "dries 0 to 3 ft": 609.3
+   },
+   "aByGround": {
+    "algal flat": 1572.0,
+    "mud flat": 1076.6,
+    "coarse-grained flat": 113.4,
+    "veneered ramp": 15.6
+   },
+   "byTown": [
+    {
+     "what": "Lubec",
+     "A": 916.5,
+     "B": 319.4
+    },
+    {
+     "what": "Pembroke",
+     "A": 574.2,
+     "B": 255.1
+    },
+    {
+     "what": "Perry",
+     "A": 488.6,
+     "B": 255.3
+    },
+    {
+     "what": "Eastport",
+     "A": 395.3,
+     "B": 171.7
+    },
+    {
+     "what": "Trescott Twp",
+     "A": 206.0,
+     "B": 418.3
+    },
+    {
+     "what": "Edmunds Twp",
+     "A": 195.8,
+     "B": 353.7
+    },
+    {
+     "what": "Pleasant Point",
+     "A": 0.9,
+     "B": 1.1
+    },
+    {
+     "what": "Dennysville",
+     "A": 0.3,
+     "B": 106.0
+    },
+    {
+     "what": "Washington County Island",
+     "A": 0.0,
+     "B": 2.6
+    }
+   ],
+   "byArea": [
+    {
+     "what": "Bar Harbor",
+     "A": 670.5,
+     "B": 306.4
+    },
+    {
+     "what": "The Falls",
+     "A": 601.9,
+     "B": 257.3
+    },
+    {
+     "what": "South Bay",
+     "A": 408.1,
+     "B": 82.5
+    },
+    {
+     "what": "Dennys Bay",
+     "A": 343.8,
+     "B": 451.5
+    },
+    {
+     "what": "East Bay",
+     "A": 258.7,
+     "B": 85.3
+    },
+    {
+     "what": "Pennamaquan",
+     "A": 219.6,
+     "B": 70.0
+    },
+    {
+     "what": "Johnson Bay",
+     "A": 110.2,
+     "B": 111.9
+    },
+    {
+     "what": "Whiting Bay",
+     "A": 66.3,
+     "B": 381.5
+    },
+    {
+     "what": "Cobscook Bay State Park",
+     "A": 53.8,
+     "B": 47.9
+    },
+    {
+     "what": "none",
+     "A": 44.5,
+     "B": 89.0
+    }
+   ],
+   "blocksWithA": 866,
+   "leadingBlocks": [
+    {
+     "row": 29,
+     "col": 79,
+     "lat": 44.923,
+     "lon": -67.01798,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 13.89,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 31,
+     "col": 79,
+     "lat": 44.91911,
+     "lon": -67.01798,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 13.6,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 44,
+     "col": 31,
+     "lat": 44.89382,
+     "lon": -67.14981,
+     "town": "Pembroke",
+     "area": "Dennys Bay",
+     "aAcres": 13.6,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 24,
+     "col": 74,
+     "lat": 44.93273,
+     "lon": -67.03171,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 12.47,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 29,
+     "col": 78,
+     "lat": 44.923,
+     "lon": -67.02072,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 11.9,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 31,
+     "col": 78,
+     "lat": 44.91911,
+     "lon": -67.02072,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 11.9,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 32,
+     "col": 79,
+     "lat": 44.91716,
+     "lon": -67.01798,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 11.9,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 61,
+     "col": 50,
+     "lat": 44.86074,
+     "lon": -67.09762,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 11.9,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 69,
+     "col": 44,
+     "lat": 44.84516,
+     "lon": -67.1141,
+     "town": "Trescott Twp",
+     "area": "The Falls",
+     "aAcres": 11.9,
+     "bAcres": 0.57,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 22,
+     "col": 74,
+     "lat": 44.93662,
+     "lon": -67.03171,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 11.62,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 26,
+     "col": 60,
+     "lat": 44.92884,
+     "lon": -67.07016,
+     "town": "Perry",
+     "area": "Bar Harbor",
+     "aAcres": 11.34,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 41,
+     "col": 30,
+     "lat": 44.89966,
+     "lon": -67.15256,
+     "town": "Pembroke",
+     "area": "Dennys Bay",
+     "aAcres": 11.34,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 44,
+     "col": 30,
+     "lat": 44.89382,
+     "lon": -67.15256,
+     "town": "Pembroke",
+     "area": "Dennys Bay",
+     "aAcres": 11.34,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 66,
+     "col": 48,
+     "lat": 44.851,
+     "lon": -67.10312,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 11.34,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 14,
+     "col": 70,
+     "lat": 44.95216,
+     "lon": -67.0427,
+     "town": "Perry",
+     "area": "Bar Harbor",
+     "aAcres": 11.05,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 30,
+     "col": 79,
+     "lat": 44.92105,
+     "lon": -67.01798,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 11.05,
+     "bAcres": 0.57,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 68,
+     "col": 46,
+     "lat": 44.8471,
+     "lon": -67.10862,
+     "town": "Trescott Twp",
+     "area": "The Falls",
+     "aAcres": 11.05,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 14,
+     "col": 69,
+     "lat": 44.95216,
+     "lon": -67.04544,
+     "town": "Perry",
+     "area": "Bar Harbor",
+     "aAcres": 10.77,
+     "bAcres": 0.85,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 39,
+     "col": 29,
+     "lat": 44.90355,
+     "lon": -67.1553,
+     "town": "Pembroke",
+     "area": "Dennys Bay",
+     "aAcres": 10.77,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 43,
+     "col": 31,
+     "lat": 44.89577,
+     "lon": -67.14981,
+     "town": "Pembroke",
+     "area": "Dennys Bay",
+     "aAcres": 10.77,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 64,
+     "col": 51,
+     "lat": 44.85489,
+     "lon": -67.09488,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 10.77,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 69,
+     "col": 43,
+     "lat": 44.84516,
+     "lon": -67.11686,
+     "town": "Trescott Twp",
+     "area": "The Falls",
+     "aAcres": 10.77,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 22,
+     "col": 31,
+     "lat": 44.93662,
+     "lon": -67.14981,
+     "town": "Pembroke",
+     "area": "Pennamaquan",
+     "aAcres": 10.49,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 24,
+     "col": 71,
+     "lat": 44.93273,
+     "lon": -67.03995,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 10.49,
+     "bAcres": 1.42,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 29,
+     "col": 77,
+     "lat": 44.923,
+     "lon": -67.02347,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 10.49,
+     "bAcres": 0.57,
+     "closedAcres": 0.0
+    }
+   ]
+  },
+  "mussels": {
+   "rule": {
+    "A": "Inside a 2010 mussel bed, or mapped as a mussel bar, in the lowest drying band (0 to 3 ft above low tide) or the water 0 to 3 ft deep.",
+    "B": "Inside a 2010 mussel bed, or mapped as a mussel bar, 3 to 6 ft above low tide."
+   },
+   "aAcres": 674.8,
+   "bAcres": 219.9,
+   "aAcresInClosedWater": 25.2,
+   "bAcresInClosedWater": 10.2,
+   "aByBand": {
+    "dries 0 to 3 ft": 339.2,
+    "water 0 to 3 ft": 335.5
+   },
+   "aByGround": {
+    "mud flat": 146.8,
+    "eelgrass flat": 113.4,
+    "tidal channel 2 to 4 knots": 85.0,
+    "algal flat": 69.1,
+    "ledge": 68.0,
+    "tidal channel under 2 knots": 43.6,
+    "estuarine channel": 41.9,
+    "coarse-grained flat": 32.9,
+    "boulder ramp": 23.5,
+    "mud flat below low tide": 22.4,
+    "mussel bar": 6.0,
+    "veneered ramp": 5.1,
+    "river channel between the tide lines": 4.0,
+    "not mapped": 3.4,
+    "fan delta": 2.8,
+    "mixed sand and gravel beach": 2.0,
+    "gravel beach": 1.7,
+    "swash bar": 1.1,
+    "man-made land": 0.9,
+    "tidal channel over 4 knots": 0.6,
+    "low-energy beach": 0.3,
+    "estuarine flood channel": 0.3
+   },
+   "byTown": [
+    {
+     "what": "Lubec",
+     "A": 512.7,
+     "B": 158.4
+    },
+    {
+     "what": "Trescott Twp",
+     "A": 62.9,
+     "B": 30.3
+    },
+    {
+     "what": "Pembroke",
+     "A": 52.1,
+     "B": 10.5
+    },
+    {
+     "what": "Edmunds Twp",
+     "A": 28.3,
+     "B": 16.2
+    },
+    {
+     "what": "Perry",
+     "A": 15.9,
+     "B": 3.1
+    },
+    {
+     "what": "Eastport",
+     "A": 1.4,
+     "B": 0.6
+    },
+    {
+     "what": "Dennysville",
+     "A": 1.4,
+     "B": 0.9
+    }
+   ],
+   "byArea": [
+    {
+     "what": "South Bay",
+     "A": 313.4,
+     "B": 103.7
+    },
+    {
+     "what": "The Falls",
+     "A": 158.7,
+     "B": 38.5
+    },
+    {
+     "what": "Johnson Bay",
+     "A": 67.7,
+     "B": 23.0
+    },
+    {
+     "what": "Whiting Bay",
+     "A": 61.2,
+     "B": 37.1
+    },
+    {
+     "what": "Pennamaquan",
+     "A": 26.1,
+     "B": 4.8
+    },
+    {
+     "what": "Dennys Bay",
+     "A": 24.1,
+     "B": 6.2
+    },
+    {
+     "what": "Bar Harbor",
+     "A": 15.9,
+     "B": 3.7
+    },
+    {
+     "what": "East Bay",
+     "A": 7.4,
+     "B": 1.7
+    },
+    {
+     "what": "none",
+     "A": 0.3,
+     "B": 1.1
+    }
+   ],
+   "blocksWithA": 346,
+   "leadingBlocks": [
+    {
+     "row": 71,
+     "col": 69,
+     "lat": 44.84126,
+     "lon": -67.04544,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 11.05,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 71,
+     "col": 70,
+     "lat": 44.84126,
+     "lon": -67.0427,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 10.2,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 66,
+     "col": 72,
+     "lat": 44.851,
+     "lon": -67.0372,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 9.35,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 56,
+     "col": 48,
+     "lat": 44.87047,
+     "lon": -67.10312,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 9.07,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 64,
+     "col": 45,
+     "lat": 44.85489,
+     "lon": -67.11136,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 9.07,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 64,
+     "col": 71,
+     "lat": 44.85489,
+     "lon": -67.03995,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 8.79,
+     "bAcres": 1.13,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 70,
+     "col": 70,
+     "lat": 44.84322,
+     "lon": -67.0427,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 8.79,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 70,
+     "col": 69,
+     "lat": 44.84322,
+     "lon": -67.04544,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 8.5,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 65,
+     "col": 45,
+     "lat": 44.85295,
+     "lon": -67.11136,
+     "town": "Trescott Twp",
+     "area": "The Falls",
+     "aAcres": 7.94,
+     "bAcres": 1.7,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 68,
+     "col": 68,
+     "lat": 44.8471,
+     "lon": -67.04818,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 7.94,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 84,
+     "col": 29,
+     "lat": 44.81594,
+     "lon": -67.1553,
+     "town": "Edmunds Twp",
+     "area": "Whiting Bay",
+     "aAcres": 7.94,
+     "bAcres": 2.27,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 51,
+     "col": 54,
+     "lat": 44.8802,
+     "lon": -67.08664,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 7.65,
+     "bAcres": 1.7,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 73,
+     "col": 66,
+     "lat": 44.83737,
+     "lon": -67.05368,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 7.65,
+     "bAcres": 0.85,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 63,
+     "col": 47,
+     "lat": 44.85684,
+     "lon": -67.10586,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 7.37,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 66,
+     "col": 68,
+     "lat": 44.851,
+     "lon": -67.04818,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 7.37,
+     "bAcres": 1.13,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 83,
+     "col": 30,
+     "lat": 44.81789,
+     "lon": -67.15256,
+     "town": "Edmunds Twp",
+     "area": "Whiting Bay",
+     "aAcres": 7.37,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 54,
+     "col": 51,
+     "lat": 44.87436,
+     "lon": -67.09488,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 6.52,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 55,
+     "col": 48,
+     "lat": 44.87242,
+     "lon": -67.10312,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 6.52,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 62,
+     "col": 71,
+     "lat": 44.85879,
+     "lon": -67.03995,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 6.52,
+     "bAcres": 2.55,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 61,
+     "col": 71,
+     "lat": 44.86074,
+     "lon": -67.03995,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 6.23,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 65,
+     "col": 74,
+     "lat": 44.85295,
+     "lon": -67.03171,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 6.23,
+     "bAcres": 0.85,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 73,
+     "col": 67,
+     "lat": 44.83737,
+     "lon": -67.05094,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 6.23,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 75,
+     "col": 66,
+     "lat": 44.83347,
+     "lon": -67.05368,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 6.23,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 65,
+     "col": 46,
+     "lat": 44.85295,
+     "lon": -67.10862,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 5.95,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 74,
+     "col": 66,
+     "lat": 44.83543,
+     "lon": -67.05368,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 5.95,
+     "bAcres": 0.57,
+     "closedAcres": 0.0
+    }
+   ]
+  },
+  "periwinkles": {
+   "rule": {
+    "A": "Ledge or boulders that dry, from the low-tide line to 10 ft above it.",
+    "B": "Ledge or boulders 10 to 15 ft above low tide or under 0 to 3 ft of water; or gravel beach and coarse-grained flat from the low-tide line to 10 ft above it."
+   },
+   "aAcres": 1231.1,
+   "bAcres": 822.1,
+   "aAcresInClosedWater": 44.5,
+   "bAcresInClosedWater": 34.0,
+   "aByBand": {
+    "dries 6 to 10 ft": 538.2,
+    "dries 3 to 6 ft": 375.2,
+    "dries 0 to 3 ft": 317.7
+   },
+   "aByGround": {
+    "ledge": 1057.1,
+    "boulder ramp": 174.0
+   },
+   "byTown": [
+    {
+     "what": "Lubec",
+     "A": 321.1,
+     "B": 216.0
+    },
+    {
+     "what": "Pembroke",
+     "A": 259.9,
+     "B": 208.3
+    },
+    {
+     "what": "Edmunds Twp",
+     "A": 208.6,
+     "B": 100.3
+    },
+    {
+     "what": "Trescott Twp",
+     "A": 159.8,
+     "B": 91.8
+    },
+    {
+     "what": "Perry",
+     "A": 145.7,
+     "B": 94.4
+    },
+    {
+     "what": "Eastport",
+     "A": 118.2,
+     "B": 102.0
+    },
+    {
+     "what": "Dennysville",
+     "A": 12.8,
+     "B": 6.5
+    },
+    {
+     "what": "Washington County Island",
+     "A": 4.5,
+     "B": 2.8
+    },
+    {
+     "what": "Pleasant Point",
+     "A": 0.6,
+     "B": 0.0
+    }
+   ],
+   "byArea": [
+    {
+     "what": "Dennys Bay",
+     "A": 276.6,
+     "B": 144.0
+    },
+    {
+     "what": "The Falls",
+     "A": 199.8,
+     "B": 116.2
+    },
+    {
+     "what": "Bar Harbor",
+     "A": 158.4,
+     "B": 138.0
+    },
+    {
+     "what": "Whiting Bay",
+     "A": 147.9,
+     "B": 69.4
+    },
+    {
+     "what": "South Bay",
+     "A": 109.7,
+     "B": 84.7
+    },
+    {
+     "what": "Johnson Bay",
+     "A": 95.8,
+     "B": 71.7
+    },
+    {
+     "what": "Pennamaquan",
+     "A": 87.9,
+     "B": 94.4
+    },
+    {
+     "what": "East Bay",
+     "A": 78.2,
+     "B": 51.3
+    },
+    {
+     "what": "none",
+     "A": 54.4,
+     "B": 45.9
+    },
+    {
+     "what": "Cobscook Bay State Park",
+     "A": 22.4,
+     "B": 6.5
+    }
+   ],
+   "blocksWithA": 1208,
+   "leadingBlocks": [
+    {
+     "row": 50,
+     "col": 22,
+     "lat": 44.88214,
+     "lon": -67.17453,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 5.67,
+     "bAcres": 0.0,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 55,
+     "col": 51,
+     "lat": 44.87242,
+     "lon": -67.09488,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 5.38,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 20,
+     "col": 75,
+     "lat": 44.9405,
+     "lon": -67.02896,
+     "town": "Eastport",
+     "area": "",
+     "aAcres": 5.1,
+     "bAcres": 0.85,
+     "closedAcres": 6.52
+    },
+    {
+     "row": 49,
+     "col": 24,
+     "lat": 44.8841,
+     "lon": -67.16904,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 5.1,
+     "bAcres": 1.42,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 49,
+     "col": 25,
+     "lat": 44.8841,
+     "lon": -67.16629,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 5.1,
+     "bAcres": 0.85,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 49,
+     "col": 46,
+     "lat": 44.8841,
+     "lon": -67.10862,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 4.82,
+     "bAcres": 0.57,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 49,
+     "col": 66,
+     "lat": 44.8841,
+     "lon": -67.05368,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 4.82,
+     "bAcres": 1.98,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 51,
+     "col": 22,
+     "lat": 44.8802,
+     "lon": -67.17453,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 4.53,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 54,
+     "col": 49,
+     "lat": 44.87436,
+     "lon": -67.10037,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 4.53,
+     "bAcres": 1.7,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 54,
+     "col": 50,
+     "lat": 44.87436,
+     "lon": -67.09762,
+     "town": "Lubec",
+     "area": "The Falls",
+     "aAcres": 4.53,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 46,
+     "col": 22,
+     "lat": 44.88993,
+     "lon": -67.17453,
+     "town": "Washington County Island",
+     "area": "Dennys Bay",
+     "aAcres": 4.25,
+     "bAcres": 1.13,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 46,
+     "col": 40,
+     "lat": 44.88993,
+     "lon": -67.12509,
+     "town": "Pembroke",
+     "area": "The Falls",
+     "aAcres": 4.25,
+     "bAcres": 1.7,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 50,
+     "col": 24,
+     "lat": 44.88214,
+     "lon": -67.16904,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 4.25,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 15,
+     "col": 72,
+     "lat": 44.95022,
+     "lon": -67.0372,
+     "town": "Perry",
+     "area": "",
+     "aAcres": 3.97,
+     "bAcres": 0.28,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 28,
+     "col": 64,
+     "lat": 44.92494,
+     "lon": -67.05918,
+     "town": "Perry",
+     "area": "Bar Harbor",
+     "aAcres": 3.97,
+     "bAcres": 1.7,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 31,
+     "col": 73,
+     "lat": 44.91911,
+     "lon": -67.03446,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 3.97,
+     "bAcres": 2.27,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 7,
+     "col": 68,
+     "lat": 44.96577,
+     "lon": -67.04818,
+     "town": "Perry",
+     "area": "",
+     "aAcres": 3.68,
+     "bAcres": 0.85,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 16,
+     "col": 72,
+     "lat": 44.94828,
+     "lon": -67.0372,
+     "town": "Eastport",
+     "area": "",
+     "aAcres": 3.68,
+     "bAcres": 1.42,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 45,
+     "col": 16,
+     "lat": 44.89187,
+     "lon": -67.19101,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 3.68,
+     "bAcres": 1.42,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 46,
+     "col": 17,
+     "lat": 44.88993,
+     "lon": -67.18827,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 3.68,
+     "bAcres": 1.13,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 49,
+     "col": 26,
+     "lat": 44.8841,
+     "lon": -67.16354,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 3.68,
+     "bAcres": 0.57,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 51,
+     "col": 21,
+     "lat": 44.8802,
+     "lon": -67.17728,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 3.68,
+     "bAcres": 0.85,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 56,
+     "col": 30,
+     "lat": 44.87047,
+     "lon": -67.15256,
+     "town": "Edmunds Twp",
+     "area": "Whiting Bay",
+     "aAcres": 3.68,
+     "bAcres": 1.42,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 57,
+     "col": 82,
+     "lat": 44.86853,
+     "lon": -67.00974,
+     "town": "Lubec",
+     "area": "Johnson Bay",
+     "aAcres": 3.68,
+     "bAcres": 2.27,
+     "closedAcres": 0.0
+    },
+    {
+     "row": 18,
+     "col": 70,
+     "lat": 44.94439,
+     "lon": -67.0427,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 3.4,
+     "bAcres": 1.13,
+     "closedAcres": 0.0
+    }
+   ]
+  },
+  "urchins": {
+   "rule": {
+    "A": "Water 0 to 3 ft deep over ledge, boulders, gravel or a coarse flat on the shore map; or over rock or gravel on the seafloor map where the shore map shows a channel or nothing.",
+    "B": "Ledge or boulders in the lowest drying band (0 to 3 ft above low tide), bare only near low water."
+   },
+   "aAcres": 331.0,
+   "bAcres": 317.7,
+   "aAcresInClosedWater": 10.5,
+   "bAcresInClosedWater": 7.9,
+   "aByBand": {
+    "water 0 to 3 ft": 331.0
+   },
+   "aByGround": {
+    "ledge": 125.0,
+    "tidal channel 2 to 4 knots": 65.7,
+    "boulder ramp": 55.5,
+    "coarse-grained flat": 50.7,
+    "coarse-grained flat below low tide": 16.7,
+    "tidal channel under 2 knots": 4.3,
+    "tidal channel over 4 knots": 4.3,
+    "not mapped": 4.0,
+    "gravel beach": 4.0,
+    "man-made land": 0.9
+   },
+   "byTown": [
+    {
+     "what": "Lubec",
+     "A": 112.8,
+     "B": 88.1
+    },
+    {
+     "what": "Pembroke",
+     "A": 76.2,
+     "B": 70.3
+    },
+    {
+     "what": "Eastport",
+     "A": 49.3,
+     "B": 38.0
+    },
+    {
+     "what": "Edmunds Twp",
+     "A": 37.4,
+     "B": 54.7
+    },
+    {
+     "what": "Trescott Twp",
+     "A": 27.8,
+     "B": 39.1
+    },
+    {
+     "what": "Perry",
+     "A": 25.8,
+     "B": 25.5
+    },
+    {
+     "what": "Washington County Island",
+     "A": 1.7,
+     "B": 1.4
+    },
+    {
+     "what": "Dennysville",
+     "A": 0.0,
+     "B": 0.6
+    }
+   ],
+   "byArea": [
+    {
+     "what": "Dennys Bay",
+     "A": 56.1,
+     "B": 71.4
+    },
+    {
+     "what": "South Bay",
+     "A": 55.3,
+     "B": 26.6
+    },
+    {
+     "what": "Bar Harbor",
+     "A": 49.9,
+     "B": 38.8
+    },
+    {
+     "what": "The Falls",
+     "A": 47.3,
+     "B": 60.1
+    },
+    {
+     "what": "Johnson Bay",
+     "A": 45.1,
+     "B": 30.6
+    },
+    {
+     "what": "Pennamaquan",
+     "A": 28.1,
+     "B": 22.7
+    },
+    {
+     "what": "Whiting Bay",
+     "A": 23.2,
+     "B": 35.1
+    },
+    {
+     "what": "East Bay",
+     "A": 17.6,
+     "B": 15.9
+    },
+    {
+     "what": "none",
+     "A": 7.4,
+     "B": 12.5
+    },
+    {
+     "what": "Cobscook Bay State Park",
+     "A": 1.1,
+     "B": 4.0
+    }
+   ],
+   "blocksWithA": 545,
+   "leadingBlocks": [
+    {
+     "row": 70,
+     "col": 69,
+     "lat": 44.84322,
+     "lon": -67.04544,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 3.97,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 39,
+     "col": 45,
+     "lat": 44.90355,
+     "lon": -67.11136,
+     "town": "Pembroke",
+     "area": "Pennamaquan",
+     "aAcres": 2.83,
+     "bAcres": 1.42,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 66,
+     "col": 73,
+     "lat": 44.851,
+     "lon": -67.03446,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 2.83,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 40,
+     "col": 23,
+     "lat": 44.90161,
+     "lon": -67.17178,
+     "town": "Pembroke",
+     "area": "Dennys Bay",
+     "aAcres": 2.55,
+     "bAcres": 0.28,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 42,
+     "col": 38,
+     "lat": 44.89772,
+     "lon": -67.13058,
+     "town": "Pembroke",
+     "area": "The Falls",
+     "aAcres": 2.55,
+     "bAcres": 0.28,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 45,
+     "col": 74,
+     "lat": 44.89187,
+     "lon": -67.03171,
+     "town": "Lubec",
+     "area": "Johnson Bay",
+     "aAcres": 2.55,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 1
+    },
+    {
+     "row": 53,
+     "col": 27,
+     "lat": 44.87631,
+     "lon": -67.1608,
+     "town": "Edmunds Twp",
+     "area": "Dennys Bay",
+     "aAcres": 2.55,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 66,
+     "col": 68,
+     "lat": 44.851,
+     "lon": -67.04818,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 2.55,
+     "bAcres": 0.28,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 40,
+     "col": 24,
+     "lat": 44.90161,
+     "lon": -67.16904,
+     "town": "Pembroke",
+     "area": "Dennys Bay",
+     "aAcres": 2.27,
+     "bAcres": 0.28,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 41,
+     "col": 38,
+     "lat": 44.89966,
+     "lon": -67.13058,
+     "town": "Pembroke",
+     "area": "The Falls",
+     "aAcres": 2.27,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 44,
+     "col": 73,
+     "lat": 44.89382,
+     "lon": -67.03446,
+     "town": "Lubec",
+     "area": "Johnson Bay",
+     "aAcres": 1.98,
+     "bAcres": 1.42,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 68,
+     "col": 70,
+     "lat": 44.8471,
+     "lon": -67.0427,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 1.98,
+     "bAcres": 0.57,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 71,
+     "col": 69,
+     "lat": 44.84126,
+     "lon": -67.04544,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 1.98,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 18,
+     "col": 73,
+     "lat": 44.94439,
+     "lon": -67.03446,
+     "town": "Eastport",
+     "area": "",
+     "aAcres": 1.7,
+     "bAcres": 1.42,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 30,
+     "col": 75,
+     "lat": 44.92105,
+     "lon": -67.02896,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 1.7,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 34,
+     "col": 74,
+     "lat": 44.91327,
+     "lon": -67.03171,
+     "town": "Eastport",
+     "area": "Bar Harbor",
+     "aAcres": 1.7,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 35,
+     "col": 42,
+     "lat": 44.91133,
+     "lon": -67.1196,
+     "town": "Pembroke",
+     "area": "Pennamaquan",
+     "aAcres": 1.7,
+     "bAcres": 0.85,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 49,
+     "col": 66,
+     "lat": 44.8841,
+     "lon": -67.05368,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 1.7,
+     "bAcres": 0.85,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 3
+    },
+    {
+     "row": 57,
+     "col": 82,
+     "lat": 44.86853,
+     "lon": -67.00974,
+     "town": "Lubec",
+     "area": "Johnson Bay",
+     "aAcres": 1.7,
+     "bAcres": 1.42,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 1
+    },
+    {
+     "row": 64,
+     "col": 87,
+     "lat": 44.85489,
+     "lon": -66.996,
+     "town": "Lubec",
+     "area": "Johnson Bay",
+     "aAcres": 1.7,
+     "bAcres": 0.0,
+     "closedAcres": 3.68,
+     "urchinSurveySitesWithin1000ft": 2
+    },
+    {
+     "row": 66,
+     "col": 72,
+     "lat": 44.851,
+     "lon": -67.0372,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 1.7,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 69,
+     "col": 69,
+     "lat": 44.84516,
+     "lon": -67.04544,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 1.7,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 70,
+     "col": 70,
+     "lat": 44.84322,
+     "lon": -67.0427,
+     "town": "Lubec",
+     "area": "South Bay",
+     "aAcres": 1.7,
+     "bAcres": 0.28,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 20,
+     "col": 68,
+     "lat": 44.9405,
+     "lon": -67.04818,
+     "town": "Perry",
+     "area": "Bar Harbor",
+     "aAcres": 1.42,
+     "bAcres": 0.85,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    },
+    {
+     "row": 23,
+     "col": 33,
+     "lat": 44.93467,
+     "lon": -67.14432,
+     "town": "Pembroke",
+     "area": "Pennamaquan",
+     "aAcres": 1.42,
+     "bAcres": 0.0,
+     "closedAcres": 0.0,
+     "urchinSurveySitesWithin1000ft": 0
+    }
+   ]
+  }
+ },
+ "cautions": [
+  "The shore map is a 1976 series at 1:24,000; mud, sand and weed move. The seafloor map is broad-brush here.",
+  "The 2010 clam areas and mussel beds are harvesters' and towns' sketches around whole coves, not counts.",
+  "The band comes from a laser flown in October 2022, good to about 3 ft; about 5% of the ground is a guess.",
+  "No one has counted clams, mussels, periwinkles or urchins on this ground. A and B say where to look first."
+ ]
+}

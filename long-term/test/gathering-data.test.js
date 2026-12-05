@@ -66,3 +66,112 @@ test("gathering data: the guide names the three, the ground, and the shore-depth
     assert.ok(existsSync(new URL(`../data/netting/shore-depth/${f}`, import.meta.url)), `shore-depth/${f} is still there`);
   }
 });
+
+// ---------- the second pass: the ground at every shore point, and where the three could be ----------
+const csvRows = (p) => {
+  const lines = readFileSync(at(p), "utf8").trim().split("\n");
+  const head = lines[0].split(",");
+  return { head, rows: lines.slice(1).map((l) => l.split(",")) };
+};
+
+test("gathering data: the raw pulls are whole", () => {
+  const raw = csvRows("raw/state-layers-at-shore-points.csv");
+  assert.deepEqual(raw.head, ["lat", "lon", "shoreUnit", "seafloor", "clam2010", "mussel2010", "scallop2010", "razorClam2010", "pollutionArea", "eelgrass2010", "eelgrass1997", "rockweedSector", "wormFlat", "town"]);
+  assert.equal(raw.rows.length, 33973);
+  // the same points, in the same order, as the shore-depth grid
+  const grid = readFileSync(new URL("../data/netting/shore-depth/grid.csv", import.meta.url), "utf8").trim().split("\n");
+  assert.equal(grid.length - 1, raw.rows.length);
+  for (const i of [1, 2, 5000, 20000, 33973]) assert.equal(grid[i].split(",").slice(0, 2).join(","), raw.rows[i - 1].slice(0, 2).join(","));
+  assert.equal(raw.rows.filter((r) => r[2] === "F").length, 6518);
+  assert.equal(raw.rows.filter((r) => r[4] === "1").length, 3150 + 4364 + 3373 + 3141 + 1881 + 434 + 545 + 545 + 852 + 549 + 2 + 11 + 9 + 5 + 19 + 5 + 7 + 9 + 7 + 1 + 2 + 7 + 9);
+  assert.equal(csvRows("raw/shellfish-areas-2010.csv").rows.length, 88);
+  assert.equal(csvRows("raw/pollution-areas-2025.csv").rows.length, 16);
+  assert.equal(csvRows("raw/water-quality-stations-2025.csv").rows.length, 35);
+  const sites = csvRows("raw/urchin-dive-survey-sites.csv").rows;
+  assert.equal(sites.length, 252);
+  assert.equal(sites.reduce((n, r) => n + Number(r[3]), 0), 360);
+  assert.equal(csvRows("raw/urchin-dive-survey-region9-counts.csv").rows.length, 23);
+  assert.equal(csvRows("raw/daylight-low-tides-eastport.csv").rows.length, 13);
+  assert.equal(csvRows("raw/daylight-lows-below-minus-1ft.csv").rows.length, 43);
+  assert.ok(existsSync(at("raw/README.md")));
+});
+
+test("gathering data: every shore point has its ground and an A or B for each food", () => {
+  const { head, rows } = csvRows("ground-at-shore-points.csv");
+  assert.deepEqual(head, ["lat", "lon", "band", "lowTideFt", "measuredBy", "ground", "groundCode", "seafloor", "clamArea2010", "musselBed2010", "scallopGround2010", "waterClass", "closedArea", "eelgrass1997", "eelgrass2010", "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins"]);
+  assert.equal(rows.length, 33973);
+  const col = (name) => head.indexOf(name);
+  const classes = new Set(rows.map((r) => r[col("waterClass")]));
+  assert.deepEqual([...classes].sort(), ["approved", "conditionally approved", "not classed", "prohibited", "restricted"]);
+  for (const food of ["clams", "mussels", "periwinkles", "urchins"]) {
+    assert.deepEqual([...new Set(rows.map((r) => r[col(food)]))].sort(), ["", "A", "B"], food);
+  }
+  // the rules hold: clams only on ground that dries, urchins A only under water, periwinkles on rock or coarse ground
+  for (const r of rows) {
+    const band = r[col("band")];
+    if (r[col("clams")]) assert.ok(band.startsWith("dries"));
+    if (r[col("urchins")] === "A") assert.ok(!band.startsWith("dries"));
+    if (r[col("urchins")] === "B") assert.equal(band, "dries 0-3");
+    if (r[col("periwinkles")] === "A") assert.ok(["ledge", "boulder ramp", "boulder beach"].includes(r[col("ground")]));
+    if (r[col("mussels")] === "A") assert.ok(["dries 0-3", "0-1", "1-2", "2-3"].includes(band));
+    if (r[col("waterClass")] === "approved" || r[col("waterClass")] === "not classed") assert.equal(r[col("closedArea")], "");
+    else assert.ok(r[col("closedArea")]);
+  }
+});
+
+test("gathering data: the blocks and the bay-wide summary add up", () => {
+  const blocks = csvRows("ground-by-block.csv");
+  assert.equal(blocks.rows.length, 2154);
+  const sum = (name) => blocks.rows.reduce((n, r) => n + Number(r[blocks.head.indexOf(name)]), 0);
+  const s = json("ground-summary.json");
+  assert.match(s.what, /not used by the site/i);
+  assert.equal(s.points, 33973);
+  for (const [food, a] of [["clams", 2777.6], ["mussels", 674.8], ["periwinkles", 1231.1], ["urchins", 331]]) {
+    assert.equal(s.foods[food].aAcres, a);
+    assert.ok(Math.abs(sum(`${food}AAcres`) - a) < 12, `${food}: blocks and summary agree`);
+    assert.ok(s.rules[food].A && s.rules[food].B);
+    assert.ok(s.foods[food].leadingBlocks.length >= 20);
+  }
+  // counted acres stay within about 2% of the shore-depth band totals
+  const dries = Object.entries(s.bandAcres).filter(([k]) => k.startsWith("dries")).reduce((n, [, v]) => n + v, 0);
+  assert.ok(Math.abs(dries - 7932) / 7932 < 0.02);
+  assert.ok(Math.abs(s.bandAcres["water 0 to 3 ft"] - 1686) / 1686 < 0.02);
+  assert.equal(s.softFlatsThatDry.insideClamArea2010, s.foods.clams.aAcres);
+});
+
+test("gathering data: closures, the urchin survey and daylight low tides", () => {
+  const c = json("closures.json");
+  assert.equal(c.pollutionAreas.areas.length, 16);
+  const shut = c.pollutionAreas.areas.filter((a) => a.class !== "Approved");
+  assert.equal(shut.length, 13);
+  assert.ok(shut.every((a) => a.name && a.box.length === 4));
+  assert.equal(c.waterTests2025.stations.length, 35);
+  assert.deepEqual(c.waterTests2025.overApprovedLimit, ["ET008.00", "ET060.00", "ET063.00"]);
+  assert.ok(c.redTide.yearlyNotice.includes("mussels") && c.hotline.includes("1-800-232-4733"));
+
+  const u = json("urchin-survey.json");
+  assert.equal(u.countsByPeriodAndDepth.length, 15);
+  const first = u.countsByPeriodAndDepth[0];
+  assert.deepEqual([first.years, first.depthM, first.urchinsCounted, first.perSqM_ourArithmetic], ["2001-2005", "0-5", 70118, 43.8]);
+  assert.deepEqual(u.shareInShallowestBandPct, { "2001-2005": 41, "2006-2010": 49, "2011-2015": 52, "2016-2020": 69, "2021-2025": 72 });
+  assert.equal(u.sites.count, 210);
+  assert.equal(u.sites.list.filter((s) => s[2] === "sentinel").length, 21);
+  assert.ok(u.urchinGroundNearDiveSites.blocks > 100);
+
+  const t = json("low-tides-daylight.json");
+  assert.equal(t.byMonth.length, 13);
+  assert.deepEqual(t.year2027, { daylightLowsAtOrBelow0ft: 88, daylightLowsAtOrBelowMinus1ft: 43, daylightLowsAtOrBelowMinus2ft: 10 });
+  assert.deepEqual(t.daylightLowsAtOrBelowMinus1ft.find((r) => r[0] === "2027-08-04"), ["2027-08-04", "06:56", -2.445]);
+});
+
+test("gathering data: the write-up names its sources, and the site does not load this folder", () => {
+  const f = readFileSync(at("findings.md"), "utf8");
+  for (const h of ["## 1. The short version", "## 3. Clams and mussels", "## 4. Periwinkles", "## 5. Urchins", "## 8. What does not exist", "## Sources"]) assert.ok(f.includes(h), h);
+  assert.ok((f.match(/\]\(https:\/\//g) || []).length >= 30);
+  assert.ok(!/[—]/.test(f), "no long dashes");
+  const readme = readFileSync(at("README.md"), "utf8");
+  assert.ok(readme.includes("findings.md") && readme.includes("Nothing here is"));
+  for (const p of ["../app.js", "../js/fishing.js", "../js/topic.js", "../data/fishing-notes.js"]) {
+    assert.ok(!readFileSync(new URL(p, import.meta.url), "utf8").includes("data/gathering/ground"), p);
+  }
+});

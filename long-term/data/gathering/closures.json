@@ -1,0 +1,681 @@
+{
+ "what": "What is closed to digging clams and mussels on Cobscook Bay: the state's pollution areas, its water tests and the yearly red tide notice. Pulled Dec 5, 2026. Not used by the site. Closures change; the state's notices are the word on any day.",
+ "pulled": "2026-12-05",
+ "pollutionAreas": {
+  "note": "The state's 2025 classification layer, with names from the notices for growing areas ET (April 9, 2025) and EU (June 10, 2026). Prohibited and restricted ground may not be dug for clams, quahogs, oysters or mussels. Acres are the state's, for the whole area, water included. shorePoints counts the shore-depth points inside each.",
+  "areas": [
+   {
+    "area": "EU",
+    "section": "P3",
+    "name": "Kendall Head (Eastport)",
+    "class": "Prohibited",
+    "kind": "",
+    "detail": "",
+    "acres": 452,
+    "inForceSince": "2012-10-15",
+    "box": [
+     44.9352,
+     -67.0307,
+     44.9546,
+     -67.0103
+    ],
+    "shoreAcres": 23.2
+   },
+   {
+    "area": "ET",
+    "section": "P1",
+    "name": "Pennamaquan River (Pembroke)",
+    "class": "Prohibited",
+    "kind": "",
+    "detail": "",
+    "acres": 127,
+    "inForceSince": "2013-02-19",
+    "box": [
+     44.9366,
+     -67.1761,
+     44.9561,
+     -67.1587
+    ],
+    "shoreAcres": 113.1
+   },
+   {
+    "area": "ET",
+    "section": "P2",
+    "name": "Johnson Bay and Lubec Narrows (Lubec)",
+    "class": "Prohibited",
+    "kind": "",
+    "detail": "",
+    "acres": 212,
+    "inForceSince": "2013-02-19",
+    "box": [
+     44.8517,
+     -67.0017,
+     44.8688,
+     -66.978
+    ],
+    "shoreAcres": 42.8
+   },
+   {
+    "area": "ET",
+    "section": "P3",
+    "name": "Pirates Creek in Johnson Bay (Lubec)",
+    "class": "Prohibited",
+    "kind": "seasonal",
+    "detail": "closed July 1 to November 30; the April 2025 notice lists it as conditionally approved (CA3)",
+    "acres": 7,
+    "inForceSince": "2013-02-19",
+    "box": [
+     44.8445,
+     -67.0216,
+     44.8484,
+     -67.0163
+    ],
+    "shoreAcres": 6.0
+   },
+   {
+    "area": "ET",
+    "section": "R3",
+    "name": "Crane Mill Brook (Edmunds)",
+    "class": "Restricted",
+    "kind": "",
+    "detail": "",
+    "acres": 21,
+    "inForceSince": "2012-02-09",
+    "box": [
+     44.8214,
+     -67.1609,
+     44.8292,
+     -67.156
+    ],
+    "shoreAcres": 20.4
+   },
+   {
+    "area": "ET",
+    "section": "CA1",
+    "name": "Hobart Stream (Edmunds)",
+    "class": "Conditionally approved",
+    "kind": "seasonal",
+    "detail": "closed June 1 to December 31",
+    "acres": 14,
+    "inForceSince": "2016-06-23",
+    "box": [
+     44.8785,
+     -67.2061,
+     44.8876,
+     -67.2002
+    ],
+    "shoreAcres": 0.0
+   },
+   {
+    "area": "ET",
+    "section": "R2",
+    "name": "Dennys River and Hardscrabble River",
+    "class": "Restricted",
+    "kind": "",
+    "detail": "",
+    "acres": 168,
+    "inForceSince": "2017-06-15",
+    "box": [
+     44.8961,
+     -67.2281,
+     44.9135,
+     -67.2053
+    ],
+    "shoreAcres": 114.2
+   },
+   {
+    "area": "EU",
+    "section": "P2",
+    "name": "Sipayik (Pleasant Point)",
+    "class": "Prohibited",
+    "kind": "",
+    "detail": "",
+    "acres": 235,
+    "inForceSince": "2012-10-15",
+    "box": [
+     44.954,
+     -67.0448,
+     44.9639,
+     -67.0254
+    ],
+    "shoreAcres": 17.3
+   },
+   {
+    "area": "ET",
+    "section": "R1",
+    "name": "Half Moon Cove (Eastport)",
+    "class": "Restricted",
+    "kind": "",
+    "detail": "",
+    "acres": 6,
+    "inForceSince": "2017-06-29",
+    "box": [
+     44.9284,
+     -67.0382,
+     44.9295,
+     -67.0346
+    ],
+    "shoreAcres": 4.8
+   },
+   {
+    "area": "EU",
+    "section": "P4",
+    "name": "Eastport waterfront",
+    "class": "Prohibited",
+    "kind": "",
+    "detail": "",
+    "acres": 644,
+    "inForceSince": "2012-10-15",
+    "box": [
+     44.8912,
+     -66.9994,
+     44.9186,
+     -66.97
+    ],
+    "shoreAcres": 2.3
+   },
+   {
+    "area": "EU",
+    "section": "P5",
+    "name": "Near Shackford Head (Eastport)",
+    "class": "Prohibited",
+    "kind": "",
+    "detail": "",
+    "acres": 12,
+    "inForceSince": "2012-10-15",
+    "box": [
+     44.9042,
+     -67.0125,
+     44.9064,
+     -67.0064
+    ],
+    "shoreAcres": 10.8
+   },
+   {
+    "area": "ES",
+    "section": "CA2",
+    "name": "Carrying Place Cove at West Quoddy Head (Lubec)",
+    "class": "Conditionally approved",
+    "kind": "seasonal",
+    "detail": "closed July to October; east edge 600 yards east of West Quoddy Head Rd and Carrying Place Cove Rd",
+    "acres": 69,
+    "inForceSince": "2018-05-03",
+    "box": [
+     44.8108,
+     -66.9924,
+     44.8239,
+     -66.978
+    ],
+    "shoreAcres": 0.0
+   },
+   {
+    "area": "ET",
+    "section": "CA2",
+    "name": "Globe Cove (Lubec)",
+    "class": "Conditionally approved",
+    "kind": "rainfall",
+    "detail": "closes after 0.75 inch of rain in 24 hours",
+    "acres": 43,
+    "inForceSince": "",
+    "box": [
+     44.8625,
+     -67.0152,
+     44.8681,
+     -67.0095
+    ],
+    "shoreAcres": 21.0
+   },
+   {
+    "area": "ES",
+    "section": "A",
+    "name": "",
+    "class": "Approved",
+    "kind": "",
+    "detail": "",
+    "acres": 101435,
+    "inForceSince": "",
+    "box": null,
+    "shoreAcres": null
+   },
+   {
+    "area": "ET",
+    "section": "A",
+    "name": "",
+    "class": "Approved",
+    "kind": "",
+    "detail": "",
+    "acres": 24492,
+    "inForceSince": "",
+    "box": null,
+    "shoreAcres": null
+   },
+   {
+    "area": "EU",
+    "section": "A",
+    "name": "",
+    "class": "Approved",
+    "kind": "",
+    "detail": "",
+    "acres": 7077,
+    "inForceSince": "",
+    "box": null,
+    "shoreAcres": null
+   }
+  ],
+  "sources": [
+   [
+    "Maine DMR 2025 NSSP classifications (map layer)",
+    "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MaineDMR_Public_Health_2025_NSSP_Classifications/FeatureServer/81"
+   ],
+   [
+    "Growing Area ET notice",
+    "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/closures/ET.pdf"
+   ],
+   [
+    "Growing Area EU notice",
+    "https://www1.maine.gov/dmr/sites/maine.gov.dmr/files/closures/EU.pdf"
+   ]
+  ]
+ },
+ "waterTests2025": {
+  "note": "The state's 35 water-test stations inside the bay box. Each score is from 30 samples of fecal bacteria. A station meets the approved standard when its P90 is at or under 31 and the restricted standard at or under 163.",
+  "columns": [
+   "station",
+   "class",
+   "samples",
+   "geometricMean",
+   "p90",
+   "max",
+   "lat",
+   "lon"
+  ],
+  "stations": [
+   [
+    "ES022.00",
+    "CA",
+    30,
+    4.0,
+    15.9,
+    62.0,
+    44.81449,
+    -66.9885
+   ],
+   [
+    "ET008.00",
+    "CA",
+    30,
+    6.3,
+    44.6,
+    200.0,
+    44.84642,
+    -67.01888
+   ],
+   [
+    "ET008.30",
+    "A",
+    30,
+    4.6,
+    18.2,
+    92.0,
+    44.84836,
+    -67.01689
+   ],
+   [
+    "ET011.00",
+    "CA",
+    30,
+    3.5,
+    15.6,
+    140.0,
+    44.86429,
+    -67.01344
+   ],
+   [
+    "ET011.10",
+    "CA",
+    30,
+    3.8,
+    18.7,
+    320.0,
+    44.86453,
+    -67.01363
+   ],
+   [
+    "ET012.00",
+    "A",
+    30,
+    3.4,
+    13.1,
+    94.0,
+    44.87165,
+    -67.01867
+   ],
+   [
+    "ET023.00",
+    "A",
+    30,
+    2.8,
+    9.2,
+    130.0,
+    44.83006,
+    -67.05932
+   ],
+   [
+    "ET025.00",
+    "A",
+    30,
+    4.1,
+    22.2,
+    140.0,
+    44.85539,
+    -67.07998
+   ],
+   [
+    "ET029.00",
+    "A",
+    30,
+    2.9,
+    9.5,
+    44.0,
+    44.87196,
+    -67.09892
+   ],
+   [
+    "ET032.00",
+    "A",
+    30,
+    3.9,
+    22.9,
+    480.0,
+    44.85706,
+    -67.09022
+   ],
+   [
+    "ET036.00",
+    "A",
+    30,
+    2.0,
+    3.2,
+    12.0,
+    44.87214,
+    -67.13927
+   ],
+   [
+    "ET047.00",
+    "A",
+    30,
+    3.1,
+    9.4,
+    31.0,
+    44.82286,
+    -67.15476
+   ],
+   [
+    "ET054.00",
+    "A",
+    30,
+    2.9,
+    10.6,
+    220.0,
+    44.85729,
+    -67.14775
+   ],
+   [
+    "ET057.00",
+    "A",
+    30,
+    3.7,
+    14.1,
+    50.0,
+    44.88828,
+    -67.19644
+   ],
+   [
+    "ET057.20",
+    "CA",
+    30,
+    3.4,
+    13.9,
+    120.0,
+    44.88599,
+    -67.20063
+   ],
+   [
+    "ET059.00",
+    "A",
+    30,
+    4.1,
+    13.1,
+    24.0,
+    44.90686,
+    -67.20506
+   ],
+   [
+    "ET060.00",
+    "R",
+    30,
+    8.5,
+    38.9,
+    70.0,
+    44.90565,
+    -67.21306
+   ],
+   [
+    "ET063.00",
+    "R",
+    30,
+    6.6,
+    36.9,
+    106.0,
+    44.91293,
+    -67.21606
+   ],
+   [
+    "ET068.00",
+    "A",
+    30,
+    3.9,
+    16.8,
+    92.0,
+    44.91844,
+    -67.18368
+   ],
+   [
+    "ET070.00",
+    "A",
+    30,
+    3.3,
+    12.5,
+    102.0,
+    44.90001,
+    -67.14971
+   ],
+   [
+    "ET071.00",
+    "A",
+    30,
+    2.1,
+    3.3,
+    12.0,
+    44.88785,
+    -67.13744
+   ],
+   [
+    "ET074.00",
+    "A",
+    30,
+    2.1,
+    3.1,
+    6.0,
+    44.89753,
+    -67.11282
+   ],
+   [
+    "ET079.00",
+    "A",
+    30,
+    4.1,
+    15.1,
+    31.0,
+    44.93639,
+    -67.16526
+   ],
+   [
+    "ET085.00",
+    "A",
+    30,
+    3.3,
+    13.6,
+    160.0,
+    44.9398,
+    -67.16016
+   ],
+   [
+    "ET088.90",
+    "A",
+    30,
+    2.4,
+    4.7,
+    16.0,
+    44.92689,
+    -67.13471
+   ],
+   [
+    "ET091.70",
+    "A",
+    30,
+    2.5,
+    10.3,
+    240.0,
+    44.93997,
+    -67.12738
+   ],
+   [
+    "ET097.00",
+    "A",
+    30,
+    2.5,
+    5.5,
+    18.0,
+    44.93741,
+    -67.04986
+   ],
+   [
+    "ET099.00",
+    "A",
+    30,
+    2.9,
+    8.0,
+    26.0,
+    44.95104,
+    -67.04049
+   ],
+   [
+    "ET100.00",
+    "A",
+    30,
+    3.0,
+    7.9,
+    28.0,
+    44.93885,
+    -67.03447
+   ],
+   [
+    "ET100.15",
+    "A",
+    30,
+    2.8,
+    8.2,
+    38.0,
+    44.93113,
+    -67.03082
+   ],
+   [
+    "ET100.20",
+    "R",
+    30,
+    3.2,
+    13.2,
+    200.0,
+    44.92853,
+    -67.03497
+   ],
+   [
+    "ET103.10",
+    "A",
+    30,
+    2.9,
+    8.3,
+    31.0,
+    44.9233,
+    -67.01524
+   ],
+   [
+    "ET104.00",
+    "A",
+    30,
+    3.0,
+    10.6,
+    126.0,
+    44.90869,
+    -67.01976
+   ],
+   [
+    "EU001.00",
+    "P",
+    30,
+    3.0,
+    13.5,
+    360.0,
+    44.90506,
+    -67.0119
+   ],
+   [
+    "EU008.00",
+    "A",
+    30,
+    2.1,
+    4.2,
+    20.0,
+    44.9195,
+    -67.00211
+   ]
+  ],
+  "overApprovedLimit": [
+   "ET008.00",
+   "ET060.00",
+   "ET063.00"
+  ],
+  "source": [
+   "Maine DMR P90 scores 2025 (map layer)",
+   "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MaineDMR_Public_Health_P90_Scores_2025/FeatureServer/16"
+  ]
+ },
+ "redTide": {
+  "note": "Shellfish poison from blooms of tiny algae. It is tested weekly from March through October.",
+  "yearlyNotice": "Area 64-B, Machiasport to Calais. On April 25, 2025 the state closed it, as a precaution, to mussels, European oysters, razor clams, surf (hen) clams and meat-eating snails such as whelks. A notice dated August 29, 2025 reopened it.",
+  "exception": "Exception 64-B-01 lets mussels and European oysters be taken south and west of a line from the southern tip of Estes Head (Eastport) east to the border, and north and west of a line from the northeast tip of West Quoddy Head (Lubec) east to the border, under strict sampling.",
+  "exception_ourReading": "That reads as Lubec Channel, Johnson Bay and the bay inside them. Check the state's map before relying on it.",
+  "softShellClams": "Not in the precautionary closure. They are closed only when tests find poison. On September 28, 2016 the state closed all of Cobscook Bay to clams for a different algae poison (ASP).",
+  "periwinklesAndUrchins": "Neither is named in the notice. Periwinkles graze seaweed and urchins graze kelp; the notice names meat-eating snails.",
+  "sources": [
+   [
+    "Area 64-B notice",
+    "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/closures/64-B.pdf"
+   ],
+   [
+    "Biotoxins in Maine (Maine DMR)",
+    "https://www.maine.gov/dmr/fisheries/shellfish/programs/biotoxins-in-maine"
+   ],
+   [
+    "2016 ASP closure notice",
+    "https://issc.org/sites/default/files/uploads/closures/09-28-16_maine.pdf"
+   ],
+   [
+    "Closure notices and hotline (Maine DMR)",
+    "https://www.maine.gov/dmr/fisheries/shellfish/closures"
+   ]
+  ]
+ },
+ "hotline": "Biotoxin and shellfish sanitation hotline: 1-800-232-4733 or 207-624-7727."
+}
