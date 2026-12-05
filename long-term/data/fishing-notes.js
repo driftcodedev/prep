@@ -22,6 +22,16 @@ export const NET_PAGE = {
   video: { id: "Ac8TSC8w35w", title: "Every Commercial Fishing Net Explained", channel: "Fisherman Explains" },
 };
 
+// The Gathering view: the Aquatic life table cut down to what you'd gather by hand, rake, drag or
+// diving rather than net or trap (Brett, Dec 5, 2026). Lobster and green crabs are left out.
+export const GATHER_PAGE = {
+  heading: "Gathering",
+  intro: "The Aquatic life table, with only what you'd gather by hand, rake, drag or diving: urchins, clams and mussels, scallops, periwinkles, sea cucumbers and whelks. Lobster and green crabs are left out.",
+  hint: "Tap a season to sort by it, most to least. Tap a species for its notes. Tap a number to mark or unmark it as a target; the Aquatic life tab changes too. These species stay all year, so each season shows the same animals: don't add the seasons together.",
+  more: "How these numbers were made, and the sources, are at the bottom of the Aquatic life tab.",
+  rows: ["urchins", "shellfish", "scallops", "periwinkles", "cucumbers", "whelks"],
+};
+
 // What we find out about netting each species. Under the Netting table, each species in it gets a
 // collapsed section titled with its name and "netting" ("Atlantic herring netting"). Each entry is a
 // list of paragraphs; an empty list shows "No findings yet."

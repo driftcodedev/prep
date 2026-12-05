@@ -17,7 +17,7 @@
 import { SEASONS, SPECIES, ADULT_KCAL_YEAR } from "../data/fishing.js";
 import {
   FISH_PAGE, SPECIES_COLORS, OTHER_COLOR, MEASURES, NUMBER_VIEWS, CONFIDENCE, PROFILES,
-  METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_PAGE, NET_GEAR, NET_FINDINGS, NET_KIT,
+  METHOD, FISH_NOTES, SEAWEED, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_PAGE, NET_GEAR, NET_FINDINGS, NET_KIT, GATHER_PAGE,
 } from "../data/fishing-notes.js";
 import { esc } from "./geo.js";
 import { NET_ART } from "./net-art.js";
@@ -258,9 +258,10 @@ const CAPTIONS = {
 };
 
 // The table. open = ids of species whose notes are showing. list is every species (it sets the
-// season totals); opts.rows draws only some of them (the Netting view), opts.idPrefix keeps the
-// notes rows' ids apart from the other view's, opts.sub puts a line under each name, and
-// opts.foot "targets" totals only the target cells.
+// season totals and the "% of season" shares); opts.rows draws only some of them (the Netting and
+// Gathering views), opts.idPrefix keeps the notes rows' ids apart from the other views', opts.sub
+// puts a line under each name, opts.foot "targets" totals only the target cells, and opts.foot
+// "rows" totals only the rows shown.
 export function drawTable(state, season, open = new Set(), list = SPECIES, seasons = SEASONS, opts = {}) {
   const { rows: shown = list, idPrefix = "ltf-d-", sub = null } = opts;
   const measure = state.measure === "lb" ? "lb" : "kcal";
@@ -294,6 +295,26 @@ export function drawTable(state, season, open = new Set(), list = SPECIES, seaso
       foot = `
           <tr><th scope="row">Your netting targets</th>${totals.map((t, b) => footCell(t ? millions(t) : "–", b)).join("")}<td></td></tr>
           <tr><th scope="row">Active adults fed a year, if all were caught</th>${totals.map((t, b) => footCell(t ? fedText(t) : "–", b)).join("")}<td></td></tr>`;
+    }
+  } else if (opts.foot === "rows") {
+    // Only the rows shown. "% of season" is still each species' share of the whole bay's season, so
+    // the foot gives these species' share together.
+    if (view === "amount" && measure === "kcal") {
+      const totals = seasons.map((_, b) => seasonTotal(shown, "kcal", b));
+      foot = `
+          <tr><th scope="row">Total</th>${totals.map((t, b) => footCell(millions(t), b)).join("")}<td></td></tr>
+          <tr><th scope="row">Active adults fed a year, if all were caught</th>${totals.map((t, b) => footCell(fedText(t), b)).join("")}<td></td></tr>`;
+    } else if (view === "col") {
+      foot = `
+          <tr><th scope="row">All of these</th>${seasons.map((_, b) => {
+        const all = seasonTotal(list, measure, b);
+        return footCell(all ? pct((100 * seasonTotal(shown, measure, b)) / all) : "–", b);
+      }).join("")}<td></td></tr>`;
+    } else if (view === "row" && measure === "kcal") {
+      const totals = seasons.map((_, b) => seasonTotal(shown, "kcal", b));
+      const max = Math.max(...totals);
+      foot = `
+          <tr><th scope="row">All of these</th>${totals.map((t, b) => footCell(max ? pct((100 * t) / max) : "–", b)).join("")}<td></td></tr>`;
     }
   } else if (view === "amount" && measure === "kcal") {
     foot = `
@@ -475,6 +496,37 @@ export function renderNetting(page = NET_PAGE) {
     </section>`;
 }
 
+// The species on the Gathering view, in the species list's order (the table sorts them by season).
+export function gatherRows(list = SPECIES, ids = GATHER_PAGE.rows) {
+  return list.filter((sp) => ids.includes(sp.id));
+}
+
+// The Gathering view's static page: heading, the same controls (their own radio names), the table area.
+export function renderGathering(page = GATHER_PAGE) {
+  const seg = (name, options) => options.map(([v, label], i) => `
+          <label class="ltm-seg-item"><input type="radio" name="${name}" value="${esc(v)}"${i === 0 ? " checked" : ""}><span>${esc(label)}</span></label>`).join("");
+  return `
+    <section class="ltf ltg" aria-labelledby="ltg-heading">
+      <h2 id="ltg-heading" class="section-title">${esc(page.heading)}</h2>
+      <p class="muted ltf-intro">${esc(page.intro)}</p>
+
+      <div class="ltf-controls">
+        <div class="ltm-group" role="radiogroup" aria-labelledby="ltg-measure-label">
+          <span id="ltg-measure-label" class="ltm-label">Show</span>
+          <div class="ltm-seg ltf-seg-2">${seg("ltg-measure", Object.entries(MEASURES).map(([k, m]) => [k, m.label]))}</div>
+        </div>
+        <div class="ltm-group" role="radiogroup" aria-labelledby="ltg-view-label">
+          <span id="ltg-view-label" class="ltm-label">Numbers</span>
+          <div class="ltm-seg ltf-seg-3">${seg("ltg-view", Object.entries(NUMBER_VIEWS))}</div>
+        </div>
+      </div>
+
+      <p class="ltf-hint ltf-tbl-hint">${esc(page.hint)}</p>
+      <div class="ltf-chart" data-table></div>
+      <p class="ltf-hint ltn-note">${esc(page.more)}</p>
+    </section>`;
+}
+
 // ---------- browser ----------
 
 function readState() {
@@ -491,11 +543,13 @@ function saveState(state) {
   try { localStorage.setItem(STORE, JSON.stringify({ measure: state.measure, view: state.view, picks: state.picks })); } catch { /* private mode */ }
 }
 
-// mode "fish" is the full table; mode "net" is the Netting view. The Netting rows are picked when
-// the view is shown (refresh()), so a row stays put while you tap its numbers.
+// mode "fish" is the full table (Aquatic life); mode "net" is the Netting view; mode "gather" is the
+// Gathering view, a fixed set of rows (GATHER_PAGE.rows). The Netting rows are picked when the view
+// is shown (refresh()), so a row stays put while you tap its numbers.
 export function createFishing(panel, { mode = "fish" } = {}) {
   const net = mode === "net";
-  const pre = net ? "ltn" : "ltf";
+  const gather = mode === "gather";
+  const pre = net ? "ltn" : gather ? "ltg" : "ltf";
   let state = readState();
   let season = seasonOfDate();
   const open = new Set();
@@ -526,6 +580,8 @@ export function createFishing(panel, { mode = "fish" } = {}) {
       table.innerHTML = rows.length
         ? drawTable(state, season, open, SPECIES, SEASONS, { rows, idPrefix: "ltn-d-", sub: NET_GEAR, foot: "targets" })
         : `<p class="ltn-empty">${esc(NET_PAGE.empty)}</p>`;
+    } else if (gather) {
+      table.innerHTML = drawTable(state, season, open, SPECIES, SEASONS, { rows: gatherRows(), idPrefix: "ltg-d-", foot: "rows" });
     } else {
       table.innerHTML = drawTable(state, season, open);
     }

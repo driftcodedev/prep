@@ -266,13 +266,13 @@ test("the weekly change record matches the house list", () => {
 import { VIEWS, TOPICS } from "../app.js";
 import { renderTopic } from "../js/topic.js";
 import { SEASONS, SPECIES, ADULT_KCAL_YEAR, HERRING_CATCH } from "../data/fishing.js";
-import { SPECIES_COLORS, PROFILES, CONFIDENCE, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_GEAR, NET_PAGE, NET_FINDINGS, NET_KIT } from "../data/fishing-notes.js";
+import { SPECIES_COLORS, PROFILES, CONFIDENCE, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_GEAR, NET_PAGE, NET_FINDINGS, NET_KIT, GATHER_PAGE } from "../data/fishing-notes.js";
 import { NET_ART } from "../js/net-art.js";
 import {
   counted, seasonTotal, adultsFed, fedText, seasonRanking, sortRows, bestOf, cellText, rankingText, donutSlices,
   meatText, round2, millions, thousands, caloriesText, poundsText, pct, drawTable, renderFishing, seasonOfDate,
   photoSrc, photoPage, photosHtml, cleanPicks, isPicked, togglePick, pickCount, pickText,
-  netRows, targetTotal, renderNetting, drawFindings, kitHtml, videoHtml,
+  netRows, targetTotal, renderNetting, drawFindings, kitHtml, videoHtml, gatherRows, renderGathering,
 } from "../js/fishing.js";
 
 test("the tab has twelve views, Map first, in Brett's order", () => {
@@ -288,7 +288,7 @@ test("the tab has twelve views, Map first, in Brett's order", () => {
   }
   assert.equal((html.match(/role="tabpanel"/g) || []).length, VIEWS.length);
   // The tabs with nothing in them yet show only their heading, the tab's name.
-  assert.deepEqual(TOPICS, ["gather", "cook", "hunt", "farm", "diet", "trap", "civ", "supplies"]);
+  assert.deepEqual(TOPICS, ["cook", "hunt", "farm", "diet", "trap", "civ", "supplies"]);
   for (const id of TOPICS) {
     const label = VIEWS.find((v) => v[0] === id)[1];
     assert.match(html, new RegExp(`data-panel="${id}" hidden>\\s*<section class="lt-topic" aria-labelledby="lt-${id}-heading">\\s*<h2 id="lt-${id}-heading" class="section-title">${label}</h2>\\s*</section>\\s*</div>`), `${id} is empty but for its heading`);
@@ -703,6 +703,47 @@ test("netting gear: the alewives section shows the net we picked, two pictures s
   assert.ok(!odd.includes("<svg") && !odd.includes("<dt>Link</dt>") && !odd.includes("ltn-kit-open"));
   assert.equal(kitHtml(undefined), "");
   assert.equal(kitHtml({ items: [] }), "");
+});
+
+test("gathering: the Aquatic life table with only the gatherables, totalled on its own", () => {
+  // Brett's list (Dec 5, 2026): urchins, clams and mussels, scallops, periwinkles, sea cucumbers,
+  // whelks. No lobster, no green crabs, and none of the fish.
+  assert.deepEqual(GATHER_PAGE.rows, ["urchins", "shellfish", "scallops", "periwinkles", "cucumbers", "whelks"]);
+  const rows = gatherRows();
+  assert.deepEqual(rows.map((sp) => sp.id).sort(), [...GATHER_PAGE.rows].sort());
+  for (const id of GATHER_PAGE.rows) assert.ok(!(id in NET_GEAR), `${id} isn't a netting species`);
+  const opts = { rows, idPrefix: "ltg-d-", foot: "rows" };
+  const tbl = drawTable({ measure: "kcal", view: "amount", picks: {} }, 2, new Set(), SPECIES, SEASONS, opts);
+  assert.equal((tbl.match(/class="ltf-tbl-row/g) || []).length, 6);
+  assert.ok(!/data-sp="(lobster|greencrabs|herring|mackerel|alewives)"/.test(tbl));
+  // The same cells as the Aquatic life table, row for row.
+  const full = drawTable({ measure: "kcal", view: "amount", picks: {} }, 2, new Set(), SPECIES, SEASONS);
+  const rowOf = (html, id) => html.match(new RegExp(`<tr class="ltf-tbl-row[^"]*"><th scope="row"><button type="button" class="ltf-sp" data-sp="${id}"[\\s\\S]*?</tr>`))[0].replace(/ltg-d-|ltf-d-/g, "");
+  for (const id of GATHER_PAGE.rows) assert.equal(rowOf(tbl, id), rowOf(full, id), `${id} matches Aquatic life`);
+  // Its own totals: only these six. Jan–Feb 945 of the bay's 958; May–June 705.
+  assert.match(tbl, /<tr><th scope="row">Total<\/th><td>945<\/td><td>964<\/td><td class="is-on">705<\/td><td>705<\/td><td>705<\/td><td>823<\/td><td><\/td><\/tr>/);
+  assert.match(tbl, /<th scope="row">Active adults fed a year, if all were caught<\/th><td>860<\/td><td>880<\/td><td class="is-on">640<\/td><td>640<\/td><td>640<\/td><td>750<\/td>/);
+  assert.equal(seasonTotal(rows, "kcal", 0) + ["smelt", "greencrabs", "sculpin", "codfamily", "silverside", "herring", "mackerel", "alewives", "flounder", "lobster", "pollock", "elvers"].reduce((t, id) => t + (SPECIES.find((sp) => sp.id === id).kcal[0] || 0), 0), seasonTotal(SPECIES, "kcal", 0));
+  // "% of season" is still the share of the whole bay's season; the foot gives the six together.
+  const col = drawTable({ measure: "kcal", view: "col", picks: {} }, 2, new Set(), SPECIES, SEASONS, opts);
+  assert.match(col, /<th scope="row">All of these<\/th><td>99%<\/td><td>98%<\/td><td class="is-on">71%<\/td><td>42%<\/td><td>26%<\/td><td>79%<\/td>/);
+  const rowView = drawTable({ measure: "kcal", view: "row", picks: {} }, 2, new Set(), SPECIES, SEASONS, opts);
+  assert.match(rowView, /<th scope="row">All of these<\/th><td>98%<\/td><td>100%<\/td>/);
+  assert.ok(!drawTable({ measure: "lb", view: "amount", picks: {} }, 2, new Set(), SPECIES, SEASONS, opts).includes("<tfoot>"), "pounds aren't added up");
+  // Targets show here too, and the notes rows have their own ids.
+  const picked = drawTable({ measure: "kcal", view: "amount", picks: { urchins: [0] } }, 0, new Set(["urchins"]), SPECIES, SEASONS, opts);
+  assert.match(picked, /class="ltf-pickcell is-on is-picked"><button type="button" class="ltf-pick" data-pick="urchins" data-b="0" aria-pressed="true"/);
+  assert.match(picked, /id="ltg-d-urchins"(?! hidden)/);
+  // The page: heading, its own radio names, the table area, and a pointer to the method and sources.
+  const page = renderGathering();
+  assert.match(page, /id="ltg-heading" class="section-title">Gathering</);
+  assert.match(page, /name="ltg-measure"/);
+  assert.match(page, /name="ltg-view"/);
+  assert.ok(!/name="lt[fn]-/.test(page));
+  assert.ok(page.indexOf('id="ltg-heading"') < page.indexOf("data-table") && page.indexOf("data-table") < page.indexOf("How these numbers were made"));
+  const html = render(PAGE, { household: null });
+  assert.ok(html.includes(page.trim()));
+  assert.match(html, /id="lt-panel-gather"[^>]*data-panel="gather" hidden>\s*<section class="ltf ltg"/);
 });
 
 test("netting video: plays on the page, above the heading, and loads only when shown", () => {

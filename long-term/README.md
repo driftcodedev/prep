@@ -42,7 +42,7 @@ long-term/            YOUR FOLDER
   js/style.js         the Style drawer: icons, sizes and colors Brett can change, kept on his device (pure)
   js/homes.js         every home: the dots layer (pure tile math, and the canvas layer that needs Leaflet)
   js/map.js           the live Leaflet map (browser only)
-  js/fishing.js       the Aquatic life and Netting views: one sortable table of species by season
+  js/fishing.js       the Aquatic life, Netting and Gathering views: one sortable table of species by season
   js/topic.js         the tabs with nothing in them yet: only their heading
   js/net-art.js       drawings of the picked netting gear (inline SVG, ours)
   js/salting.js       the Salting view: the salt calculator, the by-hand formulas, the guide
@@ -515,21 +515,40 @@ Map view is shown, so opening straight to Aquatic life doesn't download it.
 - **Parked until fishing methods are picked:** cutoffs, catch per hour, cleaning time and the 2025
   scallop drop. The old per-trip numbers are gone (they're in git history before Nov 27, 2026).
 
-## The empty tabs: Gathering, Cooking, Hunting, Agriculture, Diet, Trapping, Civilization, Supplies
+## The Gathering view
 
-Brett added Gathering on Dec 5, 2026 (food taken by hand, rake or diving rather than with a net or
-trap: urchins, clams, mussels, scallops and periwinkles), then the other seven the same day, in this
-order after Salting. Each is only its heading for now; Brett will say what goes in. They're listed
-in `TOPICS` in `app.js` and drawn by `renderTopic()` in `js/topic.js` (class `lt-topic`, heading id
-`lt-<id>-heading`). When a tab gets real content, give it its own view module (like
-`js/salting.js`), take it out of `TOPICS`, and draw its panel in `render()`.
+Brett added the tab on Dec 5, 2026, then asked the same day for the Aquatic life table on it, with only
+what you'd gather by hand, rake, drag or diving rather than net or trap: urchins, clams and mussels,
+scallops, periwinkles, sea cucumbers and whelks (`GATHER_PAGE.rows` in `data/fishing-notes.js`).
+Lobster and green crabs are left out, as are all the fish.
 
-- **Ids:** `gather`, `cook`, `hunt`, `farm` (Agriculture), `diet`, `trap`, `civ` (Civilization),
-  `supplies`. The ids are saved as the last view picked, so don't rename them.
+- **Same table:** `renderGathering()` and `createFishing(panel, { mode: "gather" })` in `js/fishing.js`
+  draw `drawTable()` with `rows: gatherRows()` and `foot: "rows"`. Each row is the same as on Aquatic
+  life (a test compares them cell by cell); Show, Numbers, sorting by season, species notes and
+  targets all work, and targets are shared with Aquatic life and Netting.
+- **Totals are only these rows:** "Total" and "Active adults fed a year" add up the six (945 million
+  calories in January–February, of the bay's 958). "% of season" is still each species' share of the
+  whole bay's season, so its foot ("All of these") gives the six together (99% in January–February,
+  26% in September–October). Pounds aren't added up, as on Aquatic life.
+- **Not here:** the Keep in mind, Seaweed, method and sources sections; a line points to Aquatic life
+  for those. There's no "Clear targets" button, since that clears every species' targets.
+- Radio names, heading and notes-row ids start `ltg-`. Not in the paper copy, whose Aquatic life
+  table already has these rows.
+
+## The empty tabs: Cooking, Hunting, Agriculture, Diet, Trapping, Civilization, Supplies
+
+Brett added these seven on Dec 5, 2026, in this order after Salting. Each is only its heading for
+now; Brett will say what goes in. They're listed in `TOPICS` in `app.js` and drawn by `renderTopic()`
+in `js/topic.js` (class `lt-topic`, heading id `lt-<id>-heading`). When a tab gets real content, give
+it its own view, take it out of `TOPICS`, and draw its panel in `render()` (Gathering went this way).
+
+- **Ids:** `cook`, `hunt`, `farm` (Agriculture), `diet`, `trap`, `civ` (Civilization), `supplies`.
+  The ids are saved as the last view picked, so don't rename them.
 - **Second lines** (shown on wider screens) are ours, written when the tabs were added; change them
   in `VIEWS` once Brett says what each tab holds.
-- **Icons** (inline SVG in `ICONS`, same 24 px grid and stroke as the others): a scallop shell, a pot
-  with steam, a sight, a sprout, an apple, a round-topped trap, a columned building and a box.
+- **Icons** (inline SVG in `ICONS`, same 24 px grid and stroke as the others): a pot with steam, a
+  sight, a sprout, an apple, a round-topped trap, a columned building and a box. Gathering's is a
+  scallop shell.
 - Not in the paper copy.
 
 ## The Salting view
