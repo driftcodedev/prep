@@ -22,7 +22,7 @@ export const DIET_PAGE = {
   heading: "Diet",
   intro: "What one person needs each day: the least to stay alive, and what's healthy. It works for anyone, a baby included. Every number comes with the steps to work it out on paper.",
   formHeading: "Who is it for?",
-  fillLabel: "Fill in from the Short Term tab",
+  fillLabel: "Fill in for",
   sexLabel: "Male or female",
   ageLabel: "Age",
   ageHint: "Add months for a child under 3.",
@@ -47,16 +47,23 @@ export const DIET_PAGE = {
   paperHint: "The same steps as the calculator. They're in the printed report too, with every table and a fill-in worksheet.",
 };
 
-// What can be typed. The same limits as the Short Term tab's form.
+// The tab's own saved people: one tap fills the form. Brett asked on Dec 5, 2026 for just himself,
+// with his numbers kept here, so nothing on the Short Term tab can change them. To change them or
+// add someone, edit this list.
+export const DIET_PEOPLE = [
+  { name: "Brett", sex: "male", years: 29, months: 0, ft: 6, inch: 0, lb: 220, work: "heavy" },
+];
+
+// What can be typed.
 export const LIMITS = { years: [0, 110], babyLb: [3, 40], babyIn: [12, 40], lb: [12, 600], inches: [24, 96] };
 
-// Daily work. The keys and the "times resting" factors are the Short Term tab's ACTIVITY list
-// (short-term/js/data.js); child is the matching row of the children's table below. "Mostly
-// sitting" is left out: the survival column already covers a day without work.
+// Daily work. factor: an adult's healthy calories are resting calories × this (the usual activity
+// factors: 1.375 light, 1.55 moderate, 1.725 heavy). child: the matching row of the children's table
+// below. "Mostly sitting" (1.2) is left out: the survival column already covers a day without work.
 export const WORK = [
-  { id: "light", name: "Light", hint: "On your feet part of the day, short walks", child: "low" },
-  { id: "moderate", name: "Moderate", hint: "Active most of the day: hauling water, chopping wood, long walks", child: "active" },
-  { id: "heavy", name: "Heavy", hint: "Hard physical work all day", child: "very" },
+  { id: "light", name: "Light", hint: "On your feet part of the day, short walks", factor: 1.375, child: "low" },
+  { id: "moderate", name: "Moderate", hint: "Active most of the day: hauling water, chopping wood, long walks", factor: 1.55, child: "active" },
+  { id: "heavy", name: "Heavy", hint: "Hard physical work all day", factor: 1.725, child: "very" },
 ];
 
 // ---------- calories ----------
@@ -64,15 +71,16 @@ export const WORK = [
 export const ENERGY = {
   kgPerLb: 0.4536,
   cmPerIn: 2.54,
-  // Adults (18 and up, as on the Short Term tab): resting calories by Mifflin-St Jeor,
+  // Adults (18 and up): resting calories by Mifflin-St Jeor,
   // 10 × kg + 6.25 × cm − 5 × age, then + 5 for men or − 161 for women.
   adultFrom: 18,
+  adult: { kg: 10, cm: 6.25, age: 5, male: 5, female: -161 },
   // FAO: the survival requirement is 1.27 × resting (8 hours in bed, 16 hours at 1.4 × resting).
   // It covers no work and no cooking, and "is not compatible with long-term health". Using it on
   // Mifflin-St Jeor's resting calories is ours (FAO used its own resting equations).
   surviveFactor: 1.27,
   // NASEM 2023, ages 3 to 18: calories = start + (× age in years) + (× height in cm) + (× weight in
-  // kg) + growth. The same numbers as CHILD_EQ in short-term/js/calc.js; a test keeps them in step.
+  // kg) + growth.
   child: {
     male: { inactive: [-447.51, 3.68, 13.01, 13.15], low: [19.12, 3.68, 8.62, 20.28], active: [-388.19, 3.68, 12.66, 20.46], very: [-671.75, 3.68, 15.38, 23.25] },
     female: { inactive: [55.59, -22.25, 8.43, 17.07], low: [-297.54, -22.25, 12.77, 14.73], active: [-189.55, -22.25, 11.74, 18.34], very: [-709.59, -22.25, 18.22, 14.25] },
@@ -84,6 +92,11 @@ export const ENERGY = {
   // Calories a day added for growing, under 3: [up to this many months, boys, girls].
   toddlerGrowth: [[3, 200, 180], [6, 50, 60], [12, 20, 20], [36, 20, 15]],
 };
+
+// A typical baby's length, for when it's left blank: inches at birth, then inches gained a month,
+// [up to this many months, inches a month]. The site's long-standing baby figures (about 19.6 in at
+// birth, 1½ in a month to 3 months, then slowing).
+export const BABY_LENGTH = { birthIn: 19.6, gains: [[3, 1.5], [6, 0.8], [Infinity, 0.53]] };
 
 // ---------- protein, fat, carbohydrate ----------
 

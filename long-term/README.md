@@ -82,7 +82,7 @@ long-term/            YOUR FOLDER
   test/coords.test.js tests for coordinate text, the grid, the nearest town and the tabs above the map
   test/net-depth.test.js  checks the generated 3-10 ft net-depth data
   test/salting.test.js tests for the salt math, the Salting page and its paper copy
-  test/diet.test.js   tests for the Diet tables, math, by-hand steps, page and paper copy, and the Short Term code it reads
+  test/diet.test.js   tests for the Diet tables, math, by-hand steps, page and paper copy, and that the Short Term tab changes nothing here
   test/houses-sold.test.js  sold houses, heat and wood stoves, the For sale or sold filter
   test/style.test.js  the Style drawer: safe saved styles, pin and town-mark drawing, depth recolor
   test/gathering-data.test.js  checks the gathering research: the copies, the raw pulls, the ground tables and that the site doesn't load them
@@ -98,6 +98,7 @@ package.json          npm test runs both plans' tests
 2. Add as many files and subfolders under `long-term/` as you need, for example `long-term/js/` or `long-term/data/foods.js`. Use relative imports (`./data/foods.js`).
 3. Keep the `mount(root, context)` and `unmount(root)` exports in `app.js`. The page frame calls them.
 4. Keep facts, amounts, prices and links in `data/`, and the code that draws them in `app.js` (and any modules it imports), the way the Short Term plan splits `data.js` from the rest.
+5. **The Long Term plan stands alone.** Brett, Dec 5, 2026: "I do not want the short-term plan to dictate the long-term plan in any way." Changing a name or a number on the Short Term tab must change nothing here. So don't read `context.household`, and don't import anything from `../short-term/js/`. If a view needs a formula or a figure the Short Term plan also uses, copy it into `long-term/` with its source. `test/diet.test.js` checks both: the tab draws the same page whatever household it's handed, and no file in `app.js`, `js/` or `data/` reaches into the Short Term folder. (The site's shared look, `short-term/css/style.css`, is loaded by the page frame and still used.)
 
 ## How the tab works
 
@@ -110,9 +111,9 @@ package.json          npm test runs both plans' tests
 - `app.js` loads `style.css` from this folder the first time the plan opens.
 - The **README** and **Lock this tab** buttons above your content belong to the frame, not to this folder. The README's pages are in `shell/readme-pages.js`; if they need changing, ask Brett.
 
-### The household from the Short Term tab
+### The household from the Short Term tab (not used)
 
-`context.household` is the household the person entered on the Short Term tab, or `null` if they haven't entered anyone. Treat it as read-only, and never write to the `prep-household-v1` localStorage key it comes from. Its shape:
+The frame still passes `context.household`, the household the person entered on the Short Term tab, or `null`. **Don't use it** (rule 5). Nothing on this tab reads it, and never write to the `prep-household-v1` localStorage key it comes from. Its shape, for reference only:
 
 ```js
 {
@@ -132,11 +133,9 @@ package.json          npm test runs both plans' tests
 
 Values from the form are strings. Convert them before doing math.
 
-### Reusing the Short Term math
+### Don't reuse the Short Term math
 
-You may import, read-only, from `../short-term/js/calc.js` (for example `planHousehold`, `planPerson`, `cupsText`) and `../short-term/js/data.js`. Don't edit those files. Cover anything you import with a test in `long-term/test/`, so you find out if the Short Term side changes. Never import `../short-term/js/app.js`: it runs the Short Term page as soon as it loads.
-
-`planHousehold` and `planPerson` expect numbers (`heightIn`, `weightLb`, `age` in years), not the form's strings. `toPerson()` in `short-term/js/app.js` shows the conversion; copy it into `long-term/` rather than importing it.
+Importing from `../short-term/js/` was allowed until Dec 5, 2026. It isn't now (rule 5): an edit on the Short Term side would change the Long Term numbers. The Diet view was the only one that did, for a few hours; its formulas and figures are now its own, in `data/diet.js` and `js/diet.js`.
 
 ## The Cobscook Bay map
 
@@ -715,7 +714,8 @@ Dec 5, 2026: survival and healthy numbers for protein, fat and carbohydrate (he 
 poisoning: you can't live on fish alone), water, vitamin C and the other nutrients that matter, a
 healthy-weight calculator that shows its sums but is never applied on its own, and every calculation
 written out so it can be done on paper for anyone if the grid is down. He asked that the Short Term
-tab not be changed; it wasn't.
+tab not be changed; it wasn't. The same day, after seeing it, he asked that it not depend on the Short
+Term tab at all (rule 5), and that the fill-in buttons be cut down to just Brett.
 
 - **Files:** tables, words and sources in `data/diet.js`; the math, HTML and paper blocks in
   `js/diet.js`; tests in `test/diet.test.js`. Ids, classes and radio names start `ltd-`. Its id is
@@ -723,19 +723,19 @@ tab not be changed; it wasn't.
 - **The inputs:** male or female, age (years, and months for a child under 3), height (a baby's
   length; under 1 year it can be left blank and the typical length for the age is used, and the page
   says so), weight, and daily work (light, moderate, heavy). Brett didn't list daily work, but the
-  healthy calories can't be worked out without it; it's the Short Term tab's list less "Mostly
-  sitting", which the survival column already covers. Kept in `localStorage` (`prep-lt-diet`,
-  cleaned by `cleanInput()`); a box left empty stays empty and the results say what's missing. The
-  limits on what can be typed are the Short Term form's (`LIMITS`).
-- **Fill-in buttons:** if the Short Term tab has a household, each person gets a button that fills
-  the form (`peopleOf()` and `fromHousehold()`, the same reading as `toPerson()` in
-  `short-term/js/app.js`; "Mostly sitting" there becomes light work here). Read-only: nothing is
-  written back, and names never leave the browser.
+  healthy calories can't be worked out without it. "Mostly sitting" is left out: the survival column
+  already covers it. Kept in `localStorage` (`prep-lt-diet`, cleaned by `cleanInput()`); a box left
+  empty stays empty and the results say what's missing. `LIMITS` holds what can be typed.
+- **Fill in for Brett:** one button, from the tab's own list, `DIET_PEOPLE` in `data/diet.js`
+  (`dietPeople()`): Brett, male, 29, 6 ft, 220 lb, heavy work. Those were his numbers on the site
+  when he asked for this; they're fixed here, so nothing on the Short Term tab can change them. To
+  change them or add someone, edit that list. The first version drew a button for each person in
+  the Short Term household; Brett had that removed.
 - **The one list** (`needRows()`): each need with "To survive" and "Healthy" and a line on why it
   matters, in three groups. Where the numbers come from:
-  - *Calories.* Age 18 and up (as on the Short Term tab): resting calories by Mifflin-St Jeor;
+  - *Calories.* Age 18 and up: resting calories by Mifflin-St Jeor (`restingCalories()`);
     to survive = resting × 1.27, FAO/WHO/UNU's survival requirement (no work, no cooking, not for
-    long); healthy = resting × the Short Term tab's work factor. Ages 3 to 17: the National
+    long); healthy = resting × the work factor (1.375 light, 1.55 moderate, 1.725 heavy, in `WORK`). Ages 3 to 17: the National
     Academies' 2023 children's equations, the not-active row to survive and the work row for
     healthy. Under 3: the under-3 equation with its growing allowance by month, one figure in both
     columns.
@@ -760,7 +760,8 @@ tab not be changed; it wasn't.
   - *Babies under 1.* The DRI gives one figure for most needs (what healthy breast-fed babies get),
     so both columns show it. No protein limit, no teaspoons of salt, water in fluid ounces.
 - **What is ours** (arithmetic on sourced numbers, flagged in `data/diet.js`): using FAO's 1.27 on
-  Mifflin-St Jeor's resting calories; using the not-active row as a child's survival calories; using
+  Mifflin-St Jeor's resting calories; the work factors and the baby-length figures, which are the
+  site's long-standing ones and have no source listed; using the not-active row as a child's survival calories; using
   the hospital fluid rule as a child's survival water; the per-1,000-calorie niacin figure for
   children (WHO gives it for adults); the least fat with no carbohydrate; the middle of the adult
   weight range; pounds from the WHO chart's kilograms; holding a survival figure to the healthy one
@@ -774,12 +775,12 @@ tab not be changed; it wasn't.
 - **Paper rounding:** `dietPlan()` rounds at each step (kg and cm to a tenth, calories and grams to
   whole numbers) and carries the rounded number on, so every line of "Work it out by hand"
   (`byHandSections()`) checks out on a calculator and matches the list. The tests work every sum in
-  those lines again. It means a calorie figure can differ from the Short Term tab's by 1 or 2.
-- **Short Term code, read-only:** `mifflin()` from `short-term/js/calc.js`, `ACTIVITY` and `INFANT`
-  from `short-term/js/data.js`. The children's equations are copied into `data/diet.js` (the
-  by-hand lines and the paper tables need the numbers); a test checks them against the Short Term
-  tab's `childEER()`.
-- **The page:** `renderDiet(input, household)` draws the form (one card), then the list, healthy
+  those lines again. It means a calorie figure can differ from an unrounded sum by 1 or 2.
+- **Nothing from the Short Term tab:** the resting-calorie formula, the work factors, the children's
+  equations and a baby's typical length (`BABY_LENGTH`) are all in `data/diet.js`. The Short Term
+  calculator uses some of the same published formulas, so the two tabs agree today, but neither
+  reads the other.
+- **The page:** `renderDiet(input)` draws the form (one card), then the list, healthy
   weight and the by-hand steps (`resultsHtml()`, redrawn on every change), then the formulas
   (`FORMULAS`), the tables (`dietGuide()`, collapsed) and the sources. On a phone each need is a
   block: its name, the two amounts side by side with their labels, then the note.
@@ -790,8 +791,8 @@ tab not be changed; it wasn't.
 - **Units:** water is also given in cups and salt in teaspoons (Brett's rule: amounts people can
   measure). Protein, fat, carbohydrate, vitamins and minerals stay in grams, mg and mcg, the units
   food tables list them in; no cup or spoon measures a nutrient.
-- **Not covered:** pregnancy and breastfeeding (the page says so), the Short Term tab's health
-  flags, and which local foods supply each need. The notes name food sources only where a source
+- **Not covered:** pregnancy and breastfeeding (the page says so), health conditions such as
+  diabetes or kidney disease, and which local foods supply each need. The notes name food sources only where a source
   does.
 
 ## The Hunting view

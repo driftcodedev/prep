@@ -1,19 +1,18 @@
 // The Diet view: js/diet.js (the math, the list, the by-hand steps, the page, the paper copy) and
-// data/diet.js (the tables and sources). Also the read-only imports from the Short Term tab.
+// data/diet.js (the tables and sources). Also that nothing on the Long Term tab reads the Short
+// Term tab: not its household, not its code.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import {
   DIET_PAGE, LIMITS, WORK, ENERGY, PROTEIN_PER_KG, SHARES, SURVIVE_FAT_SHARE, CARB_G, WATER, SALT, STAGES, DRI,
-  SURVIVE, GROUPS, NEEDS, ADULT_BMI, BMI_FOR_AGE, KG_FOR_AGE, DIET_SOURCES, DIET_CHECKED,
+  SURVIVE, GROUPS, NEEDS, ADULT_BMI, BMI_FOR_AGE, KG_FOR_AGE, DIET_SOURCES, DIET_CHECKED, DIET_PEOPLE, BABY_LENGTH,
 } from "../data/diet.js";
 import {
-  dietPlan, cleanInput, fromHousehold, peopleOf, typicalLengthIn, driFor, stageIndex, fluidSteps, healthyWeight,
+  dietPlan, cleanInput, dietPeople, restingCalories, typicalLengthIn, driFor, stageIndex, fluidSteps, healthyWeight,
   needRows, byHandSections, fmt, halves, cupsText, tspText, ageText, heightText, FORMULAS, dietGuide, blocksHtml,
   renderDiet, resultsHtml, dietBlocks, EXAMPLES, DEFAULT_INPUT, STORE,
 } from "../js/diet.js";
-import { mifflin, adultMaintenance, childEER, toKg, toCm, bmi, weightAtBmi } from "../../short-term/js/calc.js";
-import { ACTIVITY, INFANT } from "../../short-term/js/data.js";
 import { render } from "../app.js";
 import { PAGE } from "../data/plan.js";
 
@@ -97,56 +96,46 @@ test("the growth tables: every age 2 to 19 and every month 0 to 24, low under ty
   assert.deepEqual([KG_FOR_AGE.male[0], KG_FOR_AGE.male[12], KG_FOR_AGE.female[6], KG_FOR_AGE.female[24]], [[2.5, 3.3, 4.3], [7.8, 9.6, 11.8], [5.8, 7.3, 9.2], [9.2, 11.5, 14.6]]);
 });
 
-// ---------- the Short Term tab's code, used read-only ----------
+// ---------- the calorie formulas: the tab's own, with the sourced numbers ----------
 
-test("the children's calorie table is the Short Term tab's, and the work factors too", () => {
-  const sum = (row, age, cm, kg, growth) => row[0] + row[1] * age + row[2] * cm + row[3] * kg + growth;
-  const grow = (table, sex, x) => { const r = table.find((g) => x < g[0]); return sex === "male" ? r[1] : r[2]; };
-  for (const sex of ["male", "female"]) {
-    for (const [activity, a] of Object.entries(ACTIVITY)) {
-      for (const [age, heightIn, weightLb] of [[3, 38, 32], [6, 46, 48], [10, 55, 70], [13, 62, 100], [17, 68, 150]]) {
-        const ours = sum(ENERGY.child[sex][a.pal], age, toCm(heightIn), toKg(weightLb), grow(ENERGY.childGrowth, sex, age));
-        const theirs = childEER({ sex, age, heightIn, weightLb, activity });
-        assert.ok(Math.abs(ours - theirs) < 1e-6, `${sex} ${activity} age ${age}: ${ours} ≠ ${theirs}`);
-      }
-    }
-    // Ages 1 and 2: the same equation and growth on both tabs.
-    for (const [age, heightIn, weightLb] of [[1, 30, 22], [2, 34, 27], [2.5, 36, 30]]) {
-      const ours = sum(ENERGY.toddler[sex], age, toCm(heightIn), toKg(weightLb), grow(ENERGY.toddlerGrowth, sex, age * 12));
-      assert.ok(Math.abs(ours - childEER({ sex, age, heightIn, weightLb, activity: "light" })) < 1e-6, `${sex} age ${age}`);
-    }
-  }
-  // Each work level here is one of the Short Term tab's, with its row of the children's table.
-  for (const w of WORK) {
-    assert.ok(ACTIVITY[w.id].factor > ENERGY.surviveFactor, `${w.id} is above the survival factor`);
-    assert.equal(ACTIVITY[w.id].pal, w.child);
-    assert.equal(ACTIVITY[w.id].label, w.name);
-    assert.equal(ACTIVITY[w.id].hint, w.hint);
-  }
-  assert.deepEqual(WORK.map((w) => ACTIVITY[w.id].factor), [1.375, 1.55, 1.725]);
+test("the calorie tables are the sourced ones: adults, the work factors, children and babies", () => {
+  // Mifflin-St Jeor: 10 × kg + 6.25 × cm − 5 × age, + 5 for men, − 161 for women.
+  assert.deepEqual(ENERGY.adult, { kg: 10, cm: 6.25, age: 5, male: 5, female: -161 });
+  assert.equal(restingCalories("male", 30, 80, 180), 800 + 1125 - 150 + 5);
+  assert.equal(restingCalories("female", 30, 80, 180), 800 + 1125 - 150 - 161);
+  assert.deepEqual(WORK.map((w) => [w.id, w.name, w.factor, w.child]), [["light", "Light", 1.375, "low"], ["moderate", "Moderate", 1.55, "active"], ["heavy", "Heavy", 1.725, "very"]]);
+  for (const w of WORK) assert.ok(w.factor > ENERGY.surviveFactor && w.hint, `${w.id} is above the survival factor`);
+  // National Academies 2023, ages 3 to 18: [start, × age, × cm, × kg], and the growing allowance.
+  assert.deepEqual(ENERGY.child, {
+    male: { inactive: [-447.51, 3.68, 13.01, 13.15], low: [19.12, 3.68, 8.62, 20.28], active: [-388.19, 3.68, 12.66, 20.46], very: [-671.75, 3.68, 15.38, 23.25] },
+    female: { inactive: [55.59, -22.25, 8.43, 17.07], low: [-297.54, -22.25, 12.77, 14.73], active: [-189.55, -22.25, 11.74, 18.34], very: [-709.59, -22.25, 18.22, 14.25] },
+  });
+  assert.deepEqual(ENERGY.childGrowth, [[4, 20, 15], [9, 15, 15], [14, 25, 30], [19, 20, 20]]);
+  // Under 3: one equation, and growing by month.
+  assert.deepEqual(ENERGY.toddler, { male: [-716.45, -1.0, 17.82, 15.06], female: [-69.15, 80.0, 2.65, 54.15] });
+  assert.deepEqual(ENERGY.toddlerGrowth, [[3, 200, 180], [6, 50, 60], [12, 20, 20], [36, 20, 15]]);
 });
 
-test("an adult's calories follow the Short Term tab's equation, to within the paper rounding", () => {
+test("an adult's calories are the formula's, to within the paper rounding", () => {
   for (const p of [man, woman, PEOPLE[8], PEOPLE[9]]) {
     const plan = dietPlan(p);
-    const heightIn = (p.ft ?? 0) * 12 + p.inch;
-    const resting = mifflin(p.sex, p.years, toKg(p.lb), toCm(heightIn));
+    const kg = p.lb * 0.45359237, cm = ((p.ft ?? 0) * 12 + p.inch) * 2.54;
+    const resting = 10 * kg + 6.25 * cm - 5 * p.years + (p.sex === "male" ? 5 : -161);
+    const factor = { light: 1.375, moderate: 1.55, heavy: 1.725 }[p.work];
     assert.ok(Math.abs(plan.energy.resting - resting) <= 2, `resting: ${plan.energy.resting} vs ${resting}`);
-    const theirs = adultMaintenance({ sex: p.sex, age: p.years, heightIn, activity: p.work }, toKg(p.lb));
-    assert.ok(Math.abs(plan.energy.healthy - theirs) <= 3, `healthy: ${plan.energy.healthy} vs ${theirs}`);
+    assert.ok(Math.abs(plan.energy.healthy - resting * factor) <= 3, `healthy: ${plan.energy.healthy} vs ${resting * factor}`);
     assert.ok(Math.abs(plan.energy.survive - resting * 1.27) <= 3);
   }
-  // The healthy-weight sums are the Short Term tab's BMI sums.
-  const w = dietPlan(man).weight;
-  assert.equal(w.lo, Math.round(weightAtBmi(18.5, 69)));
-  assert.equal(w.hi, Math.round(weightAtBmi(24.9, 69)));
-  assert.equal(w.bmi, Math.round(bmi(170, 69) * 10) / 10);
+  // A child's sum, worked here from the table with the exact kilograms and centimeters.
+  const kid = dietPlan(boy);
+  const exact = -388.19 + 3.68 * 10 + 12.66 * (55 * 2.54) + 20.46 * (70 * 0.45359237) + 25;
+  assert.ok(Math.abs(kid.energy.healthy - exact) <= 3, `${kid.energy.healthy} vs ${exact}`);
 });
 
-test("a baby's typical length follows the Short Term tab's birth length and monthly gains", () => {
-  const stepped = (m) => { let len = INFANT.birthLengthIn; for (let x = 0; x < m; x += 1 / 304) len += INFANT.gainInPerMonth(x) / 304; return len; };
-  for (const m of [0, 1, 2.5, 3, 5, 6, 9, 11]) assert.ok(Math.abs(typicalLengthIn(m) - stepped(m)) < 0.02, `month ${m}: ${typicalLengthIn(m)} vs ${stepped(m)}`);
-  assert.equal(typicalLengthIn(0), 19.6);
+test("a baby's typical length: 19.6 in at birth, then the monthly gains", () => {
+  assert.deepEqual(BABY_LENGTH, { birthIn: 19.6, gains: [[3, 1.5], [6, 0.8], [Infinity, 0.53]] });
+  const near = (m, want) => assert.ok(Math.abs(typicalLengthIn(m) - want) < 1e-9, `month ${m}: ${typicalLengthIn(m)} ≠ ${want}`);
+  near(0, 19.6); near(1, 21.1); near(3, 24.1); near(4.5, 25.3); near(6, 26.5); near(9, 28.09); near(11, 29.15);
 });
 
 // ---------- the math ----------
@@ -246,7 +235,7 @@ test("healthy weight: BMI 18.5 to 24.9 from age 20, the CDC chart from 2, the WH
 
 test("bad or missing input is cleaned, and the plan says what's missing", () => {
   assert.deepEqual(cleanInput({}), { sex: "male", years: null, months: 0, ft: null, inch: null, lb: null, work: "moderate" });
-  assert.deepEqual(cleanInput({ sex: "x", years: "abc", months: 40, ft: -2, inch: "5.126", lb: "1,200", work: "sedentary" }), { sex: "male", years: null, months: 11, ft: 0, inch: 5.13, lb: 1200, work: "light" });
+  assert.deepEqual(cleanInput({ sex: "x", years: "abc", months: 40, ft: -2, inch: "5.126", lb: "1,200", work: "sedentary" }), { sex: "male", years: null, months: 11, ft: 0, inch: 5.13, lb: 1200, work: "moderate" });
   assert.deepEqual(cleanInput({ sex: "female", years: "34.9", months: "", ft: "5", inch: "", lb: "140", work: "heavy" }), { sex: "female", years: 34, months: 0, ft: 5, inch: null, lb: 140, work: "heavy" });
   assert.deepEqual(dietPlan({}).problems, ["Enter an age."]);
   assert.deepEqual(dietPlan({ years: 40 }).problems, ["Enter a height.", "Enter a weight."]);
@@ -259,29 +248,42 @@ test("bad or missing input is cleaned, and the plan says what's missing", () => 
   assert.equal(STORE, "prep-lt-diet");
 });
 
-test("people from the Short Term tab fill the form, read-only", () => {
+test("the form fills in for the tab's own people: just Brett, with his numbers kept here", () => {
+  assert.deepEqual(DIET_PEOPLE, [{ name: "Brett", sex: "male", years: 29, months: 0, ft: 6, inch: 0, lb: 220, work: "heavy" }]);
+  const people = dietPeople();
+  assert.deepEqual(people, [{ name: "Brett", input: { sex: "male", years: 29, months: 0, ft: 6, inch: 0, lb: 220, work: "heavy" } }]);
+  const plan = dietPlan(people[0].input);
+  assert.ok(plan.ok);
+  assert.equal(plan.who, "For a man of 29 years, 6 ft, 220 lb, heavy work.");
+  const html = renderDiet();
+  assert.equal((html.match(/data-diet-person="/g) || []).length, 1);
+  assert.match(html, /<span class="field-label" id="ltd-fill-label">Fill in for<\/span>\s*<div class="ltd-chips"><button type="button" class="ltd-chip" data-diet-person="0">Brett<\/button><\/div>/);
+  assert.ok(!/Person \d|Short Term/.test(html), "no people or words from the Short Term tab");
+  // A name is escaped, and an empty list leaves the buttons out.
+  assert.deepEqual(dietPeople([{ name: "<b>", sex: "female", years: 3, ft: 3, inch: 2, lb: 31, work: "light" }])[0], { name: "<b>", input: { sex: "female", years: 3, months: 0, ft: 3, inch: 2, lb: 31, work: "light" } });
+  assert.deepEqual(dietPeople([]), []);
+});
+
+test("the Short Term tab changes nothing on the Long Term tab: not its household, not its code", () => {
+  // Whatever household the frame hands over, the tab draws the same page.
   const household = { months: 6, people: [
-    { id: "a", name: " Ann ", sex: "female", age: "34", months: "", ft: "5", inch: "4", weight: "140", activity: "sedentary", feeding: "formula", flags: {} },
-    { id: "b", name: "", sex: "male", age: "0", months: "7", ft: "", inch: "", weight: "17", activity: "light", feeding: "breast", flags: {} },
-    { id: "c", name: "<b>Sam</b>", sex: "male", age: "9", months: "5", ft: "4", inch: "3.5", weight: "62", activity: "heavy" },
+    { id: "a", name: "Zed", sex: "female", age: "34", months: "", ft: "5", inch: "4", weight: "140", activity: "sedentary", flags: {} },
+    { id: "b", name: "Brett", sex: "male", age: "60", months: "", ft: "5", inch: "2", weight: "120", activity: "light", flags: {} },
   ] };
-  const frozen = JSON.stringify(household);
-  const people = peopleOf(household);
-  assert.deepEqual(people.map((p) => p.name), ["Ann", "Person 2", "<b>Sam</b>"]);
-  assert.deepEqual(people[0].input, { sex: "female", years: 34, months: 0, ft: 5, inch: 4, lb: 140, work: "light" });
-  assert.deepEqual(people[1].input, { sex: "male", years: 0, months: 7, ft: null, inch: null, lb: 17, work: "light" });
-  assert.deepEqual(people[2].input, { sex: "male", years: 9, months: 0, ft: 4, inch: 3.5, lb: 62, work: "heavy" });
-  for (const p of people) assert.ok(dietPlan(p.input).ok);
-  assert.equal(JSON.stringify(household), frozen, "the household isn't changed");
-  assert.deepEqual([peopleOf(null), peopleOf({}), peopleOf({ people: "x" })], [[], [], []]);
-  assert.deepEqual(fromHousehold({}), cleanInput({}));
-  // The buttons show on the page, names escaped; with no household there are none.
-  const html = renderDiet(DEFAULT_INPUT, household);
-  assert.equal((html.match(/data-diet-person="/g) || []).length, 3);
-  assert.match(html, /data-diet-person="2">&lt;b&gt;Sam&lt;\/b&gt;<\/button>/);
-  assert.match(html, /Fill in from the Short Term tab/);
-  assert.ok(!renderDiet(DEFAULT_INPUT, null).includes("data-diet-person"));
-  assert.match(render(PAGE, { household }), /data-diet-person="0">Ann<\/button>/);
+  const without = render(PAGE, { household: null });
+  assert.equal(render(PAGE, { household }), without);
+  assert.equal(render(PAGE, {}), without);
+  assert.ok(!without.includes("Zed"));
+  assert.match(without, /data-diet-person="0">Brett<\/button>/);
+  // No Long Term code imports from the Short Term folder or reads the household. Comments may name them.
+  const root = new URL("../", import.meta.url);
+  const files = ["app.js", ...readdirSync(new URL("js/", root)).map((f) => `js/${f}`), ...readdirSync(new URL("data/", root)).map((f) => `data/${f}`)].filter((f) => f.endsWith(".js"));
+  assert.ok(files.includes("js/diet.js") && files.includes("data/diet.js") && files.length > 20);
+  for (const f of files) {
+    const code = readFileSync(new URL(f, root), "utf8").split("\n").filter((line) => !line.trim().startsWith("//")).join("\n");
+    assert.ok(!/short-term/.test(code), `${f} doesn't reach into the Short Term folder`);
+    assert.ok(!/household/i.test(code), `${f} doesn't read the household`);
+  }
 });
 
 // ---------- the list ----------
@@ -494,7 +496,7 @@ test("Diet has its own panel on the tab, and its styles stay inside #lt-root", (
     if (!sel || sel.startsWith("@media") || sel === "}") continue;
     assert.ok(sel.startsWith("#lt-root "), `starts with #lt-root: ${sel.slice(0, 60)}`);
   }
-  const used = new Set([...renderDiet(DEFAULT_INPUT, { people: [{ name: "A", sex: "male", age: "40", ft: "5", inch: "9", weight: "150", activity: "light" }] }).matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(" ")).filter((c) => c.startsWith("ltd-")));
+  const used = new Set([...renderDiet().matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(" ")).filter((c) => c.startsWith("ltd-")));
   for (const cls of used) {
     if (["ltd", "ltd-fill", "ltd-work", "ltd-steps", "ltd-sec", "ltd-weight", "ltd-col-s", "ltd-col-h"].includes(cls)) continue;
     assert.ok(part.includes(`.${cls}`), `.${cls} is styled`);

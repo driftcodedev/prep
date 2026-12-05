@@ -11,21 +11,18 @@
 // calories and grams to a whole number), and carries the rounded number forward. So every line of
 // "Work it out by hand" checks out on a calculator, and the list shows the same numbers.
 //
-// Adults' resting calories, the work factors and a baby's typical length come from the Short Term
-// tab's own code (read-only): mifflin() in short-term/js/calc.js, ACTIVITY and INFANT in
-// short-term/js/data.js. test/diet.test.js checks each, and that the children's table here still
-// matches the Short Term tab's.
+// Nothing here reads the Short Term tab: not its household, not its code (Brett's rule, Dec 5,
+// 2026). Every formula and figure is in this file or data/diet.js, and the people the form can
+// fill in for are the tab's own list, DIET_PEOPLE.
 //
 // The inputs are kept in this browser (localStorage "prep-lt-diet").
 
 import {
   DIET_PAGE, DIET_CHECKED, LIMITS, WORK, ENERGY, PROTEIN_PER_KG, SHARES, KCAL_PER_G, SURVIVE_FAT_SHARE,
   CARB_G, BABY_FAT_G, BABY_CARB_G, WATER, SALT, STAGES, DRI, IU_PER_MCG_D, SURVIVE, GROUPS, NEEDS,
-  ADULT_BMI, BMI_FOR_AGE, KG_FOR_AGE, LB_PER_KG, DIET_SOURCES,
+  ADULT_BMI, BMI_FOR_AGE, KG_FOR_AGE, LB_PER_KG, DIET_SOURCES, DIET_PEOPLE, BABY_LENGTH,
 } from "../data/diet.js";
 import { esc, niceDate } from "./geo.js";
-import { mifflin } from "../../short-term/js/calc.js";
-import { ACTIVITY, INFANT } from "../../short-term/js/data.js";
 
 export const STORE = "prep-lt-diet";
 export const DEFAULT_INPUT = { sex: "male", years: 35, months: 0, ft: 5, inch: 9, lb: 170, work: "moderate" };
@@ -79,7 +76,6 @@ const within = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 export function cleanInput(raw = {}) {
   const whole = (v, lo, hi) => { const n = toNum(v); return n === null ? null : within(Math.floor(n), lo, hi); };
   const part = (v, lo, hi) => { const n = toNum(v); return n === null ? null : within(r2(n), lo, hi); };
-  const work = raw.work === "sedentary" ? "light" : raw.work;
   return {
     sex: raw.sex === "female" ? "female" : "male",
     years: whole(raw.years, 0, 130),
@@ -87,40 +83,32 @@ export function cleanInput(raw = {}) {
     ft: whole(raw.ft, 0, 9),
     inch: part(raw.inch, 0, 120),
     lb: part(raw.lb, 0, 2000),
-    work: WORK.some((w) => w.id === work) ? work : DEFAULT_INPUT.work,
+    work: WORK.some((w) => w.id === raw.work) ? raw.work : DEFAULT_INPUT.work,
   };
 }
 
-// One person from the Short Term tab's household (strings as typed there), as this form's inputs.
-// The same reading as toPerson() in short-term/js/app.js: age "0" is a baby, whose months give the
-// age. "Mostly sitting" there becomes light work here.
-export function fromHousehold(raw = {}) {
-  const years = toNum(raw.age);
-  return cleanInput({
-    sex: raw.sex,
-    years,
-    months: years === 0 ? raw.months : 0,
-    ft: raw.ft,
-    inch: raw.inch,
-    lb: raw.weight,
-    work: raw.activity,
-  });
-}
-
-// The people to offer as one-tap fill-ins: [{ name, input }]. Read-only; nothing is written back.
-export function peopleOf(household) {
-  const list = household && Array.isArray(household.people) ? household.people : [];
-  return list.map((p, i) => ({ name: String(p?.name ?? "").trim() || `Person ${i + 1}`, input: fromHousehold(p || {}) }));
+// The people the form can fill in for, one tap each: [{ name, input }]. The tab's own fixed list.
+export function dietPeople(list = DIET_PEOPLE) {
+  return list.map((p) => ({ name: String(p.name), input: cleanInput(p) }));
 }
 
 // ---------- the math ----------
 
 // A typical baby's length in inches at an age in months, for when the length is left blank: the
-// Short Term tab's birth length plus its monthly gains (faster to 3 months, slower after 6).
-export function typicalLengthIn(months, infant = INFANT) {
+// length at birth plus the monthly gains (faster to 3 months, slower after 6).
+export function typicalLengthIn(months, table = BABY_LENGTH) {
   const m = Math.max(0, months);
-  const gain = infant.gainInPerMonth;
-  return infant.birthLengthIn + gain(0) * Math.min(m, 3) + gain(3) * within(m - 3, 0, 3) + gain(6) * Math.max(0, m - 6);
+  let len = table.birthIn, from = 0;
+  for (const [to, gain] of table.gains) {
+    len += gain * within(m - from, 0, to - from);
+    from = to;
+  }
+  return len;
+}
+
+// An adult's resting calories (Mifflin-St Jeor): 10 × kg + 6.25 × cm − 5 × age, + 5 or − 161.
+export function restingCalories(sex, age, kg, cm, eq = ENERGY.adult) {
+  return eq.kg * kg + eq.cm * cm - eq.age * age + (sex === "male" ? eq.male : eq.female);
 }
 
 export const stageIndex = (age) => STAGES.findIndex((s) => age < s.to);
@@ -192,8 +180,8 @@ export function dietPlan(raw = DEFAULT_INPUT) {
   // --- calories ---
   const energy = { kind };
   if (kind === "adult") {
-    energy.resting = r0(mifflin(sex, years, kg, cm));
-    energy.factor = ACTIVITY[work.id].factor;
+    energy.resting = r0(restingCalories(sex, years, kg, cm));
+    energy.factor = work.factor;
     energy.survive = r0(energy.resting * ENERGY.surviveFactor);
     energy.healthy = Math.max(energy.survive, r0(energy.resting * energy.factor));
   } else if (kind === "child") {
@@ -476,7 +464,7 @@ export function byHandSections(plan) {
 // Blocks use the report's shapes (js/report.js): { t: "p" | "note", runs }, { t: "ol", items },
 // { t: "table", head, rows, widths, size }. runs: a string, or [{ text, b }].
 
-const factorOf = (id) => ACTIVITY[id].factor;
+const factorOf = (id) => WORK.find((w) => w.id === id).factor;
 
 export const FORMULAS = [
   [{ text: "Kilograms = pounds × 0.4536. Centimeters = inches × 2.54.", b: true }, { text: " Every formula below uses these." }],
@@ -659,10 +647,10 @@ const choice = (name, value, label, sub, checked) => `
 const box = (id, name, value, unit, label, { step = "any", max = "" } = {}) => `
               <span class="ltd-unit"><input type="number" id="${id}" name="${name}" inputmode="decimal" min="0"${max ? ` max="${max}"` : ""} step="${step}" value="${esc(value === null ? "" : String(value))}" aria-label="${esc(label)}"><span aria-hidden="true">${esc(unit)}</span></span>`;
 
-export function renderDiet(input = DEFAULT_INPUT, household = null, page = DIET_PAGE) {
+export function renderDiet(input = DEFAULT_INPUT, page = DIET_PAGE) {
   const inp = cleanInput(input);
   const plan = dietPlan(inp);
-  const people = peopleOf(household);
+  const people = dietPeople();
   const fill = people.length ? `
           <div class="ltd-fill" role="group" aria-labelledby="ltd-fill-label">
             <span class="field-label" id="ltd-fill-label">${esc(page.fillLabel)}</span>
@@ -811,11 +799,11 @@ export function initialInput() {
   return typeof localStorage === "undefined" ? cleanInput(DEFAULT_INPUT) : readInput();
 }
 
-export function createDiet(panel, household = null) {
+export function createDiet(panel) {
   const form = panel.querySelector("[data-diet-form]");
   const out = panel.querySelector("[data-diet-out]");
   if (!form || !out) return { refresh() {}, destroy() {} };
-  const people = peopleOf(household);
+  const people = dietPeople();
 
   const read = () => {
     const data = new FormData(form);
@@ -826,7 +814,7 @@ export function createDiet(panel, household = null) {
     out.innerHTML = resultsHtml(dietPlan(input));
     saveInput(input);
   };
-  // Put a set of inputs into the form (a person from the Short Term tab), then redraw.
+  // Put a set of inputs into the form (one of the tab's saved people), then redraw.
   const fill = (input) => {
     for (const key of ["years", "months", "ft", "inch", "lb"]) form.elements[key].value = input[key] === null ? "" : String(input[key]);
     for (const [name, value] of [["ltd-sex", input.sex], ["ltd-work", input.work]]) {

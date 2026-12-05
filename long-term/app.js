@@ -89,7 +89,7 @@ export function render(page = PAGE, context = {}, data = undefined) {
     <div class="lt-panel" id="lt-panel-gather" role="tabpanel" aria-labelledby="lt-tab-gather" data-panel="gather" hidden>${renderGathering()}</div>
     <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>
     <div class="lt-panel" id="lt-panel-hunt" role="tabpanel" aria-labelledby="lt-tab-hunt" data-panel="hunt" hidden>${renderHunting()}</div>
-    <div class="lt-panel" id="lt-panel-diet" role="tabpanel" aria-labelledby="lt-tab-diet" data-panel="diet" hidden>${renderDiet(initialDietInput(), context.household)}</div>${VIEWS.filter(([id]) => TOPICS.includes(id)).map(([id, label]) => `
+    <div class="lt-panel" id="lt-panel-diet" role="tabpanel" aria-labelledby="lt-tab-diet" data-panel="diet" hidden>${renderDiet(initialDietInput())}</div>${VIEWS.filter(([id]) => TOPICS.includes(id)).map(([id, label]) => `
     <div class="lt-panel" id="lt-panel-${id}" role="tabpanel" aria-labelledby="lt-tab-${id}" data-panel="${id}" hidden>${renderTopic(id, label)}</div>`).join("")}
     <div class="report-foot lt-paper-foot">
       <p>Keep a paper copy. Print everything on this tab, or save it as a PDF to print later.</p>
@@ -137,8 +137,8 @@ const pane = (key, label, body, open = false) => `
           </div>`;
 
 // Data in, HTML out. Kept apart from mount() so the tests can run it without a browser.
-// context.household is the household from the Short Term tab, or null (see README.md); the map
-// doesn't use it.
+// context.household is the household from the Short Term tab, or null. Nothing on this tab reads
+// it: Brett doesn't want the Short Term plan to change the Long Term plan in any way (README.md).
 export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, sold: SOLD, colors: RING_COLORS, rings: DEFAULT_RINGS }) {
   const { houses, sold = [], colors, rings } = data;
   // The map opens on the houses for sale; js/map.js keeps these counts in step with the picks.
@@ -334,7 +334,6 @@ let netting = null;  // the live Netting view, once it has been shown
 let gathering = null; // the live Gathering view, once it has been shown
 let salting = null;  // the live Salting calculator, once it has been shown
 let diet = null;     // the live Diet calculator, once it has been shown
-let household = null; // the Short Term tab's household, read-only (the Diet view's fill-in buttons)
 let mapStarted = false;
 let cleanup = [];
 
@@ -417,13 +416,12 @@ async function showView(root, id, { focus = false } = {}) {
   }
   if (id === "diet" && !diet) {
     const { createDiet } = await import("./js/diet.js");
-    if (root.isConnected) diet = createDiet(root.querySelector('[data-panel="diet"]'), household);
+    if (root.isConnected) diet = createDiet(root.querySelector('[data-panel="diet"]'));
   }
 }
 
 export async function mount(root, context = {}) {
   view = null; fishing = null; netting = null; gathering = null; salting = null; diet = null; mapStarted = false;
-  household = context.household || null;
   root.classList.remove("lt-has-print");
   await Promise.all([loadCss("./vendor/leaflet/leaflet.css", "leaflet"), loadCss("./style.css", "style")]);
   root.innerHTML = render(PAGE, context);
@@ -609,6 +607,6 @@ export function unmount(root) {
   if (gathering) gathering.destroy();
   if (salting) salting.destroy();
   if (diet) diet.destroy();
-  view = null; fishing = null; netting = null; gathering = null; salting = null; diet = null; household = null; mapStarted = false;
+  view = null; fishing = null; netting = null; gathering = null; salting = null; diet = null; mapStarted = false;
   root.classList.remove("lt-has-print");
 }
