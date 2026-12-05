@@ -25,6 +25,8 @@ export const GLYPHS = {
 export const PIN_ICONS = [["dot", "Dot"], ["ring", "Ring"], ["square", "Square"], ["diamond", "Diamond"], ["sun", "Sun"], ["house", "House"], ["star", "Star"], ["flame", "Flame"], ["bolt", "Bolt"]];
 // What marks a town's exact spot.
 export const MARK_ICONS = [["star", "Star"], ["dot", "Dot"], ["square", "Square"], ["diamond", "Diamond"], ["triangle", "Triangle"]];
+// The dot on every home (js/homes.js draws thousands of them, so they stay plain shapes).
+export const HOME_ICONS = [["dot", "Dot"], ["square", "Square"], ["diamond", "Diamond"], ["triangle", "Triangle"]];
 
 const MARKS = {
   star: '<path d="m12 2.3 3 6.3 6.9.9-5.1 4.7 1.4 6.8-6.2-3.4-6.2 3.4 1.4-6.8-5.1-4.7 6.9-.9z"/>',
@@ -42,12 +44,13 @@ export const STYLE_DEFAULTS = Object.freeze({
   sale: Object.freeze({ icon: "dot", color: "#3d4f5c", size: "s" }),
   solar: Object.freeze({ icon: "sun", color: "#1d7a4c", size: "xl" }),
   sold: Object.freeze({ icon: "square", color: "#8a4632", size: "s" }),
+  home: Object.freeze({ icon: "dot", color: "#20262b", size: "s" }),   // every home, when that layer is on
   rings: Object.freeze([]),   // a color for each mile, 1 to 10; null or missing = the standard color
   depth: Object.freeze([]),   // the same for each depth band
 });
 
 const HEX = /^#[0-9a-f]{6}$/i;
-const THINGS = { town: MARK_ICONS, sale: PIN_ICONS, solar: PIN_ICONS, sold: PIN_ICONS };
+const THINGS = { town: MARK_ICONS, sale: PIN_ICONS, solar: PIN_ICONS, sold: PIN_ICONS, home: HOME_ICONS };
 
 // Whatever was saved, made safe: unknown icons, sizes and colors fall back to the standard ones.
 export function cleanStyle(raw) {
@@ -69,7 +72,7 @@ export function cleanStyle(raw) {
   };
   return {
     townText: size(r.townText, d.townText), bayText: size(r.bayText, d.bayText),
-    town: thing("town"), sale: thing("sale"), solar: thing("solar"), sold: thing("sold"),
+    town: thing("town"), sale: thing("sale"), solar: thing("solar"), sold: thing("sold"), home: thing("home"),
     rings: colors(r.rings, 10), depth: colors(r.depth, 24),
   };
 }
@@ -126,6 +129,12 @@ export function markSvg(icon, color, px) {
   return `<svg class="ltm-mark" viewBox="0 0 24 24" width="${px}" height="${px}" aria-hidden="true" fill="${esc(color)}" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">${MARKS[icon] || MARKS.star}</svg>`;
 }
 
+// The same shape hollow: white inside with a colored edge. The key uses it for the addresses whose
+// kind the state hasn't listed (js/homes.js).
+export function markOutlineSvg(icon, color, px) {
+  return `<svg class="ltm-mark" viewBox="0 0 24 24" width="${px}" height="${px}" aria-hidden="true" fill="#fff" stroke="${esc(color)}" stroke-width="3.4" stroke-linejoin="round">${MARKS[icon] || MARKS.dot}</svg>`;
+}
+
 // ---------- the Style drawer's controls ----------
 
 const sizeSeg = (path, value, label) => `<div class="ltm-seg ltm-seg-4" role="radiogroup" aria-label="${esc(label)}">${SIZES.map(([v, word]) => `
@@ -135,7 +144,7 @@ const colorInput = (path, value, label, chip = false) => `<label class="ltm-colo
 
 function thing(key, t, icons, what) {
   const faces = icons.map(([id, word]) => {
-    const face = icons === MARK_ICONS ? markSvg(id, "currentColor", 20) : `<span class="ltm-key-pin">${pinBody(id)}</span>`;
+    const face = icons === PIN_ICONS ? `<span class="ltm-key-pin">${pinBody(id)}</span>` : markSvg(id, "currentColor", icons === HOME_ICONS ? 14 : 20);
     return `<label class="ltm-iconpick" title="${word}"><input type="radio" name="ltm-st-${key}-icon" value="${id}" data-style="${key}.icon"${id === t.icon ? " checked" : ""}><span class="ltm-iconpick-face">${face}</span><span class="ltm-sr">${word}</span></label>`;
   }).join("");
   return `<div class="ltm-style-thing" data-style-thing="${key}">
@@ -159,6 +168,7 @@ export function styleRows(style, ringColors) {
     ["Houses for sale", thing("sale", s.sale, PIN_ICONS, "houses for sale"), "ltm-st-sale"],
     ["Off-grid solar houses", thing("solar", s.solar, PIN_ICONS, "off-grid solar houses"), "ltm-st-solar"],
     ["Sold houses", thing("sold", s.sold, PIN_ICONS, "sold houses"), "ltm-st-sold"],
+    ["Every home", thing("home", s.home, HOME_ICONS, "the dot on every home"), "ltm-st-home"],
     ["Distance ring colors", `<div class="ltm-swatches" data-style-rings>${swatchesHtml("rings", ringColors, s.rings, ringColors.map((_, i) => `${i + 1} mi`))}</div>`, "ltm-st-rings"],
     ["Depth colors", `<div class="ltm-swatches" data-style-depth></div>
                 <p class="ltm-hint" data-style-depth-hint>Turn on Depth at low tide, in the Depth tab, and its colors show here.</p>`, "ltm-st-depth"],

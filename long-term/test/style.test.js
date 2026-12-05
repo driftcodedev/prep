@@ -124,11 +124,11 @@ test("pins and town marks draw as plain shapes or a picture in a round pin", () 
 test("the Style drawer has a row for everything Brett asked to change", () => {
   const rows = styleRows(null, RINGS);
   assert.deepEqual(rows.map(([label]) => label), [
-    "Town names", "Town mark", "Bay names", "Houses for sale", "Off-grid solar houses", "Sold houses",
+    "Town names", "Town mark", "Bay names", "Houses for sale", "Off-grid solar houses", "Sold houses", "Every home",
     "Distance ring colors", "Depth colors", "Start over",
   ]);
   const html = rows.map(([, body]) => body).join("\n");
-  for (const path of ["townText", "bayText", "town.icon", "town.color", "town.size", "sale.icon", "sale.color", "sale.size", "solar.icon", "solar.color", "solar.size", "sold.icon", "sold.color", "sold.size"]) {
+  for (const path of ["townText", "bayText", "town.icon", "town.color", "town.size", "sale.icon", "sale.color", "sale.size", "solar.icon", "solar.color", "solar.size", "sold.icon", "sold.color", "sold.size", "home.icon", "home.color", "home.size"]) {
     assert.ok(html.includes(`data-style="${path}"`), `a control for ${path}`);
   }
   assert.equal((html.match(/data-style="rings\.\d"/g) || []).length, 10, "one color for each mile");

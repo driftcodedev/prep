@@ -15,6 +15,7 @@ export const PAGE = {
     "Sold houses: houses the Maine MLS shows as sold since June 2026, within 10 miles of the bay. A house that sells moves from For sale to Sold at the next Sunday check. Private sales with no listing are not here. Heat and power are as listed when the house sold.",
     "Wood stove: a house counts when its listing names a wood stove. Some listings only name wood as a fuel; those can be added with the box under the filter.",
     "Pins: most sit on the state's E911 address point for the house, which is the house or its driveway. A few addresses have no address point: those use the listing's map point, which can be a few hundred meters east or west of the house, or a dashed pin at the nearest numbered address or the village, named in the details.",
+    "Every home: the dots come from Maine's E911 address list, read Dec 5, 2026 (the state last changed it Aug 27, 2026). A filled dot is an address the list calls a home: a house, mobile home, seasonal home or apartments. A hollow dot is an address with no kind listed. Vacant lots, shops, churches and other places the list names as something else are left out. Only positions are kept, with no names or addresses. Maine only.",
     "Rings: straight-line distance from the shore of Cobscook Bay, over land and water, using a detailed world coastline (GSHHS). The bay ends at a line from the south tip of Eastport to the Lubec shore. The coastline stops a little short of the tidal Dennys River, so Dennysville shows at the edge of the first ring even though the tide reaches it.",
     "Populations: 2020 US census and 2021 Canadian census. Edmunds and Trescott are counted together with four other townships.",
     "Solar numbers: power per kW of panels is the average for Perry, on the bay (profileSOLAR, NASA POWER data). Part lifespans are typical ranges. None of the solar listings name the panels, battery or inverter, so ask the agent.",
@@ -36,6 +37,22 @@ export const DEPTH = {
   keyTitle: "Depth at low tide:",
   reportHeading: "Water depth",
   reportIntro: "Depth at low tide (mean lower low water, the level nautical charts use), from NOAA's BlueTopo: its 2010 multibeam surveys of the bay, lidar along the shore and older soundings where nothing newer exists. Add the tide for the depth at other times: an average high tide here is about 19 ft above low tide. Not for navigation.",
+};
+
+// Every home: the dots from the state's 911 address list (data/homes.json, js/homes.js).
+// total, home and open must match homes.json; a test checks them.
+export const HOMES = {
+  label: "Every home",
+  checkLabel: "A dot on every home",
+  total: 4590,
+  home: 2334,
+  open: 2256,
+  groups: { home: "Listed as a home", open: "Kind not listed" },
+  hint: "From the state's 911 address list, last updated Aug 27, 2026: every addressed home within 10 miles of the bay in Maine. A hollow dot is an address the list doesn't describe. That is most of Perry, Pembroke, Robbinston, Charlotte and Whiting; most of them are homes, some are shops, barns or camps. Campobello and Deer Island aren't in the list. No names or addresses are kept. Pick the dot's shape, color and size in Style.",
+  loading: "Loading the homes…",
+  failed: "The homes didn't load. Check your connection and try again.",
+  keyHome: "Home",
+  keyOpen: "Address, kind not listed",
 };
 
 export const CURRENTS = {

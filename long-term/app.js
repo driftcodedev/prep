@@ -20,7 +20,7 @@
 // reportHtml() draws them into the hidden .lt-print box that only shows when printing, and
 // js/report-pdf.js turns the same blocks into a PDF with pdfmake (vendor/pdfmake).
 
-import { PAGE, CURRENTS, DEPTH, NET_SPOTS } from "./data/plan.js";
+import { PAGE, CURRENTS, DEPTH, NET_SPOTS, HOMES } from "./data/plan.js";
 import { HOUSES } from "./data/houses.js";
 import { SOLD } from "./data/sold.js";
 import { RING_COLORS, DEFAULT_RINGS } from "./data/places.js";
@@ -156,6 +156,7 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, so
     row("Listing status", `<div class="ltm-picks">${pickHtml('data-status="active"', "For sale", true)}${pickHtml('data-status="offer"', "Under contract or pending", true)}${pickHtml('data-status="expired"', "Expired, unsold", true)}</div>`, { id: "ltm-status-label", attrs: "data-status-row" }),
     row("Price", `<label class="ltm-field"><span class="ltm-sr">Price</span><select data-price><option value="0">Any price</option>${prices}</select></label>`),
     row("Pins", `<div class="ltm-picks">${pickHtml("data-inside", "Only houses inside the rings I picked")}${pickHtml("data-hide-approx", "Hide approximate pins")}</div>`, { id: "ltm-pins-label" }),
+    renderHomesRow(),
   ].join("");
   const labelsPane = [
     row("Names on the map", `<div class="ltm-picks">${pickHtml('data-layer="towns"', "Towns and populations", true)}${pickHtml('data-layer="water"', "Parts of the bay", true)}${pickHtml('data-layer="spots"', "Falls, park and your plan spots", true)}</div>`, { id: "ltm-names-label" }),
@@ -214,6 +215,16 @@ ${pane("style", "How the map looks", stylePane)}
       </details>
     </section>
   `;
+}
+
+// The Every home row: a switch, then the two groups once it is on. js/map.js loads the dots the
+// first time the switch is turned on.
+export function renderHomesRow(words = HOMES) {
+  const n = (v) => v.toLocaleString("en-US");
+  const picks = Object.entries(words.groups).map(([id, label]) => pickHtml(`data-home-group="${id}"`, `${label} (${n(words[id])})`, true)).join("");
+  return row(words.label, `${switchHtml("data-homes", `${esc(words.checkLabel)} (${n(words.total)})`)}
+                <div class="ltm-picks" data-home-groups hidden>${picks}</div>
+                <p class="ltm-hint" data-homes-status>${esc(words.hint)}</p>`, { id: "ltm-homes-label" });
 }
 
 // The Tidal currents rows. js/map.js loads the data the first time one is used.

@@ -13,7 +13,7 @@ import {
   changesText, nearestPlace, hasWoodStove, burnsWood, isSold,
 } from "./geo.js";
 import {
-  loadStyle, saveStyle, setStyle, cleanStyle, isStandard, mixColors, pinBody, pinLook, markSvg, swatchesHtml,
+  loadStyle, saveStyle, setStyle, cleanStyle, isStandard, mixColors, pinBody, pinLook, markSvg, markOutlineSvg, swatchesHtml,
   MARK_PX, TEXT_SCALE,
 } from "./style.js";
 import { popupHtml, cardHtml } from "./popup.js";
@@ -22,7 +22,8 @@ import { createDepth, depthChipsHtml } from "./depth.js";
 import { createRuler, RULER_UNITS } from "./ruler.js";
 import { createNetSpots, netChipsHtml, netKeyHtml, defaultNetState } from "./net-spots.js";
 import { createCoords, degText, degMinText } from "./coords.js";
-import { CURRENTS, DEPTH, NET_SPOTS } from "../data/plan.js";
+import { CURRENTS, DEPTH, NET_SPOTS, HOMES } from "../data/plan.js";
+import { createHomes, homesCountText } from "./homes.js";
 
 const RULER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="9" rx="1"/><path d="M7 7.5v4M12 7.5v5M17 7.5v4" stroke-width="1.6"/></g></svg>';
 
@@ -161,6 +162,8 @@ export function createMap(root, { L, geo }) {
         ${state.market !== "sale" ? `<li><span class="ltm-key-pin ltm-pin-k-sold">${pinBody(style.sold.icon)}</span>Sold house</li>` : ""}
         <li><span class="ltm-key-pin ltm-pin-k-${state.market === "sold" ? "sold" : "solar"}">${pinBody(style.solar.icon)}</span>Off-grid solar</li>
         <li><span class="ltm-key-pin ltm-pin-k-${state.market === "sold" ? "sold" : "sale"} is-approx">${pinBody(state.market === "sold" ? style.sold.icon : style.sale.icon)}</span>Approximate pin</li>
+        ${homes?.on && homes.shown.has("home") ? `<li><span class="ltm-key-mark">${markSvg(style.home.icon, style.home.color, 11)}</span>${esc(HOMES.keyHome)}</li>` : ""}
+        ${homes?.on && homes.shown.has("open") ? `<li><span class="ltm-key-mark">${markOutlineSvg(style.home.icon, style.home.color, 11)}</span>${esc(HOMES.keyOpen)}</li>` : ""}
         ${towns && map.hasLayer(towns) ? `<li><span class="ltm-key-mark">${markSvg(style.town.icon, style.town.color, 15)}</span>Town</li>` : ""}
         ${bands}${flats}${depthKey}${nets?.on ? netKeyHtml(netState) : ""}
       </ul>`;
@@ -296,7 +299,8 @@ export function createMap(root, { L, geo }) {
     countEl.textContent = shown.length === pool.length
       ? `Showing all ${pool.length} ${what} (${when}).`
       : `Showing ${shown.length} of ${pool.length} ${what}.`;
-    tabState("houses", shown.length === pool.length ? `All ${pool.length}${state.market === "sold" ? " sold" : ""}` : `${shown.length} of ${pool.length}`);
+    // The Houses tab also says when every home is marked.
+    tabState("houses", `${shown.length === pool.length ? `All ${pool.length}${state.market === "sold" ? " sold" : ""}` : `${shown.length} of ${pool.length}`}${homes?.on ? " + homes" : ""}`);
     // The counts on the Houses to show choices follow the For sale or sold pick.
     const n = { all: pool.length, solar: pool.filter((h) => h.power === "offgrid-solar").length, stove: pool.filter(hasWoodStove).length };
     for (const [k, v] of Object.entries(n)) { const el = root.querySelector(`[data-power-n="${k}"]`); if (el) el.textContent = v; }
@@ -518,6 +522,52 @@ export function createMap(root, { L, geo }) {
     drawRings();
   }
 
+  // ---------- every home ----------
+  // homes.json (about 58 KB: a dot for every addressed home) loads the first time the switch is
+  // turned on. The two groups, listed as a home and kind not listed, each have a pick.
+  let homes = null;
+  let homesLoading = null;
+  const homesStatus = $("[data-homes-status]");
+  const homeGroupsRow = $("[data-home-groups]");
+
+  function paintHomes() {
+    if (homeGroupsRow) homeGroupsRow.hidden = !homes?.on;
+    if (homesStatus && homes) homesStatus.textContent = homes.on ? `${homesCountText(homes.groups, homes.shown)}. ${HOMES.hint}` : HOMES.hint;
+    renderLegend();
+    applyFilters();
+  }
+
+  function loadHomes() {
+    if (homes) return Promise.resolve(homes);
+    if (!homesLoading) {
+      if (homesStatus) homesStatus.textContent = HOMES.loading;
+      homesLoading = fetch(new URL("../data/homes.json", import.meta.url))
+        .then((r) => { if (!r.ok) throw new Error(`homes.json: ${r.status}`); return r.json(); })
+        .then((data) => {
+          if (destroyed) return null;
+          homes = createHomes(map, L, { data, look: style.home });
+          return homes;
+        })
+        .catch((err) => {
+          console.error("Homes failed to load:", err);
+          homesLoading = null;
+          if (homesStatus) homesStatus.textContent = HOMES.failed;
+          const box = $("[data-homes]");
+          if (box) box.checked = false;
+          return null;
+        });
+    }
+    return homesLoading;
+  }
+
+  async function setHomes(on) {
+    if (!on && !homes) return;
+    const h = await loadHomes();
+    if (!h) return;
+    h.setOn(on);
+    paintHomes();
+  }
+
   // ---------- net spots ----------
   // net-spots.json (about 340 KB) loads the first time the switch is turned on.
   let nets = null;
@@ -599,6 +649,11 @@ export function createMap(root, { L, geo }) {
     else if (t.matches("[data-flats]")) { setFlats(t.checked); return; }
     else if (t.matches("[data-depth]")) { setDepth(t.checked); return; }
     else if (t.matches("[data-nets]")) { setNets(t.checked); return; }
+    else if (t.matches("[data-homes]")) { setHomes(t.checked); return; }
+    else if (t.dataset.homeGroup) {
+      if (homes) { homes.setShown([...root.querySelectorAll("[data-home-group]:checked")].map((b) => b.dataset.homeGroup)); paintHomes(); }
+      return;
+    }
     else if (t.matches("[data-net-dashed]")) { netState = { ...netState, dashed: t.checked }; drawNets(); return; }
     else if (t.matches("[data-coords]")) { coords.setOn(t.checked); paintLabelsTab(); return; }
     else if (t.dataset.layer) {
@@ -740,6 +795,7 @@ export function createMap(root, { L, geo }) {
     for (const [t, m] of townMarkers) m.setIcon(townIcon(t));
     for (const h of ALL) markers.get(h.id).setIcon(houseIcon(h));
     if (depth) { depth.setColors(style.depth); drawDepthBands(); }
+    if (homes) homes.setLook(style.home);
     drawRings();
     tabState("style", isStandard(style) ? "Standard" : "Changed");
   }
@@ -784,6 +840,8 @@ export function createMap(root, { L, geo }) {
       depth = null;
       if (nets) nets.destroy();
       nets = null;
+      if (homes) homes.destroy();
+      homes = null;
       ruler.destroy();
       coords.destroy();
       setFull(false);
