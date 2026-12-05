@@ -28,8 +28,10 @@ test("the page draws its heading, ten ring chips and the house counts", () => {
   assert.match(html, /<h2[^>]*>Cobscook Bay map<\/h2>/);
   assert.equal((html.match(/data-ring="\d+"/g) || []).length, 10);
   for (const m of DEFAULT_RINGS) assert.match(html, new RegExp(`data-ring="${m}" aria-pressed="true"`));
-  assert.match(html, new RegExp(`All houses <b>${HOUSES.length}</b>`));
-  assert.match(html, /Off-grid solar <b>3<\/b>/);
+  assert.match(html, new RegExp(`All houses <b data-power-n="all">${HOUSES.length}</b>`));
+  assert.match(html, /Off-grid solar <b data-power-n="solar">3<\/b>/);
+  assert.match(html, /Wood stove <b data-power-n="stove">\d+<\/b>/);
+  assert.ok(!/backup/i.test(html.slice(0, html.indexOf("ltm-list-head"))), "the backup power filter is gone");
 });
 
 test("text from data is escaped", () => {
@@ -139,8 +141,8 @@ test("filters: power, status, price, rings and approximate pins", () => {
   assert.equal(filterHouses(HOUSES, all, info).length, HOUSES.length);
   const solar = filterHouses(HOUSES, { ...all, power: "solar" }, info);
   assert.ok(solar.every((h) => h.power === "offgrid-solar") && solar.length === 3);
-  const backup = filterHouses(HOUSES, { ...all, power: "backup" }, info);
-  assert.ok(backup.length > solar.length && backup.every((h) => h.power !== "none"));
+  // "Any backup power" is no longer a filter (Brett, Dec 5, 2026): those houses show as ordinary houses.
+  assert.equal(filterHouses(HOUSES, { ...all, power: "backup" }, info).length, HOUSES.length);
   const forSale = filterHouses(HOUSES, { ...all, statuses: new Set(["active"]) }, info);
   assert.ok(forSale.every((h) => h.status === "active"));
   assert.ok(filterHouses(HOUSES, { ...all, maxPrice: 150000 }, info).every((h) => h.price <= 150000));

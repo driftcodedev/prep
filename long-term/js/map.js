@@ -3,14 +3,19 @@
 // document is removed again by destroy().
 
 import { HOUSES, HOUSES_CHECKED, HOUSES_CHANGES } from "../data/houses.js";
+import { SOLD, SOLD_SINCE } from "../data/sold.js";
 import {
   MAP_VIEW, DENNYSVILLE, RING_COLORS, DEFAULT_RINGS, TOWNS, WATER_NAMES, SPOTS, BASE_MAPS, PHOTO_TILES,
 } from "../data/places.js";
 import * as POWER from "../data/power.js";
 import {
   esc, makeShoreDistance, milesBetween, ringOf, ringStyles, filterHouses, sortHouses, milesText, niceDate,
-  changesText, nearestPlace,
+  changesText, nearestPlace, hasWoodStove, burnsWood, isSold,
 } from "./geo.js";
+import {
+  loadStyle, saveStyle, setStyle, cleanStyle, isStandard, mixColors, pinBody, pinLook, markSvg, swatchesHtml,
+  MARK_PX, TEXT_SCALE,
+} from "./style.js";
 import { popupHtml, cardHtml } from "./popup.js";
 import { createCurrents, tideLabel, CURRENT_BANDS, FLATS_COLOR } from "./currents.js";
 import { createDepth, depthChipsHtml } from "./depth.js";
@@ -22,11 +27,6 @@ import { CURRENTS, DEPTH, NET_SPOTS } from "../data/plan.js";
 const RULER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="9" rx="1"/><path d="M7 7.5v4M12 7.5v5M17 7.5v4" stroke-width="1.6"/></g></svg>';
 
 const HEIGHT_KEY = "prep-lt-map-height";
-const ICONS = {
-  "offgrid-solar": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg>',
-  backup: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2 5 13.5h5.2L9 22l9-12.2h-5.4z"/></svg>',
-  none: "",
-};
 
 function localToday() {
   const d = new Date();
@@ -49,20 +49,32 @@ export function createMap(root, { L, geo }) {
 
   // ---------- distances for every house, once ----------
   const shoreMiles = makeShoreDistance(geo.bay);
-  const info = new Map(HOUSES.map((h) => {
+  // For sale and sold together; the For sale or sold choice decides which show.
+  const ALL = [...HOUSES, ...SOLD];
+  const info = new Map(ALL.map((h) => {
     const shore = shoreMiles(h.lat, h.lon);
     return [h.id, { shore, ring: ringOf(shore), dennysville: milesBetween(h, DENNYSVILLE) }];
   }));
 
   const state = {
     picked: new Set(DEFAULT_RINGS),
+    market: "sale",
     power: "all",
+    woodFuel: false,
     statuses: new Set(["active", "offer", "expired"]),
     maxPrice: 0,
     insideRings: false,
     hideApprox: false,
     sort: "shore",
   };
+
+  // ---------- how things look (the Style drawer; js/style.js) ----------
+  const storage = (() => { try { return window.localStorage; } catch { return null; } })();
+  let style = loadStyle(storage);
+  let towns = null;            // the town labels' layer, made further down
+  const listHeading = root.querySelector(".ltm-list-head .sub-title")?.textContent || "";
+  // The depth bands in the colors now picked.
+  const depthBands = () => (depth ? depth.data.bands.map((b, i) => ({ ...b, color: style.depth[i] || b.color })) : []);
 
   // ---------- map ----------
   let savedHeight = null;
@@ -107,7 +119,7 @@ export function createMap(root, { L, geo }) {
   const ringLayers = geo.rings.map((r) => L.geoJSON(r.geometry, { pane: "ltmRings", interactive: false }));
 
   function drawRings() {
-    const { ringColors, legend } = ringStyles([...state.picked], RING_COLORS);
+    const { ringColors, legend } = ringStyles([...state.picked], mixColors(RING_COLORS, style.rings));
     ringLayers.forEach((layer, i) => {
       const c = ringColors[i];
       if (!c) { if (map.hasLayer(layer)) map.removeLayer(layer); return; }
@@ -120,7 +132,11 @@ export function createMap(root, { L, geo }) {
       ? legend.map((l) => `<li><span class="ltm-key-swatch" style="background:${esc(l.color)}"></span>${l.from}–${l.to} mi</li>`).join("")
       : '<li class="muted">No distance rings picked</li>';
     renderLegend();
-    root.querySelectorAll("[data-ring]").forEach((b) => b.setAttribute("aria-pressed", String(state.picked.has(Number(b.dataset.ring)))));
+    const mixed = mixColors(RING_COLORS, style.rings);
+    root.querySelectorAll("[data-ring]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(state.picked.has(Number(b.dataset.ring))));
+      b.style.setProperty("--c", mixed[Number(b.dataset.ring) - 1]);
+    });
   }
 
   let ringKey = "";
@@ -131,7 +147,7 @@ export function createMap(root, { L, geo }) {
         ${CURRENT_BANDS.map((b) => `<span class="ltm-key-band"><span class="ltm-key-swatch" style="background:${esc(mode === "peak" ? b.color : b.arrow)}"></span>${esc(b.label)}</span>`).join("")}
       </li>`;
     const flats = currents?.flats ? `<li><span class="ltm-key-swatch" style="background:${FLATS_COLOR}"></span>Dries at low tide</li>` : "";
-    const shownBands = depth?.on ? depth.data.bands.filter((_, i) => !depthHidden.has(i)) : [];
+    const shownBands = depth?.on ? depthBands().filter((_, i) => !depthHidden.has(i)) : [];
     const depthKey = depth?.on ? `
       <li class="ltm-key-cur ltm-key-depth"><span class="ltm-key-title">${esc(DEPTH.keyTitle)}</span>
         ${shownBands.length
@@ -141,10 +157,11 @@ export function createMap(root, { L, geo }) {
     legendEl.innerHTML = `
       <ul class="ltm-key" aria-label="Map key">
         ${ringKey}
-        <li><span class="ltm-key-pin ltm-pin-offgrid-solar">${ICONS["offgrid-solar"]}</span>Off-grid solar</li>
-        <li><span class="ltm-key-pin ltm-pin-backup">${ICONS.backup}</span>Backup power</li>
-        <li><span class="ltm-key-pin ltm-pin-none"></span>No backup listed</li>
-        <li><span class="ltm-key-pin ltm-pin-none is-approx"></span>Approximate pin</li>
+        ${state.market !== "sold" ? `<li><span class="ltm-key-pin ltm-pin-k-sale">${pinBody(style.sale.icon)}</span>House for sale</li>` : ""}
+        ${state.market !== "sale" ? `<li><span class="ltm-key-pin ltm-pin-k-sold">${pinBody(style.sold.icon)}</span>Sold house</li>` : ""}
+        <li><span class="ltm-key-pin ltm-pin-k-${state.market === "sold" ? "sold" : "solar"}">${pinBody(style.solar.icon)}</span>Off-grid solar</li>
+        <li><span class="ltm-key-pin ltm-pin-k-${state.market === "sold" ? "sold" : "sale"} is-approx">${pinBody(state.market === "sold" ? style.sold.icon : style.sale.icon)}</span>Approximate pin</li>
+        ${towns && map.hasLayer(towns) ? `<li><span class="ltm-key-mark">${markSvg(style.town.icon, style.town.color, 15)}</span>Town</li>` : ""}
         ${bands}${flats}${depthKey}${nets?.on ? netKeyHtml(netState) : ""}
       </ul>`;
   }
@@ -184,13 +201,19 @@ export function createMap(root, { L, geo }) {
 
   // Labels.
   const fmt = (n) => n.toLocaleString("en-US");
-  const towns = L.layerGroup(TOWNS.map((t) => L.marker([t.lat, t.lon], {
-    pane: "ltmLabels", interactive: false, keyboard: false,
-    icon: L.divIcon({
+  // A town's mark sits on its exact spot, with its name and population above it (Brett, Dec 5, 2026).
+  // Villages get a small dot. The mark's icon, color and size come from the Style drawer.
+  const townIcon = (t) => {
+    const px = t.kind === "town" ? MARK_PX[style.town.size] : 8;
+    const mark = t.kind === "town" ? markSvg(style.town.icon, style.town.color, px) : markSvg("dot", "#34413f", px);
+    const pop = t.kind === "town" ? `<span class="ltm-town-pop">${t.pop ? `${fmt(t.pop)} people` : "724 in 6 townships"}</span>` : "";
+    return L.divIcon({
       className: `ltm-label-town ltm-label-${t.kind}`, iconSize: null,
-      html: `<div class="ltm-tl"><span class="ltm-town-name">${esc(t.name)}</span>${t.kind === "town" ? `<span class="ltm-town-pop">${t.pop ? `${fmt(t.pop)} people` : "724 in 6 townships"}</span>` : ""}</div>`,
-    }),
-  })));
+      html: `<div class="ltm-tl" style="--mark:${px}px"><span class="ltm-town-name">${esc(t.name)}</span>${pop}${mark}</div>`,
+    });
+  };
+  const townMarkers = TOWNS.map((t) => [t, L.marker([t.lat, t.lon], { pane: "ltmLabels", interactive: false, keyboard: false, icon: townIcon(t) })]);
+  towns = L.layerGroup(townMarkers.map(([, m]) => m));
   const water = L.layerGroup(WATER_NAMES.map((w) => L.marker([w.lat, w.lon], {
     pane: "ltmLabels", interactive: false, keyboard: false,
     icon: L.divIcon({ className: `ltm-label-water ltm-water-t${w.tier}${w.outside ? " is-outside" : ""}`, iconSize: null, html: `<div class="ltm-tl">${esc(w.name)}</div>` }),
@@ -214,15 +237,20 @@ export function createMap(root, { L, geo }) {
   const pins = L.layerGroup().addTo(map);
   const markers = new Map();
   const ctx = { tileUrl: PHOTO_TILES, today, power: POWER };
-  for (const h of HOUSES) {
-    const size = h.power === "offgrid-solar" ? 32 : h.power === "backup" ? 24 : 16;
-    const cls = ["ltm-pin", `ltm-pin-${h.power}`, `ltm-pin-${h.status}`, h.approx ? "is-approx" : ""].join(" ");
+  // One pin for each house, for sale or sold. Its shape and size come from the Style drawer; its
+  // color from the CSS variable for its kind (--pin-sale, --pin-solar, --pin-sold in style.css).
+  const houseIcon = (h) => {
+    const look = pinLook(h, style);
+    const cls = ["ltm-pin", `ltm-pin-k-${look.kind}`, `ltm-pin-${h.status}`, h.approx ? "is-approx" : ""].join(" ");
+    return L.divIcon({ className: cls, iconSize: [look.px, look.px], iconAnchor: [look.px / 2, look.px / 2], popupAnchor: [0, -look.px / 2], html: pinBody(look.icon) });
+  };
+  for (const h of ALL) {
     const m = L.marker([h.lat, h.lon], {
       title: `${h.address}, ${h.town}`,
       alt: `${h.address}, ${h.town}`,
       riseOnHover: true,
-      zIndexOffset: h.power === "offgrid-solar" ? 1000 : h.power === "backup" ? 500 : 0,
-      icon: L.divIcon({ className: cls, iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2], html: ICONS[h.power] }),
+      zIndexOffset: h.power === "offgrid-solar" ? 1000 : isSold(h) ? -200 : 0,
+      icon: houseIcon(h),
     });
     m.bindPopup(() => popupHtml(h, info.get(h.id), ctx), { className: "ltm-popup", maxWidth: 300, minWidth: 260, autoPanPadding: [12, 12] });
     markers.set(h.id, m);
@@ -254,17 +282,32 @@ export function createMap(root, { L, geo }) {
     }
   });
 
+  const MARKET_WORDS = { sale: ["houses for sale", `checked ${niceDate(HOUSES_CHECKED)}`], sold: ["sold houses", `sold since ${niceDate(SOLD_SINCE)}`], both: ["houses, for sale and sold", `checked ${niceDate(HOUSES_CHECKED)}`] };
   function applyFilters() {
-    const shown = filterHouses(HOUSES, { ...state, picked: [...state.picked] }, info);
+    const f = { ...state, picked: [...state.picked] };
+    const pool = filterHouses(ALL, { market: state.market }, info);
+    const shown = filterHouses(ALL, f, info);
     const ids = new Set(shown.map((h) => h.id));
     for (const [id, m] of markers) {
       if (ids.has(id)) { if (!pins.hasLayer(m)) pins.addLayer(m); }
       else if (pins.hasLayer(m)) pins.removeLayer(m);
     }
-    countEl.textContent = shown.length === HOUSES.length
-      ? `Showing all ${HOUSES.length} houses (checked ${niceDate(HOUSES_CHECKED)}).`
-      : `Showing ${shown.length} of ${HOUSES.length} houses.`;
-    tabState("houses", shown.length === HOUSES.length ? `All ${HOUSES.length}` : `${shown.length} of ${HOUSES.length}`);
+    const [what, when] = MARKET_WORDS[state.market];
+    countEl.textContent = shown.length === pool.length
+      ? `Showing all ${pool.length} ${what} (${when}).`
+      : `Showing ${shown.length} of ${pool.length} ${what}.`;
+    tabState("houses", shown.length === pool.length ? `All ${pool.length}${state.market === "sold" ? " sold" : ""}` : `${shown.length} of ${pool.length}`);
+    // The counts on the Houses to show choices follow the For sale or sold pick.
+    const n = { all: pool.length, solar: pool.filter((h) => h.power === "offgrid-solar").length, stove: pool.filter(hasWoodStove).length };
+    for (const [k, v] of Object.entries(n)) { const el = root.querySelector(`[data-power-n="${k}"]`); if (el) el.textContent = v; }
+    const woodN = root.querySelector("[data-wood-fuel-n]");
+    if (woodN) woodN.textContent = pool.filter((h) => burnsWood(h) && !hasWoodStove(h)).length;
+    const woodRow = root.querySelector("[data-wood-fuel-row]");
+    if (woodRow) woodRow.hidden = state.power !== "stove";
+    const statusRow = root.querySelector("[data-status-row]");
+    if (statusRow) statusRow.hidden = state.market === "sold";
+    const heading = root.querySelector(".ltm-list-head .sub-title");
+    if (heading) heading.textContent = state.market === "sold" ? "Sold houses" : state.market === "both" ? "Houses for sale and sold" : listHeading;
     const sorted = sortHouses(shown, state.sort, info);
     listEl.innerHTML = sorted.length
       ? sorted.map((h) => cardHtml(h, info.get(h.id), today)).join("")
@@ -272,7 +315,7 @@ export function createMap(root, { L, geo }) {
   }
 
   function showHouse(id) {
-    const h = HOUSES.find((x) => x.id === id);
+    const h = ALL.find((x) => x.id === id);
     const m = markers.get(id);
     if (!h || !m) return;
     if (!pins.hasLayer(m)) pins.addLayer(m);
@@ -426,8 +469,16 @@ export function createMap(root, { L, geo }) {
   function drawDepthBands() {
     if (!depth) return;
     depth.setHidden(depthHidden);
+    // The Style drawer gets a swatch for each band once the bands are known.
+    const sw = root.querySelector("[data-style-depth]");
+    if (sw && !sw.children.length) {
+      sw.innerHTML = swatchesHtml("depth", depth.data.bands.map((b) => b.color), style.depth, depth.data.bands.map((b) => b.short));
+      const hint = root.querySelector("[data-style-depth-hint]");
+      if (hint) hint.hidden = true;
+      depth.setColors(style.depth);
+    }
     if (depthChips) {
-      depthChips.innerHTML = depthChipsHtml(depth.data.bands, depthHidden);
+      depthChips.innerHTML = depthChipsHtml(depthBands(), depthHidden);
       depthChips.hidden = !depth.on;
     }
     if (depthQuick) depthQuick.hidden = !depth.on;
@@ -534,7 +585,10 @@ export function createMap(root, { L, geo }) {
 
   on(root, "change", (e) => {
     const t = e.target;
+    if (t.dataset.style) { changeStyle(t.dataset.style, t.value); return; }
     if (t.name === "ltm-power") state.power = t.value;
+    else if (t.name === "ltm-market") { state.market = t.value; renderLegend(); }
+    else if (t.matches("[data-wood-fuel]")) state.woodFuel = t.checked;
     else if (t.dataset.status) t.checked ? state.statuses.add(t.dataset.status) : state.statuses.delete(t.dataset.status);
     else if (t.matches("[data-price]")) state.maxPrice = Number(t.value);
     else if (t.matches("[data-inside]")) state.insideRings = t.checked;
@@ -551,6 +605,7 @@ export function createMap(root, { L, geo }) {
       const layer = { towns, water, spots }[t.dataset.layer];
       t.checked ? layer.addTo(map) : map.removeLayer(layer);
       paintLabelsTab();
+      renderLegend();
       return;
     } else return;
     applyFilters();
@@ -671,7 +726,51 @@ export function createMap(root, { L, geo }) {
   const ro = new ResizeObserver(() => map.invalidateSize());
   ro.observe(wrap);
 
-  drawRings();
+  // ---------- the Style drawer ----------
+  // Sizes and colors go to CSS variables on the stage, so the map, the key and the drawer's own
+  // previews all follow; icons and pin sizes are redrawn.
+  function applyStyle() {
+    const set = (k, v) => stage.style.setProperty(k, v);
+    set("--town-scale", TEXT_SCALE[style.townText]);
+    set("--bay-scale", TEXT_SCALE[style.bayText]);
+    set("--pin-sale", style.sale.color);
+    set("--pin-solar", style.solar.color);
+    set("--pin-sold", style.sold.color);
+    set("--mark-town", style.town.color);
+    for (const [t, m] of townMarkers) m.setIcon(townIcon(t));
+    for (const h of ALL) markers.get(h.id).setIcon(houseIcon(h));
+    if (depth) { depth.setColors(style.depth); drawDepthBands(); }
+    drawRings();
+    tabState("style", isStandard(style) ? "Standard" : "Changed");
+  }
+  // Put the drawer's controls in step with the style (after loading a kept style, or a reset).
+  function syncStyleControls() {
+    const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), style);
+    const mixed = { rings: mixColors(RING_COLORS, style.rings), depth: depth ? depthBands().map((b) => b.color) : [] };
+    root.querySelectorAll("[data-style]").forEach((el) => {
+      const [a, b] = el.dataset.style.split(".");
+      const value = a === "rings" || a === "depth" ? mixed[a][Number(b)] : get(el.dataset.style);
+      if (el.type === "radio") el.checked = el.value === value;
+      else if (value && el.value !== value && document.activeElement !== el) el.value = value;
+    });
+  }
+  function changeStyle(path, value) {
+    style = setStyle(style, path, value);
+    saveStyle(storage, style);
+    applyStyle();
+  }
+  // A color follows the picker while it is dragged.
+  on(root, "input", (e) => { if (e.target.matches('input[type="color"][data-style]')) changeStyle(e.target.dataset.style, e.target.value); });
+  on(root, "click", (e) => {
+    if (!e.target.closest("[data-style-reset]")) return;
+    style = cleanStyle(null);
+    saveStyle(storage, style);
+    applyStyle();
+    syncStyleControls();
+  });
+
+  applyStyle();
+  syncStyleControls();
   applyFilters();
 
   return {

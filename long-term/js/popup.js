@@ -2,10 +2,28 @@
 
 import {
   esc, money, shortMoney, niceDate, daysBetween, durationText, milesText, shoreText, precisionOf,
-  STATUS_LABEL, POWER_LABEL, lifespanRows, tileView, isNew,
+  STATUS_LABEL, lifespanRows, tileView, isNew, hasWoodStove, burnsWood, isSold, soldText,
 } from "./geo.js";
 
-const newBadge = (h, today) => (isNew(h, today) ? ' <span class="ltm-badge ltm-badge-new">New</span>' : "");
+const newBadge = (h, today) => (!isSold(h) && isNew(h, today) ? ' <span class="ltm-badge ltm-badge-new">New</span>' : "");
+// What sets a house apart: off-grid solar, a wood stove. Other houses get no badge.
+const featureBadges = (h) => `${h.power === "offgrid-solar" ? '<span class="ltm-badge ltm-badge-offgrid-solar">Off-grid solar</span> ' : ""}${hasWoodStove(h) ? '<span class="ltm-badge ltm-badge-stove">Wood stove</span> ' : ""}`;
+const statusBadge = (h) => `<span class="ltm-status ltm-status-${esc(h.status)}">${esc(STATUS_LABEL[h.status])}</span>`;
+
+// The heat line, with a plain word on what "wood" means when no stove is named.
+export function heatHtml(h) {
+  const bits = [];
+  if (h.heat) bits.push(`<strong>Heat:</strong> ${esc(h.heat)}${!hasWoodStove(h) && burnsWood(h) ? ". The listing names wood as a fuel but no stove." : ""}`);
+  if (h.fireplaces) bits.push(`<strong>Fireplace${h.fireplaces === true || h.fireplaces === 1 ? "" : "s"}:</strong> ${h.fireplaces === true ? "yes" : h.fireplaces}`);
+  return bits.length ? `<p class="ltm-pop-heat">${bits.join("<br>")}</p>` : "";
+}
+
+// The price line: what a sold house went for and what was asked.
+function priceHtml(h) {
+  if (!isSold(h)) return esc(money(h.price));
+  const asked = h.price && h.price !== h.soldPrice ? ` <span class="ltm-pop-asked">asked ${esc(money(h.price))}</span>` : "";
+  return `${esc(money(h.soldPrice))}${asked}`;
+}
 
 const fill = (url, t) => url.replace("{z}", t.z).replace("{x}", t.x).replace("{y}", t.y);
 
@@ -36,6 +54,10 @@ function factsRow(h) {
 }
 
 export function listedText(h, today) {
+  if (isSold(h)) {
+    const days = h.sold && h.listed ? daysBetween(h.listed, h.sold) : null;
+    return `${soldText(h)}${h.listed ? ` · listed ${niceDate(h.listed)}${days > 0 ? `, ${durationText(days)} before` : ""}` : ""}`;
+  }
   if (!h.listed) return "List date not checked";
   const days = daysBetween(h.listed, today);
   if (h.status === "expired") {
@@ -82,9 +104,9 @@ export function popupHtml(h, info, ctx) {
   return `
     <article class="ltm-pop">
       ${photoHtml(h, ctx.tileUrl)}
-      <p class="ltm-pop-kicker"><span class="ltm-badge ltm-badge-${esc(h.power)}">${esc(POWER_LABEL[h.power])}</span> <span class="ltm-status ltm-status-${esc(h.status)}">${esc(STATUS_LABEL[h.status])}</span>${newBadge(h, ctx.today)}</p>
+      <p class="ltm-pop-kicker">${featureBadges(h)}${statusBadge(h)}${newBadge(h, ctx.today)}</p>
       <h3 class="ltm-pop-title">${esc(h.address)}, ${esc(h.town)}</h3>
-      <p class="ltm-pop-price">${esc(money(h.price))}</p>
+      <p class="ltm-pop-price">${priceHtml(h)}</p>
       <p class="ltm-pop-facts">${esc(factsRow(h))}</p>
       <p class="ltm-pop-dist">${esc(shoreText(info.shore, precisionOf(h)))} · ${esc(about + milesText(info.dennysville))} from Dennysville</p>
       ${h.approx ? `<p class="ltm-pop-approx">Pin is approximate: placed at ${esc(h.approx)}.</p>` : ""}
@@ -92,11 +114,13 @@ export function popupHtml(h, info, ctx) {
       <p class="ltm-pop-listed">${esc(listedText(h, ctx.today))}</p>
       ${history ? `<ul class="ltm-history">${history}</ul>` : ""}
       ${facts ? `<ul class="ltm-facts">${facts}</ul>` : ""}
-      ${h.heat ? `<p class="ltm-pop-heat"><strong>Heat:</strong> ${esc(h.heat)}</p>` : ""}
+      ${heatHtml(h)}
+      ${isSold(h) ? '<p class="ltm-pop-note">As listed when it sold. The owners may have changed things since.</p>' : ""}
       ${h.power === "offgrid-solar" && h.solar ? solarHtml(h, ctx.power) : ""}
       <p class="ltm-pop-links">
         <a class="btn ltm-btn-small" href="${esc(h.listing)}" target="_blank" rel="noopener">Listing and photos</a>
         ${h.compass && h.compass !== h.listing ? `<a class="ltm-link" href="${esc(h.compass)}" target="_blank" rel="noopener">More details</a>` : ""}
+        ${h.soldPage && h.soldPage !== h.listing ? `<a class="ltm-link" href="${esc(h.soldPage)}" target="_blank" rel="noopener">Sale record</a>` : ""}
       </p>
       <p class="ltm-pop-meta">MLS ${esc(h.mls)} · ${esc(h.office)}</p>
     </article>`;
@@ -106,15 +130,15 @@ export function popupHtml(h, info, ctx) {
 export function cardHtml(h, info, today) {
   const about = h.approx ? "about " : "";
   return `
-    <li class="ltm-card ltm-card-${esc(h.power)}" data-id="${esc(h.id)}">
+    <li class="ltm-card${h.power === "offgrid-solar" ? " ltm-card-offgrid-solar" : ""}${isSold(h) ? " ltm-card-sold" : ""}" data-id="${esc(h.id)}">
       <div class="ltm-card-top">
-        <span class="ltm-card-price">${esc(shortMoney(h.price))}</span>
-        <span class="ltm-card-badges"><span class="ltm-badge ltm-badge-${esc(h.power)}">${esc(POWER_LABEL[h.power])}</span>${newBadge(h, today)}</span>
+        <span class="ltm-card-price">${esc(shortMoney(isSold(h) ? h.soldPrice : h.price))}</span>
+        <span class="ltm-card-badges">${featureBadges(h)}${newBadge(h, today)}</span>
       </div>
       <h4 class="ltm-card-title">${esc(h.address)}, ${esc(h.town)}</h4>
       <p class="ltm-card-facts">${esc(factsRow(h))}</p>
       <p class="ltm-card-dist">${esc(shoreText(info.shore, precisionOf(h), "the bay"))} · ${esc(about + milesText(info.dennysville))} from Dennysville</p>
-      <p class="ltm-card-listed"><span class="ltm-status ltm-status-${esc(h.status)}">${esc(STATUS_LABEL[h.status])}</span> ${esc(listedText(h, today))}</p>
+      <p class="ltm-card-listed">${statusBadge(h)} ${esc(isSold(h) ? listedText(h, today).replace(/^Sold /, "") : listedText(h, today))}</p>
       <div class="ltm-card-actions">
         <button type="button" class="btn btn-quiet ltm-btn-small" data-show="${esc(h.id)}">Show on map</button>
         <a class="ltm-link" href="${esc(h.listing)}" target="_blank" rel="noopener">Listing</a>

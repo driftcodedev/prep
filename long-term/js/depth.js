@@ -56,15 +56,25 @@ export const depthTileUrl = (base, z, x, y) => `${base}/${z}/${x}/${y}.png`;
 export const bandTileUrl = (base, z, x, y) => `${base}/b/${z}/${x}/${y}.png`;
 
 // The color tile's pixels with the turned-off bands made clear. color: RGBA bytes; band: one band
-// number per pixel (noBand where there's no depth); hidden: a Set of band numbers. Returns new bytes.
-export function maskPixels(color, band, hidden, noBand = 255) {
+// number per pixel (noBand where there's no depth); hidden: a Set of band numbers. recolor: for each
+// band, [r, g, b] to paint it instead of its own color, or nothing to leave it. Returns new bytes.
+export function maskPixels(color, band, hidden, noBand = 255, recolor = []) {
   const out = new Uint8ClampedArray(color);
-  if (!hidden.size) return out;
+  if (!hidden.size && !recolor.some(Boolean)) return out;
   for (let i = 0; i < band.length; i++) {
     const b = band[i];
-    if (b !== noBand && hidden.has(b)) out[i * 4 + 3] = 0;
+    if (b === noBand) continue;
+    if (hidden.has(b)) { out[i * 4 + 3] = 0; continue; }
+    const c = recolor[b];
+    if (c && out[i * 4 + 3]) { out[i * 4] = c[0]; out[i * 4 + 1] = c[1]; out[i * 4 + 2] = c[2]; }
   }
   return out;
+}
+
+// "#1a2b3c" as [26, 43, 60]; null for anything else.
+export function hexRgb(hex) {
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || "");
+  return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : null;
 }
 
 // The depth toggles: one chip per band, pressed while that band shows.
@@ -88,6 +98,7 @@ export function createDepth(map, L, { data, base }) {
   // using the matching band tile. Only tiles listed in depth.json are fetched, so land tiles never
   // 404.
   const hidden = new Set();
+  let recolor = [];   // a changed color for a band, as [r, g, b] (the Style drawer)
   const noBand = data.noBand ?? 255;
   const live = new Set();
   const loadImg = (src) => new Promise((resolve, reject) => {
@@ -100,7 +111,7 @@ export function createDepth(map, L, { data, base }) {
     const d = tile._depth;
     if (!d) return;
     const g = tile.getContext("2d");
-    g.putImageData(new ImageData(maskPixels(d.color, d.band, hidden, noBand), 256, 256), 0, 0);
+    g.putImageData(new ImageData(maskPixels(d.color, d.band, hidden, noBand, recolor), 256, 256), 0, 0);
   };
   const DepthLayer = L.GridLayer.extend({
     createTile(c, done) {
@@ -118,7 +129,7 @@ export function createDepth(map, L, { data, base }) {
           g.drawImage(colorImg, 0, 0);
           tile._depth = { color: g.getImageData(0, 0, 256, 256).data.slice(), band };
           live.add(tile);
-          if (hidden.size) paint(tile);
+          if (hidden.size || recolor.some(Boolean)) paint(tile);
           done(null, tile);
         })
         .catch((err) => { console.error(err); done(err, tile); });
@@ -193,6 +204,11 @@ export function createDepth(map, L, { data, base }) {
     setHidden(next) {
       hidden.clear();
       for (const b of next) hidden.add(b);
+      for (const tile of live) paint(tile);
+    },
+    // Changed colors for the bands (hex text, or null for a band's own color); redraws the tiles.
+    setColors(list) {
+      recolor = (list || []).map(hexRgb);
       for (const tile of live) paint(tile);
     },
     setOn(next) {

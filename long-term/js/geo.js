@@ -101,14 +101,31 @@ export function ringStyles(picked, colors) {
   return { ringColors, legend };
 }
 
+// A wood stove the listing names (in its heating fields or its description). See data/houses.js.
+export const hasWoodStove = (h) => /wood ?stove/i.test(h.heat || "");
+// Wood is among the listed fuels or heaters, whether or not a stove is named.
+export const burnsWood = (h) => /\bwood/i.test(h.heat || "");
+
+export const isSold = (h) => h.status === "sold";
+// The day a house sold, or the last day it could have (see soldBetween in data/sold.js).
+export const soldDate = (h) => h.sold || h.soldBetween?.[1] || null;
+// What was paid for a sold house; the asking price for the rest.
+export const priceOf = (h) => (isSold(h) && h.soldPrice ? h.soldPrice : h.price);
+
 // Which houses pass the filters. info: Map of id -> { shore, ring }.
+//   f.market   "sale" (for sale, the default), "sold" or "both"
+//   f.power    "all", "solar" (off-grid solar) or "stove" (a wood stove; with f.woodFuel also the
+//              houses that list wood as a fuel without naming a stove)
+//   f.statuses the for-sale statuses to keep; sold houses are not filtered by it
 export function filterHouses(houses, f, info) {
   const maxRing = f.picked?.length ? Math.max(...f.picked) : 10;
   return houses.filter((h) => {
+    const sold = isSold(h);
+    if (f.market === "sold" ? !sold : f.market === "both" ? false : sold) return false;
     if (f.power === "solar" && h.power !== "offgrid-solar") return false;
-    if (f.power === "backup" && h.power === "none") return false;
-    if (f.statuses && !f.statuses.has(statusGroup(h.status))) return false;
-    if (f.maxPrice && h.price > f.maxPrice) return false;
+    if (f.power === "stove" && !(hasWoodStove(h) || (f.woodFuel && burnsWood(h)))) return false;
+    if (!sold && f.statuses && !f.statuses.has(statusGroup(h.status))) return false;
+    if (f.maxPrice && priceOf(h) > f.maxPrice) return false;
     if (f.insideRings && info.get(h.id).ring > maxRing) return false;
     if (f.hideApprox && h.approx) return false;
     return true;
@@ -125,6 +142,7 @@ export const STATUS_LABEL = {
   "under-contract": "Under contract",
   pending: "Pending",
   expired: "Listing expired, unsold",
+  sold: "Sold",
 };
 
 export const POWER_LABEL = {
@@ -138,12 +156,13 @@ export function sortHouses(list, by, info) {
   const key = {
     shore: (h) => info.get(h.id).shore,
     dennysville: (h) => info.get(h.id).dennysville,
-    priceUp: (h) => h.price,
-    priceDown: (h) => -h.price,
-    newest: (h) => -(h.listed ? Date.parse(h.listed) : 0),
+    priceUp: (h) => priceOf(h),
+    priceDown: (h) => -priceOf(h),
+    // newest listings; for sold houses, the latest sales
+    newest: (h) => -(Date.parse(soldDate(h) || h.listed || "") || 0),
   }[by] || ((h) => info.get(h.id).shore);
-  // Off-grid solar first, then backup power, then the rest; then by the chosen key.
-  const rank = { "offgrid-solar": 0, backup: 1, none: 2 };
+  // Off-grid solar first, then the rest; then by the chosen key.
+  const rank = { "offgrid-solar": 0, backup: 1, none: 1 };
   return out.sort((a, b) => (by === "power" ? rank[a.power] - rank[b.power] : 0) || key(a) - key(b));
 }
 
@@ -179,6 +198,13 @@ export function isNew(h, today, days = NEW_DAYS) {
 }
 
 // The line under the map saying what the weekly check changed. changes: HOUSES_CHANGES.
+// "Sold Nov 30, 2026", or "Sold between Nov 16 and Nov 30, 2026" when only that is known.
+export function soldText(h) {
+  if (h.sold) return `Sold ${niceDate(h.sold)}`;
+  if (h.soldBetween) return `Sold between ${niceDate(h.soldBetween[0])} and ${niceDate(h.soldBetween[1])}`;
+  return "Sold";
+}
+
 export function changesText(changes) {
   if (!changes || !changes.previous) return "";
   const added = changes.added || [];
@@ -190,6 +216,7 @@ export function changesText(changes) {
   if (removed.length) bits.push(`${removed.length} removed`);
   let text = `${bits.join(", ")} ${since}.`;
   text = text[0].toUpperCase() + text.slice(1);
+  // Sold houses are not gone: they show when Sold is picked in the Houses tab.
   if (removed.length) text += ` Removed: ${removed.map((r) => `${r.address}, ${r.town} (${r.reason})`).join("; ")}.`;
   return text;
 }

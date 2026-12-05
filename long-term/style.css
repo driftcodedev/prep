@@ -26,7 +26,12 @@
    any number of things, a split bar picks one. */
 #lt-root .ltm-stage { display: flex; flex-direction: column; gap: 0.6rem; }
 #lt-root .ltm-controls { min-width: 0; }
-#lt-root .ltm-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
+/* On a phone: three layer tabs to a row; Style and Key share the last third of the second row. */
+#lt-root .ltm-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
+#lt-root .ltm-tab { grid-column: span 2; }
+#lt-root .ltm-tab[data-tab="style"], #lt-root .ltm-tab-key { grid-column: span 1; padding-left: 0.4rem; padding-right: 0.3rem; }
+#lt-root .ltm-tab[data-tab="style"] .ltm-tab-name, #lt-root .ltm-tab-key .ltm-tab-name { font-size: 1.1rem; }
+#lt-root .ltm-tab[data-tab="style"] .ltm-tab-state, #lt-root .ltm-tab-key .ltm-tab-state { font-size: 0.68rem; }
 #lt-root .ltm-tab {
   display: grid; align-content: center; justify-items: start; gap: 0.12rem; min-width: 0; min-height: 3.2rem;
   padding: 0.4rem 0.7rem 0.45rem; font: inherit; text-align: left; color: var(--ink); cursor: pointer;
@@ -81,6 +86,33 @@
 }
 #lt-root .ltm-pick input:focus-visible + span { outline: 3px solid var(--lid); outline-offset: 2px; }
 
+/* The Style drawer: an icon to pick, a color, a size. The previews wear the kind's own color. */
+#lt-root .ltm-style-thing { display: grid; gap: 0.5rem; justify-self: stretch; }
+#lt-root .ltm-style-thing[data-style-thing="sale"] { --pin: var(--pin-sale); }
+#lt-root .ltm-style-thing[data-style-thing="solar"] { --pin: var(--pin-solar); }
+#lt-root .ltm-style-thing[data-style-thing="sold"] { --pin: var(--pin-sold); }
+#lt-root .ltm-style-thing[data-style-thing="town"] { color: var(--mark-town, #b23b26); }
+#lt-root .ltm-iconpicks { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+#lt-root .ltm-iconpick { position: relative; display: inline-flex; }
+#lt-root .ltm-iconpick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#lt-root .ltm-iconpick-face { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); }
+#lt-root .ltm-iconpick-face .ltm-key-pin { width: 1.35rem; height: 1.35rem; }
+#lt-root .ltm-iconpick-face .ltm-mark { stroke: #fff; filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5)); }
+#lt-root .ltm-iconpick input:checked + .ltm-iconpick-face { border-color: var(--lid); background: var(--lid-tint); box-shadow: inset 0 0 0 1.5px var(--lid); }
+#lt-root .ltm-iconpick input:focus-visible + .ltm-iconpick-face { outline: 3px solid var(--lid); outline-offset: 2px; }
+#lt-root .ltm-style-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
+#lt-root .ltm-style-line .ltm-seg { flex: 1 1 15rem; max-width: 24rem; }
+#lt-root .ltm-style-line .ltm-seg-item span { min-height: 2.4rem; font-size: 0.82rem; }
+#lt-root .ltm-color { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+#lt-root .ltm-color input { width: 2.4rem; height: 2.4rem; padding: 2px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+#lt-root .ltm-color input:focus-visible { outline: 3px solid var(--lid); outline-offset: 2px; }
+#lt-root .ltm-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem 0.3rem; justify-self: stretch; justify-items: start; max-width: 22rem; }
+#lt-root .ltm-color-chip { flex-direction: column; gap: 0.15rem; font-size: 0.75rem; font-weight: 400; white-space: nowrap; }
+#lt-root .ltm-color-chip input { width: 100%; max-width: 3.2rem; }
+#lt-root .ltm-row-body > .ltm-seg-4 { max-width: 24rem; }
+/* The Style drawer is long, so it scrolls inside itself and the map stays in view while you pick. */
+#lt-root .ltm-pane[data-pane="style"] { max-height: min(23rem, 46vh); overflow-y: auto; overscroll-behavior: contain; }
+
 /* Switch: turns a layer on or off. */
 #lt-root .ltm-switch { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.4rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
 #lt-root .ltm-switch input { position: absolute; left: 0; top: 50%; width: 2.7rem; height: 1.5rem; margin: -0.75rem 0 0; opacity: 0; cursor: pointer; }
@@ -94,6 +126,7 @@
 /* Split bar: picks one. */
 #lt-root .ltm-seg { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 34rem; border: 1.5px solid var(--lid); border-radius: var(--radius); overflow: hidden; }
 #lt-root .ltm-seg-item { position: relative; display: flex; }
+#lt-root .ltm-seg-4 { grid-template-columns: repeat(4, 1fr); }
 #lt-root .ltm-seg-item + .ltm-seg-item { border-left: 1.5px solid var(--lid); }
 #lt-root .ltm-seg-item input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 #lt-root .ltm-seg-item span {
@@ -132,7 +165,10 @@
 @media (min-width: 44rem) {
   #lt-root .ltm-tabs { display: flex; align-items: stretch; }
   #lt-root .ltm-tab { padding-right: 1.5rem; }
-  #lt-root .ltm-tab-key { margin-left: auto; padding-right: 0.7rem; }
+  #lt-root .ltm-tab[data-tab="style"], #lt-root .ltm-tab-key { padding-left: 0.7rem; padding-right: 0.9rem; }
+  #lt-root .ltm-tab[data-tab="style"] .ltm-tab-name, #lt-root .ltm-tab-key .ltm-tab-name { font-size: 1.3rem; }
+  #lt-root .ltm-tab[data-tab="style"] .ltm-tab-state, #lt-root .ltm-tab-key .ltm-tab-state { font-size: 0.78rem; }
+  #lt-root .ltm-tab[data-tab="style"] { margin-left: auto; }
   /* The open tab runs down into its drawer, like the tab on a folder. */
   #lt-root .ltm-tab[data-tab][aria-expanded="true"] {
     position: relative; z-index: 1; margin-bottom: calc(-0.4rem - 1.5px); padding-bottom: calc(0.85rem + 1.5px);
@@ -227,27 +263,31 @@
 /* ---------- labels on the map ---------- */
 
 #lt-root .ltm-tl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; line-height: 1.15; pointer-events: none; }
+/* A town: its name, its population, then a mark that sits on the town's exact spot. The text sizes
+   follow --town-scale and --bay-scale, set from the Style drawer (js/map.js applyStyle). */
+#lt-root .ltm-label-town .ltm-tl { transform: translate(-50%, calc(-100% + var(--mark, 0px) / 2)); }
+#lt-root .ltm-label-town .ltm-mark { display: block; margin: 1px auto 0; overflow: visible; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
 #lt-root .ltm-label-town .ltm-town-name {
-  display: block; font-weight: 700; font-size: 13px; color: #1c2a29;
+  display: block; font-weight: 700; font-size: calc(13px * var(--town-scale, 1)); color: #1c2a29;
   text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 0 8px #fff;
 }
 #lt-root .ltm-label-town .ltm-town-pop {
-  display: block; font-size: 11px; font-weight: 700; color: var(--bean);
+  display: block; font-size: calc(11px * var(--town-scale, 1)); font-weight: 700; color: var(--bean);
   text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px #fff;
 }
-#lt-root .ltm-label-village .ltm-town-name { font-size: 11px; font-weight: 400; color: #34413f; }
+#lt-root .ltm-label-village .ltm-town-name { font-size: calc(11px * var(--town-scale, 1)); font-weight: 400; color: #34413f; }
 #lt-root .ltm-label-water .ltm-tl {
-  font-style: italic; font-size: 12px; font-weight: 700; color: #12557f; letter-spacing: 0.02em;
+  font-style: italic; font-size: calc(12px * var(--bay-scale, 1)); font-weight: 700; color: #12557f; letter-spacing: 0.02em;
   text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 7px #fff;
 }
-#lt-root .ltm-water-t0 .ltm-tl { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #0d4467; }
+#lt-root .ltm-water-t0 .ltm-tl { font-size: calc(15px * var(--bay-scale, 1)); letter-spacing: 0.08em; text-transform: uppercase; color: #0d4467; }
 #lt-root .ltm-label-water.is-outside .ltm-tl { color: #4f6f86; font-weight: 400; }
 /* Zoomed out it gets crowded: populations and bay names from zoom 11, villages from 12, small coves from 13. */
 #lt-root .ltm-mapwrap:not(.ltm-z11) .ltm-town-pop,
 #lt-root .ltm-mapwrap:not(.ltm-z11) .ltm-water-t1,
 #lt-root .ltm-mapwrap:not(.ltm-z12) .ltm-label-village,
 #lt-root .ltm-mapwrap:not(.ltm-z13) .ltm-water-t2 { display: none; }
-#lt-root .ltm-mapwrap:not(.ltm-z11) .ltm-label-town .ltm-town-name { font-size: 12px; }
+#lt-root .ltm-mapwrap:not(.ltm-z11) .ltm-label-town .ltm-town-name { font-size: calc(12px * var(--town-scale, 1)); }
 
 #lt-root .ltm-spot { display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); font-weight: 700; font-size: 14px; color: #fff; }
 #lt-root .ltm-spot-danger { background: var(--danger); }
@@ -256,14 +296,26 @@
 
 /* ---------- house pins ---------- */
 
-#lt-root .ltm-pin { display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); cursor: pointer; }
-#lt-root .ltm-pin svg { width: 68%; height: 68%; }
-#lt-root .ltm-pin-offgrid-solar { background: var(--solar); color: #ffe27a; border-width: 2.5px; }
-#lt-root .ltm-pin-backup { background: var(--backup); color: #fff; }
-#lt-root .ltm-pin-none { background: var(--plain); }
-#lt-root .ltm-pin-under-contract, #lt-root .ltm-pin-pending { opacity: 0.72; }
-#lt-root .ltm-pin-expired { box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px #7a4fb5, 0 2px 6px rgba(0, 0, 0, 0.4); }
-#lt-root .ltm-pin.is-approx { border-style: dashed; border-color: #fff; background-clip: padding-box; opacity: 0.6; }
+/* A house pin. Leaflet moves the outer box, so the shape is an inner .ltm-pin-body (js/style.js
+   pinBody). Its color is --pin, which comes from the pin's kind; the Style drawer sets the three
+   kind colors on the stage. */
+#lt-root .ltm-stage { --pin-sale: var(--plain); --pin-solar: var(--solar); --pin-sold: var(--bean); }
+#lt-root .ltm-pin-k-sale { --pin: var(--pin-sale); }
+#lt-root .ltm-pin-k-solar { --pin: var(--pin-solar); }
+#lt-root .ltm-pin-k-sold { --pin: var(--pin-sold); }
+#lt-root .ltm-pin { display: grid; cursor: pointer; }
+#lt-root .ltm-pin-body {
+  box-sizing: border-box; display: grid; place-items: center; width: 100%; height: 100%; color: #fff;
+  background: var(--pin, var(--plain)); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+#lt-root .ltm-pin-body svg { width: 68%; height: 68%; }
+#lt-root .ltm-pin-body.is-sun { color: #ffe27a; border-width: 2.5px; }
+#lt-root .ltm-pin-body.is-square { border-radius: 3px; }
+#lt-root .ltm-pin-body.is-diamond { border-radius: 2px; transform: rotate(45deg) scale(0.78); }
+#lt-root .ltm-pin-body.is-ring { background: #fff; border: 0; box-shadow: inset 0 0 0 4px var(--pin, var(--plain)), 0 0 0 1.5px #fff, 0 1px 4px rgba(0, 0, 0, 0.4); }
+#lt-root .ltm-pin-under-contract .ltm-pin-body, #lt-root .ltm-pin-pending .ltm-pin-body { opacity: 0.72; }
+#lt-root .ltm-pin-expired .ltm-pin-body { box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px #7a4fb5, 0 2px 6px rgba(0, 0, 0, 0.4); }
+#lt-root .ltm-pin.is-approx .ltm-pin-body, #lt-root .ltm-key-pin.is-approx .ltm-pin-body { border-style: dashed; border-color: #fff; background-clip: padding-box; opacity: 0.6; }
 #lt-root .ltm-pin:focus-visible { outline: 3px solid var(--lid); outline-offset: 2px; }
 
 /* ---------- popups ---------- */
@@ -311,14 +363,15 @@
 
 #lt-root .ltm-badge, #lt-root .ltm-status { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 #lt-root .ltm-badge-offgrid-solar { background: var(--solar); color: #fff; }
-#lt-root .ltm-badge-backup { background: var(--backup-tint); color: #7a4c00; }
-#lt-root .ltm-badge-none { background: #eef1f2; color: var(--ink-2); }
+#lt-root .ltm-badge-stove { background: #f6e3d5; color: #7a3413; }
 #lt-root .ltm-badge-new { background: #1f5f99; color: #fff; }
 #lt-root .ltm-card-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.3rem; }
 #lt-root .ltm-changes { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
 #lt-root .ltm-status-active { background: var(--lid-tint); color: var(--lid-dark); }
 #lt-root .ltm-status-under-contract, #lt-root .ltm-status-pending { background: #f2ecdc; color: #6b5414; }
 #lt-root .ltm-status-expired { background: #efe7f7; color: #5b3a8c; }
+#lt-root .ltm-status-sold { background: var(--bean); color: #fff; }
+#lt-root .ltm-pop-asked { margin-left: 0.4rem; font-family: var(--body); font-size: 0.8rem; font-weight: 400; color: var(--ink-2); }
 
 /* ---------- key, count and list ---------- */
 
@@ -335,12 +388,10 @@
 #lt-root .ltm-key-netdot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #555; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
 #lt-root .ltm-key li { display: inline-flex; align-items: center; gap: 0.35rem; }
 #lt-root .ltm-key-swatch { width: 1rem; height: 0.75rem; border-radius: 3px; opacity: 0.75; }
-#lt-root .ltm-key-pin { display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
-#lt-root .ltm-key-pin svg { width: 70%; height: 70%; }
-#lt-root .ltm-key-pin.ltm-pin-offgrid-solar { background: var(--solar); color: #ffe27a; }
-#lt-root .ltm-key-pin.ltm-pin-backup { background: var(--backup); color: #fff; }
-#lt-root .ltm-key-pin.ltm-pin-none { background: var(--plain); width: 0.8rem; height: 0.8rem; }
-#lt-root .ltm-key-pin.is-approx { border-style: dashed; opacity: 0.6; }
+#lt-root .ltm-key-pin { display: inline-grid; flex: none; width: 1.05rem; height: 1.05rem; }
+#lt-root .ltm-key-pin .ltm-pin-body { border-width: 1.5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
+#lt-root .ltm-key-pin .ltm-pin-body.is-ring { box-shadow: inset 0 0 0 3px var(--pin, var(--plain)), 0 0 0 1px rgba(0, 0, 0, 0.3); }
+#lt-root .ltm-key-mark { display: inline-grid; place-items: center; }
 #lt-root .ltm-count { margin: 0.5rem 0 0; font-weight: 700; }
 
 #lt-root .ltm-list-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
@@ -349,7 +400,7 @@
 #lt-root .ltm-list { display: grid; gap: 0.7rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
 #lt-root .ltm-card { padding: 0.8rem 0.9rem; background: var(--card); border: 1.5px solid var(--line); border-left: 5px solid var(--plain); border-radius: var(--radius); }
 #lt-root .ltm-card-offgrid-solar { border-left-color: var(--solar); background: linear-gradient(90deg, var(--solar-tint), var(--card) 60%); }
-#lt-root .ltm-card-backup { border-left-color: var(--backup); }
+#lt-root .ltm-card-sold { border-left-color: var(--bean); }
 #lt-root .ltm-card p { margin: 0.2rem 0; font-size: 0.9rem; }
 #lt-root .ltm-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 #lt-root .ltm-card-price { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; color: var(--lid-dark); }

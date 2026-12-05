@@ -21,8 +21,10 @@
 
 import { PAGE, CURRENTS, DEPTH, NET_SPOTS } from "./data/plan.js";
 import { HOUSES } from "./data/houses.js";
+import { SOLD } from "./data/sold.js";
 import { RING_COLORS, DEFAULT_RINGS } from "./data/places.js";
-import { esc } from "./js/geo.js";
+import { esc, hasWoodStove, burnsWood } from "./js/geo.js";
+import { styleRows } from "./js/style.js";
 import { renderFishing, renderNetting } from "./js/fishing.js";
 import { renderSalting, initialInput } from "./js/salting.js";
 
@@ -81,13 +83,13 @@ const PRICE_CHOICES = [150000, 250000, 400000, 600000, 1000000];
 // right. Three kinds of control only: a switch turns a layer on or off, pills pick any number of
 // things, and a split bar picks one. js/map.js finds each control by its data- attribute.
 
-export const MAP_TABS = [
-  ["houses", "Houses"],
-  ["currents", "Currents"],
-  ["depth", "Depth"],
-  ["nets", "Net spots"],
-  ["labels", "Labels"],
-];
+export const MAP_TABS = [["houses", "Houses"], ["currents", "Currents"], ["depth", "Depth"], ["nets", "Net spots"], ["labels", "Labels"], ["style", "Style"]];
+
+// How many houses each "Houses to show" choice would leave, for a set of houses.
+export function houseCounts(list) {
+  const stove = list.filter(hasWoodStove).length;
+  return { all: list.length, solar: list.filter((h) => h.power === "offgrid-solar").length, stove, wood: list.filter(burnsWood).length - stove };
+}
 
 const row = (label, body, { id = "", attrs = "" } = {}) => `
             <div class="ltm-row"${id ? ` role="group" aria-labelledby="${id}"` : ""}${attrs ? ` ${attrs}` : ""}>
@@ -103,27 +105,32 @@ const pane = (key, label, body, open = false) => `
 // Data in, HTML out. Kept apart from mount() so the tests can run it without a browser.
 // context.household is the household from the Short Term tab, or null (see README.md); the map
 // doesn't use it.
-export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, colors: RING_COLORS, rings: DEFAULT_RINGS }) {
-  const { houses, colors, rings } = data;
-  const counts = {
-    all: houses.length,
-    backup: houses.filter((h) => h.power !== "none").length,
-    solar: houses.filter((h) => h.power === "offgrid-solar").length,
-  };
+export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, sold: SOLD, colors: RING_COLORS, rings: DEFAULT_RINGS }) {
+  const { houses, sold = [], colors, rings } = data;
+  // The map opens on the houses for sale; js/map.js keeps these counts in step with the picks.
+  const counts = houseCounts(houses);
   const chips = colors.map((c, i) => {
     const m = i + 1;
     const on = rings.includes(m);
     return `<button type="button" class="ltm-chip" data-ring="${m}" aria-pressed="${on}" style="--c:${esc(c)}"><span class="ltm-swatch" aria-hidden="true"></span>${m} mi</button>`;
   }).join("");
+  const market = [
+    ["sale", "For sale", houses.length],
+    ["sold", "Sold", sold.length],
+    ["both", "Both", houses.length + sold.length],
+  ].map(([v, label, n], i) => `
+      <label class="ltm-seg-item"><input type="radio" name="ltm-market" value="${v}"${i === 0 ? " checked" : ""}><span>${esc(label)} <b>${n}</b></span></label>`).join("");
   const seg = [
     ["all", `All houses`, counts.all],
-    ["backup", `Any backup power`, counts.backup],
     ["solar", `Off-grid solar`, counts.solar],
+    ["stove", `Wood stove`, counts.stove],
   ].map(([v, label, n], i) => `
-      <label class="ltm-seg-item"><input type="radio" name="ltm-power" value="${v}"${i === 0 ? " checked" : ""}><span>${esc(label)} <b>${n}</b></span></label>`).join("");
+      <label class="ltm-seg-item"><input type="radio" name="ltm-power" value="${v}"${i === 0 ? " checked" : ""}><span>${esc(label)} <b data-power-n="${v}">${n}</b></span></label>`).join("");
+  const woodPick = pickHtml("data-wood-fuel", "Also show houses that list wood as a fuel, with no stove named (WOODN)").replace("WOODN", `<span data-wood-fuel-n>${counts.wood}</span>`);
+  const stylePane = styleRows(null, colors).map(([label, body, id]) => row(label, body, { id })).join("");
   const prices = PRICE_CHOICES.map((p) => `<option value="${p}">Up to $${p >= 1e6 ? p / 1e6 + " million" : p / 1000 + "k"}</option>`).join("");
   const notes = (page.notes || []).map((n) => `<li>${esc(n)}</li>`).join("");
-  const state0 = { houses: `All ${counts.all}`, currents: "Off", depth: "Off", nets: "Off", labels: "3 on" };
+  const state0 = { houses: `All ${counts.all}`, currents: "Off", depth: "Off", nets: "Off", labels: "3 on", style: "Standard" };
   const tabs = MAP_TABS.map(([key, name], i) => `
           <button type="button" class="ltm-tab" data-tab="${key}" aria-expanded="${i === 0}" aria-controls="ltm-pane-${key}"><span class="ltm-tab-name">${esc(name)}</span><span class="ltm-tab-state" data-tab-state="${key}">${esc(state0[key])}</span></button>`).join("");
 
@@ -136,8 +143,11 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, co
                   <button type="button" class="btn-link" data-rings="none">Clear</button>
                 </div>
                 <p class="ltm-hint">${esc(page.ringsHint)}</p>`, { id: "ltm-rings-label" }),
-    row(page.powerLabel, `<div class="ltm-seg" role="radiogroup" aria-labelledby="ltm-power-label">${seg}</div>`, { id: "ltm-power-label" }),
-    row("Listing status", `<div class="ltm-picks">${pickHtml('data-status="active"', "For sale", true)}${pickHtml('data-status="offer"', "Under contract or pending", true)}${pickHtml('data-status="expired"', "Expired, unsold", true)}</div>`, { id: "ltm-status-label" }),
+    row("For sale or sold", `<div class="ltm-seg" role="radiogroup" aria-labelledby="ltm-market-label">${market}</div>
+                <p class="ltm-hint">${esc(page.soldHint)}</p>`, { id: "ltm-market-label" }),
+    row(page.powerLabel, `<div class="ltm-seg" role="radiogroup" aria-labelledby="ltm-power-label">${seg}</div>
+                <div class="ltm-picks" data-wood-fuel-row hidden>${woodPick}</div>`, { id: "ltm-power-label" }),
+    row("Listing status", `<div class="ltm-picks">${pickHtml('data-status="active"', "For sale", true)}${pickHtml('data-status="offer"', "Under contract or pending", true)}${pickHtml('data-status="expired"', "Expired, unsold", true)}</div>`, { id: "ltm-status-label", attrs: "data-status-row" }),
     row("Price", `<label class="ltm-field"><span class="ltm-sr">Price</span><select data-price><option value="0">Any price</option>${prices}</select></label>`),
     row("Pins", `<div class="ltm-picks">${pickHtml("data-inside", "Only houses inside the rings I picked")}${pickHtml("data-hide-approx", "Hide approximate pins")}</div>`, { id: "ltm-pins-label" }),
   ].join("");
@@ -162,6 +172,7 @@ ${pane("currents", "Tidal currents", renderCurrentsControls())}
 ${pane("depth", "Water depth", renderDepthControls())}
 ${pane("nets", "Net spots", renderNetSpotControls())}
 ${pane("labels", "Labels and coordinates", labelsPane)}
+${pane("style", "How the map looks", stylePane)}
         </div>
 
         <div class="ltm-legend" data-legend></div>
@@ -185,7 +196,7 @@ ${pane("labels", "Labels and coordinates", labelsPane)}
             <option value="dennysville">Closest to Dennysville</option>
             <option value="priceUp">Price, low to high</option>
             <option value="priceDown">Price, high to low</option>
-            <option value="newest">Newest listings</option>
+            <option value="newest">Newest listings or sales</option>
           </select>
         </label>
       </div>
