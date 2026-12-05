@@ -827,3 +827,112 @@
   #lt-root .lth-months { grid-template-columns: repeat(12, 1.15rem); }
   #lt-root .lth-m { height: 1.15rem; }
 }
+
+/* ---------- Diet view ---------- */
+/* The form on top (one card), then the list: each need with what it takes to survive (brown) and
+   what's healthy (blue). On a phone each need is a block: its name, the two amounts side by side
+   with their labels, then why it matters. Under the list: healthy weight and the by-hand steps. */
+
+#lt-root .ltd-intro { margin: 0 0 1rem; max-width: 62ch; }
+#lt-root .ltd-card { padding: 1rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); }
+#lt-root .ltd-h3 { margin: 0 0 0.75rem; font-family: var(--display); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
+#lt-root .ltd-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem 1.25rem; }
+#lt-root .ltd-form .ltd-h3 { margin-bottom: 0; }
+#lt-root .ltd-set { display: grid; gap: 0.4rem; min-width: 0; margin: 0; padding: 0; border: 0; align-content: start; }
+#lt-root .ltd-set legend { padding: 0; margin-bottom: 0.45rem; }
+#lt-root .ltd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+#lt-root .ltd-unit { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+#lt-root .ltd-unit input { flex: 1; width: 100%; min-width: 0; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#lt-root .ltd-unit > span { flex: none; color: var(--ink-2); font-weight: 700; }
+#lt-root .ltd-choice { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.55rem 0.7rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+#lt-root .ltd-choice input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0.2rem 0 0; accent-color: var(--lid); }
+#lt-root .ltd-choice:hover { border-color: var(--ink-2); }
+#lt-root .ltd-choice:has(input:checked) { border-color: var(--lid); background: var(--lid-tint); }
+#lt-root .ltd-choice:has(input:focus-visible) { outline: 3px solid var(--lid-dark); outline-offset: 2px; }
+#lt-root .ltd-choice b { display: block; line-height: 1.25; }
+#lt-root .ltd-choice-sub { display: block; margin-top: 0.1rem; font-size: 0.85rem; line-height: 1.3; color: var(--ink-2); }
+#lt-root .ltd-work-choices { display: grid; gap: 0.4rem; }
+#lt-root .ltd-fill { display: grid; gap: 0.45rem; }
+#lt-root .ltd-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#lt-root .ltd-chip { min-height: 2.5rem; padding: 0.3rem 0.85rem; font: inherit; font-weight: 700; color: var(--lid-dark); background: var(--lid-tint); border: 1.5px solid var(--lid); border-radius: 999px; cursor: pointer; }
+#lt-root .ltd-chip:hover { background: var(--lid); color: #fff; }
+#lt-root .ltd-chip:focus-visible { outline: 3px solid var(--lid-dark); outline-offset: 2px; }
+
+#lt-root .ltd-out { min-width: 0; margin-top: 1.5rem; }
+#lt-root .ltd-for { margin: 0 0 0.6rem; font-family: var(--display); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
+#lt-root .ltd-problems { margin: 0; padding: 0.75rem 1rem 0.75rem 2rem; font-weight: 700; background: var(--bean-tint); border-left: 3px solid var(--bean); border-radius: 0 var(--radius) var(--radius) 0; }
+#lt-root .ltd-needs { width: 100%; border-collapse: collapse; }
+#lt-root .ltd-needs caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#lt-root .ltd-needs thead th { padding: 0 0.75rem 0.5rem 0; text-align: left; vertical-align: bottom; font-size: 0.85rem; font-weight: 700; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); }
+#lt-root .ltd-needs thead .ltd-col-s { color: var(--bean); }
+#lt-root .ltd-needs thead .ltd-col-h { color: var(--lid-dark); }
+#lt-root .ltd-needs tbody th, #lt-root .ltd-needs td { padding: 0.7rem 0.75rem 0.7rem 0; text-align: left; vertical-align: top; font-weight: 400; border-bottom: 1px solid var(--line); }
+#lt-root .ltd-needs td { width: 24%; }
+#lt-root .ltd-needs td:last-child, #lt-root .ltd-needs thead th:last-child { padding-right: 0; }
+#lt-root .ltd-needs .ltd-group th { padding: 0.4rem 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--ink); background: var(--paper); border-bottom: 1px solid var(--line); }
+#lt-root .ltd-name { display: block; font-weight: 700; line-height: 1.3; }
+#lt-root .ltd-why { display: block; max-width: 60ch; margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.4; color: var(--ink-2); }
+#lt-root .ltd-val { display: block; font-size: 1.05rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+#lt-root .ltd-col-s .ltd-val { color: var(--bean); }
+#lt-root .ltd-col-h .ltd-val { color: var(--lid-dark); }
+#lt-root .ltd-sub { display: block; margin-top: 0.1rem; font-size: 0.8rem; line-height: 1.35; color: var(--ink-2); }
+#lt-root .ltd-hint { margin: 0.6rem 0 0; max-width: 70ch; font-size: 0.85rem; color: var(--ink-2); }
+
+#lt-root .ltd-below { display: grid; gap: 1rem; margin-top: 1rem; align-items: start; }
+#lt-root .ltd-out-h { margin: 0 0 0.5rem; font-family: var(--display); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
+#lt-root .ltd-big { margin: 0; font-family: var(--display); font-size: 2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#lt-root .ltd-weight p { margin: 0.4rem 0 0; font-size: 0.92rem; }
+#lt-root .ltd-weight .ltd-big { margin: 0; font-size: 2rem; }
+#lt-root .ltd-weight .ltd-hint { font-size: 0.85rem; }
+#lt-root .ltd-use { margin-top: 0.75rem; }
+#lt-root .ltd-hand-h { margin: 0.9rem 0 0.3rem; font-size: 0.95rem; line-height: 1.3; }
+#lt-root .ltd-out-h + .ltd-hand-h { margin-top: 0; }
+#lt-root .ltd-lines { margin: 0; padding-left: 1.25rem; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+#lt-root .ltd-lines li + li { margin-top: 0.3rem; }
+
+#lt-root .ltd-hand { margin-top: 2rem; }
+#lt-root .ltd-hand .ltd-hint { margin-top: -0.4rem; }
+#lt-root .ltd-formulas { max-width: 70ch; margin: 0.75rem 0 0; padding-left: 1.9rem; }
+#lt-root .ltd-formulas li + li { margin-top: 0.5rem; }
+#lt-root .ltd-sections { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
+#lt-root .ltd-sec.ltm-notes { margin-top: 0; }
+#lt-root .ltd-sec summary { font-size: 1.02rem; }
+#lt-root .ltd-sec p, #lt-root .ltd-sec ul { max-width: 70ch; font-size: 0.95rem; color: var(--ink); }
+#lt-root .ltd-sec p { margin: 0.7rem 0 0; }
+#lt-root .ltd-sec ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+#lt-root .ltd-sec li + li { margin-top: 0.4rem; }
+#lt-root .ltd-sec .table-scroll { margin: 0.75rem 0 0.25rem; }
+#lt-root .ltd-table { font-size: 0.88rem; }
+#lt-root .ltd-table th[scope="row"] { min-width: 7rem; }
+#lt-root .ltd-table td { min-width: 4.5rem; }
+#lt-root .ltd-note { padding: 0.5rem 0.75rem; font-size: 0.88rem !important; background: var(--lid-tint); border-left: 3px solid var(--lid); border-radius: 0 var(--radius) var(--radius) 0; }
+#lt-root .ltd-sources { font-size: 0.88rem !important; }
+#lt-root .ltd-sources a { color: var(--lid); overflow-wrap: anywhere; }
+#lt-root .ltd-sec .ltd-hint { margin-top: 0.4rem; font-size: 0.85rem; color: var(--ink-2); }
+
+/* Phones and narrow windows: one block per need. The head row is kept for screen readers only. */
+@media (max-width: 47.99rem) {
+  #lt-root .ltd-needs, #lt-root .ltd-needs tbody { display: block; }
+  #lt-root .ltd-needs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #lt-root .ltd-needs .ltd-group, #lt-root .ltd-needs .ltd-group th { display: block; }
+  #lt-root .ltd-needs .ltd-group th { margin-top: 0.4rem; }
+  #lt-root .ltd-needs tr[data-need] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.5rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  #lt-root .ltd-needs tr[data-need]:last-child { border-bottom: 0; padding-bottom: 0.2rem; }
+  #lt-root .ltd-needs tr[data-need] th { display: contents; }
+  #lt-root .ltd-name { grid-column: 1 / -1; order: 1; }
+  #lt-root .ltd-needs td { order: 2; width: auto; padding: 0.45rem 0.6rem; border: 0; border-radius: var(--radius); }
+  #lt-root .ltd-needs td.ltd-col-s { background: var(--bean-tint); }
+  #lt-root .ltd-needs td.ltd-col-h { background: var(--lid-tint); }
+  #lt-root .ltd-needs td::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 700; line-height: 1.4; color: var(--ink-2); }
+  #lt-root .ltd-why { grid-column: 1 / -1; order: 3; max-width: none; margin-top: 0; }
+}
+@media (min-width: 40rem) {
+  #lt-root .ltd-card { padding: 1.25rem 1.5rem; }
+  #lt-root .ltd-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #lt-root .ltd-form > .ltd-h3, #lt-root .ltd-fill, #lt-root .ltd-work { grid-column: 1 / -1; }
+  #lt-root .ltd-work-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 62rem) {
+  #lt-root .ltd-form { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #lt-root .ltd-below { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}

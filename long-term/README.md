@@ -28,6 +28,7 @@ long-term/            YOUR FOLDER
   data/fishing-notes.js  Aquatic life view words: species notes, colors, method, sources
   data/salting.js     Salting view: salt rates, boil rates, guide sections, gear, sources
   data/hunting.js     Hunting view: the state's records the numbers start from, the table's words, notes, sources
+  data/diet.js        Diet view: healthy amounts by age and sex, survival figures, calorie and growth tables, words, sources
   data/geo.json       bay outline and 1-mile rings (built by tools/build_geo.py)
   data/currents.json  tidal current arrows and flats (built by tools/build_currents.py)
   data/currents-*.png strongest-current and flats layers for the map, and the printed currents map
@@ -50,6 +51,7 @@ long-term/            YOUR FOLDER
   js/net-art.js       drawings of the picked netting gear (inline SVG, ours)
   js/salting.js       the Salting view: the salt calculator, the by-hand formulas, the guide
   js/hunting.js       the Hunting view: the arithmetic (estimates) and the one table (pure)
+  js/diet.js          the Diet view: one person's daily needs (to survive, healthy), healthy weight, the by-hand steps
   js/currents.js      tidal currents and flats: tide clock, speeds, and the live map layers
   js/depth.js         water depth: the tile layer, tap-for-depth, popup lines
   js/ruler.js         the distance ruler: unit math (pure) and the draggable ruler
@@ -80,6 +82,7 @@ long-term/            YOUR FOLDER
   test/coords.test.js tests for coordinate text, the grid, the nearest town and the tabs above the map
   test/net-depth.test.js  checks the generated 3-10 ft net-depth data
   test/salting.test.js tests for the salt math, the Salting page and its paper copy
+  test/diet.test.js   tests for the Diet tables, math, by-hand steps, page and paper copy, and the Short Term code it reads
   test/houses-sold.test.js  sold houses, heat and wood stoves, the For sale or sold filter
   test/style.test.js  the Style drawer: safe saved styles, pin and town-mark drawing, depth recolor
   test/gathering-data.test.js  checks the gathering research: the copies, the raw pulls, the ground tables and that the site doesn't load them
@@ -685,14 +688,15 @@ Lobster and green crabs are left out, as are all the fish.
 - Radio names, heading and notes-row ids start `ltg-`. Not in the paper copy, whose Aquatic life
   table already has these rows.
 
-## The empty tabs: Cooking, Agriculture, Diet, Trapping, Civilization, Supplies
+## The empty tabs: Cooking, Agriculture, Trapping, Civilization, Supplies
 
 Brett added seven tabs on Dec 5, 2026, in this order after Salting: Cooking, Hunting, Agriculture,
-Diet, Trapping, Civilization, Supplies. Hunting got its content the same day (next section). The
-other six are only their heading for now; Brett will say what goes in. They're listed in `TOPICS` in `app.js` and drawn by `renderTopic()`
+Diet, Trapping, Civilization, Supplies. Hunting and Diet got their content the same day (their own
+sections below). The other five are only their heading for now; Brett will say what goes in. They're
+listed in `TOPICS` in `app.js` and drawn by `renderTopic()`
 in `js/topic.js` (class `lt-topic`, heading id `lt-<id>-heading`). When a tab gets real content, give
-it its own view, take it out of `TOPICS`, and draw its panel in `render()` (Gathering and Hunting
-went this way).
+it its own view, take it out of `TOPICS`, and draw its panel in `render()` (Gathering, Hunting and
+Diet went this way).
 
 - **Ids:** `cook`, `hunt`, `farm` (Agriculture), `diet`, `trap`, `civ` (Civilization), `supplies`.
   The ids are saved as the last view picked, so don't rename them.
@@ -702,6 +706,93 @@ went this way).
   sight, a sprout, an apple, a round-topped trap, a columned building and a box. Gathering's is a
   scallop shell.
 - Not in the paper copy.
+
+## The Diet view
+
+One person's daily needs, worked from sex, age, height, weight and daily work: the least to stay
+alive and the healthy amount, side by side, for anyone from a newborn up. Brett asked for it on
+Dec 5, 2026: survival and healthy numbers for protein, fat and carbohydrate (he named protein
+poisoning: you can't live on fish alone), water, vitamin C and the other nutrients that matter, a
+healthy-weight calculator that shows its sums but is never applied on its own, and every calculation
+written out so it can be done on paper for anyone if the grid is down. He asked that the Short Term
+tab not be changed; it wasn't.
+
+- **Files:** tables, words and sources in `data/diet.js`; the math, HTML and paper blocks in
+  `js/diet.js`; tests in `test/diet.test.js`. Ids, classes and radio names start `ltd-`. Its id is
+  still `diet`.
+- **The inputs:** male or female, age (years, and months for a child under 3), height (a baby's
+  length; under 1 year it can be left blank and the typical length for the age is used, and the page
+  says so), weight, and daily work (light, moderate, heavy). Brett didn't list daily work, but the
+  healthy calories can't be worked out without it; it's the Short Term tab's list less "Mostly
+  sitting", which the survival column already covers. Kept in `localStorage` (`prep-lt-diet`,
+  cleaned by `cleanInput()`); a box left empty stays empty and the results say what's missing. The
+  limits on what can be typed are the Short Term form's (`LIMITS`).
+- **Fill-in buttons:** if the Short Term tab has a household, each person gets a button that fills
+  the form (`peopleOf()` and `fromHousehold()`, the same reading as `toPerson()` in
+  `short-term/js/app.js`; "Mostly sitting" there becomes light work here). Read-only: nothing is
+  written back, and names never leave the browser.
+- **The one list** (`needRows()`): each need with "To survive" and "Healthy" and a line on why it
+  matters, in three groups. Where the numbers come from:
+  - *Calories.* Age 18 and up (as on the Short Term tab): resting calories by Mifflin-St Jeor;
+    to survive = resting × 1.27, FAO/WHO/UNU's survival requirement (no work, no cooking, not for
+    long); healthy = resting × the Short Term tab's work factor. Ages 3 to 17: the National
+    Academies' 2023 children's equations, the not-active row to survive and the work row for
+    healthy. Under 3: the under-3 equation with its growing allowance by month, one figure in both
+    columns.
+  - *Protein.* Grams per kg from the DRI: the average need (EAR) to survive, the RDA as healthy.
+    "Protein, at most" is the top of the DRI's healthy share (35% of calories for adults, 30% for
+    ages 4 to 18, 20% for ages 1 to 3), the level Bilsborough and Mann call too much (rabbit
+    starvation).
+  - *Fat.* To survive: 17% of the survival calories, the share WFP/UNHCR plan relief rations to.
+    Healthy: the DRI's share of the healthy calories. The fat row's note also gives the least fat on
+    a diet with no carbohydrate (the calories protein isn't allowed to supply).
+  - *Carbohydrate.* None to survive if protein and fat fill the calories (DRI); healthy is the RDA
+    of 130 g, with the DRI's 45 to 65% share shown beside it.
+  - *Water.* From 19: 2.5 to 3 liters to survive (Sphere), stopped at the healthy figure where that
+    is lower (women's is 2.7). Ages 1 to 18: the Holliday-Segar hospital rule by weight, never above
+    the healthy figure. Healthy: the DRI's total water (it counts the water in food).
+  - *Salt.* 500 mg of sodium to survive for adults (Harvard), the DRI's figure as healthy, both also
+    in teaspoons of salt (2,300 mg a teaspoon).
+  - *Vitamins and minerals.* Healthy is the DRI's RDA (or AI) for the age and sex. To survive:
+    vitamin C 10 mg (ODS), thiamine 0.33 mg and niacin 4.4 mg per 1,000 survival calories (WHO),
+    iodine more than 20 mcg (ODS). Vitamins A, D and B12, folate, iron and calcium read "No set
+    figure": no source gives a survival minimum, and we don't make one up.
+  - *Babies under 1.* The DRI gives one figure for most needs (what healthy breast-fed babies get),
+    so both columns show it. No protein limit, no teaspoons of salt, water in fluid ounces.
+- **What is ours** (arithmetic on sourced numbers, flagged in `data/diet.js`): using FAO's 1.27 on
+  Mifflin-St Jeor's resting calories; using the not-active row as a child's survival calories; using
+  the hospital fluid rule as a child's survival water; the per-1,000-calorie niacin figure for
+  children (WHO gives it for adults); the least fat with no carbohydrate; the middle of the adult
+  weight range; pounds from the WHO chart's kilograms; holding a survival figure to the healthy one
+  where two sources cross.
+- **Healthy weight** (`healthyWeight()`): from 20, BMI 18.5 to 24.9 (CDC) for the height; ages 2 to
+  19, the CDC growth chart's 5th to 85th percentile BMI for the age and sex; under 2, the WHO
+  weight-for-age chart's 3rd to 97th percentile (by age, not length). It's shown with its sums, but
+  the needs always use the weight typed. That is how we read "I don't want that to be automatic". A
+  button under it ("Use 147 lb as the weight") puts the middle or typical weight into the weight box
+  when the person is outside the range; nothing changes unless it's pressed.
+- **Paper rounding:** `dietPlan()` rounds at each step (kg and cm to a tenth, calories and grams to
+  whole numbers) and carries the rounded number on, so every line of "Work it out by hand"
+  (`byHandSections()`) checks out on a calculator and matches the list. The tests work every sum in
+  those lines again. It means a calorie figure can differ from the Short Term tab's by 1 or 2.
+- **Short Term code, read-only:** `mifflin()` from `short-term/js/calc.js`, `ACTIVITY` and `INFANT`
+  from `short-term/js/data.js`. The children's equations are copied into `data/diet.js` (the
+  by-hand lines and the paper tables need the numbers); a test checks them against the Short Term
+  tab's `childEER()`.
+- **The page:** `renderDiet(input, household)` draws the form (one card), then the list, healthy
+  weight and the by-hand steps (`resultsHtml()`, redrawn on every change), then the formulas
+  (`FORMULAS`), the tables (`dietGuide()`, collapsed) and the sources. On a phone each need is a
+  block: its name, the two amounts side by side with their labels, then the note.
+- **Paper copy:** `dietBlocks()` gives the "Diet: what a person needs each day" part, after
+  Salting: the formulas, every table (calories, protein and shares, the healthy amounts by age, the
+  survival figures, healthy weight for children and babies), two worked examples (a man and a baby
+  girl), a fill-in worksheet and the sources. About 8 pages.
+- **Units:** water is also given in cups and salt in teaspoons (Brett's rule: amounts people can
+  measure). Protein, fat, carbohydrate, vitamins and minerals stay in grams, mg and mcg, the units
+  food tables list them in; no cup or spoon measures a nutrient.
+- **Not covered:** pregnancy and breastfeeding (the page says so), the Short Term tab's health
+  flags, and which local foods supply each need. The notes name food sources only where a source
+  does.
 
 ## The Hunting view
 
@@ -789,8 +880,8 @@ The same two buttons as the Short Term tab sit under the view switch and at the 
 the tab (the bottom one in a `.report-foot` with "Keep a paper copy"). Both give everything on the
 tab, whichever view is open: a cover with contents, then each part on new pages: Why Cobscook Bay,
 the map (with tidal currents, flats and water depth), houses for sale, Solar panels, Off-grid checklist,
-fishing by season, Salting fish and game, Nov–Dec food shortage, Species extinction and Pumping gas
-out of a car. About 47
+fishing by season, Salting fish and game, Diet, Nov–Dec food shortage, Species extinction and Pumping gas
+out of a car. About 55
 letter pages.
 
 - **One content list:** `buildReport()` in `js/report.js` returns plain blocks (headings,

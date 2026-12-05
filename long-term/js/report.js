@@ -35,6 +35,7 @@ import {
 } from "./fishing.js";
 import { tideLabel } from "./currents.js";
 import { saltingBlocks } from "./salting.js";
+import { dietBlocks } from "./diet.js";
 
 // README pages (from the README button) that belong in the paper copy, in this order.
 // Pages about using the website itself stay out.
@@ -324,6 +325,9 @@ export function buildReport({ geo, today, dateText, readme = [], currents = null
 
   // --- salting: the by-hand formulas and how-to, for when there's no power ---
   blocks.push(...saltingBlocks());
+
+  // --- diet: what a person needs each day, with the by-hand formulas and every table ---
+  blocks.push(...dietBlocks());
 
   readmePart(pageOf("nov-dec-food-shortage"));
   readmePart(pageOf("species-extinction"));

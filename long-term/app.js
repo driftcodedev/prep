@@ -14,7 +14,9 @@
 //   Gathering  the same table cut down to what you'd gather by hand, rake, drag or diving (js/fishing.js).
 //   Hunting  the game within 10 miles of the bay: how common, about how many, meat per animal and
 //            the months each is around (js/hunting.js).
-//   Cooking, Agriculture, Diet, Trapping, Civilization, Supplies: only their headings so far
+//   Diet     what one person needs each day, to survive and to be healthy, with the steps to work
+//            it out by hand (js/diet.js).
+//   Cooking, Agriculture, Trapping, Civilization, Supplies: only their headings so far
 //            (js/topic.js, the TOPICS list).
 //   Salting  a salt calculator (catch → salt → bay water → boiling and fuel) and how-to (js/salting.js).
 // The last view picked is remembered in this browser (localStorage "prep-lt-view").
@@ -34,6 +36,7 @@ import { renderFishing, renderNetting, renderGathering } from "./js/fishing.js";
 import { renderTopic } from "./js/topic.js";
 import { renderSalting, initialInput } from "./js/salting.js";
 import { renderHunting } from "./js/hunting.js";
+import { renderDiet, initialInput as initialDietInput } from "./js/diet.js";
 
 export { esc };
 
@@ -46,14 +49,15 @@ export const VIEWS = [
   ["cook", "Cooking", "Meals without power"],
   ["hunt", "Hunting", "Deer and other game"],
   ["farm", "Agriculture", "Growing your own food"],
-  ["diet", "Diet", "What to eat, and how much"],
+  ["diet", "Diet", "What a person needs each day"],
   ["trap", "Trapping", "Traps on land and in the bay"],
   ["civ", "Civilization", "Neighbors, towns and trade"],
   ["supplies", "Supplies", "What to have on hand"],
 ];
 // Tabs with nothing in them yet: only their heading (js/topic.js). Brett added them on Dec 5, 2026.
-// Gathering left this list the same day, when it got its table, and Hunting too (js/hunting.js).
-export const TOPICS = ["cook", "farm", "diet", "trap", "civ", "supplies"];
+// Gathering left this list the same day, when it got its table, and Hunting (js/hunting.js) and
+// Diet (js/diet.js) too.
+export const TOPICS = ["cook", "farm", "trap", "civ", "supplies"];
 const VIEW_KEY = "prep-lt-view";
 const ICONS = {
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
@@ -84,7 +88,8 @@ export function render(page = PAGE, context = {}, data = undefined) {
     <div class="lt-panel" id="lt-panel-net" role="tabpanel" aria-labelledby="lt-tab-net" data-panel="net" hidden>${renderNetting()}<p class="muted lt-net-pointer">To see where the net could go, open the Map view, tap Net spots above the map and turn it on.</p></div>
     <div class="lt-panel" id="lt-panel-gather" role="tabpanel" aria-labelledby="lt-tab-gather" data-panel="gather" hidden>${renderGathering()}</div>
     <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>
-    <div class="lt-panel" id="lt-panel-hunt" role="tabpanel" aria-labelledby="lt-tab-hunt" data-panel="hunt" hidden>${renderHunting()}</div>${VIEWS.filter(([id]) => TOPICS.includes(id)).map(([id, label]) => `
+    <div class="lt-panel" id="lt-panel-hunt" role="tabpanel" aria-labelledby="lt-tab-hunt" data-panel="hunt" hidden>${renderHunting()}</div>
+    <div class="lt-panel" id="lt-panel-diet" role="tabpanel" aria-labelledby="lt-tab-diet" data-panel="diet" hidden>${renderDiet(initialDietInput(), context.household)}</div>${VIEWS.filter(([id]) => TOPICS.includes(id)).map(([id, label]) => `
     <div class="lt-panel" id="lt-panel-${id}" role="tabpanel" aria-labelledby="lt-tab-${id}" data-panel="${id}" hidden>${renderTopic(id, label)}</div>`).join("")}
     <div class="report-foot lt-paper-foot">
       <p>Keep a paper copy. Print everything on this tab, or save it as a PDF to print later.</p>
@@ -328,6 +333,8 @@ let fishing = null;  // the live Aquatic life view, once it has been shown
 let netting = null;  // the live Netting view, once it has been shown
 let gathering = null; // the live Gathering view, once it has been shown
 let salting = null;  // the live Salting calculator, once it has been shown
+let diet = null;     // the live Diet calculator, once it has been shown
+let household = null; // the Short Term tab's household, read-only (the Diet view's fill-in buttons)
 let mapStarted = false;
 let cleanup = [];
 
@@ -408,10 +415,15 @@ async function showView(root, id, { focus = false } = {}) {
     const { createSalting } = await import("./js/salting.js");
     if (root.isConnected) salting = createSalting(root.querySelector('[data-panel="salt"]'));
   }
+  if (id === "diet" && !diet) {
+    const { createDiet } = await import("./js/diet.js");
+    if (root.isConnected) diet = createDiet(root.querySelector('[data-panel="diet"]'), household);
+  }
 }
 
 export async function mount(root, context = {}) {
-  view = null; fishing = null; netting = null; gathering = null; salting = null; mapStarted = false;
+  view = null; fishing = null; netting = null; gathering = null; salting = null; diet = null; mapStarted = false;
+  household = context.household || null;
   root.classList.remove("lt-has-print");
   await Promise.all([loadCss("./vendor/leaflet/leaflet.css", "leaflet"), loadCss("./style.css", "style")]);
   root.innerHTML = render(PAGE, context);
@@ -596,6 +608,7 @@ export function unmount(root) {
   if (netting) netting.destroy();
   if (gathering) gathering.destroy();
   if (salting) salting.destroy();
-  view = null; fishing = null; netting = null; gathering = null; salting = null; mapStarted = false;
+  if (diet) diet.destroy();
+  view = null; fishing = null; netting = null; gathering = null; salting = null; diet = null; household = null; mapStarted = false;
   root.classList.remove("lt-has-print");
 }
