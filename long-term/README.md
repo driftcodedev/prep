@@ -206,13 +206,16 @@ of the bay, and every house for sale or sold since June 2026, with its power and
   ring is a full closed band over land and water (`geometry`, drawn on the live map), with a land-only
   copy (`land`, `landSqmi`) that the paper map draws stronger, so the coast shows without a base map.
 - **Filters** above the map are a bar of tabs with one drawer open at a time (`renderMap()` in
-  `app.js`, `MAP_TABS`): **Houses**, **Currents**, **Depth**, **Net spots**, **Labels**, then
-  **Style** and a **Key** button that shows or hides the key. Brett asked for a completely new look
+  `app.js`, `MAP_TABS`): **Houses**, **Currents**, **Depth**, **Net spots**, **Gathering spots**,
+  **Labels**, then **Style** and a **Key** button that shows or hides the key. Brett asked for a completely new look
   on Nov 29, 2026, and on Dec 5 said he likes it and wants it left as it is. Each tab says what its
   layer is doing ("Off", "89 showing"), so the state shows with every drawer shut. Tap the open tab
   to shut its drawer. On a phone the drawers start shut, and going full screen shuts them, so the
-  map gets the room; the five layer tabs fill a three-across grid and Style and Key share the sixth
-  cell. Inside a drawer every line is a row (`.ltm-row`: name left, controls right; stacked on a
+  map gets the room; the tabs fill a three-across grid, with Gathering spots (the longest name)
+  taking two thirds of the second row beside Net spots, and Labels, Style and Key sharing the third.
+  From 44rem they're one row; up to 48rem the tabs give up some right padding so it fits.
+- **Gathering spots** (Brett, Dec 5, 2026): the tab and its drawer are in place, between Net spots and
+  Labels, and say "None yet" / "None marked yet." What it shows is still to be decided. Inside a drawer every line is a row (`.ltm-row`: name left, controls right; stacked on a
   phone) and there are three kinds of control only: a switch (`.ltm-switch`) turns a layer on or
   off, pills (`.ltm-chip`, `.ltm-pick`) pick any number of things, and a split bar (`.ltm-seg`)
   picks one. `js/map.js` finds each control by its `data-` attribute, so moving a control between

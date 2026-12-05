@@ -26,12 +26,11 @@
    any number of things, a split bar picks one. */
 #lt-root .ltm-stage { display: flex; flex-direction: column; gap: 0.6rem; }
 #lt-root .ltm-controls { min-width: 0; }
-/* On a phone: three layer tabs to a row; Style and Key share the last third of the second row. */
+/* On a phone: three tabs to a row. Gathering spots, the longest name, takes two thirds of the second
+   row beside Net spots; Labels, Style and Key share the third row. */
 #lt-root .ltm-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
 #lt-root .ltm-tab { grid-column: span 2; }
-#lt-root .ltm-tab[data-tab="style"], #lt-root .ltm-tab-key { grid-column: span 1; padding-left: 0.4rem; padding-right: 0.3rem; }
-#lt-root .ltm-tab[data-tab="style"] .ltm-tab-name, #lt-root .ltm-tab-key .ltm-tab-name { font-size: 1.1rem; }
-#lt-root .ltm-tab[data-tab="style"] .ltm-tab-state, #lt-root .ltm-tab-key .ltm-tab-state { font-size: 0.68rem; }
+#lt-root .ltm-tab[data-tab="gather"] { grid-column: span 4; }
 #lt-root .ltm-tab {
   display: grid; align-content: center; justify-items: start; gap: 0.12rem; min-width: 0; min-height: 3.2rem;
   padding: 0.4rem 0.7rem 0.45rem; font: inherit; text-align: left; color: var(--ink); cursor: pointer;
@@ -53,6 +52,7 @@
 #lt-root .ltm-row-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; justify-items: start; min-width: 0; }
 #lt-root .ltm-row-body > .ltm-seg, #lt-root .ltm-row-body > .ltm-tide, #lt-root .ltm-row-body > .ltm-chips { justify-self: stretch; }
 #lt-root .ltm-hint { margin: 0; max-width: 72ch; font-size: 0.82rem; line-height: 1.4; color: var(--ink-2); }
+#lt-root .ltm-empty { margin: 0; padding: 0.55rem 0; font-size: 0.9rem; color: var(--ink-2); }
 #lt-root .ltm-quick { display: flex; gap: 1rem; font-size: 0.88rem; }
 #lt-root .ltm-quick .btn-link { padding: 0.15rem 0; font-weight: 700; color: var(--lid); }
 #lt-root .ltm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -188,6 +188,10 @@
   #lt-root .ltm-row-label { padding-top: 0.6rem; }
   #lt-root .ltm-ring-chips { display: flex; }
   #lt-root .ltm-ring-chips .ltm-chip { padding-left: 0.7rem; padding-right: 0.7rem; }
+}
+/* Just past the phone layout the one-row bar is tight, so the tabs give up some right padding. */
+@media (min-width: 44rem) and (max-width: 47.99rem) {
+  #lt-root .ltm-tab { padding-right: 0.6rem; }
 }
 
 /* ---------- map box ---------- */

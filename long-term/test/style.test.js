@@ -146,10 +146,10 @@ test("the Style drawer has a row for everything Brett asked to change", () => {
   assert.match(swatchesHtml("depth", ["#010203"], [], ["Dries"]), /value="#010203" data-style="depth\.0"><span>Dries<\/span>/);
 });
 
-test("Style is its own tab beside Key, and the layer tabs are the same as before", () => {
+test("Style is its own tab beside Key, after the layer tabs", () => {
   const html = renderMap(PAGE, { inMaine: false });
   const tabs = [...html.matchAll(/data-tab="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(tabs, ["houses", "currents", "depth", "nets", "labels", "style"]);
+  assert.deepEqual(tabs, ["houses", "currents", "depth", "nets", "gather", "labels", "style"]);
   assert.match(html, /data-pane="style"[^>]*hidden/);
   assert.match(html, /How the map looks/);
   assert.match(html, /data-tab-state="style"/);

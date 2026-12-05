@@ -108,7 +108,7 @@ const PRICE_CHOICES = [150000, 250000, 400000, 600000, 1000000];
 // right. Three kinds of control only: a switch turns a layer on or off, pills pick any number of
 // things, and a split bar picks one. js/map.js finds each control by its data- attribute.
 
-export const MAP_TABS = [["houses", "Houses"], ["currents", "Currents"], ["depth", "Depth"], ["nets", "Net spots"], ["labels", "Labels"], ["style", "Style"]];
+export const MAP_TABS = [["houses", "Houses"], ["currents", "Currents"], ["depth", "Depth"], ["nets", "Net spots"], ["gather", "Gathering spots"], ["labels", "Labels"], ["style", "Style"]];
 
 // How many houses each "Houses to show" choice would leave, for a set of houses.
 export function houseCounts(list) {
@@ -156,7 +156,7 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, so
   const stylePane = styleRows(null, colors).map(([label, body, id]) => row(label, body, { id })).join("");
   const prices = PRICE_CHOICES.map((p) => `<option value="${p}">Up to $${p >= 1e6 ? p / 1e6 + " million" : p / 1000 + "k"}</option>`).join("");
   const notes = (page.notes || []).map((n) => `<li>${esc(n)}</li>`).join("");
-  const state0 = { houses: `All ${counts.all}`, currents: "Off", depth: "Off", nets: "Off", labels: "3 on", style: "Standard" };
+  const state0 = { houses: `All ${counts.all}`, currents: "Off", depth: "Off", nets: "Off", gather: "None yet", labels: "3 on", style: "Standard" };
   const tabs = MAP_TABS.map(([key, name], i) => `
           <button type="button" class="ltm-tab" data-tab="${key}" aria-expanded="${i === 0}" aria-controls="ltm-pane-${key}"><span class="ltm-tab-name">${esc(name)}</span><span class="ltm-tab-state" data-tab-state="${key}">${esc(state0[key])}</span></button>`).join("");
 
@@ -179,6 +179,8 @@ export function renderMap(page = PAGE, context = {}, data = { houses: HOUSES, so
     row("Pins", `<div class="ltm-picks">${pickHtml("data-inside", "Only houses inside the rings I picked")}${pickHtml("data-hide-approx", "Hide approximate pins")}</div>`, { id: "ltm-pins-label" }),
     renderHomesRow(),
   ].join("");
+  // Gathering spots (Brett, Dec 5, 2026): the tab and its drawer are in place; what it shows is still to be decided.
+  const gatherPane = row("Gathering spots", `<p class="ltm-empty">None marked yet.</p>`, { id: "ltm-gather-label" });
   const labelsPane = [
     row("Names on the map", `<div class="ltm-picks">${pickHtml('data-layer="towns"', "Towns and populations", true)}${pickHtml('data-layer="water"', "Parts of the bay", true)}${pickHtml('data-layer="spots"', "Falls, park and your plan spots", true)}</div>`, { id: "ltm-names-label" }),
     row("Coordinates", `${switchHtml("data-coords", "Grid lines and a readout of the map's middle")}
@@ -199,6 +201,7 @@ ${pane("houses", "House filters", housesPane, true)}
 ${pane("currents", "Tidal currents", renderCurrentsControls())}
 ${pane("depth", "Water depth", renderDepthControls())}
 ${pane("nets", "Net spots", renderNetSpotControls())}
+${pane("gather", "Gathering spots", gatherPane)}
 ${pane("labels", "Labels and coordinates", labelsPane)}
 ${pane("style", "How the map looks", stylePane)}
         </div>

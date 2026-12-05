@@ -44,14 +44,18 @@ test("the nearest town is found by distance, not always Dennysville", () => {
 test("the filters are a bar of tabs with one drawer each, and the key sits above the map", () => {
   const html = renderMap();
   const tabs = [...html.matchAll(/data-tab="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(tabs, ["houses", "currents", "depth", "nets", "labels", "style"]);
+  assert.deepEqual(tabs, ["houses", "currents", "depth", "nets", "gather", "labels", "style"]);
   for (const t of tabs) {
     assert.ok(html.includes(`aria-controls="ltm-pane-${t}"`) && html.includes(`id="ltm-pane-${t}" data-pane="${t}"`), t);
     assert.ok(html.includes(`data-tab-state="${t}"`), t);
   }
   // one drawer open to start with
   assert.equal((html.match(/aria-expanded="true"/g) || []).length, 1);
-  assert.equal((html.match(/data-pane="\w+"[^>]*\shidden/g) || []).length, 5);
+  assert.equal((html.match(/data-pane="\w+"[^>]*\shidden/g) || []).length, 6);
+  // Gathering spots (Brett, Dec 5, 2026): between Net spots and Labels, nothing marked yet.
+  assert.match(html, /data-tab="gather"[^>]*><span class="ltm-tab-name">Gathering spots<\/span><span class="ltm-tab-state" data-tab-state="gather">None yet<\/span>/);
+  assert.match(html, /id="ltm-pane-gather" data-pane="gather" role="region" aria-label="Gathering spots" hidden>[\s\S]*?None marked yet\./);
+  assert.ok(html.indexOf('data-pane="nets"') < html.indexOf('data-pane="gather"') && html.indexOf('data-pane="gather"') < html.indexOf('data-pane="labels"'));
   assert.match(html, /data-key-toggle aria-pressed="true"/);
   // the key is inside the stage and above the map, so full screen keeps it
   const stage = html.indexOf("data-stage"), legend = html.indexOf("data-legend"), map = html.indexOf("data-mapwrap");
