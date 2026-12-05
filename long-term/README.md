@@ -76,6 +76,7 @@ long-term/            YOUR FOLDER
   test/houses-sold.test.js  sold houses, heat and wood stoves, the For sale or sold filter
   test/style.test.js  the Style drawer: safe saved styles, pin and town-mark drawing, depth recolor
   test/homes.test.js  every home: the data's rules (10 miles, positions only), tile math, the row, the dot's style
+  todo/               jobs Brett has parked for later: what each is, how long, how to do it (not used by the site)
   README.md           this guide
 package.json          npm test runs both plans' tests
 ```
@@ -176,7 +177,8 @@ of the bay, and every house for sale or sold since June 2026, with its power and
     code and covers grid-connected systems only. It was not opened: reading it in the browser needs
     an outside code library, which isn't allowed.
   - The solar tax exemption applications held by each town office would need a records request.
-- **Air photos, timed but not done** (Brett: don't scan all 4,590 without asking). Esri World
+- **Air photos, timed but not done** (Brett: don't scan all 4,590 without asking). The full plan,
+  with his idea of taking out the grid-connected systems, is parked in `todo/solar-air-photo-scan.md`. Esri World
   Imagery here is satellite, 30 cm, dated April to September 2025. Twelve houses fit one screenshot
   at about 45 seconds each, and 3 of 12 sample dots sat on the road with the house out of frame, so
   all 4,590 would take about 7 hours of working time (about 4 hours for the 2,682 dots within 1
