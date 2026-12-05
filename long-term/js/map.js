@@ -154,6 +154,7 @@ export function createMap(root, { L, geo }) {
         ${shownBands.length
           ? shownBands.map((b) => `<span class="ltm-key-band"><span class="ltm-key-swatch" style="background:${esc(b.color)}"></span>${esc(b.label)}</span>`).join("")
           : `<span class="muted">${esc(DEPTH.noBands)}</span>`}
+        ${depth.trust ? `<span class="ltm-key-band"><span class="ltm-key-swatch ltm-key-hatch"></span>${esc(DEPTH.guessKey)}</span>` : ""}
       </li>` : "";
     legendEl.innerHTML = `
       <ul class="ltm-key" aria-label="Map key">
@@ -495,11 +496,15 @@ export function createMap(root, { L, geo }) {
     if (depth) return Promise.resolve(depth);
     if (!depthLoading) {
       if (depthStatus) depthStatus.textContent = DEPTH.loading;
+      // depth-trust.json says where the depths are measured and where they are a guess. The depths
+      // still show if it fails to load; they just have no hatch.
+      const trustFile = fetch(new URL("../data/depth-trust.json", import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       depthLoading = fetch(new URL("../data/depth.json", import.meta.url))
         .then((r) => { if (!r.ok) throw new Error(`depth.json: ${r.status}`); return r.json(); })
-        .then((data) => {
+        .then(async (data) => {
+          const trust = await trustFile;
           if (destroyed) return null;
-          depth = createDepth(map, L, { data, base: new URL("../data/depth", import.meta.url).href });
+          depth = createDepth(map, L, { data, base: new URL("../data/depth", import.meta.url).href, trust });
           if (depthStatus) depthStatus.textContent = DEPTH.hint;
           return depth;
         })

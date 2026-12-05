@@ -33,6 +33,7 @@ long-term/            YOUR FOLDER
   data/depth.json     water depth layer: tile list, color bands, datum, depths by place (tools/build_depth.py)
   data/depth/         depth map tiles (zoom 11-15), their band tiles (depth/b/) and the tap-for-depth value tiles (depth/v/)
   data/depth-print.png the printed depth map
+  data/depth-trust.json where the depth map is measured and where NOAA filled it in, by 217 m block (tools/build_depth_trust.py)
   data/net-spots.json every net spot the map draws: line, color, reasons, spotted rating (tools/build_net_spots.py)
   data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map
   data/netting/       netting research notes, key numbers and a copy of the fyke calculator (not used by the site)
@@ -59,6 +60,7 @@ long-term/            YOUR FOLDER
   tools/fishing_model.py  the seasonal quantity model; rebuilds data/fishing.js
   tools/build_currents.py rebuilds the currents data and pictures from tools/source/
   tools/build_depth.py rebuilds the depth tiles and printed map from NOAA BlueTopo files
+  tools/build_depth_trust.py rebuilds data/depth-trust.json from the survey check in data/netting/spot-data/
   tools/build_net_depth.py rebuilds data/net-depth/ (3-10 ft detail) from the same BlueTopo files
   tools/build_net_spots.py rebuilds data/net-spots.json (the map's net spots) from data/netting/spot-data/
   tools/homes_browser.js  how the state's address points were read in a browser tab (the method, to run again)
@@ -344,6 +346,37 @@ about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter o
   `recolor` list and paints that band's pixels flat in the new color (the shading and depth lines
   inside a changed band are lost; the other bands keep theirs). `createDepth().setColors(list)`
   redraws the loaded tiles, and the band's pill and key swatch change with it.
+- **How far to trust it** (Brett asked on Dec 5, 2026 whether Dries and 0–3 ft are accurate, for
+  gathering on the flats).
+  - **The zero is right for Eastport.** NOAA's datums for station 8410140, read again that day:
+    NAVD88 is 9.93 ft (3.027 m) above MLLW, mean high water 18.79 ft, mean higher high water
+    19.27 ft. The build uses 3.029 m, 18.8 and 19.3.
+  - **Most of the two bands is measured.** By area, in blocks of about 217 m (`bands` in
+    `data/depth-trust.json`): Dries (32.7 km²) is 72% NOAA's October 2022 laser survey, 1% sonar, 5%
+    filled in between soundings of 1866 to 1890 and 22% filled in with no survey. 0–3 ft (6.9 km²)
+    is 80%, 2%, 6% and 12%.
+  - **Measured parts hold; filled-in parts don't.** Set against the USGS elevation survey over the
+    whole bay (`data/netting/spot-data/survey-check.json`), laser cells were wrong on wet or dry
+    about 1% of the time, and cells filled in with no survey more than a third of the time. NOAA's
+    own uncertainty is about 3 ft for the laser, 1 ft for sonar and 7 ft or more for filled-in cells.
+  - **The map hatches the guesses.** `data/depth-trust.json` has one letter per block (see
+    `tools/build_depth_trust.py`). With Depth on, the 401 blocks that are filled in, or where the
+    elevation survey found ground on a tenth of the water, get thin diagonal lines, cut to the shape
+    of the depths (`createDepth` in `js/depth.js`), and the key gains "Not surveyed: a guess". They
+    are in and west of South Bay, at the head of Whiting Bay, up the Dennys River and at the heads
+    of the Pennamaquan and East Bay. A tap's popup says how that depth was measured (`trustAt`,
+    `trustLines`).
+  - **One zero for the whole bay.** Inside the bay the tide doesn't fall as far: an average low
+    tide stands about 0.7 to 1.0 ft above the map's zero at Coffins Point, Birch Islands and
+    Gravelly Point (`water-and-tide.json`). So on an average low the lowest foot of Dries there is
+    still wet. Not applied to the map.
+  - **"Low tide" is an average.** Eastport's lows run from 3.5 ft below the zero to about 3.5 ft
+    above it, so part of the 0–3 ft band dries on the biggest lows, and part of Dries stays covered
+    on the weakest.
+  - **What would make it better (not done; needs Brett's OK to download files to his computer).**
+    Redraw the unsurveyed flats from the USGS 3DEP elevation survey, 1 m cells, which saw the bare
+    flats at tides of 0.8 to 3.7 ft. The BlueTopo files are no longer in the workspace either, so
+    any rebuild starts with getting them again.
 - **Tap for depth:** one-byte value tiles at zoom 14 (`depth/v/`), read with a canvas when someone
   taps the water. The code is in `encode()` in the build and `decodeDepth()` in `js/depth.js`; keep
   the two in step (the tests check the decoding). The popup gives the depth at low tide and at an
