@@ -263,7 +263,8 @@ test("the weekly change record matches the house list", () => {
 
 // ---------- Map / Fishing views ----------
 
-import { VIEWS } from "../app.js";
+import { VIEWS, TOPICS } from "../app.js";
+import { renderTopic } from "../js/topic.js";
 import { SEASONS, SPECIES, ADULT_KCAL_YEAR, HERRING_CATCH } from "../data/fishing.js";
 import { SPECIES_COLORS, PROFILES, CONFIDENCE, FISH_SOURCES, PHOTOS, PHOTO_LICENSES, NET_GEAR, NET_PAGE, NET_FINDINGS, NET_KIT } from "../data/fishing-notes.js";
 import { NET_ART } from "../js/net-art.js";
@@ -274,18 +275,29 @@ import {
   netRows, targetTotal, renderNetting, drawFindings, kitHtml, videoHtml,
 } from "../js/fishing.js";
 
-test("the tab has Map, Aquatic life, Netting, Gathering and Salting views, Map first", () => {
+test("the tab has twelve views, Map first, in Brett's order", () => {
   const html = render(PAGE, { household: null });
-  assert.deepEqual(VIEWS.map((v) => v[0]), ["map", "fish", "net", "gather", "salt"]);
-  assert.deepEqual(VIEWS.map((v) => v[1]), ["Map", "Aquatic life", "Netting", "Gathering", "Salting"]);
+  assert.deepEqual(VIEWS.map((v) => v[0]), ["map", "fish", "net", "gather", "salt", "cook", "hunt", "farm", "diet", "trap", "civ", "supplies"]);
+  assert.deepEqual(VIEWS.map((v) => v[1]), ["Map", "Aquatic life", "Netting", "Gathering", "Salting", "Cooking", "Hunting", "Agriculture", "Diet", "Trapping", "Civilization", "Supplies"]);
+  // Every tab has an icon, a second line, and a panel of its own; only Map shows at first.
+  for (const [id, label, sub] of VIEWS) {
+    assert.ok(sub.trim(), `${id} has a second line`);
+    assert.match(html, new RegExp(`id="lt-tab-${id}"[^>]*aria-controls="lt-panel-${id}"[^>]*>\\s*<svg viewBox="0 0 24 24" aria-hidden="true">`), `${id} has an icon`);
+    assert.match(html, new RegExp(`id="lt-panel-${id}" role="tabpanel" aria-labelledby="lt-tab-${id}" data-panel="${id}"${id === "map" ? ">" : " hidden>"}`), `${id} has a panel`);
+    assert.ok(html.includes(`<span class="lt-view-label">${label}</span>`));
+  }
+  assert.equal((html.match(/role="tabpanel"/g) || []).length, VIEWS.length);
+  // The tabs with nothing in them yet show only their heading, the tab's name.
+  assert.deepEqual(TOPICS, ["gather", "cook", "hunt", "farm", "diet", "trap", "civ", "supplies"]);
+  for (const id of TOPICS) {
+    const label = VIEWS.find((v) => v[0] === id)[1];
+    assert.match(html, new RegExp(`data-panel="${id}" hidden>\\s*<section class="lt-topic" aria-labelledby="lt-${id}-heading">\\s*<h2 id="lt-${id}-heading" class="section-title">${label}</h2>\\s*</section>\\s*</div>`), `${id} is empty but for its heading`);
+  }
+  assert.match(renderTopic("x", "<b>"), /class="section-title">&lt;b&gt;<\/h2>/);
   // Aquatic life keeps the fish icon and the "fish" id, so a saved pick still opens it.
   assert.match(html, /id="lt-tab-fish"[^>]*>\s*<svg[^>]*>.*?<circle cx="13\.5"/s);
   assert.match(html, /id="lt-tab-fish"[^>]*>[\s\S]*?Aquatic life/);
   assert.ok(!/class="lt-view-label">Fishing</.test(html));
-  // Gathering: its own icon and an empty panel with only its heading for now.
-  assert.match(html, /id="lt-tab-gather"[^>]*>\s*<svg[^>]*>[\s\S]*?Gathering/);
-  assert.match(html, /id="lt-panel-gather"[^>]*data-panel="gather" hidden>\s*<section class="ltg" aria-labelledby="ltg-heading">\s*<h2 id="ltg-heading" class="section-title">Gathering<\/h2>\s*<\/section>\s*<\/div>/);
-  assert.ok(html.indexOf('id="lt-tab-net"') < html.indexOf('id="lt-tab-gather"') && html.indexOf('id="lt-tab-gather"') < html.indexOf('id="lt-tab-salt"'));
   assert.match(html, /id="lt-panel-salt"[^>]*data-panel="salt" hidden/);
   assert.match(html, /id="lt-tab-salt"[^>]*>[\s\S]*?Salting/);
   assert.match(html, /role="tablist"/);

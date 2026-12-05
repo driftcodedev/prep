@@ -428,9 +428,11 @@
   #lt-root .leaflet-zoom-anim .leaflet-zoom-animated { transition: none; }
 }
 
-/* ---------- Map / Aquatic life / Netting / Gathering / Salting switch ---------- */
+/* ---------- The tab grid: Map, Aquatic life, Netting, ... Supplies ---------- */
+/* Twelve tabs: 6 a row from 62rem, then 4, then 3 below 50rem, then 4 again on a phone with the icon
+   over the name. 12 divides by each, so the rows come out even. */
 
-#lt-root .lt-views { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0 0 1.25rem; }
+#lt-root .lt-views { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 1.25rem; }
 #lt-root .lt-view-tab {
   display: flex; align-items: center; gap: 0.6rem; min-height: 3.6rem; padding: 0.55rem 0.75rem;
   font: inherit; text-align: left; color: var(--lid); background: var(--card);
@@ -444,9 +446,11 @@
 #lt-root .lt-view-tab[aria-selected="true"] .lt-view-sub { color: #dbe9ef; }
 #lt-root .lt-view-tab:focus-visible { outline: 3px solid var(--lid-dark); outline-offset: 2px; }
 #lt-root .lt-panel[hidden] { display: none; }
-/* Phones: five tabs side by side, so the icon sits over the name and the second line is dropped. */
+@media (max-width: 62rem) { #lt-root .lt-views { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 50rem) { #lt-root .lt-views { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Phones: four tabs a row, so the icon sits over the name and the second line is dropped. */
 @media (max-width: 36rem) {
-  #lt-root .lt-views { gap: 0.35rem; }
+  #lt-root .lt-views { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; }
   #lt-root .lt-view-tab { flex-direction: column; justify-content: center; gap: 0.2rem; padding: 0.45rem 0.25rem; text-align: center; min-height: 3.4rem; }
   #lt-root .lt-view-tab svg { width: 1.45rem; height: 1.45rem; }
   #lt-root .lt-view-label { font-size: 1.1rem; }

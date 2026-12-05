@@ -5,13 +5,14 @@
 // locks (switching tabs, the Lock button, or reloading). Each unlock calls mount() again, so
 // mount() must draw from scratch. See README.md in this folder.
 //
-// The tab has five views, picked with the Map / Aquatic life / Netting / Gathering / Salting switch:
+// The tab has twelve views, picked with the tab grid at the top:
 //   Map      the Cobscook Bay map. renderMap() draws the controls, list and notes as plain HTML
 //            (the tests run it in Node); the first time the map is shown, mount() loads Leaflet
 //            and js/map.js to bring it to life.
 //   Aquatic life  how much food is in the bay, season by season (js/fishing.js; its id is still "fish").
 //   Netting  the Aquatic life table cut down to the targets you can catch with a net (js/fishing.js).
-//   Gathering  food taken by hand, rake or diving (js/gathering.js). Only its heading so far.
+//   Gathering, Cooking, Hunting, Agriculture, Diet, Trapping, Civilization, Supplies: only their
+//            headings so far (js/topic.js, the TOPICS list).
 //   Salting  a salt calculator (catch → salt → bay water → boiling and fuel) and how-to (js/salting.js).
 // The last view picked is remembered in this browser (localStorage "prep-lt-view").
 //
@@ -27,7 +28,7 @@ import { RING_COLORS, DEFAULT_RINGS } from "./data/places.js";
 import { esc, hasWoodStove, burnsWood } from "./js/geo.js";
 import { styleRows } from "./js/style.js";
 import { renderFishing, renderNetting } from "./js/fishing.js";
-import { renderGathering } from "./js/gathering.js";
+import { renderTopic } from "./js/topic.js";
 import { renderSalting, initialInput } from "./js/salting.js";
 
 export { esc };
@@ -38,7 +39,16 @@ export const VIEWS = [
   ["net", "Netting", "Targets you can catch with a net"],
   ["gather", "Gathering", "Food you pick, dig or dive for"],
   ["salt", "Salting", "Salt for fish and game"],
+  ["cook", "Cooking", "Meals without power"],
+  ["hunt", "Hunting", "Deer and other game"],
+  ["farm", "Agriculture", "Growing your own food"],
+  ["diet", "Diet", "What to eat, and how much"],
+  ["trap", "Trapping", "Traps on land and in the bay"],
+  ["civ", "Civilization", "Neighbors, towns and trade"],
+  ["supplies", "Supplies", "What to have on hand"],
 ];
+// Tabs with nothing in them yet: only their heading (js/topic.js). Brett added them on Dec 5, 2026.
+export const TOPICS = ["gather", "cook", "hunt", "farm", "diet", "trap", "civ", "supplies"];
 const VIEW_KEY = "prep-lt-view";
 const ICONS = {
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
@@ -46,10 +56,16 @@ const ICONS = {
   net: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9 9 3.5M3.5 15 15 3.5M3.5 20.5l17-17M9 20.5 20.5 9M15 20.5l5.5-5.5M9 3.5 20.5 15M3.5 3.5l17 17M3.5 9l11.5 11.5M15 3.5l5.5 5.5M3.5 15 9 20.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>',
   gather: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19 4.3 9.6C5.6 5.9 8.6 3.5 12 3.5s6.4 2.4 7.7 6.1L12 19Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 19 8.2 4.7M12 19V3.5M12 19l3.8-14.3M12 19 5.6 6.8M12 19l6.4-12.2" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M12 19H8.3l1.4-2.6M12 19h3.7l-1.4-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
   salt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9.5h7l1.2 10.2a1.2 1.2 0 0 1-1.2 1.3h-7a1.2 1.2 0 0 1-1.2-1.3L8.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9.5C8.5 5.5 10 3 12 3s3.5 2.5 3.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11" cy="6.2" r=".9" fill="currentColor"/><circle cx="13.2" cy="5.6" r=".9" fill="currentColor"/><circle cx="12.4" cy="7.6" r=".9" fill="currentColor"/></svg>',
+  cook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v6.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17.5V11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 11h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 8.2c-.9-1 .9-2 0-3.2M12 8.2c-.9-1 .9-2 0-3.2M15 8.2c-.9-1 .9-2 0-3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  hunt: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  farm: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 14c0-3.6-2.6-6-6.5-6 0 3.6 2.6 6 6.5 6ZM12 10.5c0-4 2.6-6.5 6.5-6.5 0 4-2.6 6.5-6.5 6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 20.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  diet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-1.6-1.1-5.4-1.2-6.6 2.2-1.2 3.4.6 8.3 3.4 9.7 1.2.6 2.2.4 3.2-.1 1 .5 2 .7 3.2.1 2.8-1.4 4.6-6.3 3.4-9.7C17.4 6.8 13.6 6.9 12 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8c0-1.9.5-3.2 1.7-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13.6 5.6c1.1-1.5 2.9-2 4.4-1.6-.5 1.6-2.3 2.6-4.4 1.6Z" fill="currentColor"/></svg>',
+  trap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-9a8 6 0 0 1 16 0v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 20V5.8M12 20V5M16 20V5.8M4 13.5h16" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M2.8 20h18.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  civ: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 4l9 5H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11.2v6.3M10 11.2v6.3M14 11.2v6.3M18 11.2v6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 18.6h15M3 20.8h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  supplies: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 7.5v9l-8 4-8-4v-9l8-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7.5l8 4 8-4M12 11.5v9M8 5.5l8 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
 };
 
-// The Map / Aquatic life / Netting / Gathering / Salting switch, then the views (all but Map hidden
-// until picked). The Aquatic life view keeps the id "fish", so a saved pick still opens it.
+// The tab grid, then the views (all but Map hidden until picked). The Aquatic life view keeps the id "fish", so a saved pick still opens it.
 export function render(page = PAGE, context = {}, data = undefined) {
   const tabs = VIEWS.map(([id, label, sub], i) => `
       <button type="button" role="tab" class="lt-view-tab" id="lt-tab-${id}" data-view="${id}" aria-controls="lt-panel-${id}" aria-selected="${i === 0}"${i === 0 ? "" : ' tabindex="-1"'}>
@@ -61,8 +77,8 @@ export function render(page = PAGE, context = {}, data = undefined) {
     <div class="lt-panel" id="lt-panel-map" role="tabpanel" aria-labelledby="lt-tab-map" data-panel="map">${renderMap(page, context, data)}</div>
     <div class="lt-panel" id="lt-panel-fish" role="tabpanel" aria-labelledby="lt-tab-fish" data-panel="fish" hidden>${renderFishing()}</div>
     <div class="lt-panel" id="lt-panel-net" role="tabpanel" aria-labelledby="lt-tab-net" data-panel="net" hidden>${renderNetting()}<p class="muted lt-net-pointer">To see where the net could go, open the Map view, tap Net spots above the map and turn it on.</p></div>
-    <div class="lt-panel" id="lt-panel-gather" role="tabpanel" aria-labelledby="lt-tab-gather" data-panel="gather" hidden>${renderGathering()}</div>
-    <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>
+    <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>${VIEWS.filter(([id]) => TOPICS.includes(id)).map(([id, label]) => `
+    <div class="lt-panel" id="lt-panel-${id}" role="tabpanel" aria-labelledby="lt-tab-${id}" data-panel="${id}" hidden>${renderTopic(id, label)}</div>`).join("")}
     <div class="report-foot lt-paper-foot">
       <p>Keep a paper copy. Print everything on this tab, or save it as a PDF to print later.</p>
       ${reportActions("bottom")}
