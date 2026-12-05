@@ -12,8 +12,10 @@
 //   Aquatic life  how much food is in the bay, season by season (js/fishing.js; its id is still "fish").
 //   Netting  the Aquatic life table cut down to the targets you can catch with a net (js/fishing.js).
 //   Gathering  the same table cut down to what you'd gather by hand, rake, drag or diving (js/fishing.js).
-//   Cooking, Hunting, Agriculture, Diet, Trapping, Civilization, Supplies: only their headings so
-//            far (js/topic.js, the TOPICS list).
+//   Hunting  the game within 10 miles of the bay: how common, about how many, meat per animal and
+//            the months each is around (js/hunting.js).
+//   Cooking, Agriculture, Diet, Trapping, Civilization, Supplies: only their headings so far
+//            (js/topic.js, the TOPICS list).
 //   Salting  a salt calculator (catch → salt → bay water → boiling and fuel) and how-to (js/salting.js).
 // The last view picked is remembered in this browser (localStorage "prep-lt-view").
 //
@@ -31,6 +33,7 @@ import { styleRows } from "./js/style.js";
 import { renderFishing, renderNetting, renderGathering } from "./js/fishing.js";
 import { renderTopic } from "./js/topic.js";
 import { renderSalting, initialInput } from "./js/salting.js";
+import { renderHunting } from "./js/hunting.js";
 
 export { esc };
 
@@ -49,8 +52,8 @@ export const VIEWS = [
   ["supplies", "Supplies", "What to have on hand"],
 ];
 // Tabs with nothing in them yet: only their heading (js/topic.js). Brett added them on Dec 5, 2026.
-// Gathering left this list the same day, when it got its table.
-export const TOPICS = ["cook", "hunt", "farm", "diet", "trap", "civ", "supplies"];
+// Gathering left this list the same day, when it got its table, and Hunting too (js/hunting.js).
+export const TOPICS = ["cook", "farm", "diet", "trap", "civ", "supplies"];
 const VIEW_KEY = "prep-lt-view";
 const ICONS = {
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
@@ -80,7 +83,8 @@ export function render(page = PAGE, context = {}, data = undefined) {
     <div class="lt-panel" id="lt-panel-fish" role="tabpanel" aria-labelledby="lt-tab-fish" data-panel="fish" hidden>${renderFishing()}</div>
     <div class="lt-panel" id="lt-panel-net" role="tabpanel" aria-labelledby="lt-tab-net" data-panel="net" hidden>${renderNetting()}<p class="muted lt-net-pointer">To see where the net could go, open the Map view, tap Net spots above the map and turn it on.</p></div>
     <div class="lt-panel" id="lt-panel-gather" role="tabpanel" aria-labelledby="lt-tab-gather" data-panel="gather" hidden>${renderGathering()}</div>
-    <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>${VIEWS.filter(([id]) => TOPICS.includes(id)).map(([id, label]) => `
+    <div class="lt-panel" id="lt-panel-salt" role="tabpanel" aria-labelledby="lt-tab-salt" data-panel="salt" hidden>${renderSalting(initialInput())}</div>
+    <div class="lt-panel" id="lt-panel-hunt" role="tabpanel" aria-labelledby="lt-tab-hunt" data-panel="hunt" hidden>${renderHunting()}</div>${VIEWS.filter(([id]) => TOPICS.includes(id)).map(([id, label]) => `
     <div class="lt-panel" id="lt-panel-${id}" role="tabpanel" aria-labelledby="lt-tab-${id}" data-panel="${id}" hidden>${renderTopic(id, label)}</div>`).join("")}
     <div class="report-foot lt-paper-foot">
       <p>Keep a paper copy. Print everything on this tab, or save it as a PDF to print later.</p>

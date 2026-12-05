@@ -288,7 +288,7 @@ test("the tab has twelve views, Map first, in Brett's order", () => {
   }
   assert.equal((html.match(/role="tabpanel"/g) || []).length, VIEWS.length);
   // The tabs with nothing in them yet show only their heading, the tab's name.
-  assert.deepEqual(TOPICS, ["cook", "hunt", "farm", "diet", "trap", "civ", "supplies"]);
+  assert.deepEqual(TOPICS, ["cook", "farm", "diet", "trap", "civ", "supplies"]);
   for (const id of TOPICS) {
     const label = VIEWS.find((v) => v[0] === id)[1];
     assert.match(html, new RegExp(`data-panel="${id}" hidden>\\s*<section class="lt-topic" aria-labelledby="lt-${id}-heading">\\s*<h2 id="lt-${id}-heading" class="section-title">${label}</h2>\\s*</section>\\s*</div>`), `${id} is empty but for its heading`);

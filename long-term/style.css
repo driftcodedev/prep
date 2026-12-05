@@ -773,3 +773,57 @@
 #lt-root .ltsp-photo { margin: 0.6rem 0 0; }
 #lt-root .ltsp-photo img { display: block; width: 100%; height: auto; border-radius: 6px; background: #dde3e6; }
 #lt-root .ltsp-photo figcaption { margin-top: 0.3rem; font-size: 0.8rem; color: var(--ink-2); }
+
+/* ---------- Hunting view ---------- */
+/* One small table: animal, about how many, meat per animal, months around. On a phone each animal
+   is a card, with the column names set beside the values. The month strip is twelve squares,
+   January to December: dark = around, light = part of the month or fewer, blank = not around. */
+
+#lt-root .lth-intro { margin: 0 0 1rem; max-width: 62ch; }
+#lt-root .lth-tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+#lt-root .lth-tbl thead th { padding: 0 0.9rem 0.45rem 0; text-align: left; font-size: 0.8rem; font-weight: 700; color: var(--ink-2); border-bottom: 1.5px solid var(--line); }
+#lt-root .lth-tbl tbody th, #lt-root .lth-tbl td { padding: 0.75rem 0.9rem 0.75rem 0; text-align: left; vertical-align: top; font-weight: 400; border-bottom: 1px solid var(--line); }
+#lt-root .lth-tbl tbody th:last-child, #lt-root .lth-tbl td:last-child, #lt-root .lth-tbl thead th:last-child { padding-right: 0; }
+#lt-root .lth-name { display: block; font-family: var(--display); font-size: 1.3rem; font-weight: 700; line-height: 1.15; }
+#lt-root .lth-st { margin-top: 0.3rem; }
+#lt-root .lth-st-common { background: #dcefe3; color: #14532f; }
+#lt-root .lth-st-some { background: #fbf0dc; color: #6f4405; }
+#lt-root .lth-st-scarce { background: #e4e9ec; color: #33434e; }
+#lt-root .lth-count { margin-right: 0.3rem; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#lt-root .lth-sure { display: inline-block; padding: 0 0.4rem; border: 1.5px solid currentColor; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; vertical-align: 0.1em; }
+#lt-root .lth-sure-fair { color: var(--lid); }
+#lt-root .lth-sure-rough { color: var(--bean); }
+#lt-root .lth-sure-no-count { color: var(--ink-2); }
+#lt-root .lth-basis, #lt-root .lth-when { display: block; margin-top: 0.3rem; max-width: 38ch; font-size: 0.82rem; color: var(--ink-2); }
+#lt-root .lth-months { display: inline-grid; grid-template-columns: repeat(12, 1.3rem); gap: 2px; vertical-align: top; }
+#lt-root .lth-m { display: grid; place-items: center; height: 1.3rem; font-size: 0.68rem; font-weight: 700; line-height: 1; color: var(--ink-2); border: 1.5px solid var(--line); border-radius: 3px; }
+#lt-root .lth-m-on { background: var(--lid); border-color: var(--lid); color: #fff; }
+#lt-root .lth-m-part { background: var(--lid-tint); border-color: var(--lid-tint); color: var(--lid-dark); }
+#lt-root .lth-hint { margin: 0.6rem 0 0; font-size: 0.82rem; color: var(--ink-2); }
+#lt-root .lth-h3 { margin: 0 0 0.45rem; font-family: var(--display); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
+#lt-root .lth-year { max-width: 70ch; margin: 1.25rem 0 0; padding: 0.9rem 1rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); }
+#lt-root .lth-year p { margin: 0; }
+#lt-root .lth-sure-h { margin-top: 1.5rem; }
+#lt-root .lth-key { display: grid; gap: 0.45rem; max-width: 70ch; margin: 0; font-size: 0.9rem; }
+#lt-root .lth-key > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.6rem; align-items: baseline; }
+#lt-root .lth-key dd { margin: 0; color: var(--ink-2); }
+#lt-root .lth-notes { margin-top: 1.25rem; }
+#lt-root .lth-src-h { margin: 0.9rem 0 0; font-size: 0.92rem; font-weight: 700; }
+#lt-root .lth-sources a { overflow-wrap: anywhere; }
+
+/* Phones and narrow windows: one card per animal. The head row is kept for screen readers only. */
+@media (max-width: 47.99rem) {
+  #lt-root .lth-tbl, #lt-root .lth-tbl tbody { display: block; }
+  #lt-root .lth-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #lt-root .lth-tbl tr { display: block; margin-bottom: 0.6rem; padding: 0.8rem 0.9rem; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); }
+  #lt-root .lth-tbl tbody th { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0; border: 0; }
+  #lt-root .lth-st { margin-top: 0; }
+  #lt-root .lth-tbl td { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 0.6rem; margin-top: 0.6rem; padding: 0.6rem 0 0; border: 0; border-top: 1px solid var(--line); }
+  #lt-root .lth-tbl td::before { content: attr(data-label); font-size: 0.78rem; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
+  #lt-root .lth-tbl td:last-child { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  #lt-root .lth-basis, #lt-root .lth-when { max-width: none; }
+}
+@media (max-width: 22.5rem) {
+  #lt-root .lth-months { grid-template-columns: repeat(12, 1.15rem); }
+  #lt-root .lth-m { height: 1.15rem; }
+}
