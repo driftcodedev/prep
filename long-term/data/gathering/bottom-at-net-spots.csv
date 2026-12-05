@@ -1,0 +1,238 @@
+kind,id,lat,lon,bottom,betweenTheTideLinesOnShoreMap,seafloor,clamAreaM,musselBedM,scallopGroundM,eelgrass2010M,eelgrass1997M,rockweedSector,rockweedArea,rockweedSectorM,surveySays,shoreBand,shoreBandMeasuredBy,shoreBandPointM
+bay spot,B001,44.855397,-67.053659,mud flat,yes,mapped as land,10,6,704,,103,A-10,South Bay,0,land,dries 15+,laser,17
+bay spot,B002,44.857679,-67.054303,ledge,yes,mapped as land,1,96,525,,261,A-10,South Bay,3,dries at low tide,dries 3-6,laser,17
+bay spot,B003,44.844901,-67.05044,ledge,yes,mud,0,65,1071,679,129,A-8,South Bay,0,dries at low tide,0-1,laser,17
+bay spot,B004,44.885507,-67.056878,ledge,yes,rock,10,0,29,,124,A-7,South Bay,0,water,dries 0-3,laser,24
+bay spot,B005,44.866804,-67.063959,ledge,yes,sand,0,77,6,,557,A-11,South Bay,0,dries at low tide,dries 3-6,laser,0
+bay spot,B006,44.852659,-67.053015,mud flat and ledge,yes,mapped as land,0,0,775,,64,A-10,South Bay,8,land,dries 0-3,laser,24
+bay spot,B007,44.84627,-67.044647,ledge,yes,mud,0,0,709,997,12,A-8,South Bay,0,dries at low tide,dries 3-6,laser,17
+bay spot,B008,44.840336,-67.05044,ledge,yes,mud,0,18,1496,195,35,A-8,South Bay,0,dries at low tide,dries 3-6,laser,17
+bay spot,B009,44.849008,-67.046578,ledge,yes,mapped as land,0,0,526,,108,A-9,South Bay,0,dries at low tide,dries 6-10,laser,24
+bay spot,B010,44.852203,-67.049153,ledge,yes,sand,0,0,513,,26,A-9,South Bay,9,land,dries 15+,laser,17
+bay spot,B011,44.849921,-67.040784,ledge,yes,rock,0,0,262,,54,A-8,South Bay,1,land,dries 15+,laser,17
+bay spot,B012,44.847639,-67.05044,ledge and low-energy beach,yes,mud,0,0,848,981,73,A-10,South Bay,5,dries at low tide,dries 6-10,laser,17
+bay spot,B013,44.864979,-67.063959,mud flat,yes,mapped as land,8,218,16,,357,A-11,South Bay,1,dries at low tide,,,
+bay spot,B014,44.85996,-67.05559,ledge,yes,mapped as land,10,80,257,,464,A-10,South Bay,0,dries at low tide,2-3,laser,24
+bay spot,B015,44.850377,-67.049797,ledge,yes,mapped as land,21,21,638,,26,A-10,South Bay,4,dries at low tide,dries 15+,laser,0
+bay spot,B016,44.858135,-67.051084,ledge,yes,sand,0,0,399,,87,A-9,South Bay,0,water,dries 6-10,laser,17
+bay spot,B017,44.841706,-67.049797,ledge,yes,mapped as land,11,53,1338,353,138,A-8,South Bay,1,dries at low tide,dries 10-15,laser,17
+bay spot,B018,44.938846,-67.127688,point or lateral bar,yes,mud,0,1673,1691,267,129,A-21,East Bay,0,water,,,
+bay spot,B019,44.849465,-67.044647,coarse-grained flat and ledge,yes,rock,0,0,389,,107,A-9,South Bay,0,land,,,
+bay spot,B020,44.84627,-67.053015,ledge,yes,mud,0,0,1102,828,21,A-10,South Bay,0,water,dries 6-10,laser,24
+bay spot,B021,44.850377,-67.047222,ledge,yes,rock,0,0,460,,35,A-9,South Bay,0,dries at low tide,dries 15+,laser,0
+bay spot,B022,44.843531,-67.05044,ledge,yes,mapped as land,0,73,1192,529,239,A-8,South Bay,0,dries at low tide,dries 0-3,laser,24
+bay spot,B023,44.849008,-67.049153,algal flat,yes,rock,1,6,672,,35,A-10,South Bay,0,water,dries 0-3,laser,24
+bay spot,B024,44.883683,-67.123182,eelgrass flat,no,rock,239,520,543,994,,A-24,The Falls,0,water,2-3,laser,17
+bay spot,B025,44.837141,-67.134125,tidal channel,no,mud,0,1141,675,,55,A-35,Whiting Bay,0,water,2-3,laser,24
+bay spot,B026,44.838054,-67.1367,tidal channel,no,mud,0,931,477,,0,A-35,Whiting Bay,0,water,dries 0-3,laser,24
+bay spot,B027,44.85631,-67.049797,ledge,yes,sand,0,0,384,,33,A-9,South Bay,14,land,,,
+bay spot,B028,44.859504,-67.062027,eelgrass flat,no,mud,0,0,172,,59,A-10,South Bay,0,water,dries 6-10,laser,17
+bay spot,B029,44.861786,-67.053659,veneered ramp,yes,sand,0,0,182,,537,A-9,South Bay,0,land,dries 6-10,laser,17
+bay spot,B030,44.870454,-67.108376,mud flat below low tide,no,rock,0,72,134,,37,A-24,The Falls,0,water,dries 0-3,laser,17
+bay spot,B031,44.895085,-67.127044,tidal channel,no,rock,0,922,547,334,171,A-24,The Falls,0,water,,,
+bay spot,B032,44.875929,-67.101295,eelgrass flat,no,mud,0,0,331,388,181,A-24,The Falls,0,water,,,
+bay spot,B033,44.862698,-67.063959,mud flat,yes,mud,0,0,119,,120,A-10,South Bay,0,land,dries 6-10,laser,17
+bay spot,B034,44.875472,-67.106445,ledge,yes,rock,0,0,146,460,231,A-24,The Falls,0,water,dries 3-6,laser,17
+bay spot,B035,44.875929,-67.157943,tidal channel,no,rock,0,2890,992,785,444,A-30,Denny's Bay,0,water,,,
+bay spot,B036,44.834859,-67.150218,tidal channel,no,mud,89,1146,495,,43,Park,Park,0,water,,,
+bay spot,B037,44.884595,-67.127044,tidal channel,no,rock,0,833,423,712,952,A-24,The Falls,0,water,0-1,laser,17
+bay spot,B038,44.855854,-67.04529,ledge,yes,mapped as land,17,21,75,,312,A-9,South Bay,3,water,1-2,laser,17
+bay spot,B039,44.867717,-67.06074,tidal channel,no,sand,5,0,229,,678,A-11,South Bay,0,water,,,
+bay spot,B040,44.887332,-67.059453,mud flat below low tide,no,sand,0,0,0,,409,A-7,South Bay,0,water,2-3,laser,24
+bay spot,B041,44.862698,-67.059453,tidal channel,no,sand,1,5,0,,275,A-10,South Bay,0,water,0-1,none,24
+bay spot,B042,44.84627,-67.051084,mud flat,yes,mud,0,0,990,825,71,A-10,South Bay,0,water,dries 0-3,laser,17
+bay spot,B043,44.853572,-67.146356,eelgrass flat,no,gravel,0,264,285,855,26,A-31,Whiting Bay,0,water,1-2,laser,17
+bay spot,B044,44.872279,-67.153437,mud flat below low tide,no,rock,0,2386,647,329,262,A-31,Whiting Bay,0,water,,,
+bay spot,B045,44.876385,-67.079408,eelgrass flat,no,rock,0,0,123,,,A-11,South Bay,0,water,1-2,laser,17
+bay spot,B046,44.897365,-67.128975,tidal channel,no,rock,0,1159,833,262,0,A-24,The Falls,0,water,0-1,laser,24
+bay spot,B047,44.916969,-67.082627,boulder ramp,yes,gravel,0,940,327,730,13,A-20,East Bay,0,water,dries 0-3,old,17
+bay spot,B048,44.887332,-67.1264,tidal channel,no,rock,0,857,257,886,984,A-24,The Falls,0,water,dries 0-3,laser,24
+bay spot,B049,44.854028,-67.053015,eelgrass flat,no,sand,0,0,716,,30,A-10,South Bay,0,water,0-1,laser,17
+bay spot,B050,44.859504,-67.053015,tidal channel,no,sand,21,0,381,,288,A-9,South Bay,0,water,,,
+bay spot,B051,44.878209,-67.164381,tidal channel,no,rock,0,3340,1279,610,507,A-30,Denny's Bay,0,water,2-3,laser,17
+bay spot,B052,44.889612,-67.183049,estuarine channel,no,mud,0,1946,1133,109,65,A-29,Denny's Bay,0,water,,,
+bay spot,B053,44.852203,-67.115457,tidal channel,no,mud,8,180,933,,156,A-24,The Falls,0,water,,,
+bay spot,B054,44.876385,-67.116745,tidal channel,no,rock,33,0,262,,242,A-24,The Falls,0,water,dries 0-3,laser,17
+bay spot,B055,44.856766,-66.994436,eelgrass flat,no,rock,0,0,694,,,A-1,Johnson Bay,0,water,,,
+bay spot,B056,44.908308,-67.019541,eelgrass flat,no,rock,670,2072,485,,,A-15,Bar Harbor,0,water,dries 3-6,none,24
+bay spot,B057,44.877297,-67.132838,ledge,yes,rock,547,1169,400,644,406,A-24,The Falls,0,water,dries 3-6,laser,24
+bay spot,B058,44.866804,-67.06589,mud flat below low tide,no,sand,0,46,0,,597,A-11,South Bay,0,water,2-3,laser,17
+bay spot,B059,44.90466,-67.172105,tidal channel,no,rock,0,674,0,533,60,A-25,Denny's Bay,0,water,dries 0-3,laser,17
+bay spot,B060,44.851746,-67.051084,tidal channel,no,sand,0,0,672,,0,A-10,South Bay,0,water,1-2,laser,17
+bay spot,B061,44.861329,-67.06074,ledge,yes,mud,23,26,39,,94,A-10,South Bay,4,water,1-2,laser,17
+bay spot,B062,44.931555,-67.156012,tidal channel,no,mud,85,544,70,,58,A-22,Pennamaquan,0,water,,,
+bay spot,B063,44.910131,-67.17983,tidal channel,no,mud,0,252,418,169,49,A-26,Denny's Bay,0,water,1-2,none,17
+bay spot,B064,44.881402,-66.996367,coarse-grained flat below low tide,no,rock,115,1139,240,,,A-13,Johnson Bay,0,water,,,
+bay spot,B065,44.865892,-67.059453,eelgrass flat,no,sand,52,0,174,,531,A-11,South Bay,0,water,,,
+bay spot,B066,44.885051,-67.10387,mud flat below low tide,no,rock,0,152,456,534,0,A-24,The Falls,0,water,,,
+bay spot,B067,44.902836,-67.165024,tidal channel,no,rock,0,1268,281,377,208,A-26,Denny's Bay,0,water,,,
+bay spot,B068,44.937023,-67.125757,tidal channel,no,mud,0,1459,1545,152,11,A-21,East Bay,0,water,,,
+bay spot,B069,44.865892,-67.111595,tidal channel,no,rock,12,0,174,,347,A-24,The Falls,0,water,,,
+bay spot,B070,44.895085,-67.117388,eelgrass flat,no,rock,0,295,201,402,318,A-24,The Falls,0,water,,,
+bay spot,B071,44.877753,-67.102582,tidal channel,no,rock,30,0,413,162,233,A-24,The Falls,0,water,,,
+bay spot,B072,44.883683,-67.10902,tidal channel,no,rock,15,13,249,505,370,A-24,The Falls,0,water,dries 0-3,laser,17
+bay spot,B073,44.877297,-67.099364,eelgrass flat,no,mud,0,0,545,375,7,A-24,The Falls,0,water,2-3,laser,24
+bay spot,B074,44.893717,-67.1264,tidal channel,no,rock,0,837,404,470,331,A-24,The Falls,0,water,,,
+bay spot,B075,44.921983,-67.092283,coarse-grained flat,yes,sand,516,1327,308,,702,A-20,East Bay,0,water,0-1,none,17
+bay spot,B076,44.860873,-67.011173,coarse-grained flat below low tide,no,sand,0,0,160,471,527,A-2,Johnson Bay,0,water,,,
+bay spot,B077,44.932922,-67.153437,mud flat,yes,mud,0,631,103,,252,A-22,Pennamaquan,0,water,2-3,laser,24
+bay spot,B078,44.861329,-67.110951,mud flat below low tide,no,mud,0,0,199,,70,A-24,The Falls,0,water,,,
+bay spot,B079,44.863154,-67.110307,tidal channel,no,mud,0,0,283,,109,A-24,The Falls,0,water,,,
+bay spot,B080,44.876841,-67.123826,tidal channel,no,rock,181,463,721,,429,A-24,The Falls,0,water,dries 3-6,laser,17
+bay spot,B081,44.875016,-67.119319,mud flat below low tide,no,rock,46,112,448,,48,A-24,The Falls,0,water,,,
+bay spot,B082,44.906484,-67.016966,eelgrass flat,no,rock,880,1924,646,,,A-15,Bar Harbor,0,water,1-2,laser,24
+bay spot,B083,44.849921,-67.042716,ledge,yes,rock,0,0,277,,55,A-8,South Bay,0,water,,,
+bay spot,B084,44.885051,-67.125113,tidal channel,no,rock,41,694,406,872,,A-24,The Falls,0,water,,,
+bay spot,B085,44.94158,-67.128975,tidal channel,no,mud,0,1987,1966,503,15,A-21,East Bay,0,water,,,
+bay spot,B086,44.859048,-66.993148,ledge,yes,rock,9,153,519,,,A-1,Johnson Bay,0,water,,,
+bay spot,B087,44.869542,-67.113526,tidal channel,no,rock,50,0,0,,291,A-24,The Falls,0,water,dries 0-3,laser,17
+bay spot,B088,44.878209,-67.122538,ledge,yes,rock,0,439,712,,484,A-24,The Falls,0,water,1-2,laser,24
+bay spot,B089,44.884595,-67.054303,boulder ramp,yes,rock,79,0,256,,0,A-7,South Bay,0,water,2-3,laser,24
+bay spot,B090,44.864979,-67.109663,mud flat below low tide,no,rock,36,0,357,,241,A-24,The Falls,0,water,,,
+bay spot,B091,44.892804,-67.10387,boulder ramp,yes,rock,0,103,183,736,718,A-24,The Falls,0,water,dries 0-3,laser,17
+bay spot,B092,44.874104,-66.990573,gravel beach,yes,rock,274,1049,307,,,A-13,Johnson Bay,0,water,,,
+bay spot,B093,44.91469,-67.025979,eelgrass flat,no,rock,37,1603,540,,531,A-16,Bar Harbor,0,water,2-3,blended,24
+bay spot,B094,44.90238,-67.163093,tidal channel,no,mud,0,1428,428,474,108,A-26,Denny's Bay,0,water,,,
+bay spot,B095,44.847639,-67.045934,tidal channel,no,mud,49,0,614,,101,A-8,South Bay,0,water,,,
+bay spot,B096,44.896909,-67.117388,eelgrass flat,no,rock,0,479,398,207,116,A-24,The Falls,0,water,2-3,laser,17
+bay spot,B097,44.867261,-67.110951,mud flat below low tide,no,rock,4,0,166,,344,A-24,The Falls,0,water,,,
+bay spot,B098,44.875929,-67.159874,tidal channel,no,rock,0,2952,1110,845,497,A-30,Denny's Bay,0,water,,,
+bay spot,B099,44.854028,-67.05044,veneered ramp,yes,sand,32,0,528,,22,A-9,South Bay,0,water,dries 3-6,laser,17
+bay spot,B100,44.879578,-66.993792,coarse-grained flat below low tide,no,rock,4,1139,370,,,A-13,Johnson Bay,0,water,,,
+bay spot,B101,44.875472,-67.011817,mud flat below low tide,no,rock,0,0,13,481,334,A-2,Johnson Bay,0,water,,,
+bay spot,B102,44.871367,-67.01246,tidal channel,no,rock,0,0,0,762,207,A-2,Johnson Bay,0,water,,,
+bay spot,B103,44.869086,-67.008598,tidal channel,no,rock,0,19,124,,36,A-2,Johnson Bay,0,water,,,
+bay spot,B104,44.85129,-67.042716,tidal channel,no,rock,0,0,136,,86,A-9,South Bay,0,water,,,
+bay spot,B105,44.89326,-66.993792,mud flat below low tide,no,rock,1081,1902,206,,,A-14,Bar Harbor,167,water,,,
+bay spot,B106,44.865436,-67.011817,eelgrass flat,no,sand,0,52,308,870,23,A-2,Johnson Bay,0,water,1-2,laser,24
+bay spot,B107,44.87456,-67.096145,tidal channel,no,mud,0,4,668,762,0,A-24,The Falls,0,water,2-3,laser,17
+bay spot,B108,44.864067,-67.038209,mud flat,yes,rock,0,0,275,,484,A-7,South Bay,0,water,,,
+bay spot,B109,44.899645,-67.002804,coarse-grained flat below low tide,no,sand,1733,1687,351,,,A-14,Bar Harbor,0,water,2-3,laser,17
+bay spot,B110,44.873648,-67.156012,mud flat below low tide,no,rock,3,2598,888,502,191,A-31,Whiting Bay,0,water,0-1,laser,24
+bay spot,B111,44.885963,-67.122538,mud flat below low tide,no,rock,223,525,301,,,A-24,The Falls,0,water,0-1,laser,17
+bay spot,B112,44.87456,-67.135413,mud flat below low tide,no,rock,827,1362,706,907,135,A-36,Whiting Bay,0,water,2-3,laser,24
+bay spot,B113,44.894173,-67.123826,mud flat,yes,rock,0,651,296,432,413,A-24,The Falls,0,water,,,
+bay spot,B114,44.884139,-67.148931,tidal channel,no,rock,225,2545,0,627,628,A-25,Denny's Bay,0,water,,,
+bay spot,B115,44.926997,-67.097433,eelgrass flat,no,sand,380,1008,438,,472,A-20,East Bay,0,water,,,
+bay spot,B116,44.873648,-67.013104,tidal channel,no,rock,0,87,0,525,186,A-2,Johnson Bay,0,water,1-2,laser,24
+bay spot,B117,44.861329,-67.057521,not mapped,no,mapped as land,53,119,105,,329,A-10,South Bay,38,land,,,
+bay spot,B118,44.876385,-67.015035,boulder ramp,yes,rock,0,0,76,209,106,A-3,Johnson Bay,0,water,,,
+bay spot,B119,44.864067,-67.054303,tidal channel,no,sand,0,0,75,,684,A-9,South Bay,0,water,,,
+bay spot,B120,44.882771,-67.053015,mud flat below low tide,no,rock,0,0,447,,158,A-7,South Bay,0,water,,,
+bay spot,B121,44.873648,-67.139919,eelgrass flat,no,rock,765,1727,515,,448,A-36,Whiting Bay,0,water,,,
+bay spot,B122,44.869086,-67.010529,tidal channel,no,rock,0,0,71,,60,A-2,Johnson Bay,0,water,,,
+bay spot,B123,44.814769,-67.158587,estuarine channel,no,mud,1514,0,2278,,95,A-33,Whiting Bay,0,water,,,
+narrow place,S001,44.83738,-67.14876,mud flat,yes,mud,0,844,411,,176,Park,Park,0,,dries 3-6,laser,17
+narrow place,S002,44.85321,-67.10507,ledge,yes,mud,44,88,1096,,169,A-24,The Falls,0,,dries 3-6,laser,12
+narrow place,S003,44.86972,-67.15288,mud flat below low tide,no,rock,0,2103,555,74,77,A-31,Whiting Bay,0,,1-2,laser,16
+narrow place,S004,44.87556,-67.10584,tidal channel,no,rock,8,0,137,430,206,A-24,The Falls,0,,2-3,laser,16
+narrow place,S005,44.87794,-67.13215,ledge,yes,rock,497,1129,335,602,489,A-24,The Falls,0,,dries 3-6,laser,13
+narrow place,S006,44.85655,-67.09434,estuarine channel,no,mud,0,128,1602,,653,A-24,The Falls,0,,dries 6-10,laser,12
+narrow place,S007,44.85677,-67.11833,ledge,yes,mud,0,193,473,,23,A-24,The Falls,0,,dries 3-6,laser,10
+narrow place,S008,44.94328,-67.13112,ledge,yes,mud,0,2203,2014,382,170,A-21,East Bay,0,,dries 6-10,laser,22
+narrow place,S009,44.82253,-67.15545,tidal channel,no,mud,1517,261,1441,,38,A-32,Whiting Bay,0,,dries 10-15,laser,18
+narrow place,S010,44.84898,-67.10705,algal flat,yes,mud,0,22,1425,,353,A-24,The Falls,0,,dries 3-6,laser,20
+narrow place,S011,44.88982,-67.18477,eelgrass flat,no,mud,0,1931,1204,0,1,A-29,Denny's Bay,0,,dries 6-10,laser,20
+narrow place,S012,44.8547,-67.02988,algal flat,yes,mud,0,0,878,972,0,A-7,South Bay,0,,dries 0-3,none,16
+narrow place,S013,44.85573,-67.02847,ledge,yes,mud,0,0,1000,819,0,A-7,South Bay,0,,dries 3-6,laser,17
+narrow place,S014,44.87389,-67.10112,algal flat,yes,mud,14,0,275,604,69,A-24,The Falls,0,,dries 0-3,laser,17
+narrow place,S015,44.8807,-67.15769,ledge,yes,rock,0,3164,683,574,561,A-30,Denny's Bay,0,,dries 6-10,laser,17
+narrow place,S016,44.92019,-67.04139,boulder ramp,yes,gravel,818,377,1177,,770,A-16,Bar Harbor,0,,dries 6-10,blended,19
+narrow place,S017,44.88532,-67.16756,eelgrass flat,no,rock,390,2614,1073,306,0,A-30,Denny's Bay,0,,dries 0-3,laser,14
+narrow place,S018,44.89028,-67.17485,mud flat below low tide,no,rock,479,1912,823,450,9,A-29,Denny's Bay,0,,0-1,laser,15
+narrow place,S019,44.9184,-67.20953,tidal channel,no,mud,1140,685,2173,,0,A-27,Denny's Bay,0,,dries 6-10,laser,12
+narrow place,S020,44.94191,-67.13112,tidal channel,no,mud,0,2054,1906,498,84,A-21,East Bay,0,,dries 0-3,laser,17
+narrow place,S021,44.85214,-67.13541,eelgrass flat,no,gravel,802,509,551,,37,A-36,Whiting Bay,0,,dries 3-6,laser,18
+narrow place,S022,44.88079,-67.16764,tidal channel,no,rock,212,3084,1429,446,122,A-30,Denny's Bay,0,,dries 0-3,laser,14
+narrow place,S023,44.87088,-67.09065,algal flat,yes,mud,0,328,1139,,66,A-24,The Falls,0,,dries 3-6,laser,15
+narrow place,S024,44.83635,-67.15159,ledge,yes,mud,111,1035,640,,4,Park,Park,0,,dries 6-10,laser,7
+narrow place,S025,44.93623,-67.03319,algal flat,yes,mud,0,1311,2779,251,215,A-18,Bar Harbor,0,,dries 3-6,laser,17
+narrow place,S026,44.81328,-67.13812,tidal channel,no,mud,2136,998,2121,,445,A-34,Whiting Bay,0,,dries 3-6,laser,7
+narrow place,S027,44.89712,-67.13185,ledge and algal flat,yes,rock,0,1355,976,487,193,A-24,The Falls,0,,dries 0-3,laser,12
+narrow place,S028,44.92706,-67.06353,eelgrass flat,no,gravel,58,585,1586,13,0,A-19,Bar Harbor,0,,dries 0-3,laser,7
+narrow place,S029,44.90846,-67.17412,tidal channel,no,rock,59,463,375,621,0,A-26,Denny's Bay,0,,dries 0-3,laser,10
+narrow place,S030,44.94462,-67.16404,estuarine channel,no,mud,0,182,1586,,433,A-22,Pennamaquan,0,,dries 10-15,none,7
+narrow place,S031,44.81243,-67.16056,ledge,yes,mud,1218,0,2581,,380,A-33,Whiting Bay,0,,dries 3-6,laser,23
+narrow place,S032,44.85902,-67.12121,ledge,yes,mud,184,209,440,,0,A-24,The Falls,0,,dries 6-10,laser,19
+narrow place,S033,44.85905,-67.11185,algal flat,yes,mud,0,34,256,,189,A-24,The Falls,0,,dries 3-6,laser,22
+narrow place,S034,44.83495,-67.15185,tidal channel,no,mud,162,1184,624,,53,Park,Park,0,,1-2,laser,12
+narrow place,S035,44.92855,-67.05422,eelgrass flat,no,gravel,222,65,1919,765,0,A-17,Bar Harbor,0,,0-1,old,11
+narrow place,S036,44.94112,-67.11795,tidal channel,no,mud,0,1982,1362,458,0,A-21,East Bay,0,,dries 0-3,old,18
+narrow place,S037,44.93961,-67.12867,tidal channel,no,mud,0,1767,1755,366,143,A-21,East Bay,0,,0-1,laser,19
+narrow place,S038,44.90457,-67.17146,tidal channel,no,rock,0,725,0,500,54,A-25,Denny's Bay,0,,,,
+narrow place,S039,44.90901,-67.21215,mud flat,yes,mud,102,110,1977,,111,A-28,Denny's Bay,0,,dries 0-3,laser,12
+narrow place,S040,44.84901,-67.04868,algal flat,yes,rock,0,0,644,,30,A-10,South Bay,0,,dries 0-3,laser,21
+narrow place,S041,44.93863,-67.12696,tidal channel,no,mud,0,1643,1683,206,82,A-21,East Bay,0,,0-1,none,12
+narrow place,S042,44.85613,-67.08975,ledge,yes,mud,115,459,1960,,381,A-24,The Falls,0,,dries 6-10,old,5
+narrow place,S043,44.89353,-67.15897,eelgrass flat,no,rock,306,2240,254,498,42,A-25,Denny's Bay,0,,,,
+narrow place,S044,44.90946,-67.17979,tidal channel,no,mud,0,180,345,240,46,A-26,Denny's Bay,0,,,,
+narrow place,S045,44.87167,-67.15258,mud flat below low tide,no,rock,0,2301,566,275,284,A-31,Whiting Bay,0,,,,
+narrow place,S046,44.91509,-67.203,tidal channel,no,mud,1091,63,1541,838,4,A-27,Denny's Bay,0,,dries 0-3,old,6
+narrow place,S047,44.83732,-67.13284,tidal channel,no,mud,0,1199,777,,54,A-35,Whiting Bay,0,,,,
+narrow place,S048,44.88189,-67.14421,algal flat,yes,rock,115,2151,0,514,542,A-25,Denny's Bay,0,,2-3,laser,13
+narrow place,S049,44.88502,-67.11121,eelgrass flat,no,rock,0,0,191,732,504,A-24,The Falls,0,,,,
+narrow place,S050,44.90408,-67.16618,tidal channel,no,rock,0,1135,229,436,88,A-26,Denny's Bay,0,,dries 0-3,old,15
+narrow place,S051,44.84274,-67.15,low-energy beach,yes,mud,0,383,481,,265,Park,Park,0,,dries 0-3,laser,17
+narrow place,S052,44.87015,-67.10202,tidal channel,no,mud,0,0,400,997,0,A-24,The Falls,0,,1-2,laser,10
+narrow place,S053,44.83836,-67.15631,tidal channel,no,mud,307,1078,1000,,349,Park,Park,0,,dries 3-6,laser,18
+narrow place,S054,44.8379,-67.13649,tidal channel,no,mud,0,954,493,,7,A-35,Whiting Bay,0,,,,
+narrow place,S055,44.91776,-67.03083,coarse-grained flat,yes,rock,34,1091,938,,69,A-16,Bar Harbor,0,,dries 0-3,laser,15
+narrow place,S056,44.81617,-67.14387,mud flat,yes,mud,2065,444,1766,,232,A-34,Whiting Bay,0,,dries 3-6,laser,15
+narrow place,S057,44.86808,-67.10275,tidal channel,no,mud,0,121,542,,0,A-24,The Falls,0,,dries 0-3,laser,15
+narrow place,S058,44.86766,-67.06065,tidal channel,no,sand,7,0,239,,674,A-11,South Bay,0,,,,
+narrow place,S059,44.83474,-67.05482,estuarine channel,no,mud,9,0,2208,0,20,A-8,South Bay,0,,0-1,laser,16
+narrow place,S060,44.87538,-67.10104,eelgrass flat,no,mud,0,0,315,452,207,A-24,The Falls,0,,dries 0-3,laser,21
+narrow place,S061,44.8904,-67.03023,tidal channel,no,rock,0,249,658,,,A-4,Johnson Bay,0,,,,
+narrow place,S062,44.89524,-67.12722,tidal channel,no,rock,0,941,569,324,151,A-24,The Falls,0,,,,
+narrow place,S063,44.8508,-67.10267,mud flat,yes,mud,0,171,1424,,0,A-24,The Falls,0,,dries 3-6,laser,15
+narrow place,S064,44.83623,-67.05435,estuarine channel,no,mud,0,0,2044,0,0,A-8,South Bay,0,,2-3,laser,21
+narrow place,S065,44.86142,-67.11095,mud flat below low tide,no,mud,0,0,198,,75,A-24,The Falls,0,,dries 0-3,laser,29
+narrow place,S066,44.87015,-67.104,tidal channel,no,mud,0,0,295,991,0,A-24,The Falls,0,,dries 0-3,laser,10
+narrow place,S067,44.88061,-67.08756,algal flat,yes,rock,0,0,213,,839,A-12,South Bay,0,,dries 0-3,laser,13
+narrow place,S068,44.8627,-67.06048,tidal channel,no,mud,0,0,0,,219,A-10,South Bay,0,,dries 3-6,none,17
+narrow place,S069,44.87584,-67.15739,tidal channel,no,rock,0,2865,968,763,427,A-30,Denny's Bay,0,,,,
+narrow place,S070,44.8215,-67.13365,tidal channel,no,mud,1159,1237,1386,,154,A-34,Whiting Bay,0,,dries 0-3,laser,14
+narrow place,S071,44.88995,-67.10657,mud flat below low tide,no,rock,0,0,137,845,459,A-24,The Falls,0,,,,
+narrow place,S072,44.81867,-67.14249,mud flat,yes,mud,1774,493,1487,,16,A-34,Whiting Bay,0,,dries 0-3,laser,6
+narrow place,S073,44.86501,-67.12026,algal flat,yes,mud,235,132,200,,34,A-24,The Falls,0,,dries 0-3,laser,7
+narrow place,S074,44.8648,-67.05894,tidal channel,no,sand,58,0,49,,460,A-11,South Bay,0,,,,
+narrow place,S075,44.88347,-67.1267,tidal channel,no,rock,42,797,359,715,,A-24,The Falls,0,,,,
+narrow place,S076,44.85941,-67.05327,tidal channel,no,sand,23,0,378,,291,A-9,South Bay,0,,,,
+narrow place,S077,44.87718,-67.09996,tidal channel,no,mud,2,0,501,345,44,A-24,The Falls,0,,,,
+narrow place,S078,44.85211,-67.11541,tidal channel,no,mud,13,189,943,,145,A-24,The Falls,0,,,,
+narrow place,S079,44.85628,-67.10546,tidal channel,no,mud,38,0,834,,89,A-24,The Falls,0,,dries 0-3,old,17
+narrow place,S080,44.8811,-66.99624,coarse-grained flat below low tide,no,rock,92,1119,240,,,A-13,Johnson Bay,0,,,,
+narrow place,S081,44.87602,-67.11735,tidal channel,no,rock,6,0,296,,181,A-24,The Falls,0,,,,
+narrow place,S082,44.90156,-67.16876,tidal channel,no,rock,267,1076,0,113,112,A-25,Denny's Bay,0,,0-1,blended,12
+narrow place,S083,44.87231,-66.98804,mud flat below low tide,no,gravel with sand,507,1164,33,,,A-13,Johnson Bay,0,,,,
+narrow place,S084,44.91591,-67.03804,mud flat below low tide,no,gravel,602,911,834,,583,A-16,Bar Harbor,0,,,,
+narrow place,S085,44.86309,-67.10984,tidal channel,no,mud,6,0,316,,71,A-24,The Falls,0,,,,
+narrow place,S086,44.89615,-67.11795,tidal channel,no,rock,0,421,326,278,201,A-24,The Falls,0,,,,
+narrow place,S087,44.83994,-67.04881,estuarine channel,no,mud,16,0,1483,262,49,A-8,South Bay,0,,,,
+narrow place,S088,44.86921,-67.0083,tidal channel,no,rock,0,21,120,,64,A-2,Johnson Bay,0,,,,
+narrow place,S089,44.93623,-67.04885,tidal channel,no,mud,47,430,2825,369,202,A-18,Bar Harbor,0,,,,
+narrow place,S090,44.8672,-67.11396,tidal channel,no,rock,83,0,0,,127,A-24,The Falls,0,,,,
+narrow place,S091,44.8915,-67.17644,tidal channel,no,rock,389,1754,707,464,30,A-29,Denny's Bay,0,,,,
+narrow place,S092,44.84989,-67.0425,tidal channel,no,rock,11,0,276,,71,A-8,South Bay,0,,,,
+narrow place,S093,44.86951,-67.11361,tidal channel,no,rock,45,0,0,,285,A-24,The Falls,0,,dries 0-3,laser,11
+narrow place,S094,44.87416,-67.01362,tidal channel,no,rock,0,17,0,455,147,A-2,Johnson Bay,0,,,,
+narrow place,S095,44.93216,-67.15618,tidal channel,no,mud,44,489,98,,63,A-22,Pennamaquan,0,,,,
+narrow place,S096,44.85153,-67.0389,mud flat,yes,rock,0,0,185,,16,A-9,South Bay,0,,dries 0-3,laser,15
+narrow place,S097,44.87067,-67.01255,tidal channel,no,rock,0,44,0,826,216,A-2,Johnson Bay,0,,,,
+narrow place,S098,44.88563,-67.11606,tidal channel,no,rock,106,43,21,,887,A-24,The Falls,0,,,,
+narrow place,S099,44.8529,-67.04216,tidal channel,no,rock,8,0,0,,147,A-9,South Bay,0,,,,
+narrow place,S100,44.87562,-67.01315,tidal channel,no,rock,0,15,0,380,262,A-3,Johnson Bay,0,,,,
+narrow place,S101,44.81641,-67.15395,estuarine channel,no,mud,1831,0,1939,,14,A-34,Whiting Bay,0,,,,
+narrow place,S102,44.88396,-67.14091,tidal channel,no,rock,63,1917,0,240,228,A-25,Denny's Bay,0,,,,
+narrow place,S103,44.86452,-67.05542,tidal channel,no,sand,71,0,0,,643,A-9,South Bay,0,,,,
+narrow place,S104,44.93353,-67.09971,mud flat below low tide,no,mud,113,1336,429,,47,A-20,East Bay,0,,,,
+narrow place,S105,44.89524,-67.12185,tidal channel,no,rock,53,553,327,393,441,A-24,The Falls,0,,,,
+narrow place,S106,44.918,-67.03606,mud flat below low tide,no,gravel,447,784,1113,,359,A-16,Bar Harbor,0,,,,
+narrow place,S107,44.92168,-67.03104,eelgrass flat,no,gravel,93,877,1359,,0,A-17,Bar Harbor,0,,2-3,laser,29
+narrow place,S108,44.84758,-67.04563,tidal channel,no,mud,57,0,608,,123,A-8,South Bay,0,,,,
+narrow place,S109,44.91946,-67.03636,mud flat below low tide,no,gravel,504,642,1246,,396,A-16,Bar Harbor,0,,,,
+narrow place,S110,44.88508,-67.14975,tidal channel,no,rock,305,2621,5,662,560,A-25,Denny's Bay,0,,,,
+narrow place,S111,44.87249,-67.10722,tidal channel,no,rock,76,0,1,786,111,A-24,The Falls,0,,,,
+narrow place,S112,44.87778,-66.99401,coarse-grained flat below low tide,no,rock,96,1013,280,,,A-13,Johnson Bay,0,,,,
+narrow place,S113,44.91475,-67.1188,mud flat below low tide,no,sand,88,139,66,967,839,A-23,Pennamaquan,0,,2-3,laser,29
+narrow place,S114,44.94489,-67.04692,eelgrass flat,no,mud,0,1404,2036,152,34,A-18,Bar Harbor,0,,,,

@@ -1,0 +1,55 @@
+{
+ "what": "The map layers the netting research read at its net spots. For gathering they are wanted for the whole shore, and none has been pulled yet. Layer names are as the netting research recorded them (tools/net_spot_browser_survey.js); the netting research read them in a browser. Not used by the site.",
+ "recorded": "2026-12-05",
+ "base": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/",
+ "layers": [
+  {
+   "name": "Coastal Marine Geologic Environments, 1:24,000 (Maine Geological Survey)",
+   "layer": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MGS_Coastal_Marine_Geologic_Environment_24K_Map_Data/FeatureServer/1",
+   "field": "UNIT",
+   "has": "What the shore is made of, from the upland edge to about 25 to 30 ft below low tide: mud flat, ledge, boulder ramp, coarse-grained flat, gravel beach and more. The key is bottom-key.json.",
+   "keptSoFar": "The unit at each net spot (bottom-at-net-spots.csv).",
+   "wantedFor": "Clam ground (mud and coarse flats) and periwinkle ground (ledge and boulders), for every block of shore."
+  },
+  {
+   "name": "Surficial Geology of the Maine Inner Continental Shelf (Maine Geological Survey)",
+   "layer": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MGS_Surficial_ICS_Map_Data/FeatureServer/10",
+   "field": "POLYTYPE",
+   "has": "Rock, gravel, sand or mud on the seafloor, broad-brush in Cobscook.",
+   "keptSoFar": "The unit at each net spot.",
+   "wantedFor": "Urchin ground: rock and gravel under the 0 to 3 ft water."
+  },
+  {
+   "name": "Molluscan Shellfish 2010 (Maine DMR)",
+   "layer": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MolluscanShellfish/FeatureServer/1",
+   "field": "SPECIES (Softshell Clam, Blue Mussel, Sea Scallop)",
+   "has": "Where the state mapped shellfish in 2010, mostly from harvesters' sketches.",
+   "keptSoFar": "Acres by town (harvest-and-people.json) and each net spot's metres to the nearest area.",
+   "wantedFor": "The clam areas and mussel beds themselves, to set against the ground that dries."
+  },
+  {
+   "name": "Eelgrass (Maine DMR)",
+   "layer": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MaineDMR_Eelgrass/FeatureServer/2 (2010, flown 2009) and /3 (1997, surveyed 1993 to 1997)",
+   "field": "bed polygons with a cover class",
+   "has": "Eelgrass beds: 221 acres in 2010 and 1,257 in 1997 in the netting box.",
+   "keptSoFar": "Each net spot's metres to the nearest bed.",
+   "wantedFor": "Beds to keep off when digging, and a sign of soft bottom."
+  },
+  {
+   "name": "Cobscook Bay rockweed sectors (Maine DMR)",
+   "layer": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MaineDMR_Cobscook_Rockweed_Sectors/FeatureServer/10",
+   "field": "sector polygons",
+   "has": "36 numbered rockweed harvest sectors and one called Park. They say who may cut a shore, not where the weed grows.",
+   "keptSoFar": "The sector at each net spot.",
+   "wantedFor": "A rough guide to rocky, weedy shore for periwinkles."
+  },
+  {
+   "name": "Coastal air photos, Down East coast, 2009 (State of Maine)",
+   "layer": "https://gis.maine.gov/image/rest/services/Coastal/orthoCoastalDownEastCoast2009/ImageServer",
+   "field": "0.5 m air photos, late summer 2009; the tide in each is not known",
+   "has": "What a stretch of shore looks like from above.",
+   "keptSoFar": "78 photos of net spots (data/netting/spot-data/photos/). photo_url() in tools/build_spot_photos.py makes the link for any other place.",
+   "wantedFor": "A look at any gathering spot before going."
+  }
+ ]
+}

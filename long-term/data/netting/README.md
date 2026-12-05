@@ -4,7 +4,7 @@ Notes from the netting research chat (November 2026), kept for later. Nothing he
 
 **Depths: read this first (Dec 5, 2026).** The map's depth layer was rebuilt on Dec 5, 2026 from NOAA's 2022 laser survey read at 1 m. Before that it was NOAA BlueTopo alone, which fills in the south and west of the bay with no survey. The flats and the shallows changed most.
 
-- **For the ground that dries at low tide and the water 0 to 3 ft deep, use `shore-depth/`.** It is the rebuilt data, the same cells as the map, with how each one was measured. Start with `shore-depth/README.md`.
+- **For the ground that dries at low tide and the water 0 to 3 ft deep, use `shore-depth/`.** It is the rebuilt data, the same cells as the map, with how each one was measured. Start with `shore-depth/README.md`. The gathering research (`data/gathering/`) leans on it too, so if it moves, change the pointers there.
 - **For the depth along a net spot's line, use `spot-data/lidar-lines.csv`.** It was read from the same laser survey and is still right.
 - **Do not take depths from the other spot tables.** Wherever they say "the depth map" they mean the old one. `spot-data/README.md` lists the columns.
 - **`data/net-depth/` (3 to 10 ft) is still the old depth data.** About 86% of what it shows as 3 to 10 ft deep really is.

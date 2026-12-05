@@ -1,0 +1,446 @@
+{
+ "what": "Places that bear on getting to the shore and working it: public launches, seal ledges, fish farms, and conserved land and parks. Copied from the netting research; not used by the site.",
+ "copied": "2026-12-05",
+ "from": [
+  "data/netting/spot-data/places.json (publicLaunches, sealLedges, fishFarms, conservedLandAndParks)"
+ ],
+ "publicLaunches": [
+  {
+   "name": "Pennamaquan River Boat Launch, Pembroke",
+   "lat": 44.92428,
+   "lon": -67.12816
+  },
+  {
+   "name": "Pembroke, head of tide (tidal slipway)",
+   "lat": 44.95324,
+   "lon": -67.16043
+  },
+  {
+   "name": "Whiting Bay carry-in (tidal canoe launch)",
+   "lat": 44.85734,
+   "lon": -67.14794
+  },
+  {
+   "name": "Johnson Bay Boat Launch, Lubec",
+   "lat": 44.86246,
+   "lon": -66.98384
+  },
+  {
+   "name": "Bucknam Place, Eastport",
+   "lat": 44.91029,
+   "lon": -66.98463
+  },
+  {
+   "name": "Eastport (tidal slipway)",
+   "lat": 44.90623,
+   "lon": -66.98447
+  },
+  {
+   "name": "Eastport, Deep Cove side (tidal slipway)",
+   "lat": 44.90714,
+   "lon": -67.01613
+  },
+  {
+   "name": "Perry (slipway)",
+   "lat": 44.94955,
+   "lon": -67.03834
+  },
+  {
+   "name": "Perry, Passamaquoddy Bay side (tidal slipway)",
+   "lat": 44.9728,
+   "lon": -67.0535
+  },
+  {
+   "name": "Leighton Neck, Pembroke (slipway)",
+   "lat": 44.89752,
+   "lon": -67.11277
+  },
+  {
+   "name": "Outer coast, Trescott (tidal slipway)",
+   "lat": 44.77384,
+   "lon": -67.05695
+  }
+ ],
+ "sealLedges": {
+  "note": "Haul-out ledges from aerial surveys, 1981 to 2001: lat, lon, the most seals counted in one survey, and the survey years. Mostly harbor seals. Old counts; treat as where seals gather.",
+  "ledges": [
+   [
+    44.87,
+    -67.06,
+    1,
+    "2001"
+   ],
+   [
+    44.915,
+    -67.116,
+    45,
+    "1981-2001"
+   ],
+   [
+    44.887,
+    -67.059,
+    35,
+    "1981-2001"
+   ],
+   [
+    44.816,
+    -67.153,
+    43,
+    "1997-2001"
+   ],
+   [
+    44.878,
+    -67.076,
+    27,
+    "2001"
+   ],
+   [
+    44.882,
+    -67.144,
+    6,
+    "1986-2001"
+   ],
+   [
+    44.864,
+    -67.052,
+    23,
+    "1993-2001"
+   ],
+   [
+    44.848,
+    -67.043,
+    12,
+    "1981-2001"
+   ],
+   [
+    44.864,
+    -67.118,
+    123,
+    "1993-2001"
+   ],
+   [
+    44.873,
+    -67.113,
+    34,
+    "1997-2001"
+   ],
+   [
+    44.844,
+    -67.147,
+    14,
+    "1981-1997"
+   ],
+   [
+    44.824,
+    -67.143,
+    42,
+    "1981-1997"
+   ],
+   [
+    44.905,
+    -67.173,
+    19,
+    "1986-1997"
+   ],
+   [
+    44.892,
+    -67.168,
+    60,
+    "1981-1997"
+   ],
+   [
+    44.86,
+    -67.117,
+    2,
+    "1997"
+   ],
+   [
+    44.86,
+    -67.111,
+    5,
+    "1993-1997"
+   ],
+   [
+    44.839,
+    -66.975,
+    18,
+    "1997"
+   ],
+   [
+    44.827,
+    -66.975,
+    19,
+    "1997"
+   ],
+   [
+    44.864,
+    -67.115,
+    15,
+    "1993"
+   ],
+   [
+    44.867,
+    -67.112,
+    48,
+    "1993"
+   ],
+   [
+    44.931,
+    -67.149,
+    8,
+    "1993"
+   ],
+   [
+    44.914,
+    -67.119,
+    1,
+    "1993"
+   ],
+   [
+    44.915,
+    -67.067,
+    2,
+    "1993"
+   ],
+   [
+    44.873,
+    -67.15,
+    78,
+    "1986-1993"
+   ],
+   [
+    44.879,
+    -67.127,
+    2,
+    "1993"
+   ],
+   [
+    44.846,
+    -67.045,
+    2,
+    "1993"
+   ],
+   [
+    44.896,
+    -67.12,
+    1,
+    "1993"
+   ],
+   [
+    44.904,
+    -67.102,
+    37,
+    "1981-1993"
+   ],
+   [
+    44.917,
+    -67.044,
+    18,
+    "1986-1993"
+   ],
+   [
+    44.853,
+    -67.114,
+    9,
+    "1986"
+   ],
+   [
+    44.848,
+    -67.109,
+    23,
+    "1986"
+   ],
+   [
+    44.926,
+    -67.052,
+    9,
+    "1986"
+   ],
+   [
+    44.912,
+    -67.195,
+    5,
+    "1981"
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Gilbert, Maine harbor and gray seals time series (OBIS-SEAMAP, through GBIF)",
+    "url": "https://gbif.org/dataset/ba383cae-b440-4a69-a606-a669d6a7638e"
+   }
+  ]
+ },
+ "fishFarms": {
+  "note": "Aquaculture leases in Cobscook Bay from Maine DMR's lease service (last changed 2023-09-22). A is active, T is ended. Salmon sites have pens, work boats and crews most days, and draw seals. bay-narrows.csv and stream-stations.csv give each spot's miles to the nearest active one (fishFarmMi). In a long grid-down they may stand empty; that is a guess.",
+  "leases": [
+   {
+    "lat": 44.8985,
+    "lon": -67.0093,
+    "site": "COB BC",
+    "where": "Broad Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9346,
+    "lon": -67.1041,
+    "site": "COB EB",
+    "where": "East Bay, southeast of Leach Point, Perry",
+    "status": "T",
+    "grows": "shellfish and seaweed"
+   },
+   {
+    "lat": 44.8744,
+    "lon": -66.9869,
+    "site": "COB TE",
+    "where": "southeast of Treat Island, Johnson Bay",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8915,
+    "lon": -67.0254,
+    "site": "COB CC",
+    "where": "Comstock Point, Lubec",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8938,
+    "lon": -66.9901,
+    "site": "COB PC",
+    "where": "Prince Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8977,
+    "lon": -67.0165,
+    "site": "COB SH",
+    "where": "off Shackford Head, Eastport",
+    "status": "T",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9052,
+    "lon": -67.0219,
+    "site": "COB DC",
+    "where": "Deep Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9054,
+    "lon": -67.0474,
+    "site": "COB GS",
+    "where": "off Gove Point, Seward Neck, Lubec",
+    "status": "T",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9119,
+    "lon": -67.0278,
+    "site": "COB MI2",
+    "where": "south of Matthews Island, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9149,
+    "lon": -67.0526,
+    "site": "COB BS",
+    "where": "between Birch Point and Goose Island",
+    "status": "T",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9312,
+    "lon": -67.0116,
+    "site": "COB JK",
+    "where": "south of Kendall Head, Johnson Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8743,
+    "lon": -67.0087,
+    "site": "COB RN2",
+    "where": "north of Rodgers Island, Lubec",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8646,
+    "lon": -66.9936,
+    "site": "COB LU2",
+    "where": "eastern Johnson Bay, Lubec",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9189,
+    "lon": -66.9955,
+    "site": "COB HP",
+    "where": "Harris Cove, Eastport",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.896,
+    "lon": -67.0618,
+    "site": "COB SB",
+    "where": "South Bay, Lubec",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.9172,
+    "lon": -67.0574,
+    "site": "COB BP",
+    "where": "Birch Point, Perry",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.876,
+    "lon": -66.9948,
+    "site": "COB TW",
+    "where": "southeast of Treat Island",
+    "status": "A",
+    "grows": "salmon"
+   },
+   {
+    "lat": 44.8644,
+    "lon": -67.0584,
+    "site": "COB FH",
+    "where": "between Hog and Long Islands, South Bay",
+    "status": "T",
+    "grows": "shellfish"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Maine DMR, Aquaculture Leases (feature service)",
+    "url": "https://services1.arcgis.com/0EOqWPtpCmgQr2ay/arcgis/rest/services/MaineDMR_Aquaculture___AQ_Leases/FeatureServer"
+   }
+  ]
+ },
+ "conservedLandAndParks": {
+  "note": "From OpenStreetMap. Parks with trails bring visitors; wildlife management areas and refuges see few people.",
+  "fewPeople": [
+   "Cobscook Bay Wildlife Management Area (Maine IF&W): Horan Head, Race Point, Commissary Point, Dennison Point, Morong Cove, Lily Lake, Bar Island, Leighton Point and Fred's Islands units",
+   "Pennamaquan, Orange River and Great Works Wildlife Management Areas",
+   "Moosehorn National Wildlife Refuge, Edmunds Unit",
+   "Maine Coastal Islands National Wildlife Refuge",
+   "The Nature Conservancy: Hersey Cove Preserve, Hog Island, Long Island Preserve",
+   "Rodgers Island (Town of Lubec)"
+  ],
+  "visitors": [
+   "Cobscook Bay State Park",
+   "Cobscook Shores parks: Old Farm Point, Reynold's Brook, Mays Brook Cove, South Bay Narrows, Black Duck Cove, Morong Cove, Island Coves, Morrison Cove, Huckins Beach, Denbow Bluffs, Pike Lands Cove, Whiting Bay Beach, Race Point, Birch Islands, Clark Point, Hardscrabble River Preserve, Riverside Fields",
+   "Downeast Coastal Conservancy: Reversing Falls, Klondike Mountain, Pike Lands, Mowry Beach, Denbow Point, Orange River Conservation Area",
+   "Maine Coast Heritage Trust: Sipp Bay, Lincoln Cove, Loring Cove, Treat Island, Mathews Island, Boot Head, Hamilton Cove",
+   "Downeast Salmon Federation: Dennys River Sportsman's Club Preserve"
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "what": "The key to the two Maine Geological Survey maps of the bottom. The netting research read them at its net spots only (bottom-at-net-spots.csv); the maps themselves have not been pulled for the whole shore. Not used by the site.",
+ "copied": "2026-12-05",
+ "from": [
+  "data/netting/spot-data/places.json (bottomTypes)"
+ ],
+ "shoreMap": {
+  "name": "Coastal Marine Geologic Environments (the 1:24,000 layer)",
+  "made": "A 1976 map series.",
+  "covers": "From the edge of the upland down to about 25 to 30 ft below low tide.",
+  "currentSpeeds": "The map sorts tidal channels by its guess at the fastest current: over 2 m/s, 1 to 2 m/s, or under 1 m/s. The tables give these in knots (1 m/s is about 2 knots, ourArithmetic).",
+  "units": {
+   "C1": [
+    "tidal channel, over 4 knots",
+    "below low tide",
+    "High-velocity tidal channel: fastest flow probably over 2 m/s"
+   ],
+   "C2": [
+    "tidal channel, 2 to 4 knots",
+    "below low tide",
+    "Medium-velocity tidal channel: fastest flow probably 1 to 2 m/s"
+   ],
+   "C3": [
+    "tidal channel, under 2 knots",
+    "below low tide",
+    "Low-velocity tidal channel: fastest flow probably not over 1 m/s"
+   ],
+   "C4": [
+    "estuarine channel",
+    "below low tide",
+    "A tidal channel where sea and river water mix"
+   ],
+   "C5": [
+    "estuarine flood channel",
+    "below low tide",
+    "An estuarine channel where the flood runs much harder than the ebb"
+   ],
+   "C7": [
+    "inlet channel",
+    "below low tide",
+    "Inlet channel"
+   ],
+   "Fm": [
+    "mud flat below low tide",
+    "below low tide",
+    "A fine-grained flat below low tide"
+   ],
+   "Fe": [
+    "eelgrass flat",
+    "below low tide",
+    "A shallow flat with dense eelgrass"
+   ],
+   "Fc": [
+    "coarse-grained flat below low tide",
+    "below low tide",
+    "A coarse-grained flat below low tide"
+   ],
+   "M": [
+    "ledge",
+    "between the tide lines",
+    "Exposed bedrock, above water or below it"
+   ],
+   "F": [
+    "mud flat",
+    "between the tide lines",
+    "A flat of sediment finer than sand"
+   ],
+   "F1": [
+    "coarse-grained flat",
+    "between the tide lines",
+    "Coarse-grained flat"
+   ],
+   "F5": [
+    "algal flat",
+    "between the tide lines",
+    "Algal flat"
+   ],
+   "F6": [
+    "veneered ramp",
+    "between the tide lines",
+    "A boulder ramp now covered by fine sediment"
+   ],
+   "Br": [
+    "boulder ramp",
+    "between the tide lines",
+    "A sloping surface low on the shore covered with large boulders"
+   ],
+   "B3": [
+    "gravel beach",
+    "between the tide lines",
+    "Gravel beach"
+   ],
+   "B5": [
+    "low-energy beach",
+    "between the tide lines",
+    "Low-energy beach"
+   ],
+   "Mp": [
+    "point or lateral bar",
+    "between the tide lines",
+    "Point or lateral bars"
+   ],
+   "Mc": [
+    "river channel between the tide lines",
+    "between the tide lines",
+    "Fluvial-estuarine channel: the stretch between a river channel and an estuarine channel"
+   ],
+   "M1": [
+    "high salt marsh",
+    "between the tide lines",
+    "High salt marsh"
+   ],
+   "M2": [
+    "low salt marsh",
+    "between the tide lines",
+    "Low salt marsh"
+   ],
+   "Sz": [
+    "man-made land",
+    "above the tide",
+    "Man-made land"
+   ]
+  },
+  "unitsNote": "Each unit is [name used in the tables, where the map files it, the map's own meaning]. For tidal channels the tables put the speed in channelSpeedOnMap."
+ },
+ "seafloorMap": {
+  "name": "Surficial Geology of the Maine Inner Continental Shelf",
+  "scale": "1:100,000",
+  "letters": "R rock, G gravel, S sand, M mud. A capital is the main material and a small letter a lesser one.",
+  "inCobscook_ourReading": "Every spot here reads Rr, Mm, Ss or Gg. We take these as the four broad units the survey used where it had no sonar, with edges drawn from charts. So the seafloor column is a broad-brush reading."
+ },
+ "whichGroundForWhich_ourReading": {
+  "note": "Our reading of where each of the three lives, set against the maps' units. Not checked on the ground. The facts behind it are on the Gathering tab (GATHER_PAGE in data/fishing-notes.js).",
+  "clams": "Shore map: mud flat, and coarse-grained flat, between the tide lines. Clams burrow in mud, sand and gravel that dries.",
+  "mussels": "Neither map marks mussel beds. They sit a few feet above and below the low-tide line, so look in the lowest drying band and the 0 to 3 ft water, and at the state's 2010 mussel areas.",
+  "periwinkles": "Shore map: ledge, boulder ramp and other rocky ground between the tide lines, where rockweed grows. The rockweed sectors say who may cut a shore, not where the weed is.",
+  "urchins": "Seafloor map: rock and gravel, below the low-tide line. On foot that is the 0 to 3 ft water over rock, and more on the biggest spring lows."
+ },
+ "cautions": [
+  "The shore map is a 1976 series, and the seafloor map is broad-brush in Cobscook (edges drawn from charts, no sonar).",
+  "Bottom type was read at one point for each spot. A spot near the edge of a map unit may read as its neighbour."
+ ]
+}

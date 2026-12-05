@@ -1,0 +1,126 @@
+{
+ "what": "Who works the flats and the shallows today, what the towns land, and where the state mapped shellfish in 2010. Copied from the netting research; not used by the site.",
+ "copied": "2026-12-05",
+ "from": [
+  "data/netting/spot-data/places.json (othersOnTheWater)",
+  "data/netting/spot-data/fish-and-fishing.json (shellfishAreas2010)"
+ ],
+ "softClamLandingsByTown": {
+  "note": "Pounds landed by town. Clams are dug on the flats at low tide. A town is listed only when it has at least three harvesters and three dealers.",
+  "Lubec": {
+   "2024": 426107,
+   "2025": 403088
+  },
+  "Perry": {
+   "2025": 183619
+  },
+  "Whiting": {
+   "2025": 48871
+  },
+  "Pembroke": {
+   "2024": 27446
+  },
+  "WashingtonCounty": {
+   "2024": 2305143,
+   "2025": 2937061
+  }
+ },
+ "urchins": [
+  "Cobscook Bay is in urchin Zone 2 (eastern Maine).",
+  "2026-27 season: Zone 2 has 40 open days and each harvester may fish up to 30 of them. Dragger days late in the season run from December 2026 through March 2027.",
+  "Whiting and Dennys Bays are a limited access area with a 12-day season."
+ ],
+ "scallops": [
+  "Cobscook Bay and the St. Croix River are the state's scallop Zone 3.",
+  "2026-27 season: draggers work 50 set days from Dec 1, 2026 to Feb 28, 2027. Divers work from Dec 2, 2026 to Feb 26, 2027.",
+  "The daily limit in Zone 3 is 10 gallons (2025-26 rule).",
+  "Whiting and Dennys Bays are a limited access area in the rule.",
+  "In the 2025-26 season the state closed Cobscook, Whiting and Dennys Bays early, from Jan 11, 2026."
+ ],
+ "marineWorms": [
+  "Worm diggers work the mudflats at low tide, like clam diggers. Maine had about 800 active worm harvesters in 2019.",
+  "State rule: no more than 50 worms may be dug on a Sunday.",
+  "No figures for the Cobscook towns were found."
+ ],
+ "bySeason_ourReading": {
+  "December to February": "Scallop draggers and divers, and urchin boats. A net on the bottom in open water could be in a dragger's path.",
+  "March": "Urchin dragger days. Elver nets go in on the stream banks late in the month.",
+  "April and May": "Elver nets on the stream banks, tended at night. From early May, the alewife harvest on the Pennamaquan. No scallop or urchin season.",
+  "June to November": "No scallop or urchin season.",
+  "All year": "Fish farm crews. At low tide, clam and worm diggers on the flats; of the bay's listed towns Lubec lands the most clams. Low tide is also when a shallow net shows."
+ },
+ "notCovered": [
+  "Lobster boats and their trap lines. A search found nothing on when or where traps are set inside Cobscook Bay.",
+  "Worm digging by town."
+ ],
+ "sources": [
+  {
+   "title": "Maine DMR, Chapter 11 scallop rule for the 2026-27 season (July 29, 2026)",
+   "url": "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/regulations-2026-08/CH11%20MAPA3-7.29.26%20Season%20Final%20Web.pdf"
+  },
+  {
+   "title": "Maine DMR, Chapter 11 scallop rule for the 2025-26 season (Zone 3 and its daily limit)",
+   "url": "https://www1.maine.gov/dmr/sites/maine.gov.dmr/files/regulations-2025-11/CH11%20MAPA-4%2010.23.25%20season%2025_26%20web_Melissa%20Smith.pdf"
+  },
+  {
+   "title": "Maine DMR, Chapter 26 urchin rule for the 2026-27 season",
+   "url": "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/regulations-2026-08/MAPA4_Ch26%20Urchin%2026-27%20Harvest%20Season_08192026_FINAL%20Web.pdf"
+  },
+  {
+   "title": "Maine DMR, soft clam landings report",
+   "url": "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/2026-03/Soft%20Clam%20Landings%20Report.pdf"
+  },
+  {
+   "title": "Downeast Fisheries Trail, marine worms",
+   "url": "https://www.downeastfisheriestrail.org/fisheries-now/marine-worms/"
+  },
+  {
+   "title": "Maine DMR, Chapter 28 marine worms",
+   "url": "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/28.pdf"
+  }
+ ],
+ "shellfishAreas2010": {
+  "note": "Where the state mapped shellfish in 2010, mostly from harvesters. Clam diggers work the clam areas at low tide. Scallop draggers work the scallop grounds in winter (see places.json, othersOnTheWater). Acres are for mapped areas that touch the map box (44.76 to 45.03 N, 67.32 to 66.92 W).",
+  "acresByTown": {
+   "softShellClam": {
+    "Lubec": 4665,
+    "Pembroke": 1893,
+    "Perry": 1382,
+    "Eastport": 840,
+    "Trescott": 728,
+    "Edmunds": 619,
+    "Dennysville": 24,
+    "Whiting": 17,
+    "total": 10168
+   },
+   "seaScallop": {
+    "Lubec": 4168,
+    "Perry": 2865,
+    "Pembroke": 1016,
+    "Eastport": 587,
+    "Trescott": 115,
+    "total": 8751
+   },
+   "blueMussel": {
+    "Lubec": 2720,
+    "Trescott": 293,
+    "Pembroke": 284,
+    "Edmunds": 128,
+    "Eastport": 93,
+    "Perry": 33,
+    "Dennysville": 24,
+    "total": 3574
+   }
+  },
+  "cautions": [
+   "Mapped in 2010.",
+   "The areas are harvesters' sketches, not surveys.",
+   "The clam areas are drawn broadly, around whole coves. Being inside one does not mean the spot dries out.",
+   "Only the acres by town are kept here. The shapes are on the state's layer and have not been pulled."
+  ],
+  "source": {
+   "title": "Maine DMR, Molluscan Shellfish 2010 (map layer)",
+   "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MolluscanShellfish/FeatureServer"
+  }
+ }
+}

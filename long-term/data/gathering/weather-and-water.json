@@ -1,0 +1,457 @@
+{
+ "what": "Wind, low visibility, bay water temperature and measured currents, for when it is safe to be on the flats or in the water. Copied from the netting research; not used by the site.",
+ "copied": "2026-12-05",
+ "from": [
+  "data/netting/spot-data/timing-and-conditions.json (windAtEastport, measuredCurrents)",
+  "data/netting/spot-data/places.json (lowVisibilityAtEastport, bayWaterTemperatureF)"
+ ],
+ "windAtEastport": {
+  "note": "Wind at Eastport by month, worked out here from the airport's hourly readings (ourArithmetic). Speeds are in knots.",
+  "station": "Eastport Municipal Airport (EPM)",
+  "years": "2001 to 2010",
+  "readings": 252519,
+  "columns": {
+   "meanKnots": "average of all readings",
+   "pctOfReadings10KnotsOrMore": "share of readings at 10 knots or more",
+   "pctOfReadings15KnotsOrMore": "the same for 15 knots",
+   "dawnKnots": "average from 4 to 8 am",
+   "afternoonKnots": "average from noon to 4 pm",
+   "calmDaysAMonth": "days a month when the wind stayed under 10 knots from 6 am to 6 pm",
+   "daysUnder15KnotsAMonth": "days a month when it stayed under 15 knots from 6 am to 6 pm",
+   "daysWithGust25AMonth": "days a month with a gust of 25 knots or more in those hours",
+   "calmMorningsAMonth": "days a month when the wind stayed under 8 knots from 5 to 10 am",
+   "windFrom": "the two commonest directions, as a share of readings at 5 knots or more"
+  },
+  "byMonth": [
+   {
+    "month": "Jan",
+    "meanKnots": 5.7,
+    "pctOfReadings10KnotsOrMore": 17.4,
+    "pctOfReadings15KnotsOrMore": 3.1,
+    "dawnKnots": 4.9,
+    "afternoonKnots": 7.4,
+    "calmDaysAMonth": 11.4,
+    "daysUnder15KnotsAMonth": 25.4,
+    "daysWithGust25AMonth": 3.7,
+    "calmMorningsAMonth": 13.6,
+    "windFrom": "NW 30%, N 25%"
+   },
+   {
+    "month": "Feb",
+    "meanKnots": 6.5,
+    "pctOfReadings10KnotsOrMore": 23.5,
+    "pctOfReadings15KnotsOrMore": 4.7,
+    "dawnKnots": 5.3,
+    "afternoonKnots": 8.5,
+    "calmDaysAMonth": 6.4,
+    "daysUnder15KnotsAMonth": 20.0,
+    "daysWithGust25AMonth": 5.3,
+    "calmMorningsAMonth": 9.8,
+    "windFrom": "NW 31%, N 19%"
+   },
+   {
+    "month": "Mar",
+    "meanKnots": 7.2,
+    "pctOfReadings10KnotsOrMore": 29.0,
+    "pctOfReadings15KnotsOrMore": 7.0,
+    "dawnKnots": 6.0,
+    "afternoonKnots": 9.5,
+    "calmDaysAMonth": 3.7,
+    "daysUnder15KnotsAMonth": 19.5,
+    "daysWithGust25AMonth": 5.1,
+    "calmMorningsAMonth": 8.8,
+    "windFrom": "N 20%, NW 20%"
+   },
+   {
+    "month": "Apr",
+    "meanKnots": 6.9,
+    "pctOfReadings10KnotsOrMore": 26.5,
+    "pctOfReadings15KnotsOrMore": 5.8,
+    "dawnKnots": 5.2,
+    "afternoonKnots": 9.6,
+    "calmDaysAMonth": 3.8,
+    "daysUnder15KnotsAMonth": 18.5,
+    "daysWithGust25AMonth": 4.4,
+    "calmMorningsAMonth": 8.6,
+    "windFrom": "S 21%, N 20%"
+   },
+   {
+    "month": "May",
+    "meanKnots": 6.5,
+    "pctOfReadings10KnotsOrMore": 24.4,
+    "pctOfReadings15KnotsOrMore": 4.4,
+    "dawnKnots": 4.7,
+    "afternoonKnots": 9.5,
+    "calmDaysAMonth": 4.2,
+    "daysUnder15KnotsAMonth": 19.5,
+    "daysWithGust25AMonth": 3.9,
+    "calmMorningsAMonth": 10.7,
+    "windFrom": "S 24%, SW 19%"
+   },
+   {
+    "month": "Jun",
+    "meanKnots": 5.4,
+    "pctOfReadings10KnotsOrMore": 14.3,
+    "pctOfReadings15KnotsOrMore": 1.1,
+    "dawnKnots": 3.7,
+    "afternoonKnots": 8.0,
+    "calmDaysAMonth": 6.0,
+    "daysUnder15KnotsAMonth": 24.8,
+    "daysWithGust25AMonth": 0.9,
+    "calmMorningsAMonth": 15.5,
+    "windFrom": "S 27%, SW 20%"
+   },
+   {
+    "month": "Jul",
+    "meanKnots": 5.3,
+    "pctOfReadings10KnotsOrMore": 14.3,
+    "pctOfReadings15KnotsOrMore": 1.2,
+    "dawnKnots": 3.1,
+    "afternoonKnots": 8.3,
+    "calmDaysAMonth": 7.0,
+    "daysUnder15KnotsAMonth": 25.1,
+    "daysWithGust25AMonth": 0.6,
+    "calmMorningsAMonth": 17.8,
+    "windFrom": "S 38%, SW 29%"
+   },
+   {
+    "month": "Aug",
+    "meanKnots": 5.0,
+    "pctOfReadings10KnotsOrMore": 13.4,
+    "pctOfReadings15KnotsOrMore": 1.1,
+    "dawnKnots": 2.8,
+    "afternoonKnots": 8.0,
+    "calmDaysAMonth": 7.3,
+    "daysUnder15KnotsAMonth": 26.6,
+    "daysWithGust25AMonth": 0.7,
+    "calmMorningsAMonth": 18.4,
+    "windFrom": "S 36%, SW 26%"
+   },
+   {
+    "month": "Sep",
+    "meanKnots": 5.4,
+    "pctOfReadings10KnotsOrMore": 15.5,
+    "pctOfReadings15KnotsOrMore": 2.0,
+    "dawnKnots": 3.5,
+    "afternoonKnots": 8.4,
+    "calmDaysAMonth": 6.9,
+    "daysUnder15KnotsAMonth": 24.5,
+    "daysWithGust25AMonth": 0.7,
+    "calmMorningsAMonth": 14.7,
+    "windFrom": "S 34%, SW 21%"
+   },
+   {
+    "month": "Oct",
+    "meanKnots": 6.2,
+    "pctOfReadings10KnotsOrMore": 20.1,
+    "pctOfReadings15KnotsOrMore": 5.1,
+    "dawnKnots": 4.8,
+    "afternoonKnots": 8.6,
+    "calmDaysAMonth": 6.7,
+    "daysUnder15KnotsAMonth": 23.7,
+    "daysWithGust25AMonth": 4.0,
+    "calmMorningsAMonth": 11.2,
+    "windFrom": "N 20%, S 19%"
+   },
+   {
+    "month": "Nov",
+    "meanKnots": 6.4,
+    "pctOfReadings10KnotsOrMore": 21.6,
+    "pctOfReadings15KnotsOrMore": 5.9,
+    "dawnKnots": 5.6,
+    "afternoonKnots": 8.0,
+    "calmDaysAMonth": 9.2,
+    "daysUnder15KnotsAMonth": 22.0,
+    "daysWithGust25AMonth": 5.1,
+    "calmMorningsAMonth": 10.3,
+    "windFrom": "N 22%, NW 20%"
+   },
+   {
+    "month": "Dec",
+    "meanKnots": 6.4,
+    "pctOfReadings10KnotsOrMore": 22.1,
+    "pctOfReadings15KnotsOrMore": 5.7,
+    "dawnKnots": 5.7,
+    "afternoonKnots": 7.5,
+    "calmDaysAMonth": 10.1,
+    "daysUnder15KnotsAMonth": 22.2,
+    "daysWithGust25AMonth": 5.3,
+    "calmMorningsAMonth": 10.9,
+    "windFrom": "NW 25%, N 23%"
+   }
+  ],
+  "whatItMeans_ourReading": [
+   "Mornings are the calm time. From June to September the average at dawn is 3 to 4 knots and by afternoon it is 8, a southerly sea breeze.",
+   "March to May is the windiest stretch. In May the wind stays under 10 knots all day on only about 4 days, but about 11 mornings are calm.",
+   "Days with gusts of 25 knots or more are rare from June to September (under 1 a month) and come 4 to 5 times a month from October to May.",
+   "For a canoe or row boat, plan the work for early morning. In May the wind reaches 10 knots or more at some point on most days."
+  ],
+  "cautions": [
+   "The readings are from the airport, not from the water. Wind funnels in the passages and against the tide it raises a chop.",
+   "The archive for this station ends in 2011.",
+   "Gusts are only in the record when the station reported them."
+  ],
+  "source": {
+   "title": "Iowa Environmental Mesonet, ASOS archive, station EPM",
+   "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
+  }
+ },
+ "lowVisibilityAtEastport": {
+  "note": "How often you can't see far at Eastport, by month. Worked out here from the airport's hourly weather readings (ourArithmetic). It counts low visibility from any cause: fog, snow or heavy rain.",
+  "station": "Eastport Municipal Airport (EPM)",
+  "years": "2001 to 2010",
+  "readings": 252519,
+  "daysUsed": 3610,
+  "columns": {
+   "daysUsed": "days with readings in that month over the ten years",
+   "daysAMonthHalfMileOrLess": "average days a month when visibility dropped to half a mile or less at some point",
+   "daysAMonthQuarterMileOrLess": "the same for a quarter mile or less",
+   "pctOfReadingsUnderOneMile": "percent of all readings with visibility under 1 mile",
+   "pctOfNightReadingsUnderOneMile": "the same for readings from 9 pm to 4 am"
+  },
+  "byMonth": [
+   {
+    "month": "Jan",
+    "daysUsed": 310,
+    "daysAMonthHalfMileOrLess": 4.5,
+    "daysAMonthQuarterMileOrLess": 2.6,
+    "pctOfReadingsUnderOneMile": 2.2,
+    "pctOfNightReadingsUnderOneMile": 1.6
+   },
+   {
+    "month": "Feb",
+    "daysUsed": 280,
+    "daysAMonthHalfMileOrLess": 4,
+    "daysAMonthQuarterMileOrLess": 2.6,
+    "pctOfReadingsUnderOneMile": 2.1,
+    "pctOfNightReadingsUnderOneMile": 2
+   },
+   {
+    "month": "Mar",
+    "daysUsed": 310,
+    "daysAMonthHalfMileOrLess": 4.3,
+    "daysAMonthQuarterMileOrLess": 3.3,
+    "pctOfReadingsUnderOneMile": 2.8,
+    "pctOfNightReadingsUnderOneMile": 2.3
+   },
+   {
+    "month": "Apr",
+    "daysUsed": 300,
+    "daysAMonthHalfMileOrLess": 4.9,
+    "daysAMonthQuarterMileOrLess": 3.3,
+    "pctOfReadingsUnderOneMile": 3,
+    "pctOfNightReadingsUnderOneMile": 3.8
+   },
+   {
+    "month": "May",
+    "daysUsed": 308,
+    "daysAMonthHalfMileOrLess": 6.1,
+    "daysAMonthQuarterMileOrLess": 4.5,
+    "pctOfReadingsUnderOneMile": 3.7,
+    "pctOfNightReadingsUnderOneMile": 5.2
+   },
+   {
+    "month": "Jun",
+    "daysUsed": 293,
+    "daysAMonthHalfMileOrLess": 9.8,
+    "daysAMonthQuarterMileOrLess": 7.1,
+    "pctOfReadingsUnderOneMile": 6.4,
+    "pctOfNightReadingsUnderOneMile": 10.1
+   },
+   {
+    "month": "Jul",
+    "daysUsed": 307,
+    "daysAMonthHalfMileOrLess": 13.9,
+    "daysAMonthQuarterMileOrLess": 11.3,
+    "pctOfReadingsUnderOneMile": 9.2,
+    "pctOfNightReadingsUnderOneMile": 14.3
+   },
+   {
+    "month": "Aug",
+    "daysUsed": 308,
+    "daysAMonthHalfMileOrLess": 9.2,
+    "daysAMonthQuarterMileOrLess": 8.1,
+    "pctOfReadingsUnderOneMile": 5.8,
+    "pctOfNightReadingsUnderOneMile": 8.3
+   },
+   {
+    "month": "Sep",
+    "daysUsed": 299,
+    "daysAMonthHalfMileOrLess": 8.1,
+    "daysAMonthQuarterMileOrLess": 6,
+    "pctOfReadingsUnderOneMile": 4.7,
+    "pctOfNightReadingsUnderOneMile": 6.2
+   },
+   {
+    "month": "Oct",
+    "daysUsed": 302,
+    "daysAMonthHalfMileOrLess": 4.3,
+    "daysAMonthQuarterMileOrLess": 3.5,
+    "pctOfReadingsUnderOneMile": 2.7,
+    "pctOfNightReadingsUnderOneMile": 3
+   },
+   {
+    "month": "Nov",
+    "daysUsed": 287,
+    "daysAMonthHalfMileOrLess": 4.2,
+    "daysAMonthQuarterMileOrLess": 3,
+    "pctOfReadingsUnderOneMile": 1.9,
+    "pctOfNightReadingsUnderOneMile": 2.7
+   },
+   {
+    "month": "Dec",
+    "daysUsed": 306,
+    "daysAMonthHalfMileOrLess": 4.4,
+    "daysAMonthQuarterMileOrLess": 3.1,
+    "pctOfReadingsUnderOneMile": 2.5,
+    "pctOfNightReadingsUnderOneMile": 2.3
+   }
+  ],
+  "aYear_ourArithmetic": "About 78 days a year drop to half a mile or less, and about 58 to a quarter mile or less.",
+  "whatItMeans_ourReading": [
+   "July is the thickest month: about 14 days, and 1 night reading in 7 under a mile. June, August and September have 8 to 10 days.",
+   "May, when the alewives run, has about 6 such days. On the other 25 a boat at a net can be seen from shore.",
+   "October to April has 4 to 5 such days a month.",
+   "Low visibility hides a boat tending a net. It is also when a small boat is hardest to steer by sight in the tide."
+  ],
+  "cautions": [
+   "One station, at Eastport. The inner bays and the streams may differ.",
+   "The archive for this station ends in 2011, so these are 2001 to 2010.",
+   "A day counts if any reading that day was low, even for an hour."
+  ],
+  "source": {
+   "title": "Iowa Environmental Mesonet, ASOS archive, station EPM",
+   "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
+  }
+ },
+ "bayWaterTemperatureF": {
+  "station": "Eastport 8410140 (bay water, not stream water)",
+  "2024": {
+   "early Apr": 39.4,
+   "mid Apr": 40.7,
+   "late Apr": 41.7,
+   "early May": 43.1,
+   "mid May": 44.6,
+   "late May": 46.0,
+   "early Jun": 47.1,
+   "mid Jun": 48.4,
+   "late Jun": 49.5
+  },
+  "2025": {
+   "early Apr": 38.5,
+   "mid Apr": 39.0,
+   "late Apr": 40.3,
+   "early May": 41.2,
+   "early Jun": 44.9,
+   "mid Jun": 46.3,
+   "late Jun": 47.5
+  },
+  "note": "Averages of NOAA's hourly readings (ourArithmetic). Mid and late May 2025 are missing. The bay stays under 50 F through June, so the 'low 50s' trigger for the run is about the streams, which warm sooner. No stream temperature record was found.",
+  "sources": [
+   {
+    "title": "NOAA CO-OPS data API, water temperature, Eastport",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/"
+   }
+  ]
+ },
+ "measuredCurrents": {
+  "note": "NOAA's current stations near Cobscook Bay, with its predicted peak speeds for May 2027 in knots, next to the fastest speed our current model gives at the same place. None of the stations is inside the inner bays.",
+  "stations": [
+   {
+    "place": "Estes Head, Eastport (mouth of Cobscook Bay)",
+    "lat": 44.88793,
+    "lon": -66.99565,
+    "depth": "13 ft down, in 112 ft of water",
+    "floodTypicalPeak": 2.19,
+    "floodStrongestPeak": 2.58,
+    "ebbTypicalPeak": 2.45,
+    "ebbStrongestPeak": 3.01,
+    "ourModelFastest": 2.12,
+    "modelAsShareOfStrongestPeak_ourArithmetic": 0.7
+   },
+   {
+    "place": "Eastport, Friar Roads",
+    "lat": 44.9,
+    "lon": -66.98333,
+    "depth": "",
+    "floodTypicalPeak": 2.57,
+    "floodStrongestPeak": 3.06,
+    "ebbTypicalPeak": 2.81,
+    "ebbStrongestPeak": 3.47,
+    "ourModelFastest": 1.51,
+    "modelAsShareOfStrongestPeak_ourArithmetic": 0.44
+   },
+   {
+    "place": "Western Passage, off Kendall Head",
+    "lat": 44.93167,
+    "lon": -67.0,
+    "depth": "",
+    "floodTypicalPeak": 3.0,
+    "floodStrongestPeak": 3.57,
+    "ebbTypicalPeak": 3.03,
+    "ebbStrongestPeak": 3.76,
+    "ourModelFastest": 2.18,
+    "modelAsShareOfStrongestPeak_ourArithmetic": 0.58
+   },
+   {
+    "place": "Western Passage, off Frost Ledge",
+    "lat": 44.965,
+    "lon": -67.03167,
+    "depth": "",
+    "floodTypicalPeak": 1.93,
+    "floodStrongestPeak": 2.29,
+    "ebbTypicalPeak": 1.64,
+    "ebbStrongestPeak": 2.03,
+    "ourModelFastest": 1.55,
+    "modelAsShareOfStrongestPeak_ourArithmetic": 0.68
+   }
+  ],
+  "estesHead": "NOAA measured here with a bottom-mounted current meter from June 28 to September 6, 2000. Near the bottom (78 ft down) the typical peaks are 1.9 knots.",
+  "coastPilot": [
+   "Lubec Narrows: flood about 6 knots within the narrows on spring tides and ebb about 8. Slack water lasts only 5 to 15 minutes.",
+   "Western Passage off Deer Island Point and Dog Island: flood about 6 to 7 knots, with whirlpools and eddies dangerous to open boats.",
+   "Cobscook Bay: currents estimated at 5 to 8 knots, with strong reverse eddies in the coves and heavy overfalls over sunken rocks and ledges. Some buoys are towed under at the strength of the tide.",
+   "On low-pressure days tides can be up to 3 ft higher than predicted.",
+   "Ice blocks navigation near Whiting and Dennysville in winter, and other parts of the bay in severe winters. Eastport is never closed by ice.",
+   "Eastport has fog on 112 days a year on average, most in July and August."
+  ],
+  "circulationModel": [
+   "A university model of the bay shows a pair of large eddies in the central bay on each flood, near the mouth of the Pennamaquan and at the head of South Bay.",
+   "They form because the flood can't all get past the narrow openings on each side of Falls Island.",
+   "The innermost parts of Whiting Bay and South Bay flush slowly; water lingers there and in the eddies."
+  ],
+  "whatItMeans_ourReading": [
+   "Our current model reads low. NOAA's strongest peaks are 1.4 to 2.3 times the model's fastest speed at the four stations.",
+   "So fastestKnots in bay-narrows.csv is an under-estimate, and the pilot book's 5 to 8 knots for the bay's narrows is far above anything the model shows.",
+   "This backs the decision to go by the more careful source where the shore map and the model disagree.",
+   "Slack water is short. In the fastest narrows it is a matter of minutes."
+  ],
+  "cautions": [
+   "No current has been measured at any of our net spots.",
+   "The pilot book's figure for Cobscook Bay is an estimate for its fast narrows, not for every cove."
+  ],
+  "sources": [
+   {
+    "title": "NOAA CO-OPS current predictions (stations EPT0003, ACT0091, ACT0101, ACT0106), through its data API",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/"
+   },
+   {
+    "title": "NOAA, United States Coast Pilot 1, chapter 4",
+    "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp1/CPB1_C04_WEB.pdf"
+   },
+   {
+    "title": "Cobscook Bay Resource Center, Tidal Currents (Quoddy Tides, February 11, 2000), on David Brooks's model",
+    "url": "https://www.cobscook.org/tidal-currents"
+   },
+   {
+    "title": "Brooks 2004, Modeling Tidal Circulation and Exchange in Cobscook Bay, Maine, Northeastern Naturalist 11 (special issue 2)",
+    "url": "https://eaglehill.us/NENAonline/articles/NENA-sp-2/14-Brooks.shtml"
+   }
+  ]
+ },
+ "cautions": [
+  "Wind and visibility are from Eastport's airport, 2001 to 2010, not from the water.",
+  "The bay water temperatures cover April to June only. The Fishing sources give Eastport's normals for every month (37 F in February to 52 F in September).",
+  "NOAA has no current station inside the inner bays, and the map's current model reads low: NOAA's strongest peaks are 1.4 to 2.3 times the model's."
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "what": "The tide on Cobscook Bay, for timing a trip to the flats: NOAA's stations inside the bay, the lowest tides, and how much of the bay's bed is bare at each tide height. Copied from the netting research; not used by the site.",
+ "copied": "2026-12-05",
+ "from": [
+  "data/netting/spot-data/water-and-tide.json (tide)",
+  "data/netting/spot-data/places.json (lowestTides)",
+  "data/netting/shore-depth/shore-depth.json (datum, bareGroundByTide)"
+ ],
+ "datum": {
+  "name": "MLLW",
+  "navd88AboveMllwM": 3.029,
+  "mhwFt": 18.8,
+  "mhhwFt": 19.3,
+  "springLowDropFt": 3.5,
+  "station": "Eastport 8410140"
+ },
+ "stations": [
+  {
+   "name": "Eastport",
+   "id": "8410140",
+   "lat": 44.9046,
+   "lon": -66.9829,
+   "meanHighFt": 18.79,
+   "meanLowFt": 0.44,
+   "meanTideFt": 9.62,
+   "meanRangeFt": 18.35,
+   "highLaterMin": 0,
+   "lowLaterMin": 0,
+   "lowestPredictedFt": -3.46,
+   "highestPredictedFt": 22.76,
+   "measured": "1983 to 2001",
+   "ownZeroAboveDepthMapZeroFt": 0.0,
+   "meanHighAboveDepthMapZeroFt": 18.79,
+   "meanLowAboveDepthMapZeroFt": 0.44
+  },
+  {
+   "name": "Garnet Point, Pennamaquan River",
+   "id": "8410715",
+   "lat": 44.9233,
+   "lon": -67.13,
+   "meanHighFt": 19.62,
+   "meanLowFt": 0.45,
+   "meanTideFt": 10.04,
+   "meanRangeFt": 19.17,
+   "highLaterMin": 11,
+   "lowLaterMin": 14,
+   "lowestPredictedFt": -3.75,
+   "highestPredictedFt": 23.89,
+   "measured": "August to October 1985",
+   "ownZeroAboveDepthMapZeroFt": -0.42,
+   "meanHighAboveDepthMapZeroFt": 19.2,
+   "meanLowAboveDepthMapZeroFt": 0.03
+  },
+  {
+   "name": "Coffins Point",
+   "id": "8410714",
+   "lat": 44.87,
+   "lon": -67.1083,
+   "meanHighFt": 17.61,
+   "meanLowFt": 0.35,
+   "meanTideFt": 8.98,
+   "meanRangeFt": 17.27,
+   "highLaterMin": 31,
+   "lowLaterMin": 34,
+   "lowestPredictedFt": -3.06,
+   "highestPredictedFt": 21.26,
+   "measured": "August to October 1985",
+   "ownZeroAboveDepthMapZeroFt": 0.64,
+   "meanHighAboveDepthMapZeroFt": 18.25,
+   "meanLowAboveDepthMapZeroFt": 0.99
+  },
+  {
+   "name": "Birch Islands",
+   "id": "8410875",
+   "lat": 44.875,
+   "lon": -67.1583,
+   "highFactor": 0.94,
+   "lowFactor": 0.75,
+   "highLaterMin": 59,
+   "lowLaterMin": 73,
+   "measured": "a short record; NOAA predicts it from Eastport with these factors",
+   "meanHighFt": 17.66,
+   "meanLowFt": 0.33,
+   "meanTideFt": 8.99,
+   "ownZeroAboveDepthMapZeroFt": 0.63,
+   "meanHighAboveDepthMapZeroFt": 18.29,
+   "meanLowAboveDepthMapZeroFt": 0.96
+  },
+  {
+   "name": "Gravelly Point, Whiting Bay",
+   "id": "8410864",
+   "lat": 44.8233,
+   "lon": -67.1517,
+   "meanHighFt": 18.22,
+   "meanLowFt": 0.32,
+   "meanTideFt": 9.27,
+   "meanRangeFt": 17.9,
+   "highLaterMin": 67,
+   "lowLaterMin": 77,
+   "lowestPredictedFt": -2.17,
+   "highestPredictedFt": 21.06,
+   "measured": "May to October 2010",
+   "ownZeroAboveDepthMapZeroFt": 0.35,
+   "meanHighAboveDepthMapZeroFt": 18.57,
+   "meanLowAboveDepthMapZeroFt": 0.67
+  }
+ ],
+ "stationsSource": "NOAA CO-OPS station datums and prediction offsets, read 2026-11-28: https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410715/datums.json?units=english (and 8410140, 8410714, 8410864), https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410875/tidepredoffsets.json. Station positions are from NOAA's station list.",
+ "stationsNote": "meanHighFt, meanLowFt and meanTideFt are feet above each station's own average lower low water: NOAA's datum values minus its MLLW value (our arithmetic). highLaterMin and lowLaterMin are NOAA's high and low water intervals minus Eastport's, in minutes (our arithmetic), except Birch Islands, where they are NOAA's own offsets.",
+ "zeroNote": "The depth map has one zero for the whole bay: Eastport's average lower low water. Each inner station's own zero sits higher or lower than that. ownZeroAboveDepthMapZeroFt is Eastport's mean tide level minus the station's, which lines the mean tide levels up (our reading: the average water level is taken to be the same height all over the bay). meanHighAboveDepthMapZeroFt and meanLowAboveDepthMapZeroFt are the result, and they are what the hours use. NOAA gives a land-survey height for Eastport's datums only, so this can't be checked against the others.",
+ "lowestTides": {
+  "station": "Eastport 8410140",
+  "ftRelativeToDepthZero": {
+   "meanLowWater": 0.44,
+   "meanHighWater": 18.79,
+   "lowestPredictedTide": -3.46,
+   "highestPredictedTide": 22.76,
+   "lowestObserved": -4.68
+  },
+  "note": "NOAA's lowest astronomical tide is 3.46 ft below the depth data's zero (it falls on 2033-04-01), which matches the 3.5 ft used for springLowFt in data/net-depth. The record low was 4.68 ft below, in 1972.",
+  "sources": [
+   {
+    "title": "NOAA CO-OPS datums for Eastport 8410140 (API)",
+    "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8410140/datums.json?units=english"
+   },
+   {
+    "title": "NOAA bench mark sheet, Eastport",
+    "url": "https://tidesandcurrents.noaa.gov/benchmarks/8410140.html"
+   }
+  ]
+ },
+ "bareGroundByTide": {
+  "note": "Acres of the bay's bed standing above the water when the tide is at tideFt (feet above mean lower low water). Geometry only: every surveyed cell below mean higher high water, counted bare when it is higher than the tide.",
+  "rows": [
+   {
+    "tideFt": -3.5,
+    "bareAcres": 9864.0
+   },
+   {
+    "tideFt": -3.0,
+    "bareAcres": 9617.7
+   },
+   {
+    "tideFt": -2.5,
+    "bareAcres": 9349.0
+   },
+   {
+    "tideFt": -2.0,
+    "bareAcres": 9072.7
+   },
+   {
+    "tideFt": -1.5,
+    "bareAcres": 8794.4
+   },
+   {
+    "tideFt": -1.0,
+    "bareAcres": 8514.5
+   },
+   {
+    "tideFt": -0.5,
+    "bareAcres": 8230.9
+   },
+   {
+    "tideFt": 0.0,
+    "bareAcres": 7931.9
+   },
+   {
+    "tideFt": 0.5,
+    "bareAcres": 7616.8
+   },
+   {
+    "tideFt": 1.0,
+    "bareAcres": 7286.8
+   },
+   {
+    "tideFt": 1.5,
+    "bareAcres": 6942.7
+   },
+   {
+    "tideFt": 2.0,
+    "bareAcres": 6618.8
+   },
+   {
+    "tideFt": 2.5,
+    "bareAcres": 6295.2
+   },
+   {
+    "tideFt": 3.0,
+    "bareAcres": 5987.9
+   },
+   {
+    "tideFt": 3.5,
+    "bareAcres": 5689.8
+   },
+   {
+    "tideFt": 4.0,
+    "bareAcres": 5378.6
+   },
+   {
+    "tideFt": 4.5,
+    "bareAcres": 5066.0
+   },
+   {
+    "tideFt": 5.0,
+    "bareAcres": 4770.6
+   },
+   {
+    "tideFt": 5.5,
+    "bareAcres": 4463.0
+   },
+   {
+    "tideFt": 6.0,
+    "bareAcres": 4151.1
+   },
+   {
+    "tideFt": 6.5,
+    "bareAcres": 3843.7
+   },
+   {
+    "tideFt": 7.0,
+    "bareAcres": 3539.6
+   },
+   {
+    "tideFt": 7.5,
+    "bareAcres": 3234.2
+   },
+   {
+    "tideFt": 8.0,
+    "bareAcres": 2944.8
+   },
+   {
+    "tideFt": 8.5,
+    "bareAcres": 2689.6
+   },
+   {
+    "tideFt": 9.0,
+    "bareAcres": 2452.5
+   },
+   {
+    "tideFt": 9.5,
+    "bareAcres": 2229.6
+   },
+   {
+    "tideFt": 10.0,
+    "bareAcres": 2026.4
+   },
+   {
+    "tideFt": 10.5,
+    "bareAcres": 1840.4
+   },
+   {
+    "tideFt": 11.0,
+    "bareAcres": 1670.1
+   },
+   {
+    "tideFt": 11.5,
+    "bareAcres": 1517.7
+   },
+   {
+    "tideFt": 12.0,
+    "bareAcres": 1381.4
+   },
+   {
+    "tideFt": 12.5,
+    "bareAcres": 1259.8
+   },
+   {
+    "tideFt": 13.0,
+    "bareAcres": 1146.1
+   },
+   {
+    "tideFt": 13.5,
+    "bareAcres": 1038.9
+   },
+   {
+    "tideFt": 14.0,
+    "bareAcres": 938.1
+   },
+   {
+    "tideFt": 14.5,
+    "bareAcres": 842.2
+   },
+   {
+    "tideFt": 15.0,
+    "bareAcres": 749.3
+   },
+   {
+    "tideFt": 15.5,
+    "bareAcres": 660.1
+   },
+   {
+    "tideFt": 16.0,
+    "bareAcres": 572.9
+   },
+   {
+    "tideFt": 16.5,
+    "bareAcres": 486.8
+   },
+   {
+    "tideFt": 17.0,
+    "bareAcres": 399.1
+   },
+   {
+    "tideFt": 17.5,
+    "bareAcres": 311.0
+   },
+   {
+    "tideFt": 18.0,
+    "bareAcres": 221.6
+   },
+   {
+    "tideFt": 18.5,
+    "bareAcres": 131.2
+   },
+   {
+    "tideFt": 19.0,
+    "bareAcres": 44.5
+   }
+  ]
+ },
+ "whatItMeans_ourReading": [
+  "Low water comes later up the bay: 14 minutes after Eastport on the Pennamaquan, 34 at Coffins Point, 73 at Birch Islands and 77 at Gravelly Point in Whiting Bay.",
+  "An average low tide stands 0.7 to 1.0 ft above the depth data's zero at Coffins Point, Birch Islands and Gravelly Point, so in the inner bays the lowest foot of drying ground stays wet on an average low.",
+  "The biggest spring lows drop about 3.5 ft below an average low. Ground under 0 to 3 ft of water at an average low shows then."
+ ],
+ "notCopied": "data/netting/spot-data/tide-dark-2027.csv lists high and low tides in the dark from April 20 to June 30, 2027 only. Gathering needs low tides in daylight, all year: not collected yet.",
+ "cautions": [
+  "The inner stations' records are short: three months in 1985 at Garnet Point and Coffins Point, six months in 2010 at Gravelly Point.",
+  "bareGroundByTide is geometry only. It says how much ground is bare when the tide is at each height, not when the tide is there."
+ ]
+}
