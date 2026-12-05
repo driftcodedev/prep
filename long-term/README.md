@@ -35,8 +35,9 @@ long-term/            YOUR FOLDER
   data/depth/         depth map tiles (zoom 11-15), their band tiles (depth/b/) and the tap-for-depth value tiles (depth/v/)
   data/depth-print.png the printed depth map
   data/net-spots.json every net spot the map draws: line, color, reasons, spotted rating (tools/build_net_spots.py)
-  data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map
+  data/net-depth/     3-10 ft depth detail for picking net spots (tools/build_net_depth.py); not on the map. STILL THE OLD DEPTH DATA (BlueTopo alone, Nov 28)
   data/netting/       netting research notes, key numbers and a copy of the fyke calculator (not used by the site)
+  data/netting/shore-depth/  the ground that dries and the water 0-3 ft deep at low tide, from the rebuilt depth map (tools/build_shore_depth.py); for the gathering work
   data/netting/spot-data/  measured net spots: stream widths, bay narrows, bottom type, fish by stream, sight lines, wind, tides, 1880 records, miles by water, stream beds, chart features, the survey check of the bay spots, where each depth came from, narrow places found on the survey, people, eelgrass, current direction and wind reach, NOAA's laser survey at 1 m along every spot's line, the same layers for the new narrow places, sight lines from addresses, 78 air photos (feeds data/net-spots.json; the photos show in the net spots' popups)
   js/geo.js           pure helpers: distances, ring colors, filters, formatting
   js/popup.js         HTML for house popups and list cards
@@ -61,7 +62,8 @@ long-term/            YOUR FOLDER
   tools/fishing_model.py  the seasonal quantity model; rebuilds data/fishing.js
   tools/build_currents.py rebuilds the currents data and pictures from tools/source/
   tools/build_depth.py rebuilds the depth tiles and printed map from NOAA BlueTopo files and NOAA's 2022 laser survey
-  tools/build_net_depth.py rebuilds data/net-depth/ (3-10 ft detail) from the same BlueTopo files
+  tools/build_net_depth.py rebuilds data/net-depth/ (3-10 ft detail); give it --laser to match the map (not done yet)
+  tools/build_shore_depth.py rebuilds data/netting/shore-depth/ (drying ground and 0-3 ft) from the same merged surveys as the map
   tools/build_net_spots.py rebuilds data/net-spots.json (the map's net spots) from data/netting/spot-data/
   tools/homes_browser.js  how the state's address points were read in a browser tab (the method, to run again)
   tools/build_homes.mjs   rebuilds data/homes.json from tools/source/homes-raw.txt
@@ -397,7 +399,11 @@ about 3½ ft (the Uncertainty band in the BlueTopo files), and about a quarter o
     above it, so part of the 0–3 ft band dries on the biggest lows, and part of Dries stays covered
     on the weakest.
   - **Not rebuilt:** `data/net-depth/` and the net spot tables still come from BlueTopo alone. The
-    net spots already go by the laser survey along each line (`lidar-lines.csv`).
+    net spots already go by the laser survey along each line (`lidar-lines.csv`). Both folders say
+    so at the top of their READMEs, with the columns that are old.
+  - **One merge, used everywhere:** `read_merged()` in `tools/build_depth.py` lays the laser survey
+    over BlueTopo. The map's tiles, `data/netting/shore-depth/` and (with `--laser`) `data/net-depth/`
+    all call it, so they agree cell for cell. Change the merge rule there and nowhere else.
 - **Tap for depth:** one-byte value tiles at zoom 14 (`depth/v/`), read with a canvas when someone
   taps the water. The code is in `encode()` in the build and `decodeDepth()` in `js/depth.js`; keep
   the two in step (the tests check the decoding). The popup gives the depth at low tide and at an
@@ -491,6 +497,39 @@ a ruler across the middle of the view. Brett asked for it on Nov 28, 2026.
 - The button, its icon and label text live inline in `js/map.js`, like the full-screen and Reset zoom
   buttons; `destroy()` removes the ruler. It isn't in the paper copy or the README button's pages.
 
+### Shore depth data (drying ground and 0–3 ft, for the gathering work)
+
+Brett asked on Dec 5, 2026, after the depth map was rebuilt: put the new 0–3 ft data and the ground
+that dries at low tide into the netting data folder, because another chat will read that folder and
+"I don't want it to rely on bad data." `tools/build_shore_depth.py` writes
+`data/netting/shore-depth/` from `read_merged()`, the same merged surveys as the map:
+
+- `blocks.csv` — the bay in blocks about 217 m across (2,154 with any of this ground): acres that
+  dry, by feet above an average low tide (0–3, 3–6, 6–10, 10–15, 15 up), acres of water 0–1, 1–2 and
+  2–3 ft deep, and the share that is a guess. Every cell is counted. `row` and `col` are the blocks
+  of `spot-data/depth-map-trust.csv`, so the two join; the build stops if they don't line up.
+- `grid.csv` — a sampled point every 34 m (33,973 rows): depth at low tide (negative = dry ground
+  that many feet above the water), spring low, high tide, band, how it was measured, miles to the
+  bay outline, feet to the nearest ground above the highest tides.
+- `bands/dries.geojson` (low, mid, high) and `bands/0-1ft`, `1-2ft`, `2-3ft.geojson` — polygons for
+  drawing. Patches under 500 m² are left out, so areas come from the tables.
+- `shore-depth.json` — datum, band areas, how each band was measured, the bare ground at each tide
+  height from a big spring low to the highest tides, areas near each named place, and what the old
+  depth map showed on the same cells.
+- `README.md` — written for whoever reads the data.
+
+Checked on Dec 5: every one of the 33,973 sampled points has the band and the source of the map's
+own band tile at that spot. 7,932 acres dry at an average low tide and 1,686 acres are 0–3 ft deep;
+95% of both is the laser survey. About 5.5 MB. Rebuild with
+`python3 tools/build_shore_depth.py "/path/BlueTopo_*.tiff" --laser "/path/2022_*_dem.tif"`.
+
+**What is still old in the netting folders** (said at the top of `data/netting/README.md`,
+`data/netting/spot-data/README.md` and `data/net-depth/README.md`): every spot-table column read off
+"the depth map" (the Nov 28 map), and all of `data/net-depth/`. Against the laser survey, 10.2 of the
+11.89 km² in `data/net-depth/` is really 3–10 ft deep. `tools/build_net_depth.py` now takes `--laser`
+(it had stopped working when `read_sources()` gained a fourth value on Dec 5; fixed); a rebuild gives
+2,730 acres against 2,937. Brett has not asked for that rebuild.
+
 ### Net-depth data (3–10 ft, not on the map)
 
 Brett asked on Nov 28, 2026 for detailed 3–10 ft depth data so another chat can pick where to set a
@@ -506,8 +545,9 @@ depth layer (so the depths match exactly) and writes `data/net-depth/`:
   to shore (mi), and band.
 - `README.md` — the columns and caveats, written for whoever reads the data.
 
-Rebuild with `python3 tools/build_net_depth.py /path/to/BlueTopo_*.tiff` from `long-term/` (needs
-rasterio, numpy, shapely, pyproj, scipy). About 4.6 MB. Same datum and caveats as the map's depth:
+Rebuild with `python3 tools/build_net_depth.py "/path/to/BlueTopo_*.tiff"` from `long-term/` (needs
+rasterio, numpy, shapely, pyproj, scipy); add `--laser "/path/2022_*_dem.tif"` to build it from the
+laser survey as the map is. The folder in the repo is still the Nov 28 build without it. About 4.6 MB. Same datum and caveats as the map's depth:
 below MLLW at low tide, one offset for the bay, and NOAA rates most shallow cells good to only about
 3–4 ft, so treat a band as a guide, not a survey. Not for navigation.
 

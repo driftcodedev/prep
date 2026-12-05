@@ -2,6 +2,14 @@
 
 Notes from the netting research chat (November 2026), kept for later. Nothing here is loaded by the site.
 
+**Depths: read this first (Dec 5, 2026).** The map's depth layer was rebuilt on Dec 5, 2026 from NOAA's 2022 laser survey read at 1 m. Before that it was NOAA BlueTopo alone, which fills in the south and west of the bay with no survey. The flats and the shallows changed most.
+
+- **For the ground that dries at low tide and the water 0 to 3 ft deep, use `shore-depth/`.** It is the rebuilt data, the same cells as the map, with how each one was measured. Start with `shore-depth/README.md`.
+- **For the depth along a net spot's line, use `spot-data/lidar-lines.csv`.** It was read from the same laser survey and is still right.
+- **Do not take depths from the other spot tables.** Wherever they say "the depth map" they mean the old one. `spot-data/README.md` lists the columns.
+- **`data/net-depth/` (3 to 10 ft) is still the old depth data.** About 86% of what it shows as 3 to 10 ft deep really is.
+
+- `shore-depth/`: the ground that dries and the water 0 to 3 ft deep at low tide, added Dec 5, 2026: `blocks.csv` (acres of each band in blocks about 217 m across, every cell counted), `grid.csv` (a sampled point every 34 m with its depth, band and how it was measured), `bands/` (polygons for drawing), and `shore-depth.json` (areas, the bare ground at each tide height, areas near each named place, what changed from the old depth map). Built by `tools/build_shore_depth.py`.
 - `findings.md`: everything found so far, with open items at the top and sources at the end.
 - `netting-data.json`: the key numbers (run counts, catch records, the catch-share model, alewife food values).
 - `site-selection.md` and `site-selection.json`: data for choosing where to set the net — the run streams ranked (run size, choke point, salmon risk), run timing and temperature triggers, the flow gauge, legal/sustainability notes, and what data is still missing. Added Nov 28, 2026. The Pennamaquan (Pembroke) comes out best; the Dennys is set aside because of endangered Atlantic salmon.

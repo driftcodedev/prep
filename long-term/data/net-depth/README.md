@@ -3,6 +3,14 @@
 Detailed depth for Cobscook Bay in the 3–10 ft range, for picking where to set a net. This is **not**
 shown on the map and is **not for navigation**. Source checked 2026-11-28.
 
+**Caution, Dec 5, 2026: this is still the old depth data.** It was built on Nov 28, 2026 from NOAA
+BlueTopo alone. BlueTopo leaves out the laser survey over the south and west of the bay, and the
+map's depth layer has since been rebuilt from the laser survey itself (read at 1 m). Checked against
+that survey on Dec 5: of the 11.89 km² this folder shows as 3 to 10 ft deep, 10.2 km² really is; the
+other 1.69 km² is not, and 0.85 km² that is 3 to 10 ft deep is missing here. For the ground that
+dries and the water 0 to 3 ft deep, use `data/netting/shore-depth/`, which is the rebuilt data. This
+folder has not been rebuilt yet; `tools/build_net_depth.py` can do it with `--laser`.
+
 ## What's here
 
 - `net-depth.json` — this dataset's metadata, the area of each 1-ft band, and each band's area within

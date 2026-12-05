@@ -239,6 +239,30 @@ def read_sources(paths, bounds_m, z):
     return tiles, tfm, out + NAVD88_ABOVE_MLLW, kind
 
 
+def read_merged(paths, laser_paths, geo, bounds_m, zmax, say=print):
+    """BlueTopo with the laser survey laid over it, on the zoom-zmax grid: the tiles, the grid's
+    transform, elevation above MLLW (m, NaN outside the bay or where there is no depth), the source
+    number of each cell (255 = none) and the bay mask. This is the one place the two surveys are
+    merged, so everything built from it agrees cell for cell: the map's depth layer here, and
+    data/netting/shore-depth (tools/build_shore_depth.py)."""
+    tiles, tfm, elev, source = read_sources(paths, bounds_m, zmax)
+    inside = bay_mask(geo, tfm, elev.shape)
+    if laser_paths:
+        laser, cover = read_laser(laser_paths, tfm, elev.shape)
+        use = (cover >= 0.5) & np.isfinite(laser) & (source != 1)
+        before = elev.copy()
+        elev[use] = laser[use]
+        source[use] = 0
+        both = use & np.isfinite(before) & inside
+        if both.any():
+            diff = (elev[both] - before[both]) * FT
+            say(f"laser survey: {len(laser_paths)} files; used on {int((use & inside).sum()):,} cells; where BlueTopo also had a depth, "
+                f"the laser bed is a middle {np.median(diff):+.1f} ft from it (5th to 95th: {np.percentile(diff, 5):+.1f} to {np.percentile(diff, 95):+.1f})")
+    elev[~inside] = np.nan
+    source[~np.isfinite(elev)] = 255
+    return tiles, tfm, elev, source, inside
+
+
 def resample(src, src_tfm, bounds_m, z):
     tiles, tfm, shape_hw = grid_for(bounds_m, z)
     dst = np.full(shape_hw, np.nan, np.float32)
@@ -446,21 +470,7 @@ def main():
     zmax = args.zmax or (16 if cell <= 2.5 else 15 if cell <= 5 else 14 if cell <= 10 else 13)
     print(f"{len(paths)} source files, finest cell {cell:g} m, building zoom {ZMIN}-{zmax}")
 
-    tiles_max, tfm_max, elev, source = read_sources(paths, bounds_m, zmax)
-    inside_max = bay_mask(geo, tfm_max, elev.shape)
-    if laser_paths:
-        laser, cover = read_laser(laser_paths, tfm_max, elev.shape)
-        use = (cover >= 0.5) & np.isfinite(laser) & (source != 1)
-        before = elev.copy()
-        elev[use] = laser[use]
-        source[use] = 0
-        both = use & np.isfinite(before) & inside_max
-        if both.any():
-            diff = (elev[both] - before[both]) * FT
-            print(f"laser survey: {len(laser_paths)} files; used on {int((use & inside_max).sum()):,} cells; where BlueTopo also had a depth, "
-                  f"the laser bed is a middle {np.median(diff):+.1f} ft from it (5th to 95th: {np.percentile(diff, 5):+.1f} to {np.percentile(diff, 95):+.1f})")
-    elev[~inside_max] = np.nan
-    source[~np.isfinite(elev)] = 255
+    tiles_max, tfm_max, elev, source, inside_max = read_merged(paths, laser_paths, geo, bounds_m, zmax)
 
     if os.path.isdir(OUT_TILES):
         shutil.rmtree(OUT_TILES)

@@ -4,6 +4,22 @@ Added Nov 28, 2026, by the netting chat. Measurements for picking where the net 
 
 The gear assumed throughout is the one on the Netting tab: a 3 ft hoop net, 12 ft long, with two 25 ft wings, 3 ft deep. It reaches about 38 ft across.
 
+**Read this first (Dec 5, 2026): the depth map was rebuilt, and these tables were not.** Everywhere in this folder "the depth map" means the map as it was on Nov 28, 2026, built from NOAA BlueTopo alone. On Dec 5 the map was rebuilt from NOAA's 2022 laser survey read at 1 m. Of the ground that really dries at low tide, 92% was drying ground on the old map; of the water really 0 to 3 ft deep, 81% was. The rest was wrong, most of it in the south and west of the bay.
+
+- **Flats and shallows:** use `../shore-depth/` (the ground that dries, and water 0 to 3 ft deep). It is the rebuilt data.
+- **Depth along a spot's line:** keep going by `lidar-lines.csv`. It was read from the same laser survey at 1 m and is still right.
+- **Read off the old depth map, so not to be relied on for depth:**
+  - `bay-narrows.csv`: `lowTideFt`, `springLowFt`, `highTideFt`, `hidden`, `netHeightShareAtHighTidePct`, `wetAtLowTideFt`, `wetAtSpringLowFt`, `hiddenStripFt`, `deepestOnLineFt`. The 123 spots themselves were found by searching the old depth map.
+  - `stream-stations.csv`: `bedFtAboveLowTide`, `depthAtHighTideFt`, `tideFtForThreeFtOfWater`.
+  - `spot-water.csv` and `survey-narrows-water.csv`: `bedFt` where `bedFrom` says depth map (115 of the 352 spots, 72 of the 114 narrow places) and the hours and shares worked from it; `dryAtLowTideFromBankA_ft`, `dryAtLowTideFromBankB_ft`, `deepestPointFromBankA_ft`; `cutOffBelowTideFt` and the miles by water, which were routed over the old depth map's tiles.
+  - `bay-lines.csv`: `depthMapWidthAtThatTideM`, `depthMapAgainstSurvey`, `mappedWidthFt`, `depthMapBedFt`, `surveyAboveDepthMapFt`. The elevation survey's own columns are fine.
+  - `survey-narrows.csv`: `depthMapDeepestFt`, `depthMapAtPointFt`, `depthIs`, `netHidden`.
+  - `spot-chart.csv`: `depthMapLowTideFt`, `chartAgreesWithDepthMap`. The chart's own columns are fine.
+  - `lidar-lines.csv`: only `depthMapDeepestFt`, `depthMapDepthIs`, `laserAgainstDepthMapFt`, `earlierBedFt` and `earlierHoursPerTideAtLeast3Ft`, which are there to compare.
+- **A record of the old map, not of the map now:** `spot-depth-source.csv`, `depth-source.json`, `depth-map-trust.csv` and `survey-check.json` say where the old depth map's depths came from and where it was wrong. For the map as it is now, how each depth was measured is in `../shore-depth/grid.csv` (`measuredBy`), `../shore-depth/blocks.csv` (`guessPct`, on the same blocks as `depth-map-trust.csv`) and `data/depth.json` (`sourceShare`).
+- **Not touched by this:** everything that is not a depth. People, roads, sight lines, photos, currents, wind, tides, fish, charts and the elevation survey's stream beds are as they were.
+- `tools/build_spot_water.py` reads the depth map's tiles, so running it again now would use the rebuilt map. It has not been run since Nov 28.
+
 **Read this first (Nov 28, 2026).** Two earlier readings were wrong. Both are corrected below.
 
 - **36 of the 123 bay spots are not water as the depth map shows them.** All 36 are in South Bay, where the depth map is a smooth sheet drawn across islands and ledges. The USGS elevation survey shows it. Before trusting any bay figure, look at `surveySays` and `depthMapAgainstSurvey` in `bay-lines.csv`.

@@ -1,12 +1,17 @@
 """Builds a detailed 3-10 ft depth dataset for picking net spots. NOT shown on the map.
 
-Run from long-term/ when the BlueTopo source files change (same files the map's depth layer uses):
+Run from long-term/ when the source files change (same files the map's depth layer uses):
     pip install rasterio numpy shapely pyproj scipy
-    python3 tools/build_net_depth.py /path/to/BlueTopo_*.tiff
+    python3 tools/build_net_depth.py "/path/to/BlueTopo_*.tiff" --laser "/path/to/2022_*_dem.tif"
 
 It reuses tools/build_depth.py for the source reading and the datum, so the depths match the map
-exactly: NOAA BlueTopo, depth below mean lower low water (MLLW) at Eastport, at low tide, one offset
-for the whole bay. Only cells 3-10 ft deep at low tide are kept, split into 1-ft bands (3-4 … 9-10).
+exactly: depth below mean lower low water (MLLW) at Eastport, at low tide, one offset for the whole
+bay. Only cells 3-10 ft deep at low tide are kept, split into 1-ft bands (3-4 … 9-10).
+
+--laser: NOAA's 2022 laser survey files. Since Dec 5, 2026 the map's depth layer lays that survey
+over BlueTopo (build_depth.read_merged); give --laser here to build this folder the same way.
+Without it the build is BlueTopo alone, as the folder was on Nov 28, 2026, and the README says so.
+THE FOLDER IN THE REPO HAS NOT BEEN REBUILT WITH --laser YET (see data/net-depth/README.md).
 
 Writes long-term/data/net-depth/:
     net-depth.json              metadata, the area of each 1-ft band, and each band's area near every
@@ -15,7 +20,7 @@ Writes long-term/data/net-depth/:
     grid.csv                    sampled points: lat, lon, low tide ft, high tide ft, shore mi, band ft
     README.md                   what the columns mean and the caveats
 """
-import csv, glob, json, math, os, sys
+import argparse, csv, glob, json, math, os, sys
 import numpy as np
 import rasterio
 from rasterio.features import shapes, rasterize
@@ -49,9 +54,14 @@ def band_label(lo):
 
 
 def main():
-    paths = sorted({p for s in sys.argv[1:] for p in glob.glob(s)})
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sources", nargs="+")
+    ap.add_argument("--laser", default="")
+    args = ap.parse_args()
+    paths = sorted({p for s in args.sources for p in glob.glob(s)})
+    laser_paths = sorted(glob.glob(args.laser)) if args.laser else []
     if not paths:
-        sys.exit("Usage: build_net_depth.py /path/to/BlueTopo_*.tiff")
+        sys.exit('Usage: build_net_depth.py "/path/to/BlueTopo_*.tiff" --laser "/path/to/2022_*_dem.tif"')
 
     geo = json.load(open(os.path.join(bd.DATA, "geo.json")))
     bounds_m = bd.clip_area(geo).bounds
@@ -59,9 +69,12 @@ def main():
     to_ll = Transformer.from_crs(3857, 4326, always_xy=True).transform
 
     print(f"{len(paths)} source files, reading at zoom {ZMAX}…")
-    _, tfm, elev = bd.read_sources(paths, bounds_m, ZMAX)   # metres above MLLW, NaN where no data
-    inside = bd.bay_mask(geo, tfm, elev.shape)
-    elev[~inside] = np.nan
+    if laser_paths:                                          # as the map's depth layer is built
+        _, tfm, elev, _, inside = bd.read_merged(paths, laser_paths, geo, bounds_m, ZMAX)
+    else:                                                    # BlueTopo alone
+        _, tfm, elev, _ = bd.read_sources(paths, bounds_m, ZMAX)   # metres above MLLW, NaN where no data
+        inside = bd.bay_mask(geo, tfm, elev.shape)
+        elev[~inside] = np.nan
 
     lat_mid = (bounds_m_to_ll(bounds_m, to_ll))
     ground_res = bd.res_at(ZMAX) * math.cos(math.radians(lat_mid))
@@ -122,7 +135,9 @@ def main():
     e, n = to_ll(bounds_m[2], bounds_m[3])
     meta = {
         "what": "Cobscook Bay depth 3-10 ft at low tide, in 1-ft bands, for choosing net spots. Not shown on the map; not for navigation.",
-        "source": "NOAA BlueTopo (NOAA multibeam surveys, lidar and older soundings).",
+        "source": ("NOAA's 2022 laser survey read at 1 m, and NOAA BlueTopo where the laser has no reading." if laser_paths
+                   else "NOAA BlueTopo (NOAA multibeam surveys, lidar and older soundings)."),
+        "laserFiles": len(laser_paths),
         "checked": bd.CHECKED,
         "files": [os.path.basename(p) for p in paths],
         "datum": {"name": "MLLW", "navd88AboveMllwM": bd.NAVD88_ABOVE_MLLW,
@@ -136,7 +151,8 @@ def main():
         "sourceCellM": round(bd.res_at(ZMAX) * math.cos(math.radians(lat_mid)), 1),
         "gridSpacingM": round(stride * ground_res, 1),
         "bounds": [[round(s, 5), round(w, 5)], [round(n, 5), round(e, 5)]],
-        "accuracyNote": "NOAA rates most shallow BlueTopo cells accurate to about 3-4 ft; about a quarter is rougher. Treat a band as a guide, not a survey.",
+        "accuracyNote": ("NOAA rates the laser survey good to about 3 ft, so a 1-ft band is a guide, not a survey." if laser_paths
+                         else "NOAA rates most shallow BlueTopo cells accurate to about 3-4 ft; about a quarter is rougher. Treat a band as a guide, not a survey."),
         "totalAcres3to10": total_acres,
         "gridRows": rows,
         "bands": band_info,
@@ -206,13 +222,21 @@ def write_grid(sel, bi, depth_ft, shore_m, tfm, to_ll, stride):
     return int(ys.size)
 
 
+OLD_NOTE = """
+**Caution: this is BlueTopo alone.** BlueTopo leaves out the laser survey over the south and west
+of the bay, and since Dec 5, 2026 the map's depth layer is built from the laser survey itself. Build
+this folder with `--laser` to match it. For the ground that dries and the water 0 to 3 ft deep, use
+`data/netting/shore-depth/`.
+"""
+
+
 def write_readme(meta):
     b = "\n".join(f"- **{x['loFt']}–{x['hiFt']} ft:** {x['acres']} acres" for x in meta["bands"])
     text = f"""# Net-depth data: 3–10 ft at low tide
 
 Detailed depth for Cobscook Bay in the 3–10 ft range, for picking where to set a net. This is **not**
 shown on the map and is **not for navigation**. Source checked {meta['checked']}.
-
+{"" if meta.get("laserFiles") else OLD_NOTE}
 ## What's here
 
 - `net-depth.json` — this dataset's metadata, the area of each 1-ft band, and each band's area within
@@ -240,7 +264,7 @@ shown on the map and is **not for navigation**. Source checked {meta['checked']}
   rough worst case: a spot reading 3 ft at low tide may be nearly dry on a spring low.
 - {meta['accuracyNote']}
 - Source: {meta['source']} Built by `tools/build_net_depth.py` from the BlueTopo files
-  ({', '.join(meta['files'])}).
+  ({', '.join(meta['files'])}){f" and {meta['laserFiles']} laser survey files" if meta.get("laserFiles") else ""}.
 
 ## Area in each band
 

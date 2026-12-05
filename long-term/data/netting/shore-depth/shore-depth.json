@@ -1,0 +1,578 @@
+{
+ "what": "Cobscook Bay's shore at low tide: the ground that dries, and the water 0 to 3 ft deep. The same cells as the map's depth layer. Not for navigation.",
+ "source": "NOAA's 2022 laser survey read at 1 m, and NOAA BlueTopo where the laser has no reading.",
+ "checked": "2026-12-05",
+ "replaces": "Any dries or 0-3 ft figure read off the depth map before Dec 5, 2026 (BlueTopo alone).",
+ "files": {
+  "blueTopo": [
+   "BlueTopo_BH54P5HM_20260831.tiff",
+   "BlueTopo_BH54Q5HL_20260727.tiff",
+   "BlueTopo_BH54Q5HM_20260727.tiff",
+   "BlueTopo_BH54Q5HN_20260727.tiff",
+   "BlueTopo_BH54R5HL_20260727.tiff",
+   "BlueTopo_BH54R5HM_20260727.tiff",
+   "BlueTopo_BH54R5HN_20260727.tiff",
+   "BlueTopo_BH54S5HL_20260727.tiff",
+   "BlueTopo_BH54S5HM_20260727.tiff",
+   "BlueTopo_BH54S5HN_20260727.tiff"
+  ],
+  "laser": [
+   "2022_640000e_4965000n_dem.tif",
+   "2022_640000e_4970000n_dem.tif",
+   "2022_640000e_4975000n_dem.tif",
+   "2022_640000e_4980000n_dem.tif",
+   "2022_640000e_4985000n_dem.tif",
+   "2022_645000e_4965000n_dem.tif",
+   "2022_645000e_4970000n_dem.tif",
+   "2022_645000e_4975000n_dem.tif",
+   "2022_645000e_4980000n_dem.tif",
+   "2022_645000e_4985000n_dem.tif",
+   "2022_650000e_4965000n_dem.tif",
+   "2022_650000e_4970000n_dem.tif",
+   "2022_650000e_4975000n_dem.tif",
+   "2022_650000e_4980000n_dem.tif",
+   "2022_650000e_4985000n_dem.tif",
+   "2022_655000e_4965000n_dem.tif",
+   "2022_655000e_4970000n_dem.tif",
+   "2022_655000e_4975000n_dem.tif",
+   "2022_655000e_4980000n_dem.tif",
+   "2022_655000e_4985000n_dem.tif"
+  ]
+ },
+ "datum": {
+  "name": "MLLW",
+  "navd88AboveMllwM": 3.029,
+  "mhwFt": 18.8,
+  "mhhwFt": 19.3,
+  "springLowDropFt": 3.5,
+  "station": "Eastport 8410140"
+ },
+ "lowTide": "lowTideFt is the water depth at an average low tide (mean lower low water, the chart's zero). Negative means the ground stands that many feet above the water then: it is dry.",
+ "cellM": 3.4,
+ "gridSpacingM": 33.8,
+ "gridRows": 33973,
+ "bounds": [
+  [
+   44.80679,
+   -67.2243
+  ],
+  [
+   44.96911,
+   -66.98437
+  ]
+ ],
+ "measuredBy": {
+  "laser": "NOAA's laser survey of October 2022, read at 1 m. Measured.",
+  "sonar": "NOAA sonar survey, 2010. Measured.",
+  "blended": "A survey as blended into NOAA BlueTopo at 4 m (mostly the same 2022 laser survey). Measured.",
+  "old": "Soundings of 1866 to 1890 and NOAA's filling between them. A guess.",
+  "none": "Filled in by NOAA with no survey. A guess."
+ },
+ "bands": [
+  {
+   "band": "dries 0-3",
+   "aboveLowTideFt": [
+    0,
+    3
+   ],
+   "label": "dries, 0-3 ft above low tide",
+   "acres": 1944.0,
+   "km2": 7.87
+  },
+  {
+   "band": "dries 3-6",
+   "aboveLowTideFt": [
+    3,
+    6
+   ],
+   "label": "dries, 3-6 ft above low tide",
+   "acres": 1836.8,
+   "km2": 7.43
+  },
+  {
+   "band": "dries 6-10",
+   "aboveLowTideFt": [
+    6,
+    10
+   ],
+   "label": "dries, 6-10 ft above low tide",
+   "acres": 2124.7,
+   "km2": 8.6
+  },
+  {
+   "band": "dries 10-15",
+   "aboveLowTideFt": [
+    10,
+    15
+   ],
+   "label": "dries, 10-15 ft above low tide",
+   "acres": 1277.1,
+   "km2": 5.17
+  },
+  {
+   "band": "dries 15+",
+   "aboveLowTideFt": [
+    15,
+    19.3
+   ],
+   "label": "dries, 15+ ft above low tide",
+   "acres": 749.3,
+   "km2": 3.03
+  },
+  {
+   "band": "0-1",
+   "loFt": 0,
+   "hiFt": 1,
+   "label": "0-1 ft deep at low tide",
+   "acres": 582.6,
+   "km2": 2.36
+  },
+  {
+   "band": "1-2",
+   "loFt": 1,
+   "hiFt": 2,
+   "label": "1-2 ft deep at low tide",
+   "acres": 558.2,
+   "km2": 2.26
+  },
+  {
+   "band": "2-3",
+   "loFt": 2,
+   "hiFt": 3,
+   "label": "2-3 ft deep at low tide",
+   "acres": 544.9,
+   "km2": 2.21
+  }
+ ],
+ "polygons": {
+  "note": "Patches under 500 m2 are left out of the polygons and their edges are smoothed to about 6 m, so take areas from bands, blocks.csv or places, not from the polygons.",
+  "files": [
+   {
+    "file": "bands/dries.geojson",
+    "height": "low",
+    "aboveLowTideFt": [
+     0,
+     3
+    ],
+    "acres": 1944.0,
+    "polygons": 537
+   },
+   {
+    "file": "bands/dries.geojson",
+    "height": "mid",
+    "aboveLowTideFt": [
+     3,
+     10
+    ],
+    "acres": 3961.5,
+    "polygons": 304
+   },
+   {
+    "file": "bands/dries.geojson",
+    "height": "high",
+    "aboveLowTideFt": [
+     10,
+     19.3
+    ],
+    "acres": 2026.4,
+    "polygons": 461
+   },
+   {
+    "file": "bands/0-1ft.geojson",
+    "loFt": 0,
+    "hiFt": 1,
+    "acres": 582.6,
+    "polygons": 421
+   },
+   {
+    "file": "bands/1-2ft.geojson",
+    "loFt": 1,
+    "hiFt": 2,
+    "acres": 558.2,
+    "polygons": 389
+   },
+   {
+    "file": "bands/2-3ft.geojson",
+    "loFt": 2,
+    "hiFt": 3,
+    "acres": 544.9,
+    "polygons": 371
+   }
+  ]
+ },
+ "blocks": {
+  "file": "blocks.csv",
+  "rows": 2154,
+  "note": "Blocks of 64 by 64 cells, about 217 m across. row and col are the ones spot-data/depth-map-trust.csv uses."
+ },
+ "howMeasured": {
+  "dries": {
+   "km2": 32.1,
+   "acres": 7931.9,
+   "laserPct": 94.7,
+   "sonarPct": 0.0,
+   "blendedPct": 1.7,
+   "oldPct": 2.5,
+   "nonePct": 1.2
+  },
+  "0-3": {
+   "km2": 6.82,
+   "acres": 1685.7,
+   "laserPct": 95.0,
+   "sonarPct": 0.3,
+   "blendedPct": 1.5,
+   "oldPct": 2.2,
+   "nonePct": 1.0
+  },
+  "dries 0-3": {
+   "acres": 1944.0,
+   "laserPct": 92.3,
+   "sonarPct": 0.0,
+   "blendedPct": 2.0,
+   "oldPct": 4.4,
+   "nonePct": 1.2
+  },
+  "dries 3-6": {
+   "acres": 1836.8,
+   "laserPct": 89.9,
+   "sonarPct": 0.0,
+   "blendedPct": 3.7,
+   "oldPct": 4.2,
+   "nonePct": 2.2
+  },
+  "dries 6-10": {
+   "acres": 2124.7,
+   "laserPct": 96.4,
+   "sonarPct": 0.0,
+   "blendedPct": 1.1,
+   "oldPct": 1.5,
+   "nonePct": 1.0
+  },
+  "dries 10-15": {
+   "acres": 1277.1,
+   "laserPct": 99.3,
+   "sonarPct": 0.0,
+   "blendedPct": 0.0,
+   "oldPct": 0.2,
+   "nonePct": 0.4
+  },
+  "dries 15+": {
+   "acres": 749.3,
+   "laserPct": 99.5,
+   "sonarPct": 0.0,
+   "blendedPct": 0.1,
+   "oldPct": 0.0,
+   "nonePct": 0.5
+  }
+ },
+ "bareGroundByTide": {
+  "note": "Acres of the bay's bed standing above the water when the tide is at tideFt (feet above mean lower low water). Geometry only: every surveyed cell below mean higher high water, counted bare when it is higher than the tide.",
+  "rows": [
+   {
+    "tideFt": -3.5,
+    "bareAcres": 9864.0
+   },
+   {
+    "tideFt": -3.0,
+    "bareAcres": 9617.7
+   },
+   {
+    "tideFt": -2.5,
+    "bareAcres": 9349.0
+   },
+   {
+    "tideFt": -2.0,
+    "bareAcres": 9072.7
+   },
+   {
+    "tideFt": -1.5,
+    "bareAcres": 8794.4
+   },
+   {
+    "tideFt": -1.0,
+    "bareAcres": 8514.5
+   },
+   {
+    "tideFt": -0.5,
+    "bareAcres": 8230.9
+   },
+   {
+    "tideFt": 0.0,
+    "bareAcres": 7931.9
+   },
+   {
+    "tideFt": 0.5,
+    "bareAcres": 7616.8
+   },
+   {
+    "tideFt": 1.0,
+    "bareAcres": 7286.8
+   },
+   {
+    "tideFt": 1.5,
+    "bareAcres": 6942.7
+   },
+   {
+    "tideFt": 2.0,
+    "bareAcres": 6618.8
+   },
+   {
+    "tideFt": 2.5,
+    "bareAcres": 6295.2
+   },
+   {
+    "tideFt": 3.0,
+    "bareAcres": 5987.9
+   },
+   {
+    "tideFt": 3.5,
+    "bareAcres": 5689.8
+   },
+   {
+    "tideFt": 4.0,
+    "bareAcres": 5378.6
+   },
+   {
+    "tideFt": 4.5,
+    "bareAcres": 5066.0
+   },
+   {
+    "tideFt": 5.0,
+    "bareAcres": 4770.6
+   },
+   {
+    "tideFt": 5.5,
+    "bareAcres": 4463.0
+   },
+   {
+    "tideFt": 6.0,
+    "bareAcres": 4151.1
+   },
+   {
+    "tideFt": 6.5,
+    "bareAcres": 3843.7
+   },
+   {
+    "tideFt": 7.0,
+    "bareAcres": 3539.6
+   },
+   {
+    "tideFt": 7.5,
+    "bareAcres": 3234.2
+   },
+   {
+    "tideFt": 8.0,
+    "bareAcres": 2944.8
+   },
+   {
+    "tideFt": 8.5,
+    "bareAcres": 2689.6
+   },
+   {
+    "tideFt": 9.0,
+    "bareAcres": 2452.5
+   },
+   {
+    "tideFt": 9.5,
+    "bareAcres": 2229.6
+   },
+   {
+    "tideFt": 10.0,
+    "bareAcres": 2026.4
+   },
+   {
+    "tideFt": 10.5,
+    "bareAcres": 1840.4
+   },
+   {
+    "tideFt": 11.0,
+    "bareAcres": 1670.1
+   },
+   {
+    "tideFt": 11.5,
+    "bareAcres": 1517.7
+   },
+   {
+    "tideFt": 12.0,
+    "bareAcres": 1381.4
+   },
+   {
+    "tideFt": 12.5,
+    "bareAcres": 1259.8
+   },
+   {
+    "tideFt": 13.0,
+    "bareAcres": 1146.1
+   },
+   {
+    "tideFt": 13.5,
+    "bareAcres": 1038.9
+   },
+   {
+    "tideFt": 14.0,
+    "bareAcres": 938.1
+   },
+   {
+    "tideFt": 14.5,
+    "bareAcres": 842.2
+   },
+   {
+    "tideFt": 15.0,
+    "bareAcres": 749.3
+   },
+   {
+    "tideFt": 15.5,
+    "bareAcres": 660.1
+   },
+   {
+    "tideFt": 16.0,
+    "bareAcres": 572.9
+   },
+   {
+    "tideFt": 16.5,
+    "bareAcres": 486.8
+   },
+   {
+    "tideFt": 17.0,
+    "bareAcres": 399.1
+   },
+   {
+    "tideFt": 17.5,
+    "bareAcres": 311.0
+   },
+   {
+    "tideFt": 18.0,
+    "bareAcres": 221.6
+   },
+   {
+    "tideFt": 18.5,
+    "bareAcres": 131.2
+   },
+   {
+    "tideFt": 19.0,
+    "bareAcres": 44.5
+   }
+  ]
+ },
+ "places": {
+  "note": "Within 0.8 km of each named place on the map. Low, mid and high are feet above an average low tide: 0 to 3, 3 to 10, over 10. guessPct is the share of this ground whose depth is a guess (old soundings or no survey).",
+  "rows": [
+   {
+    "name": "Straight Bay",
+    "driesAcres": 212.7,
+    "driesLow0to3Acres": 70.2,
+    "driesMid3to10Acres": 91.7,
+    "driesHigh10upAcres": 50.9,
+    "water0to3Acres": 75.9,
+    "guessPct": 6.3
+   },
+   {
+    "name": "Dennys Bay",
+    "driesAcres": 101.3,
+    "driesLow0to3Acres": 37.2,
+    "driesMid3to10Acres": 46.6,
+    "driesHigh10upAcres": 17.5,
+    "water0to3Acres": 32.4,
+    "guessPct": 0.2
+   },
+   {
+    "name": "Whiting Bay",
+    "driesAcres": 86.3,
+    "driesLow0to3Acres": 20.8,
+    "driesMid3to10Acres": 41.2,
+    "driesHigh10upAcres": 24.2,
+    "water0to3Acres": 50.6,
+    "guessPct": 0.4
+   },
+   {
+    "name": "East Bay",
+    "driesAcres": 56.1,
+    "driesLow0to3Acres": 14.3,
+    "driesMid3to10Acres": 25.1,
+    "driesHigh10upAcres": 16.8,
+    "water0to3Acres": 26.6,
+    "guessPct": 9.4
+   },
+   {
+    "name": "South Bay",
+    "driesAcres": 35.8,
+    "driesLow0to3Acres": 10.1,
+    "driesMid3to10Acres": 14.6,
+    "driesHigh10upAcres": 11.1,
+    "water0to3Acres": 18.9,
+    "guessPct": 7.5
+   },
+   {
+    "name": "Cobscook Bay",
+    "driesAcres": 26.4,
+    "driesLow0to3Acres": 4.0,
+    "driesMid3to10Acres": 11.5,
+    "driesHigh10upAcres": 10.9,
+    "water0to3Acres": 5.0,
+    "guessPct": 9.0
+   },
+   {
+    "name": "Pennamaquan River",
+    "driesAcres": 15.6,
+    "driesLow0to3Acres": 5.3,
+    "driesMid3to10Acres": 6.6,
+    "driesHigh10upAcres": 3.7,
+    "water0to3Acres": 11.9,
+    "guessPct": 1.8
+   },
+   {
+    "name": "Johnson Bay",
+    "driesAcres": 13.6,
+    "driesLow0to3Acres": 4.6,
+    "driesMid3to10Acres": 6.1,
+    "driesHigh10upAcres": 3.0,
+    "water0to3Acres": 5.1,
+    "guessPct": 4.4
+   }
+  ]
+ },
+ "changedFromOldDepthMap": {
+  "note": "What the depth map of Nov 28, 2026 (BlueTopo alone) showed on the same cells. km2.",
+  "dries": {
+   "km2": 32.1,
+   "onTheOldDepthMapKm2": {
+    "above the highest tides": 1.89,
+    "dries": 29.62,
+    "0-3 ft": 0.24,
+    "3-10 ft": 0.33,
+    "deeper than 10 ft": 0.0,
+    "no depth": 0.02
+   },
+   "sameOnBothPct": 92.3
+  },
+  "0-3": {
+   "km2": 6.82,
+   "onTheOldDepthMapKm2": {
+    "above the highest tides": 0.03,
+    "dries": 0.98,
+    "0-3 ft": 5.55,
+    "3-10 ft": 0.27,
+    "deeper than 10 ft": 0.0,
+    "no depth": 0.0
+   },
+   "sameOnBothPct": 81.4
+  },
+  "3-10": {
+   "km2": 11.05,
+   "onTheOldDepthMapKm2": {
+    "above the highest tides": 0.01,
+    "dries": 0.09,
+    "0-3 ft": 0.74,
+    "3-10 ft": 10.2,
+    "deeper than 10 ft": 0.01,
+    "no depth": 0.0
+   },
+   "sameOnBothPct": 92.3
+  },
+  "threeToTenFt": {
+   "oldKm2": 11.89,
+   "newKm2": 11.05,
+   "inBothKm2": 10.2
+  }
+ }
+}
