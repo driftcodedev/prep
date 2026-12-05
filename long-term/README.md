@@ -415,6 +415,15 @@ is shown, so opening straight to Fishing doesn't download it.
   stay all year, each season assumes nothing was taken earlier, so their seasons must never be
   added together. `HERRING_CATCH` holds the bay's 1947–58 herring catches, which set herring's
   seasons. Active adults fed a year = calories ÷ 3,000 a day ÷ 365.
+- **Mackerel (Dec 5, 2026):** Brett asked whether mackerel could go from a 2 to a 3. It can't yet:
+  nothing counts mackerel in the bay (NOAA's Anna Mercer confirmed it), the food-web model's figure
+  is a round one, and the Canadian trawl next door gives only a floor that is 3–13 times under it.
+  The working is in the comment above the mackerel entry in `tools/fishing_model.py` and in `METHOD`.
+  May–June was lowered from 25% to 3% of the July–August peak to match local timing records (the bay
+  survey, the tag records and the Eastport angler count); the other seasons kept their pounds. The
+  season table on the README button's "nov-dec-food-shortage" page repeats the season totals, so
+  update it (and run `npm run readme`) whenever a species' numbers change. A 3 would need a real
+  count; Fisheries and Oceans Canada tags mackerel next door and runs that trawl.
 - **Words:** `data/fishing-notes.js` holds the page text, the 1–5 confidence scale, species notes
   (size, gear, rules, safety), one color per species, the method and the sources.
 - **Pictures:** `PHOTOS` in `data/fishing-notes.js` gives each species one or more pictures from

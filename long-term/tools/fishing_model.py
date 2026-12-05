@@ -134,9 +134,24 @@ SP = [
     dict(id="herring", name="Atlantic herring", short="herring", group="fish", conf=3,
          lb=from_avg(HERRING_AVG_LB, HERRING_SEASON), meat=0.6, kcal=717,
          source="Middle of three separate methods; seasons from the bay's 1947–58 catches"),
+    # One method: the food-web model's input (1,334 kg per sq km), a round figure: exactly twice its cod
+    # family's and half its flounders'. It credits the bay's net survey, which caught 16 mackerel in
+    # three years; its authors say mackerel outswam the nets. July-August is 3x the model's year-round
+    # average, September-October 70% of the peak and November-December 5%, as before.
+    # May-June was 25% of the peak until Dec 5, 2026. Local timing records put it near 3%: the bay
+    # survey caught no mackerel in May or June (2011-13); tagged mackerel were heard 329 times in
+    # May-June against 10,878 in July-August (2022-25); Eastport anglers ran 1-2 a day in June and
+    # 43-63 in August, arriving in mid July when the mackerel did (2007). Only May-June changed.
+    # Checked Dec 5, 2026 against the Canadian trawl next door (2013-19: mackerel in 41 of 156 tows,
+    # 0.449 kg a tow in July-August and 0.666 in September-October). Sized like the lobster that is
+    # 6,100 and 9,100 lb, but a bottom net fishes only the bottom few feet of water about 48 m deep.
+    # Scaling each tow by depth / net opening (1.5-3 m assumed; not published), with every fish in the
+    # net's path caught, gives 71,000-141,000 lb in July-August and 116,000-233,000 in September-
+    # October: floors, 3-13x under the model. So the model is believable but unconfirmed; still a 2.
+    # Nobody else counts mackerel here (NOAA's Anna Mercer confirmed it, Nov 30, 2026).
     dict(id="mackerel", name="Atlantic mackerel", short="mackerel", group="fish", conf=2,
-         lb=from_avg(1334 * MODEL_LB, [0, 0, 25, 100, 70, 5]), meat=0.5, kcal=930,
-         source="Bay food-web model only; nothing else counts mackerel in the bay"),
+         lb=from_peak(3 * 1334 * MODEL_LB, [0, 0, 3, 100, 70, 5]), meat=0.5, kcal=930,
+         source="Bay food-web model only: a round figure, and nothing counts mackerel in the bay. May–June follows local records of when they arrive"),
     # One method: the food-web model's input, which cites a Cobscook rockweed study (Ugarte 2010) but
     # gives no working, and is a round figure (1 g dry weight per sq m). Typical shore densities would
     # give several times more. Maine landed 455,000 lb in 2021, over 90% in Washington County, but
@@ -266,7 +281,7 @@ def write_js(path):
            "//   kcalPerLb   calories in a pound of meat",
            "//   confidence  1 to 5 (see CONFIDENCE in data/fishing-notes.js)",
            "",
-           'export const FISH_CHECKED = "2026-11-27";',
+           'export const FISH_CHECKED = "2026-12-05";',
            "",
            f"// Calories an active adult needs in a year ({ADULT_KCAL_DAY:,} a day).",
            f"export const ADULT_KCAL_YEAR = {ADULT_KCAL_DAY * 365};",

@@ -326,9 +326,9 @@ test("the scores agreed for each species", () => {
 
 test("season totals match the sources-check doc", () => {
   const millionsBySeason = [0, 1, 2, 3, 4, 5].map((b) => Math.round(seasonTotal(SPECIES, "kcal", b) / 1e6));
-  assert.deepEqual(millionsBySeason, [958, 986, 1084, 1698, 2661, 1045]);
+  assert.deepEqual(millionsBySeason, [958, 986, 989, 1698, 2661, 1045]);
   const fed = [0, 1, 2, 3, 4, 5].map((b) => fedText(seasonTotal(SPECIES, "kcal", b)));
-  assert.deepEqual(fed, ["870", "900", "990", "1,550", "2,430", "950"]);
+  assert.deepEqual(fed, ["870", "900", "900", "1,550", "2,430", "950"]);
   assert.ok(Math.abs(adultsFed(1095000) - 1) < 1e-9);
   const herring = SPECIES.find((sp) => sp.id === "herring");
   assert.deepEqual(herring.lb.map((v) => Math.round(v / 1000)), [0, 0, 302, 1107, 3580, 410]);
@@ -559,12 +559,12 @@ test("netting: only species you can net with a target season, every season shown
   assert.ok(!tbl.includes('id="ltf-d-'), "the notes rows use the Netting ids");
   // Herring first when sorted by Sep–Oct.
   assert.ok(tbl.indexOf('data-pick="herring"') < tbl.indexOf('data-pick="mackerel"'));
-  // The foot adds up only the target cells: May–Jun herring 130 + mackerel 108 + alewives 47 = 285.
+  // The foot adds up only the target cells: May–Jun herring 130 + mackerel 13 + alewives 47 = 190.
   const sum = (b) => ["herring", "mackerel", "alewives"].reduce((s, id) => s + (isPicked(picks, id, b) ? SPECIES.find((sp) => sp.id === id).kcal[b] : 0), 0);
   assert.equal(targetTotal(rows, picks, "kcal", 2), sum(2));
-  assert.equal(millions(sum(2)), "285");
+  assert.equal(millions(sum(2)), "190");
   assert.equal(targetTotal(rows, picks, "kcal", 0), 0);
-  assert.match(tbl, /Your netting targets<\/th><td>–<\/td><td>–<\/td><td>285<\/td><td>907<\/td><td class="is-on">1,842<\/td><td>177<\/td>/);
+  assert.match(tbl, /Your netting targets<\/th><td>–<\/td><td>–<\/td><td>190<\/td><td>907<\/td><td class="is-on">1,842<\/td><td>177<\/td>/);
   assert.match(tbl, /Active adults fed a year, if all were caught/);
   // % of season is still the share of the whole bay's season, as on the Fishing tab.
   const col = drawTable({ measure: "kcal", view: "col", picks }, 4, new Set(), SPECIES, SEASONS, { rows, idPrefix: "ltn-d-", sub: NET_GEAR, foot: "targets" });

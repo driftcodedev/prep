@@ -14,7 +14,7 @@
 //   kcalPerLb   calories in a pound of meat
 //   confidence  1 to 5 (see CONFIDENCE in data/fishing-notes.js)
 
-export const FISH_CHECKED = "2026-11-27";
+export const FISH_CHECKED = "2026-12-05";
 
 // Calories an active adult needs in a year (3,000 a day).
 export const ADULT_KCAL_YEAR = 1095000;
@@ -27,7 +27,7 @@ export const HERRING_CATCH = {"years": [[1947, 49000], [1948, 5043325], [1949, 1
 
 export const SPECIES = [
   {"id": "herring", "name": "Atlantic herring", "short": "herring", "group": "fish", "confidence": 3, "weight": "live", "meatShare": 0.6, "kcalPerLb": 717, "lb": [0, 0, 302400, 1107000, 3580200, 410400], "kcal": [0, 0, 130092000, 476231000, 1540202000, 176554000], "source": "Middle of three separate methods; seasons from the bay's 1947–58 catches"},
-  {"id": "mackerel", "name": "Atlantic mackerel", "short": "mackerel", "group": "fish", "confidence": 2, "weight": "live", "meatShare": 0.5, "kcalPerLb": 930, "lb": [0, 0, 231599, 926395, 648476, 46320], "kcal": [0, 0, 107693000, 430774000, 301542000, 21539000], "source": "Bay food-web model only; nothing else counts mackerel in the bay"},
+  {"id": "mackerel", "name": "Atlantic mackerel", "short": "mackerel", "group": "fish", "confidence": 2, "weight": "live", "meatShare": 0.5, "kcalPerLb": 930, "lb": [0, 0, 27792, 926395, 648476, 46320], "kcal": [0, 0, 12923000, 430774000, 301542000, 21539000], "source": "Bay food-web model only: a round figure, and nothing counts mackerel in the bay. May–June follows local records of when they arrive"},
   {"id": "periwinkles", "name": "Periwinkles", "short": "periwinkles", "group": "shellfish", "confidence": 2, "weight": "live", "meatShare": 0.16, "kcalPerLb": 395, "lb": [1392856, 1474788, 1638654, 1638654, 1638654, 1474788], "kcal": [88028000, 93207000, 103563000, 103563000, 103563000, 93207000], "source": "Bay food-web model only: one rounded figure from a Cobscook rockweed study, with no second count"},
   {"id": "shellfish", "name": "Clams, mussels and other shellfish", "short": "clams and mussels", "group": "shellfish", "confidence": 3, "weight": "live", "meatShare": 0.2, "kcalPerLb": 390, "lb": [1371429, 1542857, 1714286, 1714286, 1714286, 1542857], "kcal": [106971000, 120343000, 133714000, 133714000, 133714000, 120343000], "source": "The least today's clam harvest needs (1.6 million lb a year on average); the food-web model gives 0.87–2.5 million"},
   {"id": "scallops", "name": "Sea scallops", "short": "scallops", "group": "shellfish", "confidence": 3, "weight": "meat", "meatShare": 1.0, "kcalPerLb": 313, "lb": [376300, 376300, 376300, 376300, 376300, 376300], "kcal": [117782000, 117782000, 117782000, 117782000, 117782000, 117782000], "source": "State dredge survey, fall 2015: 376,300 lb of harvestable meat, the last bay total DMR published (2012–15 ran 376,000–636,000). Legal scallops have fallen since 2021"},

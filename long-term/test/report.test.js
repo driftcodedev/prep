@@ -45,8 +45,8 @@ test("the fishing part: calories and pounds by season, a ring per season, and ev
   assert.equal(rings.items[4].sub, "A year's food for about 2,430 active adults");
   const cal = blocks.find((b) => b.t === "table" && b.head.at(-1) === "Sure (1–5)");
   assert.equal(cal.rows.length, SPECIES.length + 2);
-  assert.deepEqual(cal.rows.at(-2).slice(1, 7).map((c) => c.text), ["958", "986", "1,084", "1,698", "2,661", "1,045"]);
-  assert.deepEqual(cal.rows.at(-1).slice(1, 7).map((c) => c.text), ["870", "900", "990", "1,550", "2,430", "950"]);
+  assert.deepEqual(cal.rows.at(-2).slice(1, 7).map((c) => c.text), ["958", "986", "989", "1,698", "2,661", "1,045"]);
+  assert.deepEqual(cal.rows.at(-1).slice(1, 7).map((c) => c.text), ["870", "900", "900", "1,550", "2,430", "950"]);
   assert.ok(keepsWithNext({ t: "h3" }, cal), "the calories table stays with its heading");
   const lb = blocks.find((b) => b.t === "table" && b.head.at(-1) === "Where the number comes from");
   assert.equal(lb.rows.length, SPECIES.length);

@@ -137,12 +137,12 @@ export const PAGES = [
 <tr><th>Season</th><th>Calories (millions)</th><th>Adults fed a year, if all were caught</th><th>Without urchins</th></tr>
 <tr><td>January–February</td><td>958</td><td>about 870</td><td>about 300</td></tr>
 <tr><td>March–April</td><td>986</td><td>about 900</td><td>about 320</td></tr>
-<tr><td>May–June</td><td>1,084</td><td>about 990</td><td>about 670</td></tr>
+<tr><td>May–June</td><td>989</td><td>about 900</td><td>about 580</td></tr>
 <tr><td>July–August</td><td>1,698</td><td>about 1,550</td><td>about 1,230</td></tr>
 <tr><td>September–October</td><td>2,661</td><td>about 2,430</td><td>about 2,110</td></tr>
 <tr><td>November–December</td><td>1,045</td><td>about 950</td><td>about 510</td></tr>
 </table>
-<p>The lean stretch runs from November to June, at about 870–990, and January–February is the lowest. Urchins are about two-thirds of the winter numbers, because their roe is fullest from December to April, and about half of November–December's. Urchins score only 2 out of 5 for how sure the number is (it could be off 3–10 times), so the "without urchins" column is the cautious reading: on that reading January–April is far the leanest.</p>
+<p>The lean stretch runs from November to June, at about 870–950, and January–February is the lowest. Urchins are about two-thirds of the winter numbers, because their roe is fullest from December to April, and about half of November–December's. Urchins score only 2 out of 5 for how sure the number is (it could be off 3–10 times), so the "without urchins" column is the cautious reading: on that reading January–April is far the leanest.</p>
 <h3>Fall is the peak, and it doesn't keep</h3>
 <p>September–October holds almost 3 times what January–February does, and 7 times as much without urchins. More than half of it is herring, with urchins and mackerel next, and herring and mackerel leave the bay by winter. Smoking and salting the fall catch is what carries a household into spring. Herring also swings a lot from year to year: the bay's catch ran from 49,000 lb (1947) to over 6 million lb (1954).</p>
 <h3>Catching it all works only once</h3>
