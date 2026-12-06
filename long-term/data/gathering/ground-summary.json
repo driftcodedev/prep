@@ -3062,5 +3062,182 @@
     "poundsPerAcre": 48
    }
   ]
+ },
+ "clamCountsOnFlats": {
+  "note": "The Downeast Institute's monitoring network, lower on the middle shore. Clams of every size, nearly all tiny. newClams are that year's young caught in boxes. Edmunds and Trescott joined in 2021; the 2022 spring and fall counts could not be read.",
+  "columns": [
+   "flat",
+   "town",
+   "year",
+   "springClamsPerSqFt",
+   "fallClamsPerSqFt",
+   "newClamsPerSqFt",
+   "greenCrabsInBoxes"
+  ],
+  "rows": [
+   [
+    "Gleason Cove",
+    "Perry (Passamaquoddy Bay side)",
+    2023,
+    7.64,
+    1.7,
+    115.91,
+    109.0
+   ],
+   [
+    "Gleason Cove",
+    "Perry (Passamaquoddy Bay side)",
+    2024,
+    3.82,
+    1.69,
+    24.6,
+    0.0
+   ],
+   [
+    "Half Moon Cove",
+    "Sipayik's site",
+    2023,
+    0.0,
+    0.43,
+    10.81,
+    2.0
+   ],
+   [
+    "Half Moon Cove",
+    "Sipayik's site",
+    2024,
+    0.85,
+    0.85,
+    0.62,
+    0.0
+   ],
+   [
+    "Williams (Hallowell) Island",
+    "Edmunds",
+    2022,
+    null,
+    null,
+    17.91,
+    null
+   ],
+   [
+    "Williams (Hallowell) Island",
+    "Edmunds",
+    2023,
+    0.0,
+    0.0,
+    0.26,
+    0.0
+   ],
+   [
+    "Williams (Hallowell) Island",
+    "Edmunds",
+    2024,
+    0.0,
+    0.43,
+    0.56,
+    0.0
+   ],
+   [
+    "Marion Cove",
+    "Trescott",
+    2022,
+    null,
+    null,
+    7.03,
+    null
+   ],
+   [
+    "Marion Cove",
+    "Trescott",
+    2023,
+    0.0,
+    0.85,
+    11.94,
+    16.0
+   ],
+   [
+    "Marion Cove",
+    "Trescott",
+    2024,
+    2.97,
+    0.42,
+    1.28,
+    0.0
+   ],
+   [
+    "Burnt Cove",
+    "Edmunds",
+    2022,
+    null,
+    null,
+    4.07,
+    null
+   ],
+   [
+    "Burnt Cove",
+    "Edmunds",
+    2023,
+    0.0,
+    0.0,
+    3.43,
+    0.0
+   ],
+   [
+    "Burnt Cove",
+    "Edmunds",
+    2024,
+    1.69,
+    0.85,
+    2.1,
+    0.0
+   ]
+  ],
+  "sources": [
+   [
+    "2024 results (Downeast Institute)",
+    "https://downeastinstitute.org/wp-content/uploads/2022/09/crmn-technical-report2024_final6.27.25.pdf"
+   ],
+   [
+    "2020-23 results (Downeast Institute, kept by the Town of Brunswick)",
+    "https://www.brunswickme.gov/DocumentCenter/View/9806"
+   ]
+  ]
+ },
+ "openWaterAndSteepness": {
+  "note": "longestOpenWaterMi is the longest straight run of water from a block at an average high tide, on the depth map: the more open water, the bigger the waves a wind can build. steepnessFtPer100Ft is the usual rise of the ground between a block's drying points and the high-water line. Both are worked out from data already held (ourArithmetic).",
+  "aAcresByLongestOpenWater": {
+   "clams": {
+    "under a quarter mile": 284.7,
+    "a quarter to 1 mile": 1515.9,
+    "1 to 2 miles": 595.4,
+    "over 2 miles": 381.1
+   },
+   "mussels": {
+    "under a quarter mile": 37.7,
+    "a quarter to 1 mile": 335.5,
+    "1 to 2 miles": 163.1,
+    "over 2 miles": 138.2
+   },
+   "periwinkles": {
+    "under a quarter mile": 55.2,
+    "a quarter to 1 mile": 444.9,
+    "1 to 2 miles": 372.1,
+    "over 2 miles": 358.0
+   },
+   "urchins": {
+    "under a quarter mile": 7.4,
+    "a quarter to 1 mile": 73.8,
+    "1 to 2 miles": 133.5,
+    "over 2 miles": 115.7
+   }
+  },
+  "usualSteepnessFtPer100Ft": {
+   "clams": 8.1,
+   "mussels": 10.5,
+   "periwinkles": 9.2,
+   "urchins": 9.6
+  },
+  "blocksWithOpenWaterFigure": 2153
  }
 }

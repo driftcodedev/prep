@@ -234,3 +234,43 @@ test("gathering data: the second look: sightings, rockweed, tide windows, roads,
   const c = json("closures.json");
   assert.ok(c.townConservationClosures.lubec.includes("Lawrence Factory") && c.redTide.before.notes.length === 4);
 });
+
+test("gathering data: the fourth pass: water salt and temperature, conserved land, open water, leading blocks", () => {
+  const stations = csvRows("raw/water-salt-by-station-2021-2026.csv").rows;
+  assert.equal(stations.length, 57);
+  assert.equal(stations.reduce((n, r) => n + Number(r[4]), 0), 1974);
+  assert.equal(csvRows("raw/water-temperature-by-month-2021-2026.csv").rows.length, 12);
+  assert.equal(csvRows("raw/conserved-land-by-block.csv").rows.length, 2154);
+  assert.equal(csvRows("raw/conserved-land-on-the-shore.csv").rows.length, 45);
+  assert.equal(csvRows("raw/clam-counts-by-flat-2022-2024.csv").rows.length, 13);
+
+  const w = json("water-salt-and-temperature.json");
+  assert.match(w.what, /not used by the site/i);
+  assert.equal(w.salt.stations.length, 57);
+  assert.equal(w.salt.goFreshAtTimes[0].station, "ET060.00");
+  assert.equal(w.temperatureF.byMonth.length, 12);
+  const acres = Object.values(w.salt.urchinsAAcresByNearestStation).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(acres - json("ground-summary.json").foods.urchins.aAcres) < 5);
+
+  const land = json("conserved-land.json");
+  assert.equal(land.holdings.length, 45);
+  assert.equal(land.holdings[0][0], "Moosehorn National Wildlife Refuge");
+  assert.equal(land.holdings.filter((h) => /family name left out/.test(h[0])).length, 3);
+  assert.deepEqual(Object.keys(land.pctOfAAcresWithin500ftOfConservedLand), ["clams", "mussels", "periwinkles", "urchins"]);
+
+  const blocks = csvRows("ground-by-block.csv");
+  const col = (name) => blocks.head.indexOf(name);
+  for (const c of ["nearestConservedLandFt", "nearestConservedLandOpenToAllFt", "saltStation", "saltMean", "saltLowTenth", "longestOpenWaterMi", "openWaterFrom", "steepnessFtPer100Ft"]) assert.ok(col(c) > 0, c);
+  assert.ok(blocks.rows.every((r) => Number(r[col("nearestConservedLandOpenToAllFt")]) >= Number(r[col("nearestConservedLandFt")])));
+  assert.ok(blocks.rows.filter((r) => r[col("longestOpenWaterMi")] !== "").length > 2100);
+  assert.ok(blocks.rows.every((r) => ["", "N", "NE", "E", "SE", "S", "SW", "W", "NW"].includes(r[col("openWaterFrom")])));
+
+  const lead = csvRows("leading-blocks.csv");
+  assert.equal(lead.rows.length, 100);
+  assert.deepEqual([...new Set(lead.rows.map((r) => r[0]))], ["clams", "mussels", "periwinkles", "urchins"]);
+  assert.ok(lead.rows.every((r) => r[lead.head.indexOf("airPhoto2009")].startsWith("https://gis.maine.gov/image/rest/services/Coastal/")));
+
+  const s = json("ground-summary.json");
+  assert.equal(s.clamCountsOnFlats.rows.length, 13);
+  assert.ok(s.openWaterAndSteepness.aAcresByLongestOpenWater.clams["a quarter to 1 mile"] > 1000);
+});

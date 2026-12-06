@@ -38,6 +38,16 @@ Brett wants to find the best spots to gather three foods on ground he can work o
   - Each block's distance to a road, its nearby current, and how far its ground lies from the
     high-water line. Each house for sale set against the A ground.
   - Red tide before now, Lubec's own closures, and clams landed per acre.
+- **Dec 5, 2026, fourth pass, at Brett's word:** a last desk pass before choosing spots.
+  - How salty and how cold the water is at 57 shore stations. The heads of the arms go fresh at
+    times, which counts against urchins there.
+  - Clam counts for 2023 beside 2024 on the same five flats.
+  - Conserved land on the shore: 90 holdings, and each block's distance to the nearest.
+  - Open water and steepness for each block, worked out from the depth map.
+  - `leading-blocks.csv`: the 25 leading blocks for each food with every measure and an air photo link.
+- **Rules are left out, at Brett's word (Dec 5, 2026).** Licenses, limits and seasons could change if
+  the grid were down, so they are not looked up and not used in A or B. Pollution and red tide stay
+  in as health facts. Who may walk on conserved land is recorded as listed and not used.
 - **Not done, at Brett's word:** nothing is on the map or the site. The map's **Gathering spots**
   tab is still empty. Shading, and filters for the three, come later.
 - **Not checked on the ground.** A and B come from old maps. No one has counted any of the three
@@ -80,6 +90,16 @@ data. `findings.md` and this README are kept by hand.
   current, rockweed and sightings; `ground-summary.json` has `gettingThere`, `currents`,
   `twoMapsOfLedge` and `clamLandingsPerAcre_ourArithmetic`; `closures.json` has the towns' own
   closures and red tide before now.
+- `water-salt-and-temperature.json`: salt at each of 57 stations, the stations that go fresh, water
+  temperature by month, and the urchin ground by its nearest station.
+- `conserved-land.json`: the 45 conserved holdings that touch the most shore, and the share of each
+  food's A ground near conserved land.
+- `leading-blocks.csv`: the 25 leading blocks for each food, with acres, road, conserved land,
+  current, salt, open water, steepness, sightings, dive sites and a link to the state's 2009 air
+  photo. The place to start when picking test spots.
+- Added to the tables in the fourth pass: `ground-by-block.csv` has conserved-land distances, the
+  nearest water station and its salt, open water and steepness; `ground-summary.json` has
+  `clamCountsOnFlats` and `openWaterAndSteepness`.
 - `raw/`: what was pulled, as pulled. Its README says where each file came from. The build machine
   cannot reach those servers, so these files are the record.
 

@@ -68,6 +68,21 @@ box (44.80679 to 44.96911 N, 67.2243 to 66.98437 W) from
 - `tide-windows-eastport-2027.json`: worked out in the browser from NOAA's 6-minute predictions for
   2027 (87,600 readings).
 
+## Added in the fourth pass
+
+- `water-salt-by-station-2021-2026.csv` and `water-temperature-by-month-2021-2026.csv`: summed in
+  the browser from the 1,974 samples in the bay box in the state's shellfish water quality table
+  (DMRPublicHealth_Shellfish_Water_Quality_Data_view, table 0). Temperatures were turned from
+  Celsius to Fahrenheit; months are in Eastern Standard Time.
+- `conserved-land-on-the-shore.csv`: from Maine_Conserved_Lands_All, layer 0: 370 parcels near the
+  bay, 254 of them within 330 ft of a shore-depth point, grouped into 90 holdings by project,
+  holder and access. The 45 that touch the most shore are kept by name. Six names
+  that were a family's name had it taken out, as private people are not named here.
+- `conserved-land-by-block.csv`: each block's distance to the nearest conserved parcel, and to the
+  nearest the list marks "Allowed" (rounded to 100 ft, capped at 9,900).
+- `clam-counts-by-flat-2022-2024.csv`: typed from the Downeast Institute's 2024 report and its
+  2020-23 report. The 2020-23 appendix tables would not read, so only 2023 and the 2022 young are in.
+
 ## Not kept
 
 - Fish farm leases: already in `../places.json`.

@@ -28,7 +28,14 @@ import json
 import math
 import os
 import re
+import sys
 from collections import Counter, defaultdict
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_bay_lines as BL            # the depth map's bed heights, for open water
+from build_spot_photos import photo_url  # the state's 2009 air photo of a box round a point
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHORE = os.path.join(HERE, "..", "data", "netting", "shore-depth")
@@ -238,6 +245,39 @@ def main():
     sector_pts = Counter(p["sector"] for p in points)
     weed_rate = {s: int(w["harvestableShortTons"]) / (sector_rock[s] * ACRES_PER_POINT) for s, w in weed.items() if sector_rock[s]}
     sight = rows(os.path.join(RAW, "inaturalist-sightings.csv"))
+    salt = rows(os.path.join(RAW, "water-salt-by-station-2021-2026.csv"))
+    salt_ll = [(float(r["lat"]), float(r["lon"]), r) for r in salt if int(r["samples"]) >= 20]
+    cons = {(r["row"], r["col"]): r for r in rows(os.path.join(RAW, "conserved-land-by-block.csv"))}
+    # open water: from each block, how far the water runs each way at an average high tide (18.8 ft), on the depth map
+    bed = BL.load_grid()
+    wet = np.nan_to_num(bed, nan=99) < 18.8
+    gh, gw = wet.shape
+    pix_ft = 40075016.686 * math.cos(math.radians(44.89)) / 2 ** BL.Z / 256 * 3.28084
+    COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+
+    def open_water(lat, lon):
+        r0, c0 = BL.rc(lat, lon)
+        if not (0 <= r0 < gh and 0 <= c0 < gw):
+            return None
+        if not wet[r0, c0]:  # start from the nearest water within about 500 ft
+            near = [(dr * dr + dc * dc, r0 + dr, c0 + dc) for dr in range(-22, 23, 2) for dc in range(-22, 23, 2)
+                    if 0 <= r0 + dr < gh and 0 <= c0 + dc < gw and wet[r0 + dr, c0 + dc]]
+            if not near:
+                return None
+            _, r0, c0 = min(near)
+        runs = []
+        for k in range(8):
+            a = math.radians(k * 45)
+            dr, dc = -math.cos(a), math.sin(a)
+            n = 0
+            while True:
+                r, c = int(r0 + 0.5 + dr * (n + 1)), int(c0 + 0.5 + dc * (n + 1))
+                if not (0 <= r < gh and 0 <= c < gw) or not wet[r, c]:
+                    break
+                n += 1
+            runs.append(n * pix_ft / 5280)
+        return runs
+
     SHORT = {"Littorina littorea": "periwinkle", "Strongylocentrotus droebachiensis": "urchin", "Mytilus": "mussel",
              "Mya arenaria": "clam", "Ascophyllum nodosum": "rockweed"}
 
@@ -280,7 +320,9 @@ def main():
             "nearestUrchinSurveySiteFt", "chartLedgeDriesAcres", "chartRocks", "nearestRoadFt", "nearestPublicRoadFt",
             "farthestFromHighWaterFt", "peakCurrentKnots", "currentModelPointFt", "rockweedSector",
             "rockweedTonsPerRockAcre", "periwinkleSightings", "urchinSightings", "musselSightings", "clamSightings",
-            "rockweedSightings", "guessPct"]
+            "rockweedSightings", "nearestConservedLandFt", "nearestConservedLandOpenToAllFt", "saltStation",
+            "saltStationFt", "saltMean", "saltLowTenth", "longestOpenWaterMi", "openWaterFrom", "meanOpenWaterMi",
+            "steepnessFtPer100Ft", "guessPct"]
     body = []
     block_rows = []
     for k, b in by_sw.items():
@@ -326,6 +368,18 @@ def main():
         rec["rockweedTonsPerRockAcre"] = round(weed_rate[rec["rockweedSector"]], 1) if rec["rockweedSector"] in weed_rate else ""
         for sp, short in SHORT.items():
             rec[f"{short}Sightings"] = sum(1 for x in sight if x["species"] == sp and float(b["south"]) <= float(x["lat"]) < float(b["north"]) and float(b["west"]) <= float(x["lon"]) < float(b["east"]))
+        cn = cons[(b["row"], b["col"])]
+        rec["nearestConservedLandFt"], rec["nearestConservedLandOpenToAllFt"] = cn["nearestConservedLandFt"], cn["nearestConservedLandOpenToAllFt"]
+        sd, sr = min(((haversine_ft(clat, clon, la, lo), r) for la, lo, r in salt_ll), key=lambda t: t[0])
+        rec["saltStation"], rec["saltStationFt"], rec["saltMean"], rec["saltLowTenth"] = sr["station"], int(round(sd, -1)), sr["saltMean"], sr["saltLowTenth"]
+        ow = open_water(clat, clon)
+        rec["longestOpenWaterMi"] = round(max(ow), 2) if ow else ""
+        rec["openWaterFrom"] = COMPASS[ow.index(max(ow))] if ow else ""
+        rec["meanOpenWaterMi"] = round(sum(ow) / 8, 2) if ow else ""
+        # steepness: from each drying point up to the high-water line (18.8 ft above the zero)
+        sl = sorted((18.8 + float(p["lowTideFt"])) / float(p["fromHighWaterFt"]) * 100 for p in ps
+                    if p["band"].startswith("dries") and float(p["fromHighWaterFt"]) >= 30)
+        rec["steepnessFtPer100Ft"] = round(sl[len(sl) // 2], 1) if sl else ""
         rec["guessPct"] = b["guessPct"]
         rec["_lat"], rec["_lon"] = round(clat, 5), round(clon, 5)
         block_rows.append(rec)
@@ -763,6 +817,94 @@ def main():
                     ["Environmental factors linked to shellfish toxicity in Cobscook Bay", "https://core.ac.uk/works/63092058"]],
     }
     write_json("closures.json", clo)
+
+    # ---------- the fourth pass: water salt and temperature, open land, air photos, clam counts by year ----------
+    monthly = rows(os.path.join(RAW, "water-temperature-by-month-2021-2026.csv"))
+    fresh = [r for r in salt if int(r["samples"]) >= 20 and float(r["saltLowTenth"]) < 25]
+    def salt_band(r):
+        if r["saltStationFt"] > 5280:
+            return "no station within a mile"
+        v = float(r["saltLowTenth"])
+        return "stays salty (30 or more)" if v >= 30 else "dips (25 to 29)" if v >= 25 else "goes fresh at times (under 25)"
+    SALT_BANDS = ["stays salty (30 or more)", "dips (25 to 29)", "goes fresh at times (under 25)", "no station within a mile"]
+    write_json("water-salt-and-temperature.json", {
+        "what": "How salty and how warm the water is around Cobscook Bay, from the state's shellfish water tests, 2021 to 2026: 1,974 samples at 57 stations along the shore. Urchins want salty water; the temperatures say how cold the wading is. Not used by the site.",
+        "pulled": PULLED,
+        "salt": {
+            "note": "Salt in parts per thousand; the open Gulf of Maine is about 32 to 33. saltLowTenth is the figure a station falls below in one sample in ten.",
+            "columns": ["station", "lat", "lon", "samples", "saltMean", "saltLowTenth", "saltMedian", "saltLowest", "samplesUnder25"],
+            "stations": [[r["station"], float(r["lat"]), float(r["lon"]), int(r["samples"]), float(r["saltMean"]), float(r["saltLowTenth"]), float(r["saltMedian"]), float(r["saltLowest"]), int(r["samplesUnder25"])] for r in salt],
+            "goFreshAtTimes": [{"station": r["station"], "lat": float(r["lat"]), "lon": float(r["lon"]), "saltMean": float(r["saltMean"]), "saltLowTenth": float(r["saltLowTenth"])} for r in sorted(fresh, key=lambda r: float(r["saltMean"]))],
+            "urchinsAAcresByNearestStation": {b: round(sum(r["urchinsAAcres"] for r in block_rows if salt_band(r) == b), 1) for b in SALT_BANDS},
+            "urchinsBAcresByNearestStation": {b: round(sum(r["urchinsBAcres"] for r in block_rows if salt_band(r) == b), 1) for b in SALT_BANDS},
+            "whyItMatters": "Green sea urchins do poorly in freshened water: Canada's fisheries department calls them very sensitive to reduced salinity, and in trials their young died off at a salinity of 24 or less. Clams, mussels and periwinkles stand it better.",
+        },
+        "temperatureF": {
+            "note": "All stations together, by month. Samples are taken from the shore, so summer figures run warmer than the open bay. October to December have few samples.",
+            "columns": ["month", "samples", "meanF", "coolTenthF", "warmTenthF"],
+            "byMonth": [[int(m["month"]), int(m["samples"]), float(m["meanF"]), int(m["coolTenthF"]), int(m["warmTenthF"])] for m in monthly],
+        },
+        "whatItMeans_ourReading": [
+            "Most of the bay is as salty as the open sea, 32 to 34, right up Whiting Bay, South Bay and the Pembroke shore.",
+            "The water freshens at the heads of the arms: the Dennys River and the top of Dennys Bay most of all, then the Pennamaquan River, Hardscrabble River and the very head of Whiting Bay. Urchin ground there is the least likely to hold urchins.",
+            "The water is 36 to 39 F from January to March, in the mid 40s in April and near 60 F from July to September.",
+        ],
+        "sources": [["Maine DMR shellfish water quality data (map service)", "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/DMRPublicHealth_Shellfish_Water_Quality_Data_view/FeatureServer/0"],
+                    ["Green sea urchin, coastal zone species profile (Fisheries and Oceans Canada)", "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41070513.pdf"],
+                    ["Salinity and the survival of sea star and sea urchin larvae", "https://www.journals.uchicago.edu/doi/reader/10.2307/25470674"]],
+    })
+
+    land = rows(os.path.join(RAW, "conserved-land-on-the-shore.csv"))
+    def near_share(food, key, limit):
+        tot = sum(r[f"{food}AAcres"] for r in block_rows)
+        return round(100 * sum(r[f"{food}AAcres"] for r in block_rows if float(r[key]) <= limit) / tot)
+    write_json("conserved-land.json", {
+        "what": "Conserved land that reaches Cobscook Bay's shore: parks, refuges, state wildlife land and land-trust preserves. Shore with no houses on it, often with a path down. Not used by the site.",
+        "pulled": PULLED,
+        "note": "The 45 holdings that touch the most shore, of 90 found; together they lie within 330 ft of 15,174 shore-depth points, and the other 45 of 1,520. access is what the state's list records: open to all, ask the owner, closed, or not said. lat and lon mark the middle of the shore each one touches. Six names that were a family's name had it taken out.",
+        "columns": ["name", "holder", "holderKind", "access", "acres", "parcels", "shorePointsWithin330ft", "lat", "lon"],
+        "holdings": [[r["name"], r["holder"], r["holderKind"], r["access"], int(r["acres"]), int(r["parcels"]), int(r["shorePointsWithin330ft"]), float(r["lat"]), float(r["lon"])] for r in land],
+        "shorePointsByAccess": dict(Counter({a: sum(int(r["shorePointsWithin330ft"]) for r in land if r["access"] == a) for a in ("open to all", "ask the owner", "not said", "closed")}).most_common()),
+        "pctOfAAcresWithin500ftOfConservedLand": {f: near_share(f, "nearestConservedLandFt", 500) for f in ("clams", "mussels", "periwinkles", "urchins")},
+        "pctOfAAcresWithin500ftOfLandOpenToAll": {f: near_share(f, "nearestConservedLandOpenToAllFt", 500) for f in ("clams", "mussels", "periwinkles", "urchins")},
+        "source": ["Maine Conserved Lands (map layer)", "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Conserved_Lands_All/FeatureServer/0"],
+    })
+
+    lead_head = ["food", "rank", "row", "col", "lat", "lon", "town", "area", "aAcres", "bAcres", "closedToClamsAndMusselsAcres",
+                 "nearestRoadFt", "nearestConservedLandFt", "farthestFromHighWaterFt", "peakCurrentKnots", "saltLowTenth",
+                 "longestOpenWaterMi", "steepnessFtPer100Ft", "chartLedgeDriesAcres", "sightingsOfIt", "urchinSurveySitesWithin1000ft", "airPhoto2009"]
+    lead_body = []
+    for food, short in (("clams", "clam"), ("mussels", "mussel"), ("periwinkles", "periwinkle"), ("urchins", "urchin")):
+        top = sorted((r for r in block_rows if r[f"{food}AAcres"] > 0), key=lambda r: -r[f"{food}AAcres"])[:25]
+        for i, r in enumerate(top, 1):
+            lead_body.append([food, i, r["row"], r["col"], r["_lat"], r["_lon"], r["town"], r["area"], r[f"{food}AAcres"], r[f"{food}BAcres"],
+                              r["closedToClamsAndMusselsAcres"], r["nearestRoadFt"], r["nearestConservedLandFt"], r["farthestFromHighWaterFt"],
+                              r["peakCurrentKnots"], r["saltLowTenth"], r["longestOpenWaterMi"], r["steepnessFtPer100Ft"], r["chartLedgeDriesAcres"],
+                              r[f"{short}Sightings"], r["urchinSurveySitesWithin1000ft"], photo_url(r["_lat"], r["_lon"], span_m=300).replace(",", "%2C")])
+    write_csv("leading-blocks.csv", lead_head, lead_body)
+
+    summary = json.load(open(os.path.join(OUT, "ground-summary.json"), encoding="utf-8"))
+    counts = rows(os.path.join(RAW, "clam-counts-by-flat-2022-2024.csv"))
+    num = lambda v: float(v) if v != "" else None
+    summary["clamCountsOnFlats"] = {
+        "note": "The Downeast Institute's monitoring network, lower on the middle shore. Clams of every size, nearly all tiny. newClams are that year's young caught in boxes. Edmunds and Trescott joined in 2021; the 2022 spring and fall counts could not be read.",
+        "columns": ["flat", "town", "year", "springClamsPerSqFt", "fallClamsPerSqFt", "newClamsPerSqFt", "greenCrabsInBoxes"],
+        "rows": [[r["flat"], r["town"], int(r["year"]), num(r["springClamsPerSqFt"]), num(r["fallClamsPerSqFt"]), num(r["newClamsPerSqFt"]), num(r["greenCrabsInBoxes"])] for r in counts],
+        "sources": [["2024 results (Downeast Institute)", "https://downeastinstitute.org/wp-content/uploads/2022/09/crmn-technical-report2024_final6.27.25.pdf"],
+                    ["2020-23 results (Downeast Institute, kept by the Town of Brunswick)", "https://www.brunswickme.gov/DocumentCenter/View/9806"]],
+    }
+    ow_rows = [r for r in block_rows if r["longestOpenWaterMi"] != ""]
+    def ow_band(v):
+        return "under a quarter mile" if v < 0.25 else "a quarter to 1 mile" if v < 1 else "1 to 2 miles" if v < 2 else "over 2 miles"
+    summary["openWaterAndSteepness"] = {
+        "note": "longestOpenWaterMi is the longest straight run of water from a block at an average high tide, on the depth map: the more open water, the bigger the waves a wind can build. steepnessFtPer100Ft is the usual rise of the ground between a block's drying points and the high-water line. Both are worked out from data already held (ourArithmetic).",
+        "aAcresByLongestOpenWater": {f: {b: round(sum(r[f"{f}AAcres"] for r in ow_rows if ow_band(r["longestOpenWaterMi"]) == b), 1)
+                                         for b in ("under a quarter mile", "a quarter to 1 mile", "1 to 2 miles", "over 2 miles")} for f in ("clams", "mussels", "periwinkles", "urchins")},
+        "usualSteepnessFtPer100Ft": {f: (lambda v: round(v[len(v) // 2], 1))(sorted(r["steepnessFtPer100Ft"] for r in block_rows if r[f"{f}AAcres"] > 0 and r["steepnessFtPer100Ft"] != ""))
+                                     for f in ("clams", "mussels", "periwinkles", "urchins")},
+        "blocksWithOpenWaterFigure": len(ow_rows),
+    }
+    write_json("ground-summary.json", summary)
 
     print("points", len(points), "blocks", len(body), "points outside any block", missed)
     for food, v in foods.items():

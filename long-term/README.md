@@ -683,6 +683,9 @@ Lobster and green crabs are left out, as are all the fish.
     reading from old maps, not checked on the ground.
   - Third pass, the same day: sightings, one site sampled by height, rockweed by sector, a second
     map of ledge, tide windows, roads, currents and `houses-to-gathering.csv`.
+  - Fourth pass: water salt and temperature, conserved land, open water and steepness, a second
+    year of clam counts, and `leading-blocks.csv` with air photo links. Rules (licenses, limits,
+    seasons) are left out at Brett's word; they could change.
   - Brett said to collect first and build later. Nothing from it is on the map or the site. He
     has in mind shading the spots, better ground over worse, with filters for the three.
 - There's no "Clear targets" button, since that clears every species' targets.

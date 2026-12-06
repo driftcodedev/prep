@@ -29,6 +29,8 @@ what the ground is, not what lives on it.
 - **One site sampled by height** (Birch Island, 2007 and 2008): periwinkles in nearly every frame on
   the middle and low shore; urchins only from just below low water.
 - **Reach:** 89% of the clam A ground is within 2,000 ft of a road. Section 7 has this and more.
+- **Salt:** most of the bay is as salty as the open sea, but the heads of the arms go fresh at
+  times. Urchin ground there is the weakest.
 
 ## 2. What the ground is
 
@@ -292,7 +294,8 @@ At Eastport, in feet against the chart's zero (`low-tides-daylight.json`).
 
 ## 7. More to go on
 
-Added in a second look on Dec 5, 2026.
+Added in two further looks on Dec 5, 2026. Rules and licenses are left out on purpose, at Brett's
+word: they could change. Pollution and red tide stay in as health facts.
 
 ### One place sampled by height: Birch Island
 
@@ -399,6 +402,75 @@ The map's current model, read at the point nearest each block. Of the urchin A g
 have a fastest current under half a knot nearby, 114 half to 1 knot, 52 1 to 2 knots and 11 over 2
 knots. The fastest, 3 to 3.8 knots on an average tide, are by Reversing Falls: not water to wade.
 
+### How salty and how cold the water is
+
+From the state's shellfish water tests, 2021 to 2026: 1,974 samples at 57 stations along the shore
+(`water-salt-and-temperature.json`). Salt is in parts per thousand; the open Gulf of Maine is about
+32 to 33.
+
+- **Most of the bay is as salty as the sea,** 32 to 34: Johnson Bay, South Bay, the Pembroke shore,
+  East Bay, Sipp Bay, Eastport, and Whiting Bay below its head.
+- **The heads of the arms freshen.** The Dennys River station averages 15.5 and is nearly fresh in
+  one sample in ten. The top of Dennys Bay averages 22 to 27, Hardscrabble River 27, the Pennamaquan
+  River 28 to 29 and the head of Whiting Bay 27 to 30. All of these drop below 25 at times.
+- **Why it matters.** Green sea urchins do poorly in freshened water. Canada's fisheries department
+  calls them very sensitive to it, and in trials their young died off at a salinity of 24 or less.
+  Clams, mussels and periwinkles stand it better.
+- **Urchin A ground by its nearest station** (within a mile): 145 acres where the water stays salty,
+  70 where it dips, 17 where it goes fresh at times. Another 98 acres have no station within a mile.
+  Each block carries its nearest station's figures.
+- **Temperature.** 36 to 39 F from January to March, mid 40s in April, 53 F in May, 58 F in June
+  and near 60 F from July to September. The samples are taken at the shore, so summer runs warmer
+  than the open bay. Urchin roe is best from December to April, when the water is under 45 F.
+
+### Clam counts, a second year
+
+The same five flats in 2023 and 2024, clams per square foot (`ground-summary.json`,
+`clamCountsOnFlats`).
+
+| Flat | Spring 2023, 2024 | Fall 2023, 2024 | New clams 2022, 2023, 2024 |
+|---|---|---|---|
+| Burnt Cove, Edmunds | 0, 1.69 | 0, 0.85 | 4.1, 3.4, 2.1 |
+| Williams (Hallowell) Island, Edmunds | 0, 0 | 0, 0.43 | 17.9, 0.3, 0.6 |
+| Half Moon Cove | 0, 0.85 | 0.43, 0.85 | not read, 10.8, 0.6 |
+| Marion Cove, Trescott | 0, 2.97 | 0.85, 0.42 | 7.0, 11.9, 1.3 |
+| Gleason Cove, Perry (Passamaquoddy Bay side) | 7.64, 3.82 | 1.7, 1.69 | not read, 115.9, 24.6 |
+
+- The inner-bay flats were low in both years: under 1 clam a square foot in most counts, and none
+  at all in several.
+- New clams swing widely from year to year.
+- Green crabs in the boxes in 2023: 109 at Gleason Cove, 16 at Marion Cove, 2 at Half Moon Cove.
+  None anywhere in 2024.
+
+### Land with no houses on it
+
+Ninety conserved holdings reach the shore: refuge, state wildlife land, parks and land-trust
+preserves (`conserved-land.json`). It is shore with no houses, often with a path down.
+
+- **The biggest stretches:** Moosehorn National Wildlife Refuge (Dennys Bay), the Cobscook Shores
+  parks (Lubec), the state's Cobscook Bay wildlife land (Whiting Bay and The Falls), Tide Mill Farm
+  and Cobscook Bay State Park (Whiting Bay), and the Nature Conservancy's Long Island, Falls Island
+  and Hersey Cove.
+- **About half of each food's A ground is within 500 ft of conserved land:** clams 50%, mussels
+  55%, periwinkles 51%, urchins 44%. Each block carries its distance.
+- The state's list also records who may walk on each holding. That is kept but not used in A or B.
+
+### Open water and steepness
+
+Worked out from the depth map already held (`ground-summary.json`, `openWaterAndSteepness`).
+
+- **Open water** is the longest straight run of water from a block at high tide: the longer the
+  run, the bigger the waves. Clam A ground is mostly sheltered: 1,801 of its 2,778 acres have under
+  a mile of open water. Urchin A ground leans the other way: 249 of 331 acres have over a mile.
+- **Steepness** is the usual rise of the ground up to the high-water line. The big clam flats rise
+  about 2 ft in 100.
+
+### The leading blocks, with air photos
+
+`leading-blocks.csv` lists the 25 leading blocks for each food with everything gathered about
+them: acres, road, conserved land, how far out the ground lies, current, salt, open water,
+steepness, sightings, dive sites, and a link to the state's 2009 air photo of each block.
+
 ### Closures, further
 
 - **Red tide before now.** In summer 1998 Cobscook's clams were closed for 12 days from June 27.
@@ -500,3 +572,9 @@ what the ground is made of.
 - [Bangor Daily News on red tide, July 11, 1998 (kept by Woods Hole)](https://www.whoi.edu/science/B/redtide/notedevents/Northeast/Maine987-11.html) and [June 1998](https://www.whoi.edu/science/B/redtide/notedevents/Northeast/Maine986-30.html)
 - [Environmental factors linked to shellfish toxicity in Cobscook Bay](https://core.ac.uk/works/63092058)
 - [Lubec conservation closure map (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/Lubec%20CC%20Map.pdf)
+- [Maine DMR shellfish water quality data](https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/DMRPublicHealth_Shellfish_Water_Quality_Data_view/FeatureServer/0)
+- [Green sea urchin, coastal zone species profile (Fisheries and Oceans Canada)](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41070513.pdf)
+- [Salinity and the survival of sea star and sea urchin larvae](https://www.journals.uchicago.edu/doi/reader/10.2307/25470674)
+- [2020-23 clam monitoring results (Downeast Institute, kept by the Town of Brunswick)](https://www.brunswickme.gov/DocumentCenter/View/9806)
+- [Maine Conserved Lands](https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Conserved_Lands_All/FeatureServer/0)
+- [Coastal air photos, Down East coast, 2009 (State of Maine)](https://gis.maine.gov/image/rest/services/Coastal/orthoCoastalDownEastCoast2009/ImageServer)

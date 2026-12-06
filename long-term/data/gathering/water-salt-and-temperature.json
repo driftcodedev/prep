@@ -1,0 +1,875 @@
+{
+ "what": "How salty and how warm the water is around Cobscook Bay, from the state's shellfish water tests, 2021 to 2026: 1,974 samples at 57 stations along the shore. Urchins want salty water; the temperatures say how cold the wading is. Not used by the site.",
+ "pulled": "2026-12-05",
+ "salt": {
+  "note": "Salt in parts per thousand; the open Gulf of Maine is about 32 to 33. saltLowTenth is the figure a station falls below in one sample in ten.",
+  "columns": [
+   "station",
+   "lat",
+   "lon",
+   "samples",
+   "saltMean",
+   "saltLowTenth",
+   "saltMedian",
+   "saltLowest",
+   "samplesUnder25"
+  ],
+  "stations": [
+   [
+    "ET009.00",
+    44.85798,
+    -67.01527,
+    34,
+    33.6,
+    31.0,
+    34.0,
+    25.0,
+    0
+   ],
+   [
+    "ET008.00",
+    44.84643,
+    -67.01888,
+    40,
+    30.2,
+    20.0,
+    33.0,
+    1.0,
+    6
+   ],
+   [
+    "ET011.00",
+    44.8643,
+    -67.01344,
+    50,
+    33.7,
+    32.0,
+    34.0,
+    20.0,
+    1
+   ],
+   [
+    "ET008.30",
+    44.84837,
+    -67.01689,
+    41,
+    32.7,
+    29.0,
+    34.0,
+    21.0,
+    1
+   ],
+   [
+    "ES026.00",
+    44.8433,
+    -66.99685,
+    33,
+    32.9,
+    30.0,
+    33.0,
+    25.0,
+    0
+   ],
+   [
+    "ES022.00",
+    44.8145,
+    -66.9885,
+    46,
+    30.1,
+    21.0,
+    33.0,
+    0.0,
+    6
+   ],
+   [
+    "ES023.00",
+    44.82448,
+    -66.98901,
+    33,
+    32.8,
+    31.0,
+    34.0,
+    22.0,
+    1
+   ],
+   [
+    "ET004.00",
+    44.86218,
+    -66.99091,
+    1,
+    35.0,
+    35.0,
+    35.0,
+    35.0,
+    0
+   ],
+   [
+    "ET032.00",
+    44.85707,
+    -67.09022,
+    41,
+    31.6,
+    30.0,
+    33.0,
+    1.0,
+    3
+   ],
+   [
+    "ET033.50",
+    44.84254,
+    -67.12247,
+    26,
+    28.2,
+    13.0,
+    32.0,
+    2.0,
+    4
+   ],
+   [
+    "ET026.00",
+    44.88462,
+    -67.09215,
+    34,
+    33.5,
+    31.0,
+    34.0,
+    27.0,
+    0
+   ],
+   [
+    "ET023.00",
+    44.83007,
+    -67.05932,
+    41,
+    32.3,
+    29.0,
+    34.0,
+    16.0,
+    2
+   ],
+   [
+    "ET025.00",
+    44.8554,
+    -67.07998,
+    41,
+    32.6,
+    30.0,
+    34.0,
+    16.0,
+    3
+   ],
+   [
+    "ET012.00",
+    44.87166,
+    -67.01867,
+    40,
+    34.0,
+    32.0,
+    34.0,
+    30.0,
+    0
+   ],
+   [
+    "ET013.00",
+    44.87776,
+    -67.01889,
+    33,
+    32.7,
+    30.0,
+    34.0,
+    12.0,
+    1
+   ],
+   [
+    "ET011.10",
+    44.86454,
+    -67.01363,
+    48,
+    33.2,
+    31.0,
+    34.0,
+    15.0,
+    2
+   ],
+   [
+    "ET015.00",
+    44.89263,
+    -67.03565,
+    2,
+    33.0,
+    31.0,
+    31.0,
+    31.0,
+    0
+   ],
+   [
+    "ET020.00",
+    44.85718,
+    -67.02172,
+    33,
+    31.6,
+    26.0,
+    33.0,
+    20.0,
+    1
+   ],
+   [
+    "ET029.00",
+    44.87197,
+    -67.09892,
+    38,
+    32.1,
+    29.0,
+    34.0,
+    1.0,
+    1
+   ],
+   [
+    "ET022.00",
+    44.83334,
+    -67.04637,
+    2,
+    33.0,
+    32.0,
+    32.0,
+    32.0,
+    0
+   ],
+   [
+    "ET059.00",
+    44.90687,
+    -67.20506,
+    42,
+    26.0,
+    11.0,
+    30.0,
+    5.0,
+    11
+   ],
+   [
+    "ET060.00",
+    44.90566,
+    -67.21306,
+    41,
+    15.5,
+    1.0,
+    15.0,
+    0.0,
+    30
+   ],
+   [
+    "ET057.20",
+    44.886,
+    -67.20063,
+    68,
+    21.7,
+    1.0,
+    27.0,
+    0.0,
+    29
+   ],
+   [
+    "ET057.00",
+    44.88829,
+    -67.19644,
+    42,
+    26.8,
+    12.0,
+    31.0,
+    0.0,
+    11
+   ],
+   [
+    "ET045.00",
+    44.80703,
+    -67.16413,
+    31,
+    29.5,
+    26.0,
+    30.0,
+    14.0,
+    3
+   ],
+   [
+    "ET036.00",
+    44.87215,
+    -67.13927,
+    40,
+    32.8,
+    30.0,
+    33.0,
+    25.0,
+    0
+   ],
+   [
+    "ET047.00",
+    44.82287,
+    -67.15476,
+    42,
+    29.9,
+    24.0,
+    31.0,
+    11.0,
+    5
+   ],
+   [
+    "ET039.00",
+    44.81949,
+    -67.1282,
+    32,
+    26.6,
+    13.0,
+    30.0,
+    2.0,
+    7
+   ],
+   [
+    "ET054.00",
+    44.8573,
+    -67.14775,
+    42,
+    32.3,
+    30.0,
+    33.0,
+    0.0,
+    1
+   ],
+   [
+    "ET074.00",
+    44.89754,
+    -67.11282,
+    41,
+    33.7,
+    31.0,
+    34.0,
+    30.0,
+    0
+   ],
+   [
+    "ET077.00",
+    44.92384,
+    -67.15067,
+    31,
+    31.3,
+    27.0,
+    33.0,
+    6.0,
+    2
+   ],
+   [
+    "ET079.00",
+    44.9364,
+    -67.16526,
+    41,
+    28.8,
+    20.0,
+    31.0,
+    8.0,
+    9
+   ],
+   [
+    "ET068.00",
+    44.91845,
+    -67.18368,
+    41,
+    28.0,
+    15.0,
+    30.0,
+    5.0,
+    8
+   ],
+   [
+    "ET071.00",
+    44.88786,
+    -67.13744,
+    41,
+    31.1,
+    26.0,
+    32.0,
+    13.0,
+    3
+   ],
+   [
+    "ET070.00",
+    44.90002,
+    -67.14971,
+    41,
+    30.9,
+    25.0,
+    32.0,
+    20.0,
+    4
+   ],
+   [
+    "ET063.00",
+    44.91294,
+    -67.21606,
+    42,
+    23.8,
+    8.0,
+    29.0,
+    2.0,
+    16
+   ],
+   [
+    "ET085.00",
+    44.93981,
+    -67.16016,
+    41,
+    27.6,
+    12.0,
+    30.0,
+    3.0,
+    10
+   ],
+   [
+    "ET088.90",
+    44.9269,
+    -67.13471,
+    40,
+    33.1,
+    30.0,
+    34.0,
+    30.0,
+    0
+   ],
+   [
+    "ET066.50",
+    44.92649,
+    -67.21612,
+    30,
+    27.3,
+    17.0,
+    30.0,
+    1.0,
+    6
+   ],
+   [
+    "ET081.00",
+    44.94726,
+    -67.17538,
+    4,
+    25.5,
+    11.0,
+    27.0,
+    11.0,
+    1
+   ],
+   [
+    "ET103.10",
+    44.92331,
+    -67.01524,
+    39,
+    33.7,
+    31.0,
+    34.0,
+    27.0,
+    0
+   ],
+   [
+    "ET100.15",
+    44.93114,
+    -67.03082,
+    41,
+    33.2,
+    31.0,
+    34.0,
+    25.0,
+    0
+   ],
+   [
+    "ET104.00",
+    44.9087,
+    -67.01976,
+    42,
+    33.3,
+    31.0,
+    34.0,
+    23.0,
+    1
+   ],
+   [
+    "ET091.70",
+    44.93998,
+    -67.12738,
+    41,
+    32.8,
+    31.0,
+    33.0,
+    25.0,
+    0
+   ],
+   [
+    "ET100.20",
+    44.92854,
+    -67.03497,
+    39,
+    33.5,
+    31.0,
+    34.0,
+    30.0,
+    0
+   ],
+   [
+    "ET095.00",
+    44.91695,
+    -67.07713,
+    33,
+    32.8,
+    31.0,
+    33.0,
+    27.0,
+    0
+   ],
+   [
+    "ET097.00",
+    44.93742,
+    -67.04986,
+    42,
+    33.4,
+    32.0,
+    33.0,
+    28.0,
+    0
+   ],
+   [
+    "ET099.00",
+    44.95105,
+    -67.04049,
+    42,
+    33.5,
+    31.0,
+    34.0,
+    30.0,
+    0
+   ],
+   [
+    "ET100.00",
+    44.93886,
+    -67.03447,
+    42,
+    33.5,
+    32.0,
+    34.0,
+    28.0,
+    0
+   ],
+   [
+    "ET090.70",
+    44.953,
+    -67.135,
+    1,
+    35.0,
+    35.0,
+    35.0,
+    35.0,
+    0
+   ],
+   [
+    "ET091.00",
+    44.95624,
+    -67.13729,
+    32,
+    29.6,
+    25.0,
+    30.0,
+    1.0,
+    3
+   ],
+   [
+    "ET103.00",
+    44.92287,
+    -67.02806,
+    2,
+    32.5,
+    32.0,
+    32.0,
+    32.0,
+    0
+   ],
+   [
+    "EU008.00",
+    44.91951,
+    -67.00211,
+    41,
+    34.0,
+    33.0,
+    34.0,
+    27.0,
+    0
+   ],
+   [
+    "EU001.00",
+    44.90507,
+    -67.0119,
+    42,
+    33.7,
+    32.0,
+    34.0,
+    26.0,
+    0
+   ],
+   [
+    "EU009.00",
+    44.92638,
+    -67.01534,
+    32,
+    33.5,
+    32.0,
+    34.0,
+    26.0,
+    0
+   ],
+   [
+    "EU001.50",
+    44.90147,
+    -67.00176,
+    32,
+    33.3,
+    31.0,
+    34.0,
+    27.0,
+    0
+   ],
+   [
+    "EU002.00",
+    44.89519,
+    -66.99393,
+    1,
+    31.0,
+    31.0,
+    31.0,
+    31.0,
+    0
+   ]
+  ],
+  "goFreshAtTimes": [
+   {
+    "station": "ET060.00",
+    "lat": 44.90566,
+    "lon": -67.21306,
+    "saltMean": 15.5,
+    "saltLowTenth": 1.0
+   },
+   {
+    "station": "ET057.20",
+    "lat": 44.886,
+    "lon": -67.20063,
+    "saltMean": 21.7,
+    "saltLowTenth": 1.0
+   },
+   {
+    "station": "ET063.00",
+    "lat": 44.91294,
+    "lon": -67.21606,
+    "saltMean": 23.8,
+    "saltLowTenth": 8.0
+   },
+   {
+    "station": "ET059.00",
+    "lat": 44.90687,
+    "lon": -67.20506,
+    "saltMean": 26.0,
+    "saltLowTenth": 11.0
+   },
+   {
+    "station": "ET039.00",
+    "lat": 44.81949,
+    "lon": -67.1282,
+    "saltMean": 26.6,
+    "saltLowTenth": 13.0
+   },
+   {
+    "station": "ET057.00",
+    "lat": 44.88829,
+    "lon": -67.19644,
+    "saltMean": 26.8,
+    "saltLowTenth": 12.0
+   },
+   {
+    "station": "ET066.50",
+    "lat": 44.92649,
+    "lon": -67.21612,
+    "saltMean": 27.3,
+    "saltLowTenth": 17.0
+   },
+   {
+    "station": "ET085.00",
+    "lat": 44.93981,
+    "lon": -67.16016,
+    "saltMean": 27.6,
+    "saltLowTenth": 12.0
+   },
+   {
+    "station": "ET068.00",
+    "lat": 44.91845,
+    "lon": -67.18368,
+    "saltMean": 28.0,
+    "saltLowTenth": 15.0
+   },
+   {
+    "station": "ET033.50",
+    "lat": 44.84254,
+    "lon": -67.12247,
+    "saltMean": 28.2,
+    "saltLowTenth": 13.0
+   },
+   {
+    "station": "ET079.00",
+    "lat": 44.9364,
+    "lon": -67.16526,
+    "saltMean": 28.8,
+    "saltLowTenth": 20.0
+   },
+   {
+    "station": "ET047.00",
+    "lat": 44.82287,
+    "lon": -67.15476,
+    "saltMean": 29.9,
+    "saltLowTenth": 24.0
+   },
+   {
+    "station": "ES022.00",
+    "lat": 44.8145,
+    "lon": -66.9885,
+    "saltMean": 30.1,
+    "saltLowTenth": 21.0
+   },
+   {
+    "station": "ET008.00",
+    "lat": 44.84643,
+    "lon": -67.01888,
+    "saltMean": 30.2,
+    "saltLowTenth": 20.0
+   }
+  ],
+  "urchinsAAcresByNearestStation": {
+   "stays salty (30 or more)": 144.8,
+   "dips (25 to 29)": 69.9,
+   "goes fresh at times (under 25)": 17.3,
+   "no station within a mile": 98.5
+  },
+  "urchinsBAcresByNearestStation": {
+   "stays salty (30 or more)": 136.6,
+   "dips (25 to 29)": 63.6,
+   "goes fresh at times (under 25)": 47.3,
+   "no station within a mile": 69.5
+  },
+  "whyItMatters": "Green sea urchins do poorly in freshened water: Canada's fisheries department calls them very sensitive to reduced salinity, and in trials their young died off at a salinity of 24 or less. Clams, mussels and periwinkles stand it better."
+ },
+ "temperatureF": {
+  "note": "All stations together, by month. Samples are taken from the shore, so summer figures run warmer than the open bay. October to December have few samples.",
+  "columns": [
+   "month",
+   "samples",
+   "meanF",
+   "coolTenthF",
+   "warmTenthF"
+  ],
+  "byMonth": [
+   [
+    1,
+    154,
+    36.4,
+    32,
+    41
+   ],
+   [
+    2,
+    145,
+    37.5,
+    32,
+    43
+   ],
+   [
+    3,
+    250,
+    39.2,
+    34,
+    43
+   ],
+   [
+    4,
+    289,
+    44.6,
+    37,
+    52
+   ],
+   [
+    5,
+    216,
+    52.8,
+    46,
+    61
+   ],
+   [
+    6,
+    160,
+    58.3,
+    52,
+    66
+   ],
+   [
+    7,
+    241,
+    60.6,
+    54,
+    68
+   ],
+   [
+    8,
+    229,
+    61.3,
+    55,
+    68
+   ],
+   [
+    9,
+    161,
+    60.6,
+    54,
+    72
+   ],
+   [
+    10,
+    27,
+    60.0,
+    50,
+    72
+   ],
+   [
+    11,
+    15,
+    49.9,
+    41,
+    57
+   ],
+   [
+    12,
+    5,
+    38.8,
+    34,
+    43
+   ]
+  ]
+ },
+ "whatItMeans_ourReading": [
+  "Most of the bay is as salty as the open sea, 32 to 34, right up Whiting Bay, South Bay and the Pembroke shore.",
+  "The water freshens at the heads of the arms: the Dennys River and the top of Dennys Bay most of all, then the Pennamaquan River, Hardscrabble River and the very head of Whiting Bay. Urchin ground there is the least likely to hold urchins.",
+  "The water is 36 to 39 F from January to March, in the mid 40s in April and near 60 F from July to September."
+ ],
+ "sources": [
+  [
+   "Maine DMR shellfish water quality data (map service)",
+   "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/DMRPublicHealth_Shellfish_Water_Quality_Data_view/FeatureServer/0"
+  ],
+  [
+   "Green sea urchin, coastal zone species profile (Fisheries and Oceans Canada)",
+   "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41070513.pdf"
+  ],
+  [
+   "Salinity and the survival of sea star and sea urchin larvae",
+   "https://www.journals.uchicago.edu/doi/reader/10.2307/25470674"
+  ]
+ ]
+}
