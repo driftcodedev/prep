@@ -1,0 +1,364 @@
+{
+ "what": "The federal wetlands map at every shore point: a third map of the ground between the tide lines, drawn from 2008 to 2011 air photos. Its seaweed beds are rock or stones under weed, where periwinkles live. Not used by the site, and A and B are unchanged.",
+ "pulled": "2026-12-05",
+ "note": "From the US Fish and Wildlife Service's National Wetlands Inventory (its Rapid Coastal Update, from 1 m colour photos of 2008 to 2011). Each shore point takes the smallest shape it falls in. The map has no class for mussel beds here, and gives no bottom kind below the low-tide line.",
+ "shoreAcresByKind": {
+  "seaweed bed": 2887.3,
+  "mud": 1928.8,
+  "sand": 242.0,
+  "cobble and gravel": 412.6,
+  "flat or beach of no stated kind": 1570.9,
+  "bare rock": 30.0,
+  "salt marsh": 242.9,
+  "eelgrass or other rooted bed": 28.6,
+  "water at low tide": 1978.1,
+  "bed below low tide": 80.8,
+  "not mapped": 225.9
+ },
+ "oldMapKindsOnTheWetlandsMap": {
+  "note": "Drying ground only: of each kind on the 1976 shore map, the percent the wetlands map calls each thing.",
+  "ledge": {
+   "seaweed bed": 61,
+   "mud": 8,
+   "sand": 3,
+   "cobble and gravel": 1,
+   "flat or beach of no stated kind": 11,
+   "salt marsh": 4,
+   "water at low tide": 8,
+   "not mapped": 3
+  },
+  "boulder ramp": {
+   "seaweed bed": 66,
+   "mud": 5,
+   "sand": 3,
+   "cobble and gravel": 3,
+   "flat or beach of no stated kind": 2,
+   "bare rock": 1,
+   "salt marsh": 2,
+   "water at low tide": 15,
+   "bed below low tide": 1,
+   "not mapped": 2
+  },
+  "mud flat": {
+   "seaweed bed": 25,
+   "mud": 33,
+   "sand": 4,
+   "cobble and gravel": 4,
+   "flat or beach of no stated kind": 23,
+   "salt marsh": 3,
+   "water at low tide": 6,
+   "not mapped": 1
+  },
+  "algal flat": {
+   "seaweed bed": 22,
+   "mud": 33,
+   "sand": 1,
+   "cobble and gravel": 6,
+   "flat or beach of no stated kind": 27,
+   "salt marsh": 1,
+   "eelgrass or other rooted bed": 1,
+   "water at low tide": 8,
+   "bed below low tide": 1
+  },
+  "coarse-grained flat": {
+   "seaweed bed": 52,
+   "mud": 18,
+   "sand": 4,
+   "cobble and gravel": 9,
+   "flat or beach of no stated kind": 7,
+   "salt marsh": 1,
+   "water at low tide": 8,
+   "not mapped": 1
+  },
+  "eelgrass flat": {
+   "seaweed bed": 20,
+   "mud": 13,
+   "sand": 1,
+   "cobble and gravel": 11,
+   "flat or beach of no stated kind": 23,
+   "water at low tide": 29,
+   "bed below low tide": 2
+  }
+ },
+ "aGroundOnTheWetlandsMap": {
+  "clams": {
+   "seaweed bed": 21,
+   "mud": 42,
+   "sand": 2,
+   "cobble and gravel": 6,
+   "flat or beach of no stated kind": 19,
+   "salt marsh": 1,
+   "eelgrass or other rooted bed": 1,
+   "water at low tide": 6,
+   "bed below low tide": 1
+  },
+  "mussels": {
+   "seaweed bed": 9,
+   "mud": 31,
+   "sand": 3,
+   "cobble and gravel": 2,
+   "flat or beach of no stated kind": 4,
+   "eelgrass or other rooted bed": 1,
+   "water at low tide": 50
+  },
+  "periwinkles": {
+   "seaweed bed": 59,
+   "mud": 8,
+   "sand": 2,
+   "cobble and gravel": 2,
+   "flat or beach of no stated kind": 13,
+   "salt marsh": 1,
+   "water at low tide": 12,
+   "bed below low tide": 1,
+   "not mapped": 1
+  },
+  "urchins": {
+   "seaweed bed": 18,
+   "mud": 11,
+   "sand": 1,
+   "cobble and gravel": 2,
+   "flat or beach of no stated kind": 3,
+   "water at low tide": 63,
+   "bed below low tide": 2
+  }
+ },
+ "seaweedBed": {
+  "acres": 2887.3,
+  "howItLooksInThe2009Photo": {
+   "pale and smooth": 20,
+   "in between": 10,
+   "dark or rough": 63,
+   "under water": 7
+  },
+  "onPeriwinkleAGroundAcres": 731.2,
+  "onPeriwinkleBGroundAcres": 465.3,
+  "outsidePeriwinkleGroundFromLowTideTo10FtAcres": 966.1,
+  "whatTheOldMapCallsThatExtraGround": {
+   "algal flat": 1454,
+   "mud flat": 1028,
+   "eelgrass flat": 280,
+   "tidal channel 2 to 4 knots": 156,
+   "mixed sand and gravel beach": 100,
+   "mud flat below low tide": 92
+  },
+  "acresByRockweedSector": {
+   "A-24": 352.3,
+   "A-17": 178.0,
+   "A-18": 169.5,
+   "A-34": 141.1,
+   "A-23": 125.5,
+   "A-21": 119.6,
+   "A-30": 108.8,
+   "A-20": 101.7,
+   "A-22": 97.5,
+   "A-19": 95.5,
+   "Park": 92.7,
+   "A-25": 91.8,
+   "A-16": 89.6,
+   "A-29": 85.3,
+   "A-35": 75.1,
+   "A-31": 68.9,
+   "A-4": 68.6,
+   "A-26": 66.3,
+   "A-7": 62.9,
+   "A-2": 58.7,
+   "A-36": 49.0,
+   "A-27": 48.7,
+   "A-28": 43.4,
+   "A-5": 43.1,
+   "A-14": 36.6,
+   "A-33": 36.3,
+   "A-13": 24.4,
+   "A-32": 23.8,
+   "A-3": 22.7,
+   "A-15": 22.1,
+   "A-1": 20.4,
+   "A-6": 14.7,
+   "A-8": 13.6,
+   "A-10": 11.3,
+   "A-11": 10.2,
+   "A-9": 9.4,
+   "A-12": 1.4
+  },
+  "leadingBlocksOfExtraGround": {
+   "columns": [
+    "row",
+    "col",
+    "lat",
+    "lon",
+    "town",
+    "area",
+    "seaweedBedOutsidePeriwinkleGroundAcres",
+    "periwinklesAAcres"
+   ],
+   "rows": [
+    [
+     "86",
+     "34",
+     44.81204,
+     -67.14157,
+     "Trescott Twp",
+     "Whiting Bay",
+     10.49,
+     1.13
+    ],
+    [
+     "81",
+     "38",
+     44.82179,
+     -67.13058,
+     "Trescott Twp",
+     "Whiting Bay",
+     8.22,
+     0.0
+    ],
+    [
+     "83",
+     "28",
+     44.81789,
+     -67.15805,
+     "Edmunds Twp",
+     "Whiting Bay",
+     7.37,
+     1.13
+    ],
+    [
+     "33",
+     "19",
+     44.91522,
+     -67.18277,
+     "Pembroke",
+     "Dennys Bay",
+     7.08,
+     0.85
+    ],
+    [
+     "24",
+     "66",
+     44.93273,
+     -67.05368,
+     "Perry",
+     "Bar Harbor",
+     6.8,
+     2.55
+    ],
+    [
+     "25",
+     "50",
+     44.93078,
+     -67.09762,
+     "Perry",
+     "East Bay",
+     6.8,
+     0.85
+    ],
+    [
+     "86",
+     "33",
+     44.81204,
+     -67.14432,
+     "Trescott Twp",
+     "Whiting Bay",
+     6.8,
+     0.57
+    ],
+    [
+     "81",
+     "37",
+     44.82179,
+     -67.13333,
+     "Trescott Twp",
+     "Whiting Bay",
+     6.52,
+     1.7
+    ],
+    [
+     "29",
+     "75",
+     44.923,
+     -67.02896,
+     "Eastport",
+     "Bar Harbor",
+     5.95,
+     0.28
+    ],
+    [
+     "69",
+     "30",
+     44.84516,
+     -67.15256,
+     "Edmunds Twp",
+     "Cobscook Bay State Park",
+     5.95,
+     0.85
+    ],
+    [
+     "71",
+     "30",
+     44.84126,
+     -67.15256,
+     "Edmunds Twp",
+     "Cobscook Bay State Park",
+     5.67,
+     0.57
+    ],
+    [
+     "85",
+     "30",
+     44.814,
+     -67.15256,
+     "Trescott Twp",
+     "Whiting Bay",
+     5.67,
+     2.83
+    ],
+    [
+     "85",
+     "33",
+     44.814,
+     -67.14432,
+     "Trescott Twp",
+     "Whiting Bay",
+     5.67,
+     0.0
+    ],
+    [
+     "34",
+     "11",
+     44.91327,
+     -67.20475,
+     "Dennysville",
+     "Dennys Bay",
+     5.38,
+     1.98
+    ],
+    [
+     "75",
+     "29",
+     44.83347,
+     -67.1553,
+     "Edmunds Twp",
+     "Cobscook Bay State Park",
+     5.38,
+     0.0
+    ]
+   ]
+  }
+ },
+ "whatItMeans_ourReading": [
+  "The two maps agree on most of the rock: three fifths of the old map's ledge is seaweed bed on the wetlands map.",
+  "The wetlands map also puts seaweed beds on ground the old map calls mud or algal flat. That is weed on the flat: rockweed on stones, or green weed on mud. The map does not say which. Where it is stony, it is periwinkle ground our A and B miss.",
+  "A fifth of the clam A ground is seaweed bed on the wetlands map. Expect stones and weed there, and harder digging.",
+  "For mussels and urchins the wetlands map adds nothing: it has no mussel beds here and no bottom kinds under water."
+ ],
+ "sources": [
+  [
+   "National Wetlands Inventory, wetlands (US Fish and Wildlife Service)",
+   "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0"
+  ],
+  [
+   "National Wetlands Inventory, data source (image years)",
+   "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Data_Source/MapServer"
+  ]
+ ]
+}

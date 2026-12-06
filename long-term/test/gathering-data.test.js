@@ -110,7 +110,7 @@ test("gathering data: the raw pulls are whole", () => {
 
 test("gathering data: every shore point has its ground and an A or B for each food", () => {
   const { head, rows } = csvRows("ground-at-shore-points.csv");
-  assert.deepEqual(head, ["lat", "lon", "band", "lowTideFt", "measuredBy", "ground", "groundCode", "seafloor", "clamArea2010", "musselBed2010", "scallopGround2010", "waterClass", "closedArea", "eelgrass1997", "eelgrass2010", "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins", "chartLedge", "fromHighWaterFt"]);
+  assert.deepEqual(head, ["lat", "lon", "band", "lowTideFt", "measuredBy", "ground", "groundCode", "seafloor", "clamArea2010", "musselBed2010", "scallopGround2010", "waterClass", "closedArea", "eelgrass1997", "eelgrass2010", "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins", "chartLedge", "fromHighWaterFt", "photoLook", "roughnessFt", "streamSqMi", "streamName", "wetlandsMap"]);
   assert.equal(rows.length, 33973);
   const col = (name) => head.indexOf(name);
   const classes = new Set(rows.map((r) => r[col("waterClass")]));
@@ -354,4 +354,61 @@ test("gathering data: the fifth pass: counts next door, bacteria, sewage and hom
 
   const findings = readFileSync(at("findings.md"), "utf8");
   for (const h of ["### Counts from the shores next door", "### How clean the water is", "### Sewage and houses", "### Ways onto the shore", "### Landings over the years", "### Cold", "### Museum records"]) assert.ok(findings.includes(h), h);
+});
+
+test("gathering data: the sixth pass: low-tide photos, the wetlands map, streams, roughness, old lead mines", () => {
+  const total = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  const foods = json("ground-summary.json").foods;
+  assert.equal(csvRows("raw/air-photo-2009-at-shore-points.csv").rows.length, 33973);
+  assert.equal(csvRows("raw/wetlands-map-at-shore-points.csv").rows.length, 33973);
+  assert.equal(csvRows("raw/photo-look-at-leading-blocks.csv").rows.length, 96);
+  assert.equal(csvRows("raw/stream-lines-nhdplus.csv").rows.length, 826);
+  assert.equal(csvRows("raw/old-lead-mines.csv").rows.length, 2);
+
+  const pts = csvRows("ground-at-shore-points.csv");
+  const pc = (n) => pts.head.indexOf(n);
+  for (const n of ["photoLook", "roughnessFt", "streamSqMi", "streamName", "wetlandsMap"]) assert.ok(pc(n) > 0, n);
+  assert.deepEqual([...new Set(pts.rows.map((r) => r[pc("photoLook")]))].sort(), ["dark or rough", "in between", "pale and smooth", "under water"]);
+  assert.ok(pts.rows.every((r) => r[pc("wetlandsMap")] !== ""));
+
+  const photo = json("photo-check.json");
+  assert.match(photo.what, /A and B are unchanged/);
+  assert.deepEqual(photo.byEye.counts.periwinkles, { fits: 24 });
+  assert.equal(photo.byEye.counts.mussels.doubtful, 9);
+  assert.equal(photo.byEye.counts.urchins.doubtful, 11);
+  for (const f of ["clams", "mussels", "periwinkles", "urchins"]) assert.ok(Math.abs(total(photo.aAcresByLook[f]) - foods[f].aAcres) < 1, f);
+  const check = photo.byEye.machineAgainstEye;  // the machine's "bare" should agree with the eye
+  assert.ok(check["mussels, by eye doubtful"].usualSharePaleAndSmoothPct > 2 * check["mussels, by eye possible"].usualSharePaleAndSmoothPct);
+  assert.ok(check["urchins, by eye doubtful"].usualSharePaleAndSmoothPct > 2 * check["urchins, by eye fits"].usualSharePaleAndSmoothPct);
+  for (const f of ["mussels", "urchins", "periwinkles"]) assert.equal(photo.leadersAfterThePhoto[f].length, 15);
+
+  const wet = json("wetlands-map.json");
+  assert.ok(Math.abs(total(wet.shoreAcresByKind) - 33973 * 0.2834) < 3);
+  assert.ok(Object.keys(wet.seaweedBed.acresByRockweedSector).length >= 36);
+  assert.ok(wet.seaweedBed.onPeriwinkleAGroundAcres > foods.periwinkles.aAcres / 2);
+
+  const st = json("streams.json");
+  assert.equal(st.streamEndsAtTheShore.count, 86);
+  assert.ok(st.aAcresInAStreamsPath.clams < foods.clams.aAcres / 4);
+  assert.ok(st.namedStreamsThroughTheShoreGround.rows.some((r) => r[0] === "Mays Brook"));
+
+  assert.equal(json("sewage-and-homes.json").oldLeadMines.rows.length, 2);
+
+  const blocks = csvRows("ground-by-block.csv");
+  const col = (name) => blocks.head.indexOf(name);
+  for (const c of ["photoUnderWaterPct", "photoPaleSmoothPct", "photoDarkOrRoughPct", "musselsALooksBareAcres", "periwinklesALooksBareAcres",
+    "urchinsALooksBareAcres", "roughnessFt", "streamSqMi", "streamName", "pctOfPointsInAStreamsPath", "nearestOldLeadMineMi", "seaweedBedAcres",
+    "periwinklesAOnSeaweedBedAcres", "seaweedBedOutsidePeriwinkleGroundAcres", "clamsAOnSeaweedBedAcres"]) assert.ok(col(c) > 0, c);
+  for (const f of ["mussels", "periwinkles", "urchins"]) {
+    assert.ok(blocks.rows.every((r) => Number(r[col(`${f}ALooksBareAcres`)]) <= Number(r[col(`${f}AAcres`)]) + 1e-9), f);
+  }
+
+  const lead = csvRows("leading-blocks.csv");
+  const eye = lead.rows.map((r) => r[lead.head.indexOf("photoByEye")]);
+  assert.equal(eye.filter((v) => v === "not looked at").length, 4);
+  assert.ok(eye.every((v) => ["fits", "possible", "doubtful", "cannot tell", "not looked at"].includes(v)));
+  assert.equal(lead.head.at(-1), "airPhoto2009");
+
+  const findings = readFileSync(at("findings.md"), "utf8");
+  for (const h of ["### What the low-tide photos show", "### A third map of the ground", "### Streams", "### Old lead mines"]) assert.ok(findings.includes(h), h);
 });

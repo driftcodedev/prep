@@ -116,6 +116,26 @@ box (44.80679 to 44.96911 N, 67.2243 to 66.98437 W) from
   records. Checked against a checksum taken in the browser.
 - The overboard discharge layer was counted, not kept: 696 in Maine, none in the bay box.
 
+## Added in the sixth pass
+
+- `air-photo-2009-at-shore-points.csv`: one row for each shore point, in the same order: the
+  state's 2009 low-tide air photo (Coastal/orthoCoastalDownEastCoast2009, natural colour) read as
+  the 17 by 17 dots round the point at about 6.5 ft a dot, 1,413 tiles in all. `red`, `green` and
+  `blue` are averages; `texture` is how much the brightness varies; `darkPct` and `whitePct` are
+  the shares of dots darker than 95 and brighter than 185 of 255. Checked against a checksum taken
+  in the browser. The service's fourth band is a copy of the blue, not infrared.
+- `photo-look-at-leading-blocks.csv`: the 24 leading blocks for each food, each looked at by eye
+  as one 720 ft square of the same photo, with a word for what it shows. Rank 25 was not looked at.
+- `wetlands-map-at-shore-points.csv`: the National Wetlands Inventory code of the smallest shape
+  each shore point falls in, from 1,115 estuarine and marine shapes in the bay box. Checked
+  against a checksum. The inventory's source layer gives 2008 to 2011 photos for this stretch.
+- `stream-lines-nhdplus.csv`: 826 lines from NHDPlus High Resolution (network flowlines) in and
+  round the bay box: land streams draining 0.05 square mile or more, and the paths the map draws
+  through tidal water or ponds up to 25 square miles. `flowsInto` is the kind of the next line
+  downstream. Checked against a checksum.
+- `old-lead-mines.csv`: two sites typed from a mine index and the state's access list.
+- Roughness is worked out in the build from the depth map's own grid; nothing was pulled for it.
+
 ## Not kept
 
 - Fish farm leases: already in `../places.json`.

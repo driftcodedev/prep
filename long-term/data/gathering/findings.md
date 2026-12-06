@@ -38,6 +38,10 @@ what the ground is, not what lives on it.
   heads of the arms are the worst.
 - **People:** three shore blocks in four have no home within 1,000 ft. 38 public ways lead onto
   the shore.
+- **Photo check:** on the 2009 low-tide photos the clam and periwinkle ground holds up. The
+  leading mussel blocks in South Bay show bare flat, and about half the leading urchin blocks
+  show sand or mud.
+- **Streams:** Mays Brook runs through the leading mussel and urchin blocks in South Bay.
 
 ## 2. What the ground is
 
@@ -301,7 +305,7 @@ At Eastport, in feet against the chart's zero (`low-tides-daylight.json`).
 
 ## 7. More to go on
 
-Added in three further looks on Dec 5, 2026. Rules and licenses are left out on purpose, at Brett's
+Added in four further looks on Dec 5, 2026. Rules and licenses are left out on purpose, at Brett's
 word: they could change. Pollution and red tide stay in as health facts.
 
 ### One place sampled by height: Birch Island
@@ -606,6 +610,84 @@ Most are placed only as "Eastport", or are the Birch Island samples again. A few
   on the Pembroke shore, about a mile north-east of Reversing Falls. It is our urchin B ground.
 - Old pins are loose. Several sit on a town's middle, not on the shore.
 
+### What the low-tide photos show
+
+The state's 2009 low-tide air photos, read two ways (`photo-check.json`): by machine at every
+shore point, and by eye for the 24 leading blocks of each food. A and B are unchanged.
+
+| Leading blocks, by eye | Fits | Possible | Doubtful | Cannot tell |
+|---|---|---|---|---|
+| Clams | 21 | 0 | 0 | 3 |
+| Periwinkles | 24 | 0 | 0 | 0 |
+| Mussels | 0 | 5 | 9 | 10 |
+| Urchins | 5 | 6 | 11 | 2 |
+
+- **Clams hold up.** Every leading block that could be seen is tidal flat. Three were under water.
+- **Periwinkles hold up.** All 24 show rock with weed on it.
+- **Mussels do not.** Nine blocks show bare pale flat with no dark bed, ten were under water and
+  five show something dark that could be a bed. The South Bay blocks at the head of the list are
+  the bare ones. The 2010 mussel area there is a harvester's sketch round the whole bay, not a
+  mapped bed.
+- **Urchins are mixed.** Five show rock and weed in the water: two in Dennys Bay and one each at
+  The Falls, off Eastport and in Johnson Bay. Eleven show pale sand or mud, eight of them in
+  South Bay.
+- **By machine, bay-wide.** Of the mussel A ground, 202 acres look like bare pale flat, 196 were
+  under water and 277 look dark, rough or in between. Bare-looking: 45 acres of the urchin A
+  ground and 206 of the periwinkle A ground.
+- The machine and the eye agree. Mussel blocks judged doubtful by eye were 76% bare by machine;
+  urchin blocks that fit were 7% bare.
+- **Many photos were flown on a tide lower than average.** More than half the ground under 0 to
+  3 ft of water at an average low tide was bare in them.
+- `leading-blocks.csv` now says what each leading block shows. `photo-check.json` lists the
+  blocks that lead once bare ground is set aside.
+- The photos have no infrared after all. The band the state lists is a copy of the blue.
+- **Roughness.** On the laser survey as held, in 22 ft cells, rock is rougher than flat, but
+  loosely: 84% of rock is over 0.28 ft, and so is 36% of flat. It is in the tables as a weak
+  second opinion. The full 3 ft survey would do better; its files are not in this chat.
+
+### A third map of the ground
+
+The federal wetlands map, drawn from 2008 to 2011 photos (`wetlands-map.json`).
+
+- It calls 2,887 acres of the shore ground seaweed bed: rock or stones under weed.
+- **It agrees on the rock.** Three fifths of the old map's ledge is seaweed bed on it, and so is
+  59% of the periwinkle A ground.
+- **It finds more weed.** Between the low-tide line and 10 ft, 966 acres of its seaweed bed lie
+  on ground the old map calls mud or algal flat. That is weed on the flat: rockweed on stones, or
+  green weed on mud. The map does not say which. Where it is stony, it is periwinkle ground our
+  A and B miss. Most is in "Bar Harbor" (205 acres), Whiting Bay (195) and Dennys Bay (142).
+- A fifth of the clam A ground, 596 acres, is seaweed bed on it. Expect stones and weed there.
+- It gives every rockweed sector a figure, in acres of seaweed bed. The Falls (A-24) has the
+  most, 352.
+- It has no mussel beds here and no bottom kinds under water, so it adds nothing for mussels or
+  urchins.
+
+### Streams
+
+Where streams reach the shore ground, from the federal stream map (`streams.json`).
+
+- 86 streams end at the shore ground. 23 drain a quarter square mile or more, and 7 a square mile
+  or more.
+- 15% of the shore points are in a stream's path. A acres in one: clams 326, mussels 190,
+  periwinkles 119, urchins 48.
+- **Mays Brook** drains 7.9 square miles into the head of South Bay, through the leading mussel
+  and urchin blocks. With the photos, that is two counts against the urchin ground there.
+- The biggest through the shore ground: Hobart Stream (22 square miles), Hardscrabble River (12),
+  Bassett Creek (11), Mays Brook (8) and Sipp Brook (6).
+- **Where no water station is within a mile:** 69 of the 366 acres of clam A ground are in a
+  stream's path, and 15 of the 99 acres of urchin A ground.
+- A stream brings fresh water, which urchins cannot stand, and after rain the bacteria that
+  matter for clams and mussels.
+
+### Old lead mines
+
+- Lead was mined on the Lubec shore from the 1860s to about 1903. Two sites are on record: the
+  Lubec Lead Mine on South Bay (44.8373, -67.0530) and Denbow Point in North Lubec.
+- No tests of the mud or the shellfish near them were found. Mussels and clams take up lead where
+  there is any, so this is a caution and not a finding.
+- 109 acres of clam A ground and 72 of mussel A lie within half a mile of one. The three
+  "possible" mussel blocks in the Mays Brook creek are beside the South Bay mine.
+
 ### Closures, further
 
 - **Red tide before now.** In summer 1998 Cobscook's clams were closed for 12 days from June 27.
@@ -642,7 +724,8 @@ Ours, from the facts above. They are in `ground-summary.json` and in the last fo
 - Clam counts flat by flat. Only four flats in or beside the bay were sampled, in 2024.
 - Which height on Cobscook's shore holds the most clams.
 - Rockweed figures for fifteen of the 36 sectors.
-- A map of the bottom newer than 1976 for the ground between the tide lines.
+- A map of what lies under the 0 to 3 ft water newer than the seafloor map. Between the tide
+  lines there are now the 2009 photos and the wetlands map (section 7).
 
 Where there is nothing, the ground that dries and the 0 to 3 ft water are the map to use, sorted by
 what the ground is made of.
@@ -731,3 +814,9 @@ what the ground is made of.
 - [NOAA station 8410140, Eastport: air and water temperature](https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140)
 - [GBIF occurrence records](https://api.gbif.org/v1/occurrence/search)
 - [Maine and New Hampshire ESI, 2016 (NOAA), looked at and not used](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Maine_and_New_Hampshire_ESI_2016/FeatureServer)
+- [National Wetlands Inventory, wetlands (US Fish and Wildlife Service)](https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0)
+- [National Wetlands Inventory, image years](https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Data_Source/MapServer)
+- [NHDPlus High Resolution, stream lines (US Geological Survey)](https://hydro.nationalmap.gov/arcgis/rest/services/NHDPlus_HR/MapServer/3)
+- [Lubec Lead Mine (mine index)](https://mineralresourcemap.com/detail/10100522)
+- [Lead mines, Lubec, about 1904 (Maine Memory Network)](https://mainememory.net/record/41730)
+- [History of metal mining in Maine (Maine Geological Survey)](https://www.maine.gov/DACF/mgs/explore/mining/minehist.htm)

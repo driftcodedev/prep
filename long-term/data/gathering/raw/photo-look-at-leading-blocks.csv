@@ -1,0 +1,97 @@
+food,rank,row,col,lat,lon,byEye,whatThePhotoShows
+clams,1,29,79,44.923,-67.01798,fits,bare flat with drainage rills
+clams,2,31,79,44.91911,-67.01798,fits,smooth flat
+clams,3,44,31,44.89382,-67.14981,fits,flat with rills; trees at the south edge
+clams,4,24,74,44.93273,-67.03171,fits,smooth flat
+clams,5,29,78,44.923,-67.02072,fits,flat with a net of rills
+clams,6,31,78,44.91911,-67.02072,fits,flat with a creek
+clams,7,32,79,44.91716,-67.01798,fits,flat with a winding creek
+clams,8,61,50,44.86074,-67.09762,fits,flat with a dark green cover in the north part
+clams,9,69,44,44.84516,-67.1141,fits,flat with a broad channel and a small island
+clams,10,22,74,44.93662,-67.03171,fits,flat with a winding creek
+clams,11,26,60,44.92884,-67.07016,fits,pale sandy or gravelly flat with braided drains
+clams,12,41,30,44.89966,-67.15256,cannot tell,mostly under shallow water; flat beneath
+clams,13,44,30,44.89382,-67.15256,fits,flat
+clams,14,66,48,44.851,-67.10312,cannot tell,under shallow water; flat beneath
+clams,15,14,70,44.95216,-67.0427,fits,flat with a few stones
+clams,16,30,79,44.92105,-67.01798,fits,flat with rills
+clams,17,68,46,44.8471,-67.10862,fits,flat with a channel
+clams,18,14,69,44.95216,-67.04544,fits,pale smooth flat
+clams,19,39,29,44.90355,-67.1553,fits,flat with a channel
+clams,20,43,31,44.89577,-67.14981,fits,flat
+clams,21,64,51,44.85489,-67.09488,fits,flat with a wide channel
+clams,22,69,43,44.84516,-67.11686,fits,flat with a creek
+clams,23,22,31,44.93662,-67.14981,cannot tell,under water
+clams,24,24,71,44.93273,-67.03995,fits,flat
+mussels,1,71,69,44.84126,-67.04544,doubtful,bare pale flat; no dark bed to be seen
+mussels,2,71,70,44.84126,-67.0427,doubtful,bare pale flat; weedy rock at the east edge
+mussels,3,66,72,44.851,-67.0372,doubtful,pale sand flat with a shallow channel
+mussels,4,56,48,44.87047,-67.10312,cannot tell,water round a weedy ledge islet; dark ledge under water
+mussels,5,64,45,44.85489,-67.11136,cannot tell,under water; dark patches beneath
+mussels,6,64,71,44.85489,-67.03995,doubtful,pale flat; weed on rock at the west side
+mussels,7,70,70,44.84322,-67.0427,doubtful,pale flat; a rocky outcrop to the north-east
+mussels,8,70,69,44.84322,-67.04544,doubtful,pale flat with a strip of weedy rock on the west
+mussels,9,65,45,44.85295,-67.11136,cannot tell,under water; dark blotches beneath
+mussels,10,68,68,44.8471,-67.04818,doubtful,pale flat and shallows; weedy rock to the north-west
+mussels,11,84,29,44.81594,-67.1553,cannot tell,shallow water over a pale bottom; one dark streak
+mussels,12,51,54,44.8802,-67.08664,cannot tell,water with dark ledges beneath
+mussels,13,73,66,44.83737,-67.05368,possible,tidal creek with dark bands along its channel
+mussels,14,63,47,44.85684,-67.10586,cannot tell,under water off a rocky point
+mussels,15,66,68,44.851,-67.04818,doubtful,pale flat; weed patches to the south-west
+mussels,16,83,30,44.81789,-67.15256,cannot tell,shallow cloudy water over a pale flat
+mussels,17,54,51,44.87436,-67.09488,cannot tell,under water
+mussels,18,55,48,44.87242,-67.10312,cannot tell,under water beside an islet
+mussels,19,62,71,44.85879,-67.03995,possible,patchy dark cover over a pale flat
+mussels,20,61,71,44.86074,-67.03995,possible,shallow water with dark lines and patches; mottled flat
+mussels,21,65,74,44.85295,-67.03171,doubtful,pale sand flat with channels
+mussels,22,73,67,44.83737,-67.05094,possible,a dark band along the top of a pale flat
+mussels,23,75,66,44.83347,-67.05368,possible,creek with dark bands along its channel
+mussels,24,65,46,44.85295,-67.10862,cannot tell,shallow water; faint dark lines
+periwinkles,1,50,22,44.88214,-67.17453,fits,boulders and ledge under weed with mud between
+periwinkles,2,55,51,44.87242,-67.09488,fits,weedy ledge round a wooded point and an islet
+periwinkles,3,20,75,44.9405,-67.02896,fits,broad field of weedy ledge and boulders
+periwinkles,4,49,24,44.8841,-67.16904,fits,weedy ledge ridges in mud
+periwinkles,5,49,25,44.8841,-67.16629,fits,weedy ledge ridges
+periwinkles,6,49,46,44.8841,-67.10862,fits,wooded islets ringed with dark weedy ledge
+periwinkles,7,49,66,44.8841,-67.05368,fits,pale cobble and ledge bar; less weed
+periwinkles,8,51,22,44.8802,-67.17453,fits,weedy boulder field below the trees
+periwinkles,9,54,49,44.87436,-67.10037,fits,ledges and islets with a weed fringe
+periwinkles,10,54,50,44.87436,-67.09762,fits,islets with weedy ledge
+periwinkles,11,46,22,44.88993,-67.17453,fits,ledge islands under weed
+periwinkles,12,46,40,44.88993,-67.12509,fits,wooded shore and ledge islets with weed
+periwinkles,13,50,24,44.88214,-67.16904,fits,weedy ledge ridge
+periwinkles,14,15,72,44.95022,-67.0372,fits,weedy rock and flats by a pier or causeway
+periwinkles,15,28,64,44.92494,-67.05918,fits,weedy boulder shore with a dark fringe in the water
+periwinkles,16,31,73,44.91911,-67.03446,fits,gravel and boulder point with a weed fringe
+periwinkles,17,7,68,44.96577,-67.04818,fits,mottled weedy boulder flat
+periwinkles,18,16,72,44.94828,-67.0372,fits,weedy boulder flats with a channel
+periwinkles,19,45,16,44.89187,-67.19101,fits,weedy ledges round a wooded islet
+periwinkles,20,46,17,44.88993,-67.18827,fits,ledges along a channel
+periwinkles,21,49,26,44.8841,-67.16354,fits,ledge shore beside a channel
+periwinkles,22,51,21,44.8802,-67.17728,fits,mottled boulder field below the trees
+periwinkles,23,56,30,44.87047,-67.15256,fits,dark weedy ledges in the water
+periwinkles,24,57,82,44.86853,-67.00974,fits,gravel spit with a weed fringe
+urchins,1,70,69,44.84322,-67.04544,doubtful,bare pale flat; a weedy strip at the west edge
+urchins,2,39,45,44.90355,-67.11136,cannot tell,deep-looking water beside a rocky shore
+urchins,3,66,73,44.851,-67.03446,doubtful,pale sand flats and channels by a wooded island
+urchins,4,40,23,44.90161,-67.17178,fits,dark ledge and weed under shallow water
+urchins,5,42,38,44.89772,-67.13058,fits,water round ledgy islets with weed
+urchins,6,45,74,44.89187,-67.03171,possible,shallow water with many dark spots: boulders or weed or eelgrass
+urchins,7,53,27,44.87631,-67.1608,doubtful,pale sandy shallows; a few rocks
+urchins,8,66,68,44.851,-67.04818,doubtful,pale mud or sand flat
+urchins,9,40,24,44.90161,-67.16904,fits,ledges and islets under and beside the water
+urchins,10,41,38,44.89966,-67.13058,possible,fast channel water along a wooded rocky shore
+urchins,11,44,73,44.89382,-67.03446,possible,gravel and weed; bare when the photo was taken
+urchins,12,68,70,44.8471,-67.0427,doubtful,pale sand shallows and bars with weedy patches
+urchins,13,71,69,44.84126,-67.04544,doubtful,bare pale flat
+urchins,14,18,73,44.94439,-67.03446,doubtful,green muddy flats and a creek
+urchins,15,30,75,44.92105,-67.02896,doubtful,shallow channel between pale flats
+urchins,16,34,74,44.91327,-67.03171,fits,rocky islet with dark boulders or weed round it
+urchins,17,35,42,44.91133,-67.1196,cannot tell,deep-looking water; dark patches at the west side
+urchins,18,49,66,44.8841,-67.05368,possible,gravel bar with weed; dark patches in the shallows
+urchins,19,57,82,44.86853,-67.00974,fits,gravel spit with a dark weedy fringe in the water
+urchins,20,64,87,44.85489,-66.996,possible,pale shallows off a rocky shore; scattered dark spots
+urchins,21,66,72,44.851,-67.0372,doubtful,pale sand flat with a shallow channel
+urchins,22,69,69,44.84516,-67.04544,doubtful,flat with a strip of weedy rock on the west
+urchins,23,70,70,44.84322,-67.0427,doubtful,pale flat; a rock outcrop to the north-east
+urchins,24,20,68,44.9405,-67.04818,possible,weedy boulder shore beside pale shallows

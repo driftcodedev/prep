@@ -22,6 +22,7 @@ Writes, in data/gathering/
   water-salt-and-temperature.json, conserved-land.json, leading-blocks.csv     the fourth pass
   water-bacteria.json, sewage-and-homes.json, shore-access.json, counts-next-door.json, landings-history.json,
   air-and-water-temperature.json, museum-records.csv                           the fifth pass
+  photo-check.json, streams.json, wetlands-map.json                            the sixth pass
 
 Nothing here is loaded by the site. The "could suit" columns are our reading of where each food
 lives, set against old maps. They have not been checked on the ground.
@@ -199,9 +200,100 @@ def main():
     poll = rows(os.path.join(RAW, "pollution-areas-2025.csv"))
     poll_by_key = {f"{r['area']} {r['section']}": r for r in poll}
 
+    # ---------- the sixth pass, per point: how each point looks in the 2009 low-tide air photo, and how rough it is ----------
+    bed = BL.load_grid()
+    photo = rows(os.path.join(RAW, "air-photo-2009-at-shore-points.csv"))
+    assert len(photo) == len(grid)
+
+    def photo_look(q):
+        r, b = int(q["red"]), int(q["blue"])
+        bright, tex, dark = (r + int(q["green"]) + b) / 3, float(q["texture"]), int(q["darkPct"])
+        if r - b < 6 and tex < 5 and bright < 105:
+            return "under water"
+        if dark >= 40 or tex >= 10:
+            return "dark or rough"
+        if bright >= 108 and tex < 9 and dark < 25:
+            return "pale and smooth"
+        return "in between"
+
+    _yy, _xx = np.mgrid[-2:3, -2:3]
+    _x, _y = _xx.ravel().astype(float), _yy.ravel().astype(float)
+    _A = np.c_[np.ones(25), _x, _y, _x * _x, _x * _y, _y * _y]
+
+    def roughness_ft(lat, lon):
+        # what is left of the bed's height in a 5 by 5 patch of map cells (about 110 ft) once a smooth curve is taken out
+        r, c = BL.rc(lat, lon)
+        if r < 2 or c < 2 or r + 3 > bed.shape[0] or c + 3 > bed.shape[1]:
+            return ""
+        w = bed[r - 2:r + 3, c - 2:c + 3].ravel()
+        ok = np.isfinite(w)
+        if ok.sum() < 20:
+            return ""
+        coef, *_ = np.linalg.lstsq(_A[ok], w[ok], rcond=None)
+        res = w[ok] - _A[ok] @ coef
+        return round(float(np.sqrt((res ** 2).sum() / max(1, ok.sum() - 6))), 2)
+
+    wet_map = rows(os.path.join(RAW, "wetlands-map-at-shore-points.csv"))
+    assert len(wet_map) == len(grid)
+
+    def wetlands_kind(c):
+        # the federal wetlands map's code, in plain words. E2 and M2 are between the tide lines; E1 and M1 below them.
+        if not c:
+            return "not mapped"
+        main = c.split("/")[0]
+        if main[:2] in ("E1", "M1"):
+            return "bed below low tide" if main[2:4] == "AB" else "water at low tide"
+        cls, sub = main[2:4], main[4:5]
+        if cls == "AB":
+            return "eelgrass or other rooted bed" if sub == "3" else "seaweed bed"
+        if cls == "US":
+            return {"1": "cobble and gravel", "2": "sand", "3": "mud", "4": "mud"}.get(sub, "flat or beach of no stated kind")
+        if cls == "RS":
+            return "bare rock"
+        return "salt marsh" if cls in ("EM", "SS") else "other"
+
+    # streams: is each shore point in a stream's path? A land stream draining a quarter square mile or more within
+    # 1,000 ft, or a mapped stream channel through tidal water carrying 1 to 25 square miles within 330 ft.
+    FT_PER_DEG = 6371000 * math.pi / 180 * 3.28084
+    COSLAT = math.cos(math.radians(44.89))
+    stream_rows = rows(os.path.join(RAW, "stream-lines-nhdplus.csv"))
+
+    def stream_samples(sel, least):
+        ll, da, ids = [], [], []
+        for k, r in enumerate(stream_rows):
+            if not sel(r) or float(r["drainsSqMi"]) < least:
+                continue
+            v = [tuple(map(float, q.split())) for q in r["line"].split(";")]
+            for (la1, lo1), (la2, lo2) in zip(v, v[1:] or v):
+                steps = max(1, int(math.hypot((la2 - la1) * FT_PER_DEG, (lo2 - lo1) * FT_PER_DEG * COSLAT) // 50))
+                for t in range(steps + 1):
+                    ll.append((la1 + (la2 - la1) * t / steps, lo1 + (lo2 - lo1) * t / steps)); da.append(float(r["drainsSqMi"])); ids.append(k)
+        ll, da, ids = np.array(ll), np.array(da), np.array(ids)
+        order = np.argsort(ll[:, 0])
+        return ll[order], da[order], ids[order]
+
+    g_ll = np.array([[float(g["lat"]), float(g["lon"])] for g in grid])
+    stream_at = [(0.0, "")] * len(grid)
+    for (ll, da, ids), limit in ((stream_samples(lambda r: r["kind"] == "stream", 0.25), 1000), (stream_samples(lambda r: r["kind"] != "stream", 1), 330)):
+        pad = limit / FT_PER_DEG
+        lo_i, hi_i = np.searchsorted(ll[:, 0], g_ll[:, 0] - pad), np.searchsorted(ll[:, 0], g_ll[:, 0] + pad)
+        for i in range(len(grid)):
+            if hi_i[i] <= lo_i[i]:
+                continue
+            c = ll[lo_i[i]:hi_i[i]]
+            d = np.hypot((c[:, 0] - g_ll[i, 0]) * FT_PER_DEG, (c[:, 1] - g_ll[i, 1]) * FT_PER_DEG * COSLAT)
+            near = d <= limit
+            if near.any():
+                j = int(np.argmax(np.where(near, da[lo_i[i]:hi_i[i]], -1)))
+                v = float(da[lo_i[i]:hi_i[i]][j])
+                if v > stream_at[i][0]:
+                    stream_at[i] = (v, stream_rows[int(ids[lo_i[i]:hi_i[i]][j])]["name"] or "no name")
+
     # ---------- points ----------
     points = []
-    for g, t in zip(grid, tags):
+    for n_pt, (g, t, ph, wm) in enumerate(zip(grid, tags, photo, wet_map)):
+        assert g["lat"] == wm["lat"] and g["lon"] == wm["lon"]
+        assert g["lat"] == ph["lat"] and g["lon"] == ph["lon"]
         assert g["lat"] == t["lat"] and g["lon"] == t["lon"]
         unit = t["shoreUnit"]
         group = GROUP[unit]
@@ -219,18 +311,21 @@ def main():
             "area": SECTOR_AREA.get(t["rockweedSector"], ""), "worm": t["wormFlat"], "town": t["town"],
             "clams": c, "mussels": m, "periwinkles": p, "urchins": u,
             "chartLedge": t["chartLedge"] == "1", "fromHighWaterFt": g["toHighWaterFt"],
+            "photoLook": photo_look(ph), "roughnessFt": roughness_ft(float(g["lat"]), float(g["lon"])),
+            "streamSqMi": (round(stream_at[n_pt][0], 2 if stream_at[n_pt][0] < 1 else 1) if stream_at[n_pt][0] else ""), "streamName": stream_at[n_pt][1],
+            "wetlandsMap": wetlands_kind(wm["wetlandsCode"]),
         })
     yn = lambda b: "yes" if b else ""
     write_csv("ground-at-shore-points.csv",
               ["lat", "lon", "band", "lowTideFt", "measuredBy", "ground", "groundCode", "seafloor", "clamArea2010",
                "musselBed2010", "scallopGround2010", "waterClass", "closedArea", "eelgrass1997", "eelgrass2010",
                "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins",
-               "chartLedge", "fromHighWaterFt"],
+               "chartLedge", "fromHighWaterFt", "photoLook", "roughnessFt", "streamSqMi", "streamName", "wetlandsMap"],
               [[p["lat"], p["lon"], p["band"], p["lowTideFt"], p["measuredBy"], p["ground"], p["unit"], p["seafloor"],
                 yn(p["clam"]), yn(p["mussel"]), yn(p["scallop"]), p["cls"], p["closed"],
                 p["eel1997"] if p["eel1997"] != "0" else "", p["eel2010"] if p["eel2010"] != "0" else "",
                 p["worm"], p["town"], p["area"], p["sector"], p["clams"], p["mussels"], p["periwinkles"], p["urchins"],
-                yn(p["chartLedge"]), p["fromHighWaterFt"]]
+                yn(p["chartLedge"]), p["fromHighWaterFt"], p["photoLook"], p["roughnessFt"], p["streamSqMi"], p["streamName"], p["wetlandsMap"]]
                for p in points])
 
     # ---------- urchin survey sites ----------
@@ -266,6 +361,7 @@ def main():
     homes_ll, other_ll = home_pts("home"), home_pts("open")
     FT_PER_DEG = 6371000 * math.pi / 180 * 3.28084
     COSLAT = math.cos(math.radians(44.89))
+    mines = rows(os.path.join(RAW, "old-lead-mines.csv"))
 
     def within_ft(house_ll, pts_ll, limit):
         # how many of the houses lie within limit feet of any of the points
@@ -281,7 +377,6 @@ def main():
         dx = (near[:, None, 1] - pts_ll[None, :, 1]) * FT_PER_DEG * COSLAT
         return int((np.hypot(dx, dy).min(axis=1) <= limit).sum())
     # open water: from each block, how far the water runs each way at an average high tide (18.8 ft), on the depth map
-    bed = BL.load_grid()
     wet = np.nan_to_num(bed, nan=99) < 18.8
     gh, gw = wet.shape
     pix_ft = 40075016.686 * math.cos(math.radians(44.89)) / 2 ** BL.Z / 256 * 3.28084
@@ -356,7 +451,10 @@ def main():
             "saltStationFt", "saltMean", "saltLowTenth", "longestOpenWaterMi", "openWaterFrom", "meanOpenWaterMi",
             "steepnessFtPer100Ft", "homesWithin1000ft", "otherAddressesWithin1000ft", "nearestWayOntoShoreFt",
             "nearestWayOntoShore", "nearestSewagePlantMi", "bacteriaGeomean", "bacteriaPctOver31",
-            "bacteriaAfterRainPctOver31", "guessPct"]
+            "bacteriaAfterRainPctOver31", "photoUnderWaterPct", "photoPaleSmoothPct", "photoDarkOrRoughPct",
+            "musselsALooksBareAcres", "periwinklesALooksBareAcres", "urchinsALooksBareAcres", "roughnessFt",
+            "streamSqMi", "streamName", "pctOfPointsInAStreamsPath", "nearestOldLeadMineMi", "seaweedBedAcres",
+            "periwinklesAOnSeaweedBedAcres", "seaweedBedOutsidePeriwinkleGroundAcres", "clamsAOnSeaweedBedAcres", "guessPct"]
     body = []
     block_rows = []
     for k, b in by_sw.items():
@@ -422,6 +520,23 @@ def main():
         rec["nearestSewagePlantMi"] = round(min(haversine_ft(clat, clon, float(r["lat"]), float(r["lon"])) for r in plants) / 5280, 1)
         bc = bact[sr["station"]]
         rec["bacteriaGeomean"], rec["bacteriaPctOver31"], rec["bacteriaAfterRainPctOver31"] = bc["geomean"], bc["pctOver31"], bc["rainPctOver31"]
+        looks = Counter(p["photoLook"] for p in ps)
+        for key, name in (("photoUnderWaterPct", "under water"), ("photoPaleSmoothPct", "pale and smooth"), ("photoDarkOrRoughPct", "dark or rough")):
+            rec[key] = round(100 * looks[name] / len(ps)) if ps else ""
+        for food in ("mussels", "periwinkles", "urchins"):
+            rec[f"{food}ALooksBareAcres"] = n(lambda p, food=food: p[food] == "A" and p["photoLook"] == "pale and smooth")
+        rr = sorted(p["roughnessFt"] for p in ps if p["roughnessFt"] != "")
+        rec["roughnessFt"] = rr[len(rr) // 2] if rr else ""
+        in_path = [p for p in ps if p["streamSqMi"] != ""]
+        big = max(in_path, key=lambda p: p["streamSqMi"]) if in_path else None
+        rec["streamSqMi"], rec["streamName"] = (big["streamSqMi"], big["streamName"]) if big else ("", "")
+        rec["pctOfPointsInAStreamsPath"] = round(100 * len(in_path) / len(ps)) if ps else ""
+        on_weed = lambda p: p["wetlandsMap"] == "seaweed bed"
+        rec["seaweedBedAcres"] = n(on_weed)
+        rec["periwinklesAOnSeaweedBedAcres"] = n(lambda p: on_weed(p) and p["periwinkles"] == "A")
+        rec["seaweedBedOutsidePeriwinkleGroundAcres"] = n(lambda p: on_weed(p) and p["periwinkles"] == "" and p["band"] in ("dries 0-3", "dries 3-6", "dries 6-10"))
+        rec["clamsAOnSeaweedBedAcres"] = n(lambda p: on_weed(p) and p["clams"] == "A")
+        rec["nearestOldLeadMineMi"] = round(min(haversine_ft(clat, clon, float(r["lat"]), float(r["lon"])) for r in mines) / 5280, 1)
         rec["guessPct"] = b["guessPct"]
         rec["_lat"], rec["_lon"] = round(clat, 5), round(clon, 5)
         block_rows.append(rec)
@@ -915,7 +1030,9 @@ def main():
     lead_head = ["food", "rank", "row", "col", "lat", "lon", "town", "area", "aAcres", "bAcres", "closedToClamsAndMusselsAcres",
                  "nearestRoadFt", "nearestConservedLandFt", "farthestFromHighWaterFt", "peakCurrentKnots", "saltLowTenth",
                  "longestOpenWaterMi", "steepnessFtPer100Ft", "chartLedgeDriesAcres", "sightingsOfIt", "urchinSurveySitesWithin1000ft",
-                 "homesWithin1000ft", "nearestWayOntoShoreFt", "bacteriaPctOver31", "airPhoto2009"]
+                 "homesWithin1000ft", "nearestWayOntoShoreFt", "bacteriaPctOver31", "aLooksBareAcres", "streamSqMi",
+                 "aOnSeaweedBedAcres", "photoByEye", "whatThePhotoShows", "airPhoto2009"]
+    by_eye = {(r["food"], r["row"], r["col"]): r for r in rows(os.path.join(RAW, "photo-look-at-leading-blocks.csv"))}
     lead_body = []
     for food, short in (("clams", "clam"), ("mussels", "mussel"), ("periwinkles", "periwinkle"), ("urchins", "urchin")):
         top = sorted((r for r in block_rows if r[f"{food}AAcres"] > 0), key=lambda r: -r[f"{food}AAcres"])[:25]
@@ -924,7 +1041,10 @@ def main():
                               r["closedToClamsAndMusselsAcres"], r["nearestRoadFt"], r["nearestConservedLandFt"], r["farthestFromHighWaterFt"],
                               r["peakCurrentKnots"], r["saltLowTenth"], r["longestOpenWaterMi"], r["steepnessFtPer100Ft"], r["chartLedgeDriesAcres"],
                               r[f"{short}Sightings"], r["urchinSurveySitesWithin1000ft"], r["homesWithin1000ft"],
-                              r["nearestWayOntoShoreFt"], r["bacteriaPctOver31"] if r["saltStationFt"] <= 5280 else "", photo_url(r["_lat"], r["_lon"], span_m=300).replace(",", "%2C")])
+                              r["nearestWayOntoShoreFt"], r["bacteriaPctOver31"] if r["saltStationFt"] <= 5280 else "",
+                              r.get(f"{food}ALooksBareAcres", ""), r["streamSqMi"], r.get(f"{food}AOnSeaweedBedAcres", ""),
+                              by_eye.get((food, r["row"], r["col"]), {}).get("byEye", "not looked at"),
+                              by_eye.get((food, r["row"], r["col"]), {}).get("whatThePhotoShows", ""), photo_url(r["_lat"], r["_lon"], span_m=300).replace(",", "%2C")])
     write_csv("leading-blocks.csv", lead_head, lead_body)
 
     # ---------- the fifth pass: bacteria, sewage and homes, ways onto the shore, counts next door, landings, weather ----------
@@ -1023,6 +1143,12 @@ def main():
             "aAcresByHomesNear": {f: split(f, home_band, HOME_BANDS) for f in F4},
         },
         "pctOfAAcresWithin1MileOfASewagePlant": {f: pct_within(f, "nearestSewagePlantMi", 1) for f in F4},
+        "oldLeadMines": {
+            "note": "Lead was mined on the Lubec shore from the 1860s to about 1903; none of it paid. Two sites are on record. No tests of the mud or the shellfish near them were found, so this is a caution, not a finding. Mussels and clams take up lead where there is any.",
+            "columns": ["place", "town", "lat", "lon", "placedBy", "note"],
+            "rows": [[r["place"], r["town"], float(r["lat"]), float(r["lon"]), r["placedBy"], r["note"]] for r in mines],
+            "aAcresWithinHalfAMile": {f: round(sum(r[f"{f}AAcres"] for r in block_rows if r["nearestOldLeadMineMi"] <= 0.5), 1) for f in F4},
+        },
         "withThePowerOff_ourReading": [
             "The plants give first-stage treatment and need pumps and chlorine. With the power off for long, the sewered villages (Lubec village, downtown Eastport, Quoddy Village and Sipayik) would send raw sewage to the shore beside them.",
             "Those shores are on the Passamaquoddy Bay and Lubec Narrows side. The inner bay has no plant.",
@@ -1034,7 +1160,9 @@ def main():
                     ["Growing Area EU sanitary survey, Calais to Eastport, 2022 (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/EU%20Sanitary%20Survey%202022.pdf"],
                     ["Lubec wastewater permit, 2024 draft (US EPA)", "https://origin-awswest-www.epa.gov/system/files/documents/2024-10/draftme0102016permit-2024.pdf"],
                     ["Eastport main plant wastewater permit, 2024 draft (US EPA)", "https://origin-awswest-www.epa.gov/system/files/documents/2024-10/draftme0100200permit-2024.pdf"],
-                    ["Maine E911 address points", homes_file["url"]]],
+                    ["Maine E911 address points", homes_file["url"]],
+                    ["Lubec Lead Mine (mine index)", "https://mineralresourcemap.com/detail/10100522"],
+                    ["Lead mines, Lubec, about 1904 (Maine Memory Network)", "https://mainememory.net/record/41730"]],
     })
 
     # ways onto the shore
@@ -1166,6 +1294,172 @@ def main():
                        near["town"] if near else "", near["area"] if near else "", near[r["food"]] if near else ""])
     write_csv("museum-records.csv", ["food", "year", "lat", "lon", "placedWithinM", "depthM", "collection", "place", "records",
                                      "nearestShorePointFt", "band", "ground", "town", "area", "ourAOrBForThatFood"], m_body)
+
+    # ---------- the sixth pass: what the low-tide photos show, roughness, and streams ----------
+    LOOKS = ["pale and smooth", "in between", "dark or rough", "under water"]
+    def look_acres(sel):
+        c = Counter(q["photoLook"] for q in points if sel(q))
+        return {k: acres(c[k]) for k in LOOKS}
+    def look_pct(sel):
+        c = Counter(q["photoLook"] for q in points if sel(q)); tot = sum(c.values())
+        return [tot] + [round(100 * c[k] / tot) for k in LOOKS]
+    is_dry = lambda q: q["band"].startswith("dries")
+    KINDS = ["ledge", "boulder ramp", "mud flat", "algal flat", "coarse-grained flat", "eelgrass flat"]
+    HEIGHTS = [("dries 10 ft or more above low tide", ("dries 15+", "dries 10-15")), ("dries 6 to 10 ft", ("dries 6-10",)), ("dries 3 to 6 ft", ("dries 3-6",)),
+               ("dries 0 to 3 ft", ("dries 0-3",)), ("water 0 to 3 ft deep", tuple(WATER))]
+    eye_rows = rows(os.path.join(RAW, "photo-look-at-leading-blocks.csv"))
+    blk = {(r["row"], r["col"]): r for r in block_rows}
+    def pale_share(food, r):
+        return r[f"{food}ALooksBareAcres"] / r[f"{food}AAcres"] if r[f"{food}AAcres"] else None
+    eye_check = {}
+    for food in ("mussels", "urchins"):
+        for verdict in ("fits", "possible", "doubtful", "cannot tell"):
+            v = [pale_share(food, blk[(e["row"], e["col"])]) for e in eye_rows if e["food"] == food and e["byEye"] == verdict]
+            if v:
+                eye_check[f"{food}, by eye {verdict}"] = {"blocks": len(v), "usualSharePaleAndSmoothPct": round(100 * sum(v) / len(v))}
+    def after_photo(food):
+        top = sorted((r for r in block_rows if r[f"{food}AAcres"] > 0), key=lambda r: -(r[f"{food}AAcres"] - r[f"{food}ALooksBareAcres"]))[:15]
+        return [[r["row"], r["col"], r["_lat"], r["_lon"], r["town"], r["area"], r[f"{food}AAcres"], r[f"{food}ALooksBareAcres"],
+                 round(r[f"{food}AAcres"] - r[f"{food}ALooksBareAcres"], 2), r["photoUnderWaterPct"], r["streamSqMi"],
+                 by_eye.get((food, r["row"], r["col"]), {}).get("byEye", "not looked at")] for r in top]
+    laser_dry = [q for q in points if is_dry(q) and q["measuredBy"] == "laser" and q["roughnessFt"] != ""]
+    rock_r = [q["roughnessFt"] for q in laser_dry if q["ground"] in ("ledge", "boulder ramp")]
+    flat_r = [q["roughnessFt"] for q in laser_dry if q["ground"] in ("mud flat", "algal flat")]
+    med = lambda v: sorted(v)[len(v) // 2]
+    write_json("photo-check.json", {
+        "what": "A look at the state's 2009 low-tide air photos, to check the old maps: what every shore point looks like, read by machine, and what the 24 leading blocks for each food look like, read by eye. Also how rough the ground is on the 2022 laser survey. Not used by the site, and A and B are unchanged.",
+        "pulled": PULLED,
+        "how": "The photos are natural colour, about 20 inches a dot, flown near low tide in 2009 (late August where checked). Each shore point was read as the 111 ft square round it, at about 6.5 ft a dot: its colour, its texture (how much the brightness varies) and how much of it is dark. The service lists an infrared band, but it is a copy of the blue, so weed cannot be told from colour alone.",
+        "looks": {
+            "under water": "Dark, bluish and smooth: water covered it when the photo was taken, so the photo says nothing about the ground.",
+            "pale and smooth": "Bright and even: bare flat, sand or mud. Not rock, not weed, not a shellfish bed.",
+            "dark or rough": "Dark, or mottled: weed, rock, wet or weedy mud, channels, or a shellfish bed. The photo cannot say which.",
+            "in between": "None of the above.",
+        },
+        "underWaterWhenPhotographed": {"note": "By height. Much of the ground under 0 to 3 ft of water at an average low tide was bare in the photos, so many were flown on a tide lower than average.",
+                                       "columns": ["height", "points", "pctUnderWater"],
+                                       "rows": [[name, sum(1 for q in points if q["band"] in bands), round(100 * sum(1 for q in points if q["band"] in bands and q["photoLook"] == "under water") / sum(1 for q in points if q["band"] in bands))] for name, bands in HEIGHTS]},
+        "oldMapKindsByLook": {"note": "Drying ground only, by what the 1976 shore map calls it. Percent of points with each look.",
+                              "columns": ["kind", "points"] + [k + "Pct" for k in LOOKS],
+                              "rows": [[k] + look_pct(lambda q, k=k: is_dry(q) and q["ground"] == k) for k in KINDS]},
+        "aAcresByLook": {f: look_acres(lambda q, f=f: q[f] == "A") for f in F4},
+        "byEye": {
+            "note": "The 24 leading blocks for each food, each looked at as one 720 ft square. fits: the photo shows the ground that food wants. possible: something dark that could be it. doubtful: it shows something else, mostly bare pale flat. cannot tell: under water or unclear. One person's reading of small pictures.",
+            "counts": {f: dict(Counter(e["byEye"] for e in eye_rows if e["food"] == f).most_common()) for f in F4},
+            "machineAgainstEye": eye_check,
+        },
+        "leadersAfterThePhoto": {
+            "note": "The 15 blocks with the most A ground that does not look like bare pale flat in the photo. Ground under water in the photo is kept, since the photo says nothing about it.",
+            "columns": ["row", "col", "lat", "lon", "town", "area", "aAcres", "looksBareAcres", "aAcresNotBare", "blockUnderWaterPct", "streamSqMi", "byEye"],
+            "mussels": after_photo("mussels"), "urchins": after_photo("urchins"), "periwinkles": after_photo("periwinkles"),
+        },
+        "roughness": {
+            "note": "From the 2022 laser survey as held for the depth map, in 22 ft cells: what is left of the height in a 110 ft patch once a smooth curve is taken out. Rock is rougher than flat, but at this cell size the two overlap. The full 3 ft survey would sort them far better.",
+            "usualRoughnessFt": {"ledge and boulder ramp": med(rock_r), "mud flat and algal flat": med(flat_r)},
+            "pctOfRockOver0p28Ft": round(100 * sum(1 for v in rock_r if v > 0.28) / len(rock_r)),
+            "pctOfFlatAtOrUnder0p28Ft": round(100 * sum(1 for v in flat_r if v <= 0.28) / len(flat_r)),
+        },
+        "whatItMeans_ourReading": [
+            "Clams: every leading block that could be seen is tidal flat. The maps hold up.",
+            "Periwinkles: all 24 leading blocks show rock with weed on it. The maps hold up.",
+            "Mussels: the leading blocks in South Bay are bare pale flat with no dark bed to be seen. The 2010 mussel area there is one sketch round the whole bay, not a bed. Treat the mussel ranking as unproven.",
+            "Urchins: about half the leading blocks show pale sand or mud, most of them in South Bay. The ones that show rock and weed in the water are in Dennys Bay, at The Falls, off Eastport and in Johnson Bay.",
+            "The photos are from 2009. Beds and weed move; rock does not.",
+        ],
+        "source": ["Coastal air photos, Down East coast, 2009 (State of Maine)", "https://gis.maine.gov/image/rest/services/Coastal/orthoCoastalDownEastCoast2009/ImageServer"],
+    })
+
+    # streams: where each meets the shore, and the ground near one
+    mouths = []
+    for r in stream_rows:
+        if r["kind"] != "stream" or r["flowsInto"] == "a stream":
+            continue
+        la, lo = map(float, r["line"].split(";")[-1].split())
+        best = nearest_point(la, lo)
+        if best and best[0] <= 660:
+            q = points[best[1]]
+            mouths.append({"name": r["name"] or "no name", "lat": la, "lon": lo, "drainsSqMi": float(r["drainsSqMi"]), "meanFlowCfs": num(r["meanFlowCfs"]), "town": q["town"], "area": q["area"]})
+    mouths.sort(key=lambda m: -m["drainsSqMi"])
+    kept = []
+    for m in mouths:  # where two ends lie within 330 ft, keep the bigger
+        if all(haversine_ft(m["lat"], m["lon"], k["lat"], k["lon"]) > 330 for k in kept):
+            kept.append(m)
+    def in_path_acres(f, least, sel=lambda q: True):
+        return acres(sum(1 for q in points if q[f] == "A" and q["streamSqMi"] != "" and q["streamSqMi"] >= least and sel(q)))
+    through = defaultdict(lambda: [0.0, 0])
+    for q in points:
+        if q["streamSqMi"] != "" and q["streamName"] != "no name":
+            t = through[q["streamName"]]; t[0] = max(t[0], q["streamSqMi"]); t[1] += 1
+    far_blocks = {(r["row"], r["col"]) for r in block_rows if r["saltStationFt"] > 5280}
+    far_pts = set()
+    for k, ps_ in per_block.items():
+        if (by_sw[k]["row"], by_sw[k]["col"]) in far_blocks:
+            far_pts.update(id(q) for q in ps_)
+    no_station = lambda q: id(q) in far_pts
+    write_json("streams.json", {
+        "what": "Every stream that reaches Cobscook Bay's shore ground, and how much land drains to it, from the federal stream map. A stream brings fresh water, which urchins cannot stand, and after rain it brings the bacteria that close clam and mussel flats. It fills in where there is no water-test station. Not used by the site, and not part of A or B.",
+        "pulled": PULLED,
+        "note": "drainsSqMi is the land that drains to that point. A shore point is in a stream's path when a land stream draining a quarter square mile or more runs within 1,000 ft of it, or a stream channel the map draws through tidal water, carrying 1 to 25 square miles, runs within 330 ft. The big rivers' paths through the open bay are left out: the salt stations cover those.",
+        "streamEndsAtTheShore": {"count": len(kept), "drainingAQuarterSqMiOrMore": sum(1 for m in kept if m["drainsSqMi"] >= 0.25), "drainingOneSqMiOrMore": sum(1 for m in kept if m["drainsSqMi"] >= 1),
+                                 "columns": ["name", "lat", "lon", "drainsSqMi", "meanFlowCfs", "town", "area"],
+                                 "rows": [[m["name"], m["lat"], m["lon"], m["drainsSqMi"], m["meanFlowCfs"], m["town"], m["area"]] for m in kept if m["drainsSqMi"] >= 0.25]},
+        "namedStreamsThroughTheShoreGround": {"note": "Named streams with shore points in their path: the most land draining to them there, and the acres of shore ground in the path.",
+                                              "columns": ["name", "drainsSqMi", "shoreAcresInItsPath"],
+                                              "rows": sorted(([k, v[0], acres(v[1])] for k, v in through.items()), key=lambda t: -t[1])},
+        "pctOfShorePointsInAStreamsPath": round(100 * sum(1 for q in points if q["streamSqMi"] != "") / len(points)),
+        "aAcresInAStreamsPath": {f: in_path_acres(f, 0) for f in F4},
+        "aAcresInThePathOfAStreamDraining1SqMiOrMore": {f: in_path_acres(f, 1) for f in F4},
+        "whereThereIsNoWaterStationWithinAMile": {f: {"aAcres": acres(sum(1 for q in points if q[f] == "A" and no_station(q))), "ofThoseInAStreamsPath": in_path_acres(f, 0, no_station)} for f in ("clams", "mussels", "urchins")},
+        "whatItMeans_ourReading": [
+            "Most of the shore has no stream of any size near it. Where one comes in, expect fresher water at low tide and dirtier water after rain.",
+            "Mays Brook drains 7.9 square miles into the head of South Bay, where the leading mussel and urchin blocks are. That counts against the urchin ground there.",
+            "For clams and mussels with no water station near, being in a stream's path is the best warning there is.",
+        ],
+        "source": ["NHDPlus High Resolution, network flowlines (US Geological Survey)", "https://hydro.nationalmap.gov/arcgis/rest/services/NHDPlus_HR/MapServer/3"],
+    })
+
+    # the federal wetlands map: a third map of the ground between the tide lines, from 2008 to 2011 photos
+    WK = ["seaweed bed", "mud", "sand", "cobble and gravel", "flat or beach of no stated kind", "bare rock", "salt marsh", "eelgrass or other rooted bed",
+          "water at low tide", "bed below low tide", "not mapped"]
+    def wk_acres(sel):
+        c = Counter(q["wetlandsMap"] for q in points if sel(q))
+        return {k: acres(c[k]) for k in WK if c[k]}
+    def wk_pct(sel):
+        c = Counter(q["wetlandsMap"] for q in points if sel(q)); tot = sum(c.values())
+        return {k: round(100 * c[k] / tot) for k in WK if round(100 * c[k] / tot)}
+    weed_pts = [q for q in points if q["wetlandsMap"] == "seaweed bed"]
+    sec_weed = Counter(q["sector"] for q in weed_pts if q["sector"])
+    PERI_BANDS = ("dries 0-3", "dries 3-6", "dries 6-10")
+    extra = [q for q in weed_pts if q["periwinkles"] == "" and q["band"] in PERI_BANDS]
+    top_extra = sorted((r for r in block_rows if r["seaweedBedOutsidePeriwinkleGroundAcres"] > 0), key=lambda r: -r["seaweedBedOutsidePeriwinkleGroundAcres"])[:15]
+    write_json("wetlands-map.json", {
+        "what": "The federal wetlands map at every shore point: a third map of the ground between the tide lines, drawn from 2008 to 2011 air photos. Its seaweed beds are rock or stones under weed, where periwinkles live. Not used by the site, and A and B are unchanged.",
+        "pulled": PULLED,
+        "note": "From the US Fish and Wildlife Service's National Wetlands Inventory (its Rapid Coastal Update, from 1 m colour photos of 2008 to 2011). Each shore point takes the smallest shape it falls in. The map has no class for mussel beds here, and gives no bottom kind below the low-tide line.",
+        "shoreAcresByKind": wk_acres(lambda q: True),
+        "oldMapKindsOnTheWetlandsMap": {"note": "Drying ground only: of each kind on the 1976 shore map, the percent the wetlands map calls each thing.",
+                                         **{k: wk_pct(lambda q, k=k: is_dry(q) and q["ground"] == k) for k in KINDS}},
+        "aGroundOnTheWetlandsMap": {f: wk_pct(lambda q, f=f: q[f] == "A") for f in F4},
+        "seaweedBed": {
+            "acres": acres(len(weed_pts)),
+            "howItLooksInThe2009Photo": {k: round(100 * sum(1 for q in weed_pts if q["photoLook"] == k) / len(weed_pts)) for k in LOOKS},
+            "onPeriwinkleAGroundAcres": acres(sum(1 for q in weed_pts if q["periwinkles"] == "A")),
+            "onPeriwinkleBGroundAcres": acres(sum(1 for q in weed_pts if q["periwinkles"] == "B")),
+            "outsidePeriwinkleGroundFromLowTideTo10FtAcres": acres(len(extra)),
+            "whatTheOldMapCallsThatExtraGround": dict(Counter(q["ground"] for q in extra).most_common(6)),
+            "acresByRockweedSector": {k: acres(v) for k, v in sorted(sec_weed.items(), key=lambda t: -t[1])},
+            "leadingBlocksOfExtraGround": {"columns": ["row", "col", "lat", "lon", "town", "area", "seaweedBedOutsidePeriwinkleGroundAcres", "periwinklesAAcres"],
+                                            "rows": [[r["row"], r["col"], r["_lat"], r["_lon"], r["town"], r["area"], r["seaweedBedOutsidePeriwinkleGroundAcres"], r["periwinklesAAcres"]] for r in top_extra]},
+        },
+        "whatItMeans_ourReading": [
+            "The two maps agree on most of the rock: three fifths of the old map's ledge is seaweed bed on the wetlands map.",
+            "The wetlands map also puts seaweed beds on ground the old map calls mud or algal flat. That is weed on the flat: rockweed on stones, or green weed on mud. The map does not say which. Where it is stony, it is periwinkle ground our A and B miss.",
+            "A fifth of the clam A ground is seaweed bed on the wetlands map. Expect stones and weed there, and harder digging.",
+            "For mussels and urchins the wetlands map adds nothing: it has no mussel beds here and no bottom kinds under water.",
+        ],
+        "sources": [["National Wetlands Inventory, wetlands (US Fish and Wildlife Service)", "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0"],
+                    ["National Wetlands Inventory, data source (image years)", "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Data_Source/MapServer"]],
+    })
 
     summary = json.load(open(os.path.join(OUT, "ground-summary.json"), encoding="utf-8"))
     counts = rows(os.path.join(RAW, "clam-counts-by-flat-2022-2024.csv"))

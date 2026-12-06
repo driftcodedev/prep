@@ -1,0 +1,859 @@
+{
+ "what": "A look at the state's 2009 low-tide air photos, to check the old maps: what every shore point looks like, read by machine, and what the 24 leading blocks for each food look like, read by eye. Also how rough the ground is on the 2022 laser survey. Not used by the site, and A and B are unchanged.",
+ "pulled": "2026-12-05",
+ "how": "The photos are natural colour, about 20 inches a dot, flown near low tide in 2009 (late August where checked). Each shore point was read as the 111 ft square round it, at about 6.5 ft a dot: its colour, its texture (how much the brightness varies) and how much of it is dark. The service lists an infrared band, but it is a copy of the blue, so weed cannot be told from colour alone.",
+ "looks": {
+  "under water": "Dark, bluish and smooth: water covered it when the photo was taken, so the photo says nothing about the ground.",
+  "pale and smooth": "Bright and even: bare flat, sand or mud. Not rock, not weed, not a shellfish bed.",
+  "dark or rough": "Dark, or mottled: weed, rock, wet or weedy mud, channels, or a shellfish bed. The photo cannot say which.",
+  "in between": "None of the above."
+ },
+ "underWaterWhenPhotographed": {
+  "note": "By height. Much of the ground under 0 to 3 ft of water at an average low tide was bare in the photos, so many were flown on a tide lower than average.",
+  "columns": [
+   "height",
+   "points",
+   "pctUnderWater"
+  ],
+  "rows": [
+   [
+    "dries 10 ft or more above low tide",
+    7224,
+    1
+   ],
+   [
+    "dries 6 to 10 ft",
+    7432,
+    4
+   ],
+   [
+    "dries 3 to 6 ft",
+    6435,
+    14
+   ],
+   [
+    "dries 0 to 3 ft",
+    6893,
+    25
+   ],
+   [
+    "water 0 to 3 ft deep",
+    5989,
+    43
+   ]
+  ]
+ },
+ "oldMapKindsByLook": {
+  "note": "Drying ground only, by what the 1976 shore map calls it. Percent of points with each look.",
+  "columns": [
+   "kind",
+   "points",
+   "pale and smoothPct",
+   "in betweenPct",
+   "dark or roughPct",
+   "under waterPct"
+  ],
+  "rows": [
+   [
+    "ledge",
+    5943,
+    14,
+    10,
+    67,
+    8
+   ],
+   [
+    "boulder ramp",
+    791,
+    15,
+    8,
+    66,
+    11
+   ],
+   [
+    "mud flat",
+    5881,
+    38,
+    10,
+    44,
+    8
+   ],
+   [
+    "algal flat",
+    8036,
+    43,
+    12,
+    32,
+    13
+   ],
+   [
+    "coarse-grained flat",
+    703,
+    27,
+    10,
+    47,
+    17
+   ],
+   [
+    "eelgrass flat",
+    1606,
+    40,
+    11,
+    32,
+    18
+   ]
+  ]
+ },
+ "aAcresByLook": {
+  "clams": {
+   "pale and smooth": 1147.2,
+   "in between": 294.7,
+   "dark or rough": 958.2,
+   "under water": 377.5
+  },
+  "mussels": {
+   "pale and smooth": 201.8,
+   "in between": 47.3,
+   "dark or rough": 229.8,
+   "under water": 195.8
+  },
+  "periwinkles": {
+   "pale and smooth": 206.0,
+   "in between": 132.9,
+   "dark or rough": 742.8,
+   "under water": 149.4
+  },
+  "urchins": {
+   "pale and smooth": 44.5,
+   "in between": 18.4,
+   "dark or rough": 154.5,
+   "under water": 113.6
+  }
+ },
+ "byEye": {
+  "note": "The 24 leading blocks for each food, each looked at as one 720 ft square. fits: the photo shows the ground that food wants. possible: something dark that could be it. doubtful: it shows something else, mostly bare pale flat. cannot tell: under water or unclear. One person's reading of small pictures.",
+  "counts": {
+   "clams": {
+    "fits": 21,
+    "cannot tell": 3
+   },
+   "mussels": {
+    "cannot tell": 10,
+    "doubtful": 9,
+    "possible": 5
+   },
+   "periwinkles": {
+    "fits": 24
+   },
+   "urchins": {
+    "doubtful": 11,
+    "possible": 6,
+    "fits": 5,
+    "cannot tell": 2
+   }
+  },
+  "machineAgainstEye": {
+   "mussels, by eye possible": {
+    "blocks": 5,
+    "usualSharePaleAndSmoothPct": 28
+   },
+   "mussels, by eye doubtful": {
+    "blocks": 9,
+    "usualSharePaleAndSmoothPct": 76
+   },
+   "mussels, by eye cannot tell": {
+    "blocks": 10,
+    "usualSharePaleAndSmoothPct": 2
+   },
+   "urchins, by eye fits": {
+    "blocks": 5,
+    "usualSharePaleAndSmoothPct": 7
+   },
+   "urchins, by eye possible": {
+    "blocks": 6,
+    "usualSharePaleAndSmoothPct": 40
+   },
+   "urchins, by eye doubtful": {
+    "blocks": 11,
+    "usualSharePaleAndSmoothPct": 53
+   },
+   "urchins, by eye cannot tell": {
+    "blocks": 2,
+    "usualSharePaleAndSmoothPct": 0
+   }
+  }
+ },
+ "leadersAfterThePhoto": {
+  "note": "The 15 blocks with the most A ground that does not look like bare pale flat in the photo. Ground under water in the photo is kept, since the photo says nothing about it.",
+  "columns": [
+   "row",
+   "col",
+   "lat",
+   "lon",
+   "town",
+   "area",
+   "aAcres",
+   "looksBareAcres",
+   "aAcresNotBare",
+   "blockUnderWaterPct",
+   "streamSqMi",
+   "byEye"
+  ],
+  "mussels": [
+   [
+    "56",
+    "48",
+    44.87047,
+    -67.10312,
+    "Lubec",
+    "The Falls",
+    9.07,
+    0.0,
+    9.07,
+    71,
+    "",
+    "cannot tell"
+   ],
+   [
+    "64",
+    "45",
+    44.85489,
+    -67.11136,
+    "Lubec",
+    "The Falls",
+    9.07,
+    0.0,
+    9.07,
+    90,
+    1.1,
+    "cannot tell"
+   ],
+   [
+    "65",
+    "45",
+    44.85295,
+    -67.11136,
+    "Trescott Twp",
+    "The Falls",
+    7.94,
+    0.0,
+    7.94,
+    69,
+    1.1,
+    "cannot tell"
+   ],
+   [
+    "51",
+    "54",
+    44.8802,
+    -67.08664,
+    "Lubec",
+    "South Bay",
+    7.65,
+    0.0,
+    7.65,
+    67,
+    "",
+    "cannot tell"
+   ],
+   [
+    "63",
+    "47",
+    44.85684,
+    -67.10586,
+    "Lubec",
+    "The Falls",
+    7.37,
+    0.0,
+    7.37,
+    83,
+    4.9,
+    "cannot tell"
+   ],
+   [
+    "83",
+    "30",
+    44.81789,
+    -67.15256,
+    "Edmunds Twp",
+    "Whiting Bay",
+    7.37,
+    0.28,
+    7.09,
+    12,
+    "",
+    "cannot tell"
+   ],
+   [
+    "73",
+    "66",
+    44.83737,
+    -67.05368,
+    "Lubec",
+    "South Bay",
+    7.65,
+    0.57,
+    7.08,
+    0,
+    7.0,
+    "possible"
+   ],
+   [
+    "84",
+    "29",
+    44.81594,
+    -67.1553,
+    "Edmunds Twp",
+    "Whiting Bay",
+    7.94,
+    1.42,
+    6.52,
+    25,
+    "",
+    "cannot tell"
+   ],
+   [
+    "54",
+    "51",
+    44.87436,
+    -67.09488,
+    "Lubec",
+    "The Falls",
+    6.52,
+    0.0,
+    6.52,
+    82,
+    1.2,
+    "cannot tell"
+   ],
+   [
+    "55",
+    "48",
+    44.87242,
+    -67.10312,
+    "Lubec",
+    "The Falls",
+    6.52,
+    0.0,
+    6.52,
+    72,
+    "",
+    "cannot tell"
+   ],
+   [
+    "75",
+    "66",
+    44.83347,
+    -67.05368,
+    "Lubec",
+    "South Bay",
+    6.23,
+    0.0,
+    6.23,
+    0,
+    7.0,
+    "possible"
+   ],
+   [
+    "65",
+    "46",
+    44.85295,
+    -67.10862,
+    "Lubec",
+    "The Falls",
+    5.95,
+    0.0,
+    5.95,
+    100,
+    1.1,
+    "cannot tell"
+   ],
+   [
+    "74",
+    "66",
+    44.83543,
+    -67.05368,
+    "Lubec",
+    "South Bay",
+    5.95,
+    0.0,
+    5.95,
+    0,
+    7.0,
+    "not looked at"
+   ],
+   [
+    "73",
+    "67",
+    44.83737,
+    -67.05094,
+    "Lubec",
+    "South Bay",
+    6.23,
+    1.13,
+    5.1,
+    0,
+    7.0,
+    "possible"
+   ],
+   [
+    "21",
+    "26",
+    44.93856,
+    -67.16354,
+    "Pembroke",
+    "Pennamaquan",
+    5.1,
+    0.0,
+    5.1,
+    100,
+    "",
+    "not looked at"
+   ]
+  ],
+  "urchins": [
+   [
+    "39",
+    "45",
+    44.90355,
+    -67.11136,
+    "Pembroke",
+    "Pennamaquan",
+    2.83,
+    0.0,
+    2.83,
+    81,
+    "",
+    "cannot tell"
+   ],
+   [
+    "40",
+    "23",
+    44.90161,
+    -67.17178,
+    "Pembroke",
+    "Dennys Bay",
+    2.55,
+    0.0,
+    2.55,
+    40,
+    1.4,
+    "fits"
+   ],
+   [
+    "42",
+    "38",
+    44.89772,
+    -67.13058,
+    "Pembroke",
+    "The Falls",
+    2.55,
+    0.0,
+    2.55,
+    42,
+    1.5,
+    "fits"
+   ],
+   [
+    "53",
+    "27",
+    44.87631,
+    -67.1608,
+    "Edmunds Twp",
+    "Dennys Bay",
+    2.55,
+    0.0,
+    2.55,
+    15,
+    "",
+    "doubtful"
+   ],
+   [
+    "40",
+    "24",
+    44.90161,
+    -67.16904,
+    "Pembroke",
+    "Dennys Bay",
+    2.27,
+    0.0,
+    2.27,
+    56,
+    1.4,
+    "fits"
+   ],
+   [
+    "41",
+    "38",
+    44.89966,
+    -67.13058,
+    "Pembroke",
+    "The Falls",
+    2.27,
+    0.0,
+    2.27,
+    52,
+    1.5,
+    "possible"
+   ],
+   [
+    "45",
+    "74",
+    44.89187,
+    -67.03171,
+    "Lubec",
+    "Johnson Bay",
+    2.55,
+    0.28,
+    2.27,
+    0,
+    "",
+    "possible"
+   ],
+   [
+    "44",
+    "73",
+    44.89382,
+    -67.03446,
+    "Lubec",
+    "Johnson Bay",
+    1.98,
+    0.0,
+    1.98,
+    3,
+    "",
+    "possible"
+   ],
+   [
+    "68",
+    "70",
+    44.8471,
+    -67.0427,
+    "Lubec",
+    "South Bay",
+    1.98,
+    0.0,
+    1.98,
+    0,
+    9.2,
+    "doubtful"
+   ],
+   [
+    "18",
+    "73",
+    44.94439,
+    -67.03446,
+    "Eastport",
+    "",
+    1.7,
+    0.0,
+    1.7,
+    0,
+    "",
+    "doubtful"
+   ],
+   [
+    "34",
+    "74",
+    44.91327,
+    -67.03171,
+    "Eastport",
+    "Bar Harbor",
+    1.7,
+    0.0,
+    1.7,
+    10,
+    1.5,
+    "fits"
+   ],
+   [
+    "35",
+    "42",
+    44.91133,
+    -67.1196,
+    "Pembroke",
+    "Pennamaquan",
+    1.7,
+    0.0,
+    1.7,
+    100,
+    "",
+    "cannot tell"
+   ],
+   [
+    "66",
+    "68",
+    44.851,
+    -67.04818,
+    "Lubec",
+    "South Bay",
+    2.55,
+    0.85,
+    1.7,
+    0,
+    "",
+    "doubtful"
+   ],
+   [
+    "23",
+    "33",
+    44.93467,
+    -67.14432,
+    "Pembroke",
+    "Pennamaquan",
+    1.42,
+    0.0,
+    1.42,
+    97,
+    "",
+    "not looked at"
+   ],
+   [
+    "28",
+    "37",
+    44.92494,
+    -67.13333,
+    "Pembroke",
+    "Pennamaquan",
+    1.42,
+    0.0,
+    1.42,
+    30,
+    "",
+    "not looked at"
+   ]
+  ],
+  "periwinkles": [
+   [
+    "55",
+    "51",
+    44.87242,
+    -67.09488,
+    "Lubec",
+    "The Falls",
+    5.38,
+    0.0,
+    5.38,
+    77,
+    1.2,
+    "fits"
+   ],
+   [
+    "49",
+    "46",
+    44.8841,
+    -67.10862,
+    "Lubec",
+    "The Falls",
+    4.82,
+    0.0,
+    4.82,
+    27,
+    "",
+    "fits"
+   ],
+   [
+    "54",
+    "49",
+    44.87436,
+    -67.10037,
+    "Lubec",
+    "The Falls",
+    4.53,
+    0.0,
+    4.53,
+    50,
+    1.2,
+    "fits"
+   ],
+   [
+    "54",
+    "50",
+    44.87436,
+    -67.09762,
+    "Lubec",
+    "The Falls",
+    4.53,
+    0.0,
+    4.53,
+    74,
+    1.5,
+    "fits"
+   ],
+   [
+    "46",
+    "22",
+    44.88993,
+    -67.17453,
+    "Washington County Island",
+    "Dennys Bay",
+    4.25,
+    0.0,
+    4.25,
+    19,
+    20.5,
+    "fits"
+   ],
+   [
+    "46",
+    "40",
+    44.88993,
+    -67.12509,
+    "Pembroke",
+    "The Falls",
+    4.25,
+    0.0,
+    4.25,
+    21,
+    "",
+    "fits"
+   ],
+   [
+    "49",
+    "25",
+    44.8841,
+    -67.16629,
+    "Edmunds Twp",
+    "Dennys Bay",
+    5.1,
+    0.85,
+    4.25,
+    0,
+    "",
+    "fits"
+   ],
+   [
+    "49",
+    "66",
+    44.8841,
+    -67.05368,
+    "Lubec",
+    "South Bay",
+    4.82,
+    1.13,
+    3.69,
+    0,
+    "",
+    "fits"
+   ],
+   [
+    "7",
+    "68",
+    44.96577,
+    -67.04818,
+    "Perry",
+    "",
+    3.68,
+    0.0,
+    3.68,
+    0,
+    "",
+    "fits"
+   ],
+   [
+    "45",
+    "16",
+    44.89187,
+    -67.19101,
+    "Edmunds Twp",
+    "Dennys Bay",
+    3.68,
+    0.0,
+    3.68,
+    2,
+    20.5,
+    "fits"
+   ],
+   [
+    "46",
+    "17",
+    44.88993,
+    -67.18827,
+    "Edmunds Twp",
+    "Dennys Bay",
+    3.68,
+    0.0,
+    3.68,
+    0,
+    20.5,
+    "fits"
+   ],
+   [
+    "50",
+    "24",
+    44.88214,
+    -67.16904,
+    "Edmunds Twp",
+    "Dennys Bay",
+    4.25,
+    0.57,
+    3.68,
+    5,
+    "",
+    "fits"
+   ],
+   [
+    "41",
+    "46",
+    44.89966,
+    -67.10862,
+    "Pembroke",
+    "Pennamaquan",
+    3.4,
+    0.0,
+    3.4,
+    59,
+    "",
+    "not looked at"
+   ],
+   [
+    "46",
+    "18",
+    44.88993,
+    -67.18552,
+    "Edmunds Twp",
+    "Dennys Bay",
+    3.4,
+    0.0,
+    3.4,
+    0,
+    20.5,
+    "not looked at"
+   ],
+   [
+    "49",
+    "33",
+    44.8841,
+    -67.14432,
+    "Pembroke",
+    "Dennys Bay",
+    3.4,
+    0.0,
+    3.4,
+    15,
+    "",
+    "not looked at"
+   ]
+  ]
+ },
+ "roughness": {
+  "note": "From the 2022 laser survey as held for the depth map, in 22 ft cells: what is left of the height in a 110 ft patch once a smooth curve is taken out. Rock is rougher than flat, but at this cell size the two overlap. The full 3 ft survey would sort them far better.",
+  "usualRoughnessFt": {
+   "ledge and boulder ramp": 0.58,
+   "mud flat and algal flat": 0.2
+  },
+  "pctOfRockOver0p28Ft": 84,
+  "pctOfFlatAtOrUnder0p28Ft": 64
+ },
+ "whatItMeans_ourReading": [
+  "Clams: every leading block that could be seen is tidal flat. The maps hold up.",
+  "Periwinkles: all 24 leading blocks show rock with weed on it. The maps hold up.",
+  "Mussels: the leading blocks in South Bay are bare pale flat with no dark bed to be seen. The 2010 mussel area there is one sketch round the whole bay, not a bed. Treat the mussel ranking as unproven.",
+  "Urchins: about half the leading blocks show pale sand or mud, most of them in South Bay. The ones that show rock and weed in the water are in Dennys Bay, at The Falls, off Eastport and in Johnson Bay.",
+  "The photos are from 2009. Beds and weed move; rock does not."
+ ],
+ "source": [
+  "Coastal air photos, Down East coast, 2009 (State of Maine)",
+  "https://gis.maine.gov/image/rest/services/Coastal/orthoCoastalDownEastCoast2009/ImageServer"
+ ]
+}

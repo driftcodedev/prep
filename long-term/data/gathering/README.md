@@ -54,6 +54,16 @@ Brett wants to find the best spots to gather three foods on ground he can work o
   - 38 public shore access sites and 8 wildlife-area access points, and each block's distance.
   - Clam landings by town for 19 years and Maine's periwinkle landings since 1950.
   - Air and open-bay water temperature by month, and 172 museum records.
+- **Dec 5, 2026, sixth pass, at Brett's word ("ones that will actually make a difference"):**
+  checks on the maps themselves.
+  - The state's 2009 low-tide air photos, read by machine at every shore point and by eye for
+    the 24 leading blocks of each food. Clams and periwinkles hold up. The leading mussel blocks
+    show bare flat, and half the leading urchin blocks show sand or mud.
+  - The federal wetlands map (2008 to 2011) at every shore point: a third map of the ground, with
+    seaweed beds.
+  - Every stream that reaches the shore ground, and the points in each one's path.
+  - Roughness from the laser survey as held, and two old lead mines on the Lubec shore.
+  - A and B were not changed. The new columns say how far to trust them.
 - **Rules are left out, at Brett's word (Dec 5, 2026).** Licenses, limits and seasons could change if
   the grid were down, so they are not looked up and not used in A or B. Pollution and red tide stay
   in as health facts. Who may walk on conserved land is recorded as listed and not used.
@@ -129,6 +139,18 @@ data. `findings.md` and this README are kept by hand.
   1,000 ft, the nearest way onto the shore and its distance, miles to the nearest sewage plant, and
   the nearest station's bacteria; `leading-blocks.csv` has homes, the way onto the shore and
   bacteria.
+- `photo-check.json`: what the 2009 low-tide photos show: each food's A ground by its look, the
+  by-eye reading of the leading blocks, the machine checked against the eye, the blocks that lead
+  once bare ground is set aside, and how well roughness tells rock from flat.
+- `wetlands-map.json`: the federal wetlands map: acres of each kind, how it lines up with the old
+  map and with A, seaweed bed by rockweed sector, and the seaweed bed our periwinkle ground misses.
+- `streams.json`: the streams that end at the shore, the named streams through the shore ground,
+  and each food's A ground in a stream's path.
+- Added to the tables in the sixth pass: `ground-at-shore-points.csv` has `photoLook`,
+  `roughnessFt`, `streamSqMi`, `streamName` and `wetlandsMap`; `ground-by-block.csv` has the photo
+  shares, A acres that look bare, roughness, the stream, the old lead mines and seaweed bed;
+  `leading-blocks.csv` has `photoByEye` and `whatThePhotoShows`; `sewage-and-homes.json` has
+  `oldLeadMines`.
 - `raw/`: what was pulled, as pulled. Its README says where each file came from. The build machine
   cannot reach those servers, so these files are the record.
 
@@ -219,10 +241,12 @@ Looked for on Dec 5, 2026 and not found. `findings.md` section 8 has the list.
    (`counts-next-door.json`).
 2. **Urchin counts in water under 3 ft**, or between the tide lines. The state's shallowest dive
    band runs to 16 ft.
-3. **A survey of the mussel beds**, or anything newer than the 2010 sketches.
+3. **A survey of the mussel beds**, or anything newer than the 2010 sketches. The 2009 photos
+   show the leading South Bay blocks as bare flat (`photo-check.json`).
 4. **Clam counts flat by flat.** Four flats in or beside the bay were sampled in 2024.
 5. **Which heights on the shore clams favor here.** Only southern Maine has been studied.
-6. **Rockweed figures** for fifteen of the 36 sectors, The Falls and Dennys Bay among them.
+6. **Rockweed figures** for fifteen of the 36 sectors, The Falls and Dennys Bay among them. The
+   wetlands map now gives acres of seaweed bed for every sector, though not tons.
 
 Found, and no longer missing: closures, the bottom for the whole shore, the 2010 clam areas and
 mussel beds at every point, the urchin dive sites and counts, and daylight low tides for a year.
@@ -238,7 +262,12 @@ mussel beds at every point, the urchin dive sites and counts, and daylight low t
 - **Red tide test results by station.** We found none published. A University of Maine at
   Machias map server that may hold closure history refused the connection.
 - **Newer low-tide air photos.** The state's photo catalog shows nothing newer than 2009 for the
-  middle of the bay.
+  middle of the bay. The 2009 photos were read in the sixth pass.
+- **The full 3 ft laser survey, for roughness.** Its files are not in this chat's workspace, and
+  they are big. The depth map's own chat has them.
+- **Red tide by part of the bay.** A 2014 University of Maine thesis ranks the bay's stations, but
+  its page is gone.
+- **Flat-by-flat clam counts from the Cobscook clam restoration work.** Nothing found online.
 - **Canada's clam report for the Quoddy shore (1996).** The file would not open.
 
 ## Cautions
@@ -250,6 +279,12 @@ mussel beds at every point, the urchin dive sites and counts, and daylight low t
 - Homes are the state's address points. A home is not always lived in, and a septic tank is not
   always a leak.
 - A way onto the shore is where the state lists a public site. It says nothing of other land.
+- The photos are from 2009 and the wetlands map from 2008 to 2011. Weed and beds move; rock
+  does not. The by-eye reading is one person's reading of small pictures.
+- "Dark or rough" in a photo may be weed, rock, wet mud, a channel or a shellfish bed. Only "pale
+  and smooth" is plain: bare flat.
+- A seaweed bed on the wetlands map may be rockweed on stones or green weed on mud.
+- A stream's path is drawn from a map. How far its fresh water reaches changes with rain and tide.
 
 - The state's 2010 shellfish areas are harvesters' sketches, drawn around whole coves.
 - The shore map of the bottom is a 1976 series; mud, sand and weed move.

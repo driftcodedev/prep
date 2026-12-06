@@ -689,6 +689,9 @@ Lobster and green crabs are left out, as are all the fish.
   - Fifth pass: counts from the shores next door (New Brunswick), bacteria in the water, sewage
     plants and homes near each block, public ways onto the shore, landings over the years, air
     and water temperature, and museum records.
+  - Sixth pass: the 2009 low-tide air photos read at every shore point and by eye for the leading
+    blocks, the federal wetlands map, streams, roughness and old lead mines. The photos back the
+    clam and periwinkle ground and cast doubt on the leading mussel and urchin blocks.
   - Brett said to collect first and build later. Nothing from it is on the map or the site. He
     has in mind shading the spots, better ground over worse, with filters for the three.
 - There's no "Clear targets" button, since that clears every species' targets.

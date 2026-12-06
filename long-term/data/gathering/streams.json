@@ -1,0 +1,324 @@
+{
+ "what": "Every stream that reaches Cobscook Bay's shore ground, and how much land drains to it, from the federal stream map. A stream brings fresh water, which urchins cannot stand, and after rain it brings the bacteria that close clam and mussel flats. It fills in where there is no water-test station. Not used by the site, and not part of A or B.",
+ "pulled": "2026-12-05",
+ "note": "drainsSqMi is the land that drains to that point. A shore point is in a stream's path when a land stream draining a quarter square mile or more runs within 1,000 ft of it, or a stream channel the map draws through tidal water, carrying 1 to 25 square miles, runs within 330 ft. The big rivers' paths through the open bay are left out: the salt stations cover those.",
+ "streamEndsAtTheShore": {
+  "count": 86,
+  "drainingAQuarterSqMiOrMore": 23,
+  "drainingOneSqMiOrMore": 7,
+  "columns": [
+   "name",
+   "lat",
+   "lon",
+   "drainsSqMi",
+   "meanFlowCfs",
+   "town",
+   "area"
+  ],
+  "rows": [
+   [
+    "Crane Mill Brook",
+    44.82922,
+    -67.16089,
+    3.44,
+    7.26,
+    "Edmunds Twp",
+    "Whiting Bay"
+   ],
+   [
+    "no name",
+    44.91485,
+    -67.19402,
+    3.27,
+    6.82,
+    "Pembroke",
+    "Dennys Bay"
+   ],
+   [
+    "Crow Brook",
+    44.95227,
+    -67.16538,
+    2.92,
+    6.1,
+    "Pembroke",
+    "Pennamaquan"
+   ],
+   [
+    "Crow Brook",
+    44.9534,
+    -67.16563,
+    2.88,
+    6.02,
+    "Pembroke",
+    "Pennamaquan"
+   ],
+   [
+    "Willow Brook",
+    44.94776,
+    -67.17612,
+    1.62,
+    3.38,
+    "Pembroke",
+    "Pennamaquan"
+   ],
+   [
+    "no name",
+    44.92353,
+    -67.15255,
+    1.55,
+    3.22,
+    "Pembroke",
+    "Pennamaquan"
+   ],
+   [
+    "no name",
+    44.96064,
+    -67.07362,
+    1.03,
+    2.0,
+    "Perry",
+    "Bar Harbor"
+   ],
+   [
+    "Smelt Brook",
+    44.95434,
+    -67.10307,
+    0.89,
+    1.81,
+    "Perry",
+    "East Bay"
+   ],
+   [
+    "no name",
+    44.95575,
+    -67.06178,
+    0.79,
+    1.5,
+    "Perry",
+    ""
+   ],
+   [
+    "no name",
+    44.94986,
+    -67.10727,
+    0.7,
+    1.43,
+    "Perry",
+    "East Bay"
+   ],
+   [
+    "no name",
+    44.92144,
+    -67.21029,
+    0.67,
+    1.4,
+    "Pembroke",
+    "Dennys Bay"
+   ],
+   [
+    "no name",
+    44.93557,
+    -67.09532,
+    0.65,
+    1.25,
+    "Perry",
+    "East Bay"
+   ],
+   [
+    "no name",
+    44.84491,
+    -67.02076,
+    0.6,
+    1.13,
+    "Lubec",
+    ""
+   ],
+   [
+    "no name",
+    44.86339,
+    -67.02442,
+    0.49,
+    0.9,
+    "Lubec",
+    "South Bay"
+   ],
+   [
+    "no name",
+    44.81781,
+    -67.12782,
+    0.34,
+    0.7,
+    "Trescott Twp",
+    ""
+   ],
+   [
+    "no name",
+    44.90701,
+    -67.20862,
+    0.32,
+    0.68,
+    "Edmunds Twp",
+    ""
+   ],
+   [
+    "no name",
+    44.87221,
+    -67.04131,
+    0.31,
+    0.57,
+    "Lubec",
+    "South Bay"
+   ],
+   [
+    "no name",
+    44.83363,
+    -67.04031,
+    0.3,
+    0.56,
+    "Lubec",
+    "South Bay"
+   ],
+   [
+    "no name",
+    44.93905,
+    -67.16883,
+    0.29,
+    0.6,
+    "Pembroke",
+    "Pennamaquan"
+   ],
+   [
+    "no name",
+    44.84964,
+    -67.15167,
+    0.29,
+    0.6,
+    "Edmunds Twp",
+    "Cobscook Bay State Park"
+   ],
+   [
+    "no name",
+    44.88935,
+    -67.03709,
+    0.27,
+    0.49,
+    "Lubec",
+    ""
+   ],
+   [
+    "no name",
+    44.89696,
+    -67.13394,
+    0.27,
+    0.56,
+    "Pembroke",
+    "The Falls"
+   ],
+   [
+    "no name",
+    44.87761,
+    -67.18728,
+    0.25,
+    0.53,
+    "Edmunds Twp",
+    "Dennys Bay"
+   ]
+  ]
+ },
+ "namedStreamsThroughTheShoreGround": {
+  "note": "Named streams with shore points in their path: the most land draining to them there, and the acres of shore ground in the path.",
+  "columns": [
+   "name",
+   "drainsSqMi",
+   "shoreAcresInItsPath"
+  ],
+  "rows": [
+   [
+    "Hobart Stream",
+    22.4,
+    80.8
+   ],
+   [
+    "Hardscrabble River",
+    11.9,
+    74.8
+   ],
+   [
+    "Bassett Creek",
+    11.2,
+    10.8
+   ],
+   [
+    "Mays Brook",
+    7.9,
+    55.0
+   ],
+   [
+    "Sipp Brook",
+    6.3,
+    37.1
+   ],
+   [
+    "Crane Mill Brook",
+    3.9,
+    41.9
+   ],
+   [
+    "Smelt Brook",
+    2.9,
+    57.5
+   ],
+   [
+    "Crow Brook",
+    2.9,
+    6.0
+   ],
+   [
+    "Burnt Cove Brook",
+    2.6,
+    37.1
+   ],
+   [
+    "Willow Brook",
+    2.1,
+    43.6
+   ]
+  ]
+ },
+ "pctOfShorePointsInAStreamsPath": 15,
+ "aAcresInAStreamsPath": {
+  "clams": 325.6,
+  "mussels": 189.9,
+  "periwinkles": 119.3,
+  "urchins": 47.9
+ },
+ "aAcresInThePathOfAStreamDraining1SqMiOrMore": {
+  "clams": 263.8,
+  "mussels": 187.9,
+  "periwinkles": 106.6,
+  "urchins": 46.2
+ },
+ "whereThereIsNoWaterStationWithinAMile": {
+  "clams": {
+   "aAcres": 365.9,
+   "ofThoseInAStreamsPath": 69.1
+  },
+  "mussels": {
+   "aAcres": 169.8,
+   "ofThoseInAStreamsPath": 32.0
+  },
+  "urchins": {
+   "aAcres": 98.6,
+   "ofThoseInAStreamsPath": 15.3
+  }
+ },
+ "whatItMeans_ourReading": [
+  "Most of the shore has no stream of any size near it. Where one comes in, expect fresher water at low tide and dirtier water after rain.",
+  "Mays Brook drains 7.9 square miles into the head of South Bay, where the leading mussel and urchin blocks are. That counts against the urchin ground there.",
+  "For clams and mussels with no water station near, being in a stream's path is the best warning there is."
+ ],
+ "source": [
+  "NHDPlus High Resolution, network flowlines (US Geological Survey)",
+  "https://hydro.nationalmap.gov/arcgis/rest/services/NHDPlus_HR/MapServer/3"
+ ]
+}

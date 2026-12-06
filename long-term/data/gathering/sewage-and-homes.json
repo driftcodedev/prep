@@ -193,6 +193,41 @@
   "periwinkles": 7,
   "urchins": 6
  },
+ "oldLeadMines": {
+  "note": "Lead was mined on the Lubec shore from the 1860s to about 1903; none of it paid. Two sites are on record. No tests of the mud or the shellfish near them were found, so this is a caution, not a finding. Mussels and clams take up lead where there is any.",
+  "columns": [
+   "place",
+   "town",
+   "lat",
+   "lon",
+   "placedBy",
+   "note"
+  ],
+  "rows": [
+   [
+    "Lubec Lead Mine (West Lubec; South Bay shore)",
+    "Lubec",
+    44.83731,
+    -67.05297,
+    "a mine index built on the US Geological Survey list",
+    "Lead and zinc with some copper and silver; worked from the 1860s; small"
+   ],
+   [
+    "Denbow Point (North Lubec)",
+    "Lubec",
+    44.8889,
+    -67.0998,
+    "the state access list (the point itself)",
+    "The state list says the point was a lead mine and advises no swimming"
+   ]
+  ],
+  "aAcresWithinHalfAMile": {
+   "clams": 109.4,
+   "mussels": 72.2,
+   "periwinkles": 30.3,
+   "urchins": 8.2
+  }
+ },
  "withThePowerOff_ourReading": [
   "The plants give first-stage treatment and need pumps and chlorine. With the power off for long, the sewered villages (Lubec village, downtown Eastport, Quoddy Village and Sipayik) would send raw sewage to the shore beside them.",
   "Those shores are on the Passamaquoddy Bay and Lubec Narrows side. The inner bay has no plant.",
@@ -226,6 +261,14 @@
   [
    "Maine E911 address points",
    "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_E911_Addresses_Feature/FeatureServer/0"
+  ],
+  [
+   "Lubec Lead Mine (mine index)",
+   "https://mineralresourcemap.com/detail/10100522"
+  ],
+  [
+   "Lead mines, Lubec, about 1904 (Maine Memory Network)",
+   "https://mainememory.net/record/41730"
   ]
  ]
 }
