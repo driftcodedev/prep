@@ -45,6 +45,15 @@ Brett wants to find the best spots to gather three foods on ground he can work o
   - Conserved land on the shore: 90 holdings, and each block's distance to the nearest.
   - Open water and steepness for each block, worked out from the depth map.
   - `leading-blocks.csv`: the 25 leading blocks for each food with every measure and an air photo link.
+- **Dec 5, 2026, fifth pass, at Brett's word ("any other good data that doesn't require a
+  request"):** what was still to be had without asking anyone.
+  - Counts from the shores next door: periwinkles on Grand Manan, urchins by depth at Campobello
+    and Deer Island. The nearest numbers there are.
+  - Sewage and manure bacteria at the 57 water stations, by station, by month and after rain.
+  - The four sewage plants, the pollution sources the state names, and the homes near each block.
+  - 38 public shore access sites and 8 wildlife-area access points, and each block's distance.
+  - Clam landings by town for 19 years and Maine's periwinkle landings since 1950.
+  - Air and open-bay water temperature by month, and 172 museum records.
 - **Rules are left out, at Brett's word (Dec 5, 2026).** Licenses, limits and seasons could change if
   the grid were down, so they are not looked up and not used in A or B. Pollution and red tide stay
   in as health facts. Who may walk on conserved land is recorded as listed and not used.
@@ -100,6 +109,26 @@ data. `findings.md` and this README are kept by hand.
 - Added to the tables in the fourth pass: `ground-by-block.csv` has conserved-land distances, the
   nearest water station and its salt, open water and steepness; `ground-summary.json` has
   `clamCountsOnFlats` and `openWaterAndSteepness`.
+- `counts-next-door.json`: Canada's periwinkle counts and urchin dive figures for Grand Manan,
+  Campobello and Deer Island, a picker's take per tide, and our arithmetic turning them into feet,
+  acres and pounds.
+- `water-bacteria.json`: bacteria at each station, by month, after rain and in dry weather, the
+  stations most often high, and the clam and mussel A ground by its nearest station.
+- `sewage-and-homes.json`: the four sewage plants, the sources the state names, when the water
+  runs dirty, and each food's A ground by the homes within 1,000 ft.
+- `shore-access.json`: the 38 public access sites with what is at each, the 8 wildlife-area
+  access points, and the share of each food's A ground near one.
+- `landings-history.json`: clams landed by town, 2007 to 2025, and periwinkles for all Maine, 1950
+  to 2025.
+- `air-and-water-temperature.json`: air and open-bay water at Eastport by month, with frost.
+- `museum-records.csv`: 172 museum records of the four foods (117 rows), each set against the
+  nearest shore point. Collections: ARC Atlantic Reference Centre, MCZ Harvard, YPM Yale, UF
+  Florida, USNM Smithsonian, CMN Canadian Museum of Nature, NBM New Brunswick Museum, OGL Ocean
+  Genome Legacy, CBI Cobscook Bay Inventory, and a few others by their usual letters.
+- Added to the tables in the fifth pass: `ground-by-block.csv` has homes and other addresses within
+  1,000 ft, the nearest way onto the shore and its distance, miles to the nearest sewage plant, and
+  the nearest station's bacteria; `leading-blocks.csv` has homes, the way onto the shore and
+  bacteria.
 - `raw/`: what was pulled, as pulled. Its README says where each file came from. The build machine
   cannot reach those servers, so these files are the record.
 
@@ -186,7 +215,8 @@ Sources: [About the bay (Cobscook Bay Resource Center)](https://cobscook.org/abo
 Looked for on Dec 5, 2026 and not found. `findings.md` section 8 has the list.
 
 1. **Periwinkle counts** for Cobscook's shores. None exist that we could find. Birch Island gives
-   frames with periwinkles in them, not numbers.
+   frames with periwinkles in them, not numbers. The nearest counts are Grand Manan's, from 1975
+   (`counts-next-door.json`).
 2. **Urchin counts in water under 3 ft**, or between the tide lines. The state's shallowest dive
    band runs to 16 ft.
 3. **A survey of the mussel beds**, or anything newer than the 2010 sketches.
@@ -197,7 +227,29 @@ Looked for on Dec 5, 2026 and not found. `findings.md` section 8 has the list.
 Found, and no longer missing: closures, the bottom for the whole shore, the 2010 clam areas and
 mussel beds at every point, the urchin dive sites and counts, and daylight low tides for a year.
 
+### Looked at in the fifth pass and not pulled
+
+- **NOAA's 2016 sensitivity maps (ESI).** Their shellfish shapes for the bay are the state's 2010
+  areas again, and their shore types are coarse. Nothing new.
+- **The state's bluff map.** It covers only the Whiting and Lubec map sheets; the rest of the bay
+  is unmapped.
+- **Canada's seafloor camera surveys** (2016 to 2017, 2022 to 2024). They are in deep water off
+  Eastport and Deer Island, 100 ft and more.
+- **Red tide test results by station.** We found none published. A University of Maine at
+  Machias map server that may hold closure history refused the connection.
+- **Newer low-tide air photos.** The state's photo catalog shows nothing newer than 2009 for the
+  middle of the bay.
+- **Canada's clam report for the Quoddy shore (1996).** The file would not open.
+
 ## Cautions
+
+- The counts next door are from other shores, and old: periwinkles 1975, urchins 1992 to 1994.
+  Our arithmetic from them is a guide to scale, not a count of Cobscook.
+- Bacteria figures are fecal coliform in the water, not in the shellfish, and not red tide.
+  October to December have few samples.
+- Homes are the state's address points. A home is not always lived in, and a septic tank is not
+  always a leak.
+- A way onto the shore is where the state lists a public site. It says nothing of other land.
 
 - The state's 2010 shellfish areas are harvesters' sketches, drawn around whole coves.
 - The shore map of the bottom is a 1976 series; mud, sand and weed move.

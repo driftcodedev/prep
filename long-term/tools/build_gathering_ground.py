@@ -19,6 +19,9 @@ Writes, in data/gathering/
   sightings.csv, sightings.json  iNaturalist sightings set against the ground, and one sampled site
   rockweed-by-sector.json      harvestable rockweed by sector, per acre of rock
   houses-to-gathering.csv      each house for sale: how near, and how much, A ground of each food
+  water-salt-and-temperature.json, conserved-land.json, leading-blocks.csv     the fourth pass
+  water-bacteria.json, sewage-and-homes.json, shore-access.json, counts-next-door.json, landings-history.json,
+  air-and-water-temperature.json, museum-records.csv                           the fifth pass
 
 Nothing here is loaded by the site. The "could suit" columns are our reading of where each food
 lives, set against old maps. They have not been checked on the ground.
@@ -248,6 +251,35 @@ def main():
     salt = rows(os.path.join(RAW, "water-salt-by-station-2021-2026.csv"))
     salt_ll = [(float(r["lat"]), float(r["lon"]), r) for r in salt if int(r["samples"]) >= 20]
     cons = {(r["row"], r["col"]): r for r in rows(os.path.join(RAW, "conserved-land-by-block.csv"))}
+    # the fifth pass: bacteria at the same stations, ways onto the shore, sewage plants, and every home
+    bact = {r["station"]: r for r in rows(os.path.join(RAW, "water-bacteria-by-station-2021-2026.csv"))}
+    access = rows(os.path.join(RAW, "public-shore-access-sites-2026.csv"))
+    wma = rows(os.path.join(RAW, "wildlife-area-access-points.csv"))
+    ways = [(float(r["lat"]), float(r["lon"]), r["name"]) for r in access] + \
+           [(float(r["lat"]), float(r["lon"]), f"{r['area']}: {r['place']}") for r in wma]
+    plants = rows(os.path.join(RAW, "sewage-plants.csv"))
+    homes_file = json.load(open(os.path.join(DATA, "homes.json"), encoding="utf-8"))
+    o_lat, o_lon = homes_file["origin"]
+    def home_pts(gid):
+        pts = next(g["pts"] for g in homes_file["groups"] if g["id"] == gid)
+        return np.array([[o_lat + a * homes_file["unit"], o_lon + b * homes_file["unit"]] for a, b in zip(pts[0::2], pts[1::2])])
+    homes_ll, other_ll = home_pts("home"), home_pts("open")
+    FT_PER_DEG = 6371000 * math.pi / 180 * 3.28084
+    COSLAT = math.cos(math.radians(44.89))
+
+    def within_ft(house_ll, pts_ll, limit):
+        # how many of the houses lie within limit feet of any of the points
+        if not len(pts_ll):
+            return 0
+        la0, la1, lo0, lo1 = pts_ll[:, 0].min(), pts_ll[:, 0].max(), pts_ll[:, 1].min(), pts_ll[:, 1].max()
+        pad_la, pad_lo = limit / FT_PER_DEG, limit / FT_PER_DEG / COSLAT
+        near = house_ll[(house_ll[:, 0] >= la0 - pad_la) & (house_ll[:, 0] <= la1 + pad_la) &
+                        (house_ll[:, 1] >= lo0 - pad_lo) & (house_ll[:, 1] <= lo1 + pad_lo)]
+        if not len(near):
+            return 0
+        dy = (near[:, None, 0] - pts_ll[None, :, 0]) * FT_PER_DEG
+        dx = (near[:, None, 1] - pts_ll[None, :, 1]) * FT_PER_DEG * COSLAT
+        return int((np.hypot(dx, dy).min(axis=1) <= limit).sum())
     # open water: from each block, how far the water runs each way at an average high tide (18.8 ft), on the depth map
     bed = BL.load_grid()
     wet = np.nan_to_num(bed, nan=99) < 18.8
@@ -322,7 +354,9 @@ def main():
             "rockweedTonsPerRockAcre", "periwinkleSightings", "urchinSightings", "musselSightings", "clamSightings",
             "rockweedSightings", "nearestConservedLandFt", "nearestConservedLandOpenToAllFt", "saltStation",
             "saltStationFt", "saltMean", "saltLowTenth", "longestOpenWaterMi", "openWaterFrom", "meanOpenWaterMi",
-            "steepnessFtPer100Ft", "guessPct"]
+            "steepnessFtPer100Ft", "homesWithin1000ft", "otherAddressesWithin1000ft", "nearestWayOntoShoreFt",
+            "nearestWayOntoShore", "nearestSewagePlantMi", "bacteriaGeomean", "bacteriaPctOver31",
+            "bacteriaAfterRainPctOver31", "guessPct"]
     body = []
     block_rows = []
     for k, b in by_sw.items():
@@ -380,6 +414,14 @@ def main():
         sl = sorted((18.8 + float(p["lowTideFt"])) / float(p["fromHighWaterFt"]) * 100 for p in ps
                     if p["band"].startswith("dries") and float(p["fromHighWaterFt"]) >= 30)
         rec["steepnessFtPer100Ft"] = round(sl[len(sl) // 2], 1) if sl else ""
+        ps_ll = np.array([[float(p["lat"]), float(p["lon"])] for p in ps]) if ps else np.zeros((0, 2))
+        rec["homesWithin1000ft"] = within_ft(homes_ll, ps_ll, 1000)
+        rec["otherAddressesWithin1000ft"] = within_ft(other_ll, ps_ll, 1000)
+        wd, wn = min((haversine_ft(clat, clon, la, lo), name) for la, lo, name in ways)
+        rec["nearestWayOntoShoreFt"], rec["nearestWayOntoShore"] = int(round(wd, -2)), wn
+        rec["nearestSewagePlantMi"] = round(min(haversine_ft(clat, clon, float(r["lat"]), float(r["lon"])) for r in plants) / 5280, 1)
+        bc = bact[sr["station"]]
+        rec["bacteriaGeomean"], rec["bacteriaPctOver31"], rec["bacteriaAfterRainPctOver31"] = bc["geomean"], bc["pctOver31"], bc["rainPctOver31"]
         rec["guessPct"] = b["guessPct"]
         rec["_lat"], rec["_lon"] = round(clat, 5), round(clon, 5)
         block_rows.append(rec)
@@ -872,7 +914,8 @@ def main():
 
     lead_head = ["food", "rank", "row", "col", "lat", "lon", "town", "area", "aAcres", "bAcres", "closedToClamsAndMusselsAcres",
                  "nearestRoadFt", "nearestConservedLandFt", "farthestFromHighWaterFt", "peakCurrentKnots", "saltLowTenth",
-                 "longestOpenWaterMi", "steepnessFtPer100Ft", "chartLedgeDriesAcres", "sightingsOfIt", "urchinSurveySitesWithin1000ft", "airPhoto2009"]
+                 "longestOpenWaterMi", "steepnessFtPer100Ft", "chartLedgeDriesAcres", "sightingsOfIt", "urchinSurveySitesWithin1000ft",
+                 "homesWithin1000ft", "nearestWayOntoShoreFt", "bacteriaPctOver31", "airPhoto2009"]
     lead_body = []
     for food, short in (("clams", "clam"), ("mussels", "mussel"), ("periwinkles", "periwinkle"), ("urchins", "urchin")):
         top = sorted((r for r in block_rows if r[f"{food}AAcres"] > 0), key=lambda r: -r[f"{food}AAcres"])[:25]
@@ -880,8 +923,249 @@ def main():
             lead_body.append([food, i, r["row"], r["col"], r["_lat"], r["_lon"], r["town"], r["area"], r[f"{food}AAcres"], r[f"{food}BAcres"],
                               r["closedToClamsAndMusselsAcres"], r["nearestRoadFt"], r["nearestConservedLandFt"], r["farthestFromHighWaterFt"],
                               r["peakCurrentKnots"], r["saltLowTenth"], r["longestOpenWaterMi"], r["steepnessFtPer100Ft"], r["chartLedgeDriesAcres"],
-                              r[f"{short}Sightings"], r["urchinSurveySitesWithin1000ft"], photo_url(r["_lat"], r["_lon"], span_m=300).replace(",", "%2C")])
+                              r[f"{short}Sightings"], r["urchinSurveySitesWithin1000ft"], r["homesWithin1000ft"],
+                              r["nearestWayOntoShoreFt"], r["bacteriaPctOver31"] if r["saltStationFt"] <= 5280 else "", photo_url(r["_lat"], r["_lon"], span_m=300).replace(",", "%2C")])
     write_csv("leading-blocks.csv", lead_head, lead_body)
+
+    # ---------- the fifth pass: bacteria, sewage and homes, ways onto the shore, counts next door, landings, weather ----------
+    F4 = ("clams", "mussels", "periwinkles", "urchins")
+    def split(f, band_of, bands):
+        return {b: round(sum(r[f"{f}AAcres"] for r in block_rows if band_of(r) == b), 1) for b in bands}
+    def pct_within(f, key, limit):
+        return round(100 * sum(r[f"{f}AAcres"] for r in block_rows if float(r[key]) <= limit) / sum(r[f"{f}AAcres"] for r in block_rows))
+    def nearest_point(la, lo):
+        best = None
+        for i, (a, b) in enumerate(pt_ll):
+            if abs(a - la) > 0.004 or abs(b - lo) > 0.006:
+                continue
+            d = haversine_ft(la, lo, a, b)
+            if best is None or d < best[0]:
+                best = (d, i)
+        return best
+    def place_of(la, lo):
+        best = nearest_point(la, lo)
+        if not best or best[0] > 1500:
+            return "outside the shore data"
+        q = points[best[1]]
+        return f"{q['town']}, {q['area']}" if q["area"] else q["town"]
+    num = lambda v: (float(v) if "." in str(v) else int(v)) if v != "" else None
+
+    # bacteria in the water
+    bmonth = rows(os.path.join(RAW, "water-bacteria-by-month-2021-2026.csv"))
+    braindry = rows(os.path.join(RAW, "water-bacteria-rain-and-dry-2021-2026.csv"))
+    salt_by = {r["station"]: r for r in salt}
+    assert set(bact) == set(salt_by) and sum(int(r["samples"]) for r in bact.values()) == 1974
+    assert sum(int(r["rainSamples"] or 0) for r in bact.values()) == int(braindry[1]["samples"])
+    BACT_BANDS = ["under 5% of tests high", "5 to 10% of tests high", "over 10% of tests high", "no station within a mile"]
+    def bact_band(r):
+        if r["saltStationFt"] > 5280:
+            return "no station within a mile"
+        v = float(r["bacteriaPctOver31"])
+        return BACT_BANDS[0] if v < 5 else BACT_BANDS[1] if v <= 10 else BACT_BANDS[2]
+    b_full = [r for r in bact.values() if int(r["samples"]) >= 20]
+    def b_row(r):
+        la, lo = float(salt_by[r["station"]]["lat"]), float(salt_by[r["station"]]["lon"])
+        return {"station": r["station"], "place": place_of(la, lo), "lat": la, "lon": lo, "samples": int(r["samples"]),
+                "geomean": float(r["geomean"]), "pctOver31": int(r["pctOver31"]), "afterRainPctOver31": num(r["rainPctOver31"]),
+                "highest": int(r["highest"])}
+    write_json("water-bacteria.json", {
+        "what": "Sewage and manure bacteria in the water round Cobscook Bay, from the state's shellfish water tests, 2021 to 2026: the same 1,974 samples at 57 stations as the salt figures. It bears on clams and mussels, which strain the water; periwinkles and urchins graze. Not used by the site, and not part of A or B.",
+        "pulled": PULLED,
+        "note": "Each test counts fecal coliform colonies in 100 mL of water. geomean is the usual level. p90 is the level one test in ten goes over, worked out the way the state does. Public health calls water clean enough for shellfish when the usual level is 14 or less and p90 is 31 or less, so a test over 31 is called high here. A sample is counted as after rain when the sampler marked rain that day or in the day before.",
+        "bayWide": {"columns": ["when", "samples", "geomean", "p90", "pctOver14", "pctOver31", "highest"],
+                    "rows": [[r["when"], int(r["samples"]), float(r["geomean"]), int(r["p90"]), int(r["pctOver14"]), int(r["pctOver31"]), int(r["highest"])] for r in braindry]},
+        "byMonth": {"note": "October to December have few samples.",
+                    "columns": ["month", "samples", "geomean", "p90", "pctOver14", "pctOver31", "highest", "samplesAfterRain"],
+                    "rows": [[int(m["month"]), int(m["samples"]), float(m["geomean"]), int(m["p90"]), int(m["pctOver14"]), int(m["pctOver31"]), int(m["highest"]), int(m["rainSamples"])] for m in bmonth]},
+        "stations": {"columns": ["station", "lat", "lon", "samples", "geomean", "p90", "pctOver14", "pctOver31", "highest", "rainSamples", "rainGeomean", "rainPctOver31", "drySamples", "dryGeomean", "dryPctOver31"],
+                     "rows": [[r["station"], float(salt_by[r["station"]]["lat"]), float(salt_by[r["station"]]["lon"])] + [num(r[k]) for k in ("samples", "geomean", "p90", "pctOver14", "pctOver31", "highest", "rainSamples", "rainGeomean", "rainPctOver31", "drySamples", "dryGeomean", "dryPctOver31")] for r in bact.values()]},
+        "mostOftenHigh": [b_row(r) for r in sorted(b_full, key=lambda r: (-int(r["pctOver31"]), -float(r["geomean"])))[:10]],
+        "neverOver14": [b_row(r) for r in b_full if int(r["pctOver14"]) == 0],
+        "aAcresByNearestStation": {f: split(f, bact_band, BACT_BANDS) for f in ("clams", "mussels")},
+        "whatItMeans_ourReading": [
+            "Most of the bay tests clean most of the time: the usual level is 3, against a line of 14.",
+            "Rain is the switch. After rain 12% of tests were high; in dry weather 4%.",
+            "The water is cleanest from January to April and dirtiest from June to August and in the fall.",
+            "The stations that test high most often are mostly at the heads of the arms and by stream mouths: the Dennys River, the head of Whiting Bay, the head of Sipp Bay, and by Pirates Creek in Lubec.",
+            "With no one testing, the cautious course for clams and mussels is the cold months, dry spells, and shores away from stream mouths and houses.",
+        ],
+        "source": ["Maine DMR shellfish water quality data (map service)", "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/DMRPublicHealth_Shellfish_Water_Quality_Data_view/FeatureServer/0"],
+    })
+
+    # sewage plants, named sources, and homes near the shore
+    sources_named = rows(os.path.join(RAW, "pollution-sources-named-by-the-state.csv"))
+    all_ll = np.array(pt_ll)
+    HOME_BANDS = ["no home within 1,000 ft", "1 to 5 homes", "6 to 20 homes", "over 20 homes"]
+    def home_band(r):
+        n = r["homesWithin1000ft"]
+        return HOME_BANDS[0] if n == 0 else HOME_BANDS[1] if n <= 5 else HOME_BANDS[2] if n <= 20 else HOME_BANDS[3]
+    write_json("sewage-and-homes.json", {
+        "what": "Where sewage and people are round Cobscook Bay: the four sewage plants, the sources the state names, and how many homes stand near each stretch of shore. A health matter for clams and mussels, and a guide to where other people will be. Not used by the site, and not part of A or B.",
+        "pulled": PULLED,
+        "sewagePlants": {
+            "note": "zoneOnStateMapAcres is the small zone the state draws at each outfall; closedAroundItAcres is the far larger water the state keeps closed for it. All four let go on the Passamaquoddy Bay and Lubec Narrows side, not into the inner bay.",
+            "columns": ["plant", "town", "lat", "lon", "zoneOnStateMapAcres", "gallonsADay", "treatment", "goesInto", "closedAroundItAcres", "note"],
+            "rows": [[r["plant"], r["town"], float(r["lat"]), float(r["lon"]), float(r["zoneOnStateMapAcres"]), int(r["gallonsADay"]), r["treatment"], r["goesInto"], int(r["closedAroundItAcres"]), r["note"]] for r in plants],
+        },
+        "overboardDischarges": "None. The state lists 696 licensed overboard discharges (house sewage piped to the water after a small treatment unit); none is inside the bay box, and the nearest are on the outer coast at Trescott and Cutler. The state's survey of the bay says the same.",
+        "septicSystems": "The state's survey counted 747 house septic systems on the Cobscook shore (Lubec to Perry) and visited each in 2015.",
+        "sourcesTheStateNames": {"columns": ["place", "town", "kind", "note"], "rows": [[r["place"], r["town"], r["kind"], r["note"]] for r in sources_named]},
+        "whenItRuns": [
+            "Rain: in the state's survey three stations went over the line after half an inch to an inch of rain, and eleven after more than an inch.",
+            "Tide: four stations in and near the Dennys River ran over the line on the ebb, when river water flows out over the flats.",
+            "Season: the rivers run highest in spring and in mid to late fall; April and November are the wettest months and August the driest.",
+        ],
+        "homes": {
+            "note": "From the state's address points, already held for the map (data/homes.json): 2,334 listed as homes and 2,256 with no kind listed, within 10 miles of the bay. A home is counted for a block when it stands within 1,000 ft of any of the block's shore points.",
+            "homesWithin1000ftOfTheShoreData": within_ft(homes_ll, all_ll, 1000),
+            "otherAddressesWithin1000ftOfTheShoreData": within_ft(other_ll, all_ll, 1000),
+            "blocksWithNoHomeWithin1000ft": sum(1 for r in block_rows if r["homesWithin1000ft"] == 0),
+            "aAcresByHomesNear": {f: split(f, home_band, HOME_BANDS) for f in F4},
+        },
+        "pctOfAAcresWithin1MileOfASewagePlant": {f: pct_within(f, "nearestSewagePlantMi", 1) for f in F4},
+        "withThePowerOff_ourReading": [
+            "The plants give first-stage treatment and need pumps and chlorine. With the power off for long, the sewered villages (Lubec village, downtown Eastport, Quoddy Village and Sipayik) would send raw sewage to the shore beside them.",
+            "Those shores are on the Passamaquoddy Bay and Lubec Narrows side. The inner bay has no plant.",
+            "Away from the villages houses are on septic tanks, and most need no power. So the inner bay's risk stays what it is now: streams after rain, a few farms, and houses close to the shore.",
+        ],
+        "sources": [["300 to 1 wastewater treatment plant dilution zones (Maine DMR map layer)", "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/300_to_1_Wastewater_Treatment_Plant_Dilution_Zone/FeatureServer/1"],
+                    ["Active overboard discharges (Maine DEP map layer)", "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_DEP_Active_Overboard_Discharges/FeatureServer/0"],
+                    ["Growing Area ET sanitary survey, Lubec to Perry (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/ET%20Triennial%202021.pdf"],
+                    ["Growing Area EU sanitary survey, Calais to Eastport, 2022 (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/EU%20Sanitary%20Survey%202022.pdf"],
+                    ["Lubec wastewater permit, 2024 draft (US EPA)", "https://origin-awswest-www.epa.gov/system/files/documents/2024-10/draftme0102016permit-2024.pdf"],
+                    ["Eastport main plant wastewater permit, 2024 draft (US EPA)", "https://origin-awswest-www.epa.gov/system/files/documents/2024-10/draftme0100200permit-2024.pdf"],
+                    ["Maine E911 address points", homes_file["url"]]],
+    })
+
+    # ways onto the shore
+    yes = lambda v: v == "Y"
+    write_json("shore-access.json", {
+        "what": "Public ways onto Cobscook Bay's shore: the state's 2026 list of coastal access sites and the wildlife department's access points. Each is a way down with somewhere to leave a car. Not used by the site, and not part of A or B.",
+        "pulled": PULLED,
+        "note": "tidalFlat, rockyShore and the rest are what the state's list says is at each site. Distances in ground-by-block.csv are straight lines from a block's middle to the nearest of these 46 places.",
+        "sites": {"columns": ["name", "town", "owner", "lat", "lon", "tidalFlat", "rockyShore", "cobbleBeach", "sandBeach", "trailerLaunch", "handLaunch", "steepBluff", "carSpaces", "note"],
+                  "rows": [[r["name"], r["town"], r["owner"], float(r["lat"]), float(r["lon"])] + [yes(r[k]) for k in ("tidalFlat", "rockyShore", "cobbleBeach", "sandBeach", "trailerLaunch", "handLaunch", "steepBluff")] + [r["carSpaces"], r["note"]] for r in access]},
+        "wildlifeAreaAccessPoints": {"columns": ["area", "place", "lat", "lon"], "rows": [[r["area"], r["place"], float(r["lat"]), float(r["lon"])] for r in wma]},
+        "counts": {"sites": len(access), "withATidalFlat": sum(yes(r["tidalFlat"]) for r in access), "withRockyShore": sum(yes(r["rockyShore"]) for r in access),
+                   "withAHandLaunch": sum(yes(r["handLaunch"]) for r in access), "withATrailerLaunch": sum(yes(r["trailerLaunch"]) for r in access),
+                   "byTown": dict(Counter(r["town"] for r in access).most_common())},
+        "pctOfAAcresWithinAQuarterMile": {f: pct_within(f, "nearestWayOntoShoreFt", 1320) for f in F4},
+        "pctOfAAcresWithinHalfAMile": {f: pct_within(f, "nearestWayOntoShoreFt", 2640) for f in F4},
+        "pctOfAAcresWithin1Mile": {f: pct_within(f, "nearestWayOntoShoreFt", 5280) for f in F4},
+        "sources": [["Maine coastal public access sites, April 2026 (Maine Coastal Program map layer)", "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Coastal_Public_Access_Sites_April_2026/FeatureServer/74"],
+                    ["Wildlife management area access points (Maine IFW map layer)", "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/WMA_AccessPoints/FeatureServer/0"]],
+    })
+
+    # counts from the shores next door, in New Brunswick
+    nd = rows(os.path.join(RAW, "next-door-counts-new-brunswick.csv"))
+    ub = rows(os.path.join(RAW, "urchin-biomass-next-door-1992-1994.csv"))
+    SQFT_PER_M2, M2_PER_ACRE, LB_PER_KG = 10.7639, 4046.86, 2.20462
+    lo_d, hi_d = 14.6, 35.0  # periwinkles per square metre in the 30 ft band above the low-tide mark, Grand Manan, 1975
+    band_m2 = 30 * 100 / SQFT_PER_M2
+    low_rock_acres = round(sum(1 for q in points if q["periwinkles"] == "A" and q["band"] == "dries 0-3") * ACRES_PER_POINT)
+    write_json("counts-next-door.json", {
+        "what": "Counts of periwinkles and urchins on the shores next to Cobscook, in southwest New Brunswick: Grand Manan, Campobello and Deer Island. No one has counted either in Cobscook's shallows, so these are the nearest numbers there are. Not used by the site.",
+        "pulled": PULLED,
+        "note": "From Canada's fisheries department. Campobello lies across Lubec Narrows from Lubec; Deer Island across Western Passage from Eastport; Grand Manan about 20 miles south. The urchin dives were in 1992 to 1994, before most of the fishing.",
+        "facts": {"columns": ["food", "what", "low", "high", "unit", "where", "when", "source"],
+                  "rows": [[r["food"], r["what"], num(r["low"]), num(r["high"]), r["unit"], r["where"], r["when"], r["source"]] for r in nd]},
+        "urchinsByDepth": {
+            "note": "Tonnes of urchins from dive surveys, in water under 33 ft (10 m) and deeper. Legal size there is 2 inches across.",
+            "columns": ["area", "diveSurveyYears", "under33ftAllTonnes", "under33ftLegalSizeTonnes", "over33ftAllTonnes", "over33ftLegalSizeTonnes", "pctOfAllInWaterUnder33ft_ourArithmetic"],
+            "rows": [[r["area"], r["diveSurveyYears"], int(r["under33ftAllTonnes"]), int(r["under33ftLegalSizeTonnes"]), int(r["over33ftAllTonnes"]), int(r["over33ftLegalSizeTonnes"]),
+                      round(100 * int(r["under33ftAllTonnes"]) / (int(r["under33ftAllTonnes"]) + int(r["over33ftAllTonnes"])))] for r in ub],
+        },
+        "periwinkles_ourArithmetic": {
+            "note": "Grand Manan's 1975 count, 14.6 to 35 to the square metre in the 30 ft band above the low-tide mark, turned into our units. The weights use 3 g a periwinkle, as the report does. This is what a like shore would hold, not a count of Cobscook.",
+            "perSquareFoot": [round(lo_d / SQFT_PER_M2, 1), round(hi_d / SQFT_PER_M2, 1)],
+            "perAcre": [int(round(lo_d * M2_PER_ACRE, -3)), int(round(hi_d * M2_PER_ACRE, -3))],
+            "per100FtOfShoreInThe30FtBand": [int(round(lo_d * band_m2, -2)), int(round(hi_d * band_m2, -2))],
+            "poundsPer100FtOfShore": [round(lo_d * band_m2 * 0.003 * LB_PER_KG), round(hi_d * band_m2 * 0.003 * LB_PER_KG)],
+            "anAverageAdultPicksPerTideLb": [round(27 * LB_PER_KG), round(36 * LB_PER_KG)],
+            "ourPeriwinkleAGroundInTheLowestDryingBandAcres": low_rock_acres,
+            "ifThatGroundHeldAsManyMillions": [round(lo_d * M2_PER_ACRE * low_rock_acres / 1e6), round(hi_d * M2_PER_ACRE * low_rock_acres / 1e6)],
+            "ifThatGroundHeldAsManyPounds": [int(round(lo_d * M2_PER_ACRE * low_rock_acres * 0.003 * LB_PER_KG, -3)), int(round(hi_d * M2_PER_ACRE * low_rock_acres * 0.003 * LB_PER_KG, -3))],
+        },
+        "whatItMeans_ourReading": [
+            "Periwinkles: 1 to 3 to the square foot is the usual run on a picked Fundy shore near the low-tide line, with far more in cracks and pools. Under thick rockweed at mid-tide there are fewer.",
+            "They are thickest near the low-tide line, and in fall and winter they move down to it or below it. The lowest tides give the best picking.",
+            "They stand water as fresh as 13 parts per thousand, so the fresher heads of the arms do not rule them out.",
+            "Urchins: on the islands next door about three quarters of the urchins were in water under 33 ft. In Cobscook, the state's dives found the shallowest band thinned by about nine tenths since 2001 to 2005.",
+            "Urchins grow slowly here: a 2 inch urchin is 12 to 15 years old, though only 4 or 5 in Lubec Narrows. A picked spot comes back slowly.",
+        ],
+        "keepingPeriwinkles": "About 1930, Fundy fishermen kept picked periwinkles alive in sacks set between the tide lines, one for up to a month; one turned the sacks daily and washed them weekly. A periwinkle shut away from the air dies; left in the air it has lived 23 days.",
+        "sources": [["Periwinkle (Littorina littorea), stock status report C3-46, 1998 (Fisheries and Oceans Canada)", "https://waves-vagues.dfo-mpo.gc.ca/Library/221507.pdf"],
+                    ["The periwinkle fishery of the Fundy area, about 1930 (Bayne, kept by Fisheries and Oceans Canada)", "https://waves-vagues.dfo-mpo.gc.ca/Library/338084.pdf"],
+                    ["Southwestern New Brunswick green sea urchin, stock status report C3-49, 2000 (Fisheries and Oceans Canada)", "https://waves-vagues.dfo-mpo.gc.ca/Library/249133.pdf"]],
+    })
+
+    # landings: clams by town for 19 years, periwinkles for Maine since 1950
+    cl = rows(os.path.join(RAW, "soft-clam-landings-by-town-2007-2025.csv"))
+    pw = rows(os.path.join(RAW, "periwinkle-landings-maine-1950-2025.csv"))
+    towns = ["Lubec", "Pembroke", "Perry", "Whiting", "Eastport", "Trescott", "Edmunds"]
+    by_ty = {(r["town"], int(r["year"])): int(r["pounds"]) for r in cl}
+    def avg(vals):
+        vals = [v for v in vals if v is not None]
+        return int(round(sum(vals) / len(vals), -3)) if vals else None
+    pwy = {int(r["year"]): int(r["wholePounds"]) for r in pw}
+    write_json("landings-history.json", {
+        "what": "What has been landed: soft-shell clams by Cobscook town for 19 years, and periwinkles for all Maine since 1950. Landings show what the flats have given up, and how hard they are worked. Not used by the site.",
+        "pulled": PULLED,
+        "softShellClamsByTown": {
+            "note": "Pounds in the shell. A blank is a year the state kept back because fewer than three diggers or dealers reported, or a year with nothing listed; it is not a zero. Trip reports became a must in 2008. 2021 on is from the state's 2026 report, which changed a few 2021 figures slightly.",
+            "columns": ["year"] + towns,
+            "rows": [[y] + [by_ty.get((t, y)) for t in towns] for y in range(2007, 2026)],
+            "averages_ourArithmetic": {t: {"2008to2012": avg([by_ty.get((t, y)) for y in range(2008, 2013)]), "2013to2017": avg([by_ty.get((t, y)) for y in range(2013, 2018)]),
+                                           "2021to2025": avg([by_ty.get((t, y)) for y in range(2021, 2026)]), "bestYear": max(((v, y) for (tt, y), v in by_ty.items() if tt == t))[1]} for t in towns[:4]},
+            "poundsADiggerLandsInATrip_allMaine": {"2021": 106, "2022": 107, "2023": 111, "2024": 104, "2025": 101},
+        },
+        "periwinklesAllMaine": {
+            "note": "Whole pounds. The state does not publish periwinkle landings by town. It says 1989 may have been reported wrongly; 2025 is a first count.",
+            "columns": ["year", "wholePounds"],
+            "rows": [[y, pwy[y]] for y in sorted(pwy)],
+            "fiveYearAverages_ourArithmetic": {f"{a}to{a + 4}": int(round(sum(pwy[y] for y in range(a, a + 5)) / 5, -3)) for a in (1990, 2000, 2010, 2015, 2020)},
+        },
+        "whatItMeans_ourReading": [
+            "Lubec's flats have landed about 250,000 to 425,000 lb of clams a year since 2013, up from 60,000 to 110,000 before 2011.",
+            "Pembroke's fell from about 200,000 lb a year in 2013 to 2015 to under 30,000 in the years reported since 2023. That fits the few clams counted on inner-bay flats.",
+            "Perry swings: 350,000 lb in 2015 and 2016, 32,000 in 2019 and 2020, 184,000 in 2025.",
+            "A digger lands about 105 lb of clams in a trip, on average across Maine.",
+            "Maine's periwinkle landings ran near a million pounds a year from 2009 to 2013 and are under half that now.",
+        ],
+        "sources": [["Soft-shell clam landings by port, 2007 to 2021 (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/SoftClamByPort.pdf"],
+                    ["2025 soft-shell clam landings report (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/2026-03/Soft%20Clam%20Landings%20Report.pdf"],
+                    ["Historical Maine periwinkle landings (Maine DMR)", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/periwinkles_table.pdf"]],
+    })
+
+    # air and open-bay water temperature, month by month
+    tw = rows(os.path.join(RAW, "air-and-water-temperature-eastport-2023-2025.csv"))
+    write_json("air-and-water-temperature.json", {
+        "what": "Air and open-bay water temperature at Eastport by month, from NOAA's tide station, 2023 to 2025, for knowing when work on the flats or in the water is cold enough to be a danger. Not used by the site.",
+        "pulled": PULLED,
+        "note": "Worked out here from the station's hourly readings (ourArithmetic). The water figures are the open bay at Eastport's pier; the state's shore samples in water-salt-and-temperature.json run warmer in summer.",
+        "air": {"columns": ["month", "hours", "meanF", "meanDailyLowF", "meanDailyHighF", "lowestF", "highestF", "pctHoursBelow32F", "pctHoursBelow20F", "pctDaysWithFrost", "pctDaysBelowFreezingAllDay"],
+                "rows": [[int(r["month"]), int(r["hours"])] + [float(r[k]) for k in ("meanF", "meanDailyLowF", "meanDailyHighF", "lowestF", "highestF")] + [int(r[k]) for k in ("pctHoursBelow32F", "pctHoursBelow20F", "pctDaysWithFrost", "pctDaysBelowFreezingAllDay")] for r in tw if r["what"] == "air"]},
+        "water": {"columns": ["month", "hours", "meanF", "meanDailyLowF", "meanDailyHighF", "lowestF", "highestF"],
+                  "rows": [[int(r["month"]), int(r["hours"])] + [float(r[k]) for k in ("meanF", "meanDailyLowF", "meanDailyHighF", "lowestF", "highestF")] for r in tw if r["what"] == "water"]},
+        "whatItMeans_ourReading": [
+            "The open bay is never warm: 38 F in February and March, 55 F at its warmest in September. Wading is cold-water work in every month.",
+            "In January and February the air is below freezing two hours in three, and four days in ten never thaw. December is little better. March still has frost on half its days.",
+            "May to October has no frost to speak of.",
+        ],
+        "source": ["NOAA CO-OPS station 8410140, Eastport: hourly air and water temperature", "https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140"],
+    })
+
+    # museum and survey records, beyond iNaturalist
+    mus = rows(os.path.join(RAW, "museum-records-gbif.csv"))
+    m_body = []
+    for r in mus:
+        best = nearest_point(float(r["lat"]), float(r["lon"]))
+        near = points[best[1]] if best and best[0] <= 330 else None
+        m_body.append([r["food"], r["year"], r["lat"], r["lon"], r["placedWithinM"], r["depthM"], r["collection"], r["place"], r["records"],
+                       int(round(best[0], -1)) if best else "", near["band"] if near else "", near["ground"] if near else "",
+                       near["town"] if near else "", near["area"] if near else "", near[r["food"]] if near else ""])
+    write_csv("museum-records.csv", ["food", "year", "lat", "lon", "placedWithinM", "depthM", "collection", "place", "records",
+                                     "nearestShorePointFt", "band", "ground", "town", "area", "ourAOrBForThatFood"], m_body)
 
     summary = json.load(open(os.path.join(OUT, "ground-summary.json"), encoding="utf-8"))
     counts = rows(os.path.join(RAW, "clam-counts-by-flat-2022-2024.csv"))

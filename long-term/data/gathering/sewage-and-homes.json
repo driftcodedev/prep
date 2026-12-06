@@ -1,0 +1,231 @@
+{
+ "what": "Where sewage and people are round Cobscook Bay: the four sewage plants, the sources the state names, and how many homes stand near each stretch of shore. A health matter for clams and mussels, and a guide to where other people will be. Not used by the site, and not part of A or B.",
+ "pulled": "2026-12-05",
+ "sewagePlants": {
+  "note": "zoneOnStateMapAcres is the small zone the state draws at each outfall; closedAroundItAcres is the far larger water the state keeps closed for it. All four let go on the Passamaquoddy Bay and Lubec Narrows side, not into the inner bay.",
+  "columns": [
+   "plant",
+   "town",
+   "lat",
+   "lon",
+   "zoneOnStateMapAcres",
+   "gallonsADay",
+   "treatment",
+   "goesInto",
+   "closedAroundItAcres",
+   "note"
+  ],
+  "rows": [
+   [
+    "Lubec",
+    "Lubec",
+    44.863,
+    -66.9821,
+    1.86,
+    166000,
+    "primary (two settling tanks); chlorine May 10 to Oct 15",
+    "Lubec Narrows",
+    223,
+    "About 600 households; four pump stations; no storm overflows"
+   ],
+   [
+    "Eastport main plant",
+    "Eastport",
+    44.9008,
+    -66.9847,
+    2.87,
+    820000,
+    "primary",
+    "Passamaquoddy Bay side",
+    940,
+    "Downtown Eastport also has the only storm drains in its area"
+   ],
+   [
+    "Quoddy Village",
+    "Eastport",
+    44.94,
+    -67.0266,
+    1.78,
+    50000,
+    "holds a waiver from full treatment",
+    "Western Passage (Passamaquoddy Bay side)",
+    452,
+    "Lets go only at high tide"
+   ],
+   [
+    "Pleasant Point (Sipayik)",
+    "Perry",
+    44.9612,
+    -67.0391,
+    3.7,
+    150000,
+    "not said",
+    "Passamaquoddy Bay side",
+    235,
+    ""
+   ]
+  ]
+ },
+ "overboardDischarges": "None. The state lists 696 licensed overboard discharges (house sewage piped to the water after a small treatment unit); none is inside the bay box, and the nearest are on the outer coast at Trescott and Cutler. The state's survey of the bay says the same.",
+ "septicSystems": "The state's survey counted 747 house septic systems on the Cobscook shore (Lubec to Perry) and visited each in 2015.",
+ "sourcesTheStateNames": {
+  "columns": [
+   "place",
+   "town",
+   "kind",
+   "note"
+  ],
+  "rows": [
+   [
+    "Pirates Creek head of tide and the first stream on Spring Brook Lane",
+    "Lubec",
+    "stream",
+    "Stream samples ran from 24 to 7200 per 100 mL"
+   ],
+   [
+    "Timber Cove stream",
+    "Trescott",
+    "stream",
+    ""
+   ],
+   [
+    "Whiting Store septic system",
+    "Whiting",
+    "septic system",
+    "A breakout widened the closed area"
+   ],
+   [
+    "East Stream at the head of Whiting Bay",
+    "Whiting and Trescott",
+    "new source in 2015",
+    "Widened the closed area"
+   ],
+   [
+    "Sipp Stream",
+    "Perry",
+    "stream",
+    ""
+   ],
+   [
+    "Cow pasture near the state test station ET088",
+    "Pembroke",
+    "farm",
+    "A stream sampled at that station ran from 64 to 420 per 100 mL"
+   ],
+   [
+    "Cattle farm",
+    "Edmunds",
+    "farm",
+    "Pastures more than 200 ft from the water"
+   ],
+   [
+    "Sheep farm",
+    "not said",
+    "farm",
+    "Marked on the report map"
+   ],
+   [
+    "Hobart Stream and Crane Mill Brook and the Dennys River and Timber Cove",
+    "Edmunds and Dennysville and Trescott",
+    "beaver and geese upstream",
+    ""
+   ],
+   [
+    "Lubec and Eastport moorings",
+    "Lubec and Eastport",
+    "boats",
+    "The largest groups of moored boats; Eastport town dock holds 25"
+   ],
+   [
+    "Downtown Eastport storm drains",
+    "Eastport",
+    "storm drains",
+    "The only storm drain system in its area"
+   ],
+   [
+    "Sipp Bay; upper Dennys River; Hobart Stream; Pirates Creek; Globe Cove; Half Moon Cove; Pennamaquan River; East Stream; Crane Mill Stream",
+    "several",
+    "runoff with no one source",
+    "The places the report lists for runoff"
+   ]
+  ]
+ },
+ "whenItRuns": [
+  "Rain: in the state's survey three stations went over the line after half an inch to an inch of rain, and eleven after more than an inch.",
+  "Tide: four stations in and near the Dennys River ran over the line on the ebb, when river water flows out over the flats.",
+  "Season: the rivers run highest in spring and in mid to late fall; April and November are the wettest months and August the driest."
+ ],
+ "homes": {
+  "note": "From the state's address points, already held for the map (data/homes.json): 2,334 listed as homes and 2,256 with no kind listed, within 10 miles of the bay. A home is counted for a block when it stands within 1,000 ft of any of the block's shore points.",
+  "homesWithin1000ftOfTheShoreData": 718,
+  "otherAddressesWithin1000ftOfTheShoreData": 522,
+  "blocksWithNoHomeWithin1000ft": 1578,
+  "aAcresByHomesNear": {
+   "clams": {
+    "no home within 1,000 ft": 1841.7,
+    "1 to 5 homes": 623.4,
+    "6 to 20 homes": 211.4,
+    "over 20 homes": 100.6
+   },
+   "mussels": {
+    "no home within 1,000 ft": 496.1,
+    "1 to 5 homes": 135.7,
+    "6 to 20 homes": 34.5,
+    "over 20 homes": 8.2
+   },
+   "periwinkles": {
+    "no home within 1,000 ft": 915.9,
+    "1 to 5 homes": 253.7,
+    "6 to 20 homes": 47.3,
+    "over 20 homes": 13.3
+   },
+   "urchins": {
+    "no home within 1,000 ft": 267.1,
+    "1 to 5 homes": 49.0,
+    "6 to 20 homes": 6.8,
+    "over 20 homes": 7.6
+   }
+  }
+ },
+ "pctOfAAcresWithin1MileOfASewagePlant": {
+  "clams": 11,
+  "mussels": 1,
+  "periwinkles": 7,
+  "urchins": 6
+ },
+ "withThePowerOff_ourReading": [
+  "The plants give first-stage treatment and need pumps and chlorine. With the power off for long, the sewered villages (Lubec village, downtown Eastport, Quoddy Village and Sipayik) would send raw sewage to the shore beside them.",
+  "Those shores are on the Passamaquoddy Bay and Lubec Narrows side. The inner bay has no plant.",
+  "Away from the villages houses are on septic tanks, and most need no power. So the inner bay's risk stays what it is now: streams after rain, a few farms, and houses close to the shore."
+ ],
+ "sources": [
+  [
+   "300 to 1 wastewater treatment plant dilution zones (Maine DMR map layer)",
+   "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/300_to_1_Wastewater_Treatment_Plant_Dilution_Zone/FeatureServer/1"
+  ],
+  [
+   "Active overboard discharges (Maine DEP map layer)",
+   "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_DEP_Active_Overboard_Discharges/FeatureServer/0"
+  ],
+  [
+   "Growing Area ET sanitary survey, Lubec to Perry (Maine DMR)",
+   "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/ET%20Triennial%202021.pdf"
+  ],
+  [
+   "Growing Area EU sanitary survey, Calais to Eastport, 2022 (Maine DMR)",
+   "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/EU%20Sanitary%20Survey%202022.pdf"
+  ],
+  [
+   "Lubec wastewater permit, 2024 draft (US EPA)",
+   "https://origin-awswest-www.epa.gov/system/files/documents/2024-10/draftme0102016permit-2024.pdf"
+  ],
+  [
+   "Eastport main plant wastewater permit, 2024 draft (US EPA)",
+   "https://origin-awswest-www.epa.gov/system/files/documents/2024-10/draftme0100200permit-2024.pdf"
+  ],
+  [
+   "Maine E911 address points",
+   "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_E911_Addresses_Feature/FeatureServer/0"
+  ]
+ ]
+}

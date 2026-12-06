@@ -274,3 +274,84 @@ test("gathering data: the fourth pass: water salt and temperature, conserved lan
   assert.equal(s.clamCountsOnFlats.rows.length, 13);
   assert.ok(s.openWaterAndSteepness.aAcresByLongestOpenWater.clams["a quarter to 1 mile"] > 1000);
 });
+
+test("gathering data: the fifth pass: counts next door, bacteria, sewage and homes, ways onto the shore, landings, cold, museum records", () => {
+  const sum = (rows, i) => rows.reduce((n, r) => n + Number(r[i]), 0);
+  const st = csvRows("raw/water-bacteria-by-station-2021-2026.csv").rows;
+  assert.equal(st.length, 57);
+  assert.equal(sum(st, 1), 1974);
+  assert.equal(sum(csvRows("raw/water-bacteria-by-month-2021-2026.csv").rows, 1), 1974);
+  assert.deepEqual(csvRows("raw/water-bacteria-rain-and-dry-2021-2026.csv").rows.map((r) => Number(r[1])), [1974, 547, 1427]);
+  const sites = csvRows("raw/public-shore-access-sites-2026.csv");
+  assert.equal(sites.rows.length, 38);
+  assert.ok(!/Heidi/.test(JSON.stringify(sites.rows)));  // staff notes naming people are left out
+  assert.equal(csvRows("raw/wildlife-area-access-points.csv").rows.length, 8);
+  assert.equal(csvRows("raw/sewage-plants.csv").rows.length, 4);
+  assert.equal(sum(csvRows("raw/museum-records-gbif.csv").rows, 8), 172);
+  assert.equal(csvRows("raw/periwinkle-landings-maine-1950-2025.csv").rows.length, 76);
+  assert.equal(csvRows("raw/soft-clam-landings-by-town-2007-2025.csv").rows.length, 77);
+  assert.equal(csvRows("raw/air-and-water-temperature-eastport-2023-2025.csv").rows.length, 24);
+  assert.equal(csvRows("raw/next-door-counts-new-brunswick.csv").rows.length, 18);
+  assert.equal(csvRows("raw/urchin-biomass-next-door-1992-1994.csv").rows.length, 4);
+  assert.equal(csvRows("raw/pollution-sources-named-by-the-state.csv").rows.length, 12);
+
+  const foods = json("ground-summary.json").foods;
+  const total = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+
+  const b = json("water-bacteria.json");
+  assert.match(b.what, /not used by the site/i);
+  assert.equal(b.stations.rows.length, 57);
+  assert.deepEqual(b.bayWide.rows.map((r) => r[1]), [1974, 547, 1427]);
+  assert.ok(b.bayWide.rows[1][5] > b.bayWide.rows[2][5]);  // more high tests after rain than in dry weather
+  assert.equal(b.byMonth.rows.length, 12);
+  assert.equal(b.mostOftenHigh[0].station, "ET060.00");
+  for (const f of ["clams", "mussels"]) assert.ok(Math.abs(total(b.aAcresByNearestStation[f]) - foods[f].aAcres) < 5, f);
+
+  const sh = json("sewage-and-homes.json");
+  assert.equal(sh.sewagePlants.rows.length, 4);
+  assert.match(sh.overboardDischarges, /^None/);
+  assert.equal(sh.sourcesTheStateNames.rows.length, 12);
+  for (const f of ["clams", "mussels", "periwinkles", "urchins"]) {
+    assert.ok(Math.abs(total(sh.homes.aAcresByHomesNear[f]) - foods[f].aAcres) < 5, f);
+  }
+
+  const acc = json("shore-access.json");
+  assert.equal(acc.sites.rows.length, 38);
+  assert.equal(acc.wildlifeAreaAccessPoints.rows.length, 8);
+  for (const f of ["clams", "mussels", "periwinkles", "urchins"]) {
+    assert.ok(acc.pctOfAAcresWithinAQuarterMile[f] <= acc.pctOfAAcresWithinHalfAMile[f]);
+    assert.ok(acc.pctOfAAcresWithinHalfAMile[f] <= acc.pctOfAAcresWithin1Mile[f]);
+  }
+
+  const nd = json("counts-next-door.json");
+  assert.equal(nd.facts.rows.length, 18);
+  assert.deepEqual(nd.periwinkles_ourArithmetic.perSquareFoot, [1.4, 3.3]);
+  assert.deepEqual(nd.urchinsByDepth.rows.map((r) => r[6]), [79, 73, 84, 72]);
+  assert.match(nd.periwinkles_ourArithmetic.note, /not a count of Cobscook/);
+
+  const lh = json("landings-history.json");
+  assert.equal(lh.softShellClamsByTown.rows.length, 19);
+  assert.deepEqual(lh.softShellClamsByTown.rows.at(-1).slice(0, 2), [2025, 403088]);
+  assert.equal(lh.periwinklesAllMaine.rows.length, 76);
+
+  const tw = json("air-and-water-temperature.json");
+  assert.equal(tw.air.rows.length, 12);
+  assert.ok(tw.water.rows.length === 12 && tw.water.rows.every((r) => r[2] > 35 && r[2] < 60));
+
+  const mus = csvRows("museum-records.csv");
+  assert.equal(mus.rows.length, 117);
+  assert.equal(sum(mus.rows, mus.head.indexOf("records")), 172);
+
+  const blocks = csvRows("ground-by-block.csv");
+  const col = (name) => blocks.head.indexOf(name);
+  for (const c of ["homesWithin1000ft", "otherAddressesWithin1000ft", "nearestWayOntoShoreFt", "nearestWayOntoShore", "nearestSewagePlantMi", "bacteriaGeomean", "bacteriaPctOver31", "bacteriaAfterRainPctOver31"]) assert.ok(col(c) > 0, c);
+  assert.equal(blocks.rows.filter((r) => r[col("homesWithin1000ft")] === "0").length, sh.homes.blocksWithNoHomeWithin1000ft);
+  assert.ok(blocks.rows.every((r) => Number(r[col("nearestWayOntoShoreFt")]) >= 0 && r[col("nearestWayOntoShore")] !== ""));
+
+  const lead = csvRows("leading-blocks.csv");
+  for (const c of ["homesWithin1000ft", "nearestWayOntoShoreFt", "bacteriaPctOver31"]) assert.ok(lead.head.includes(c), c);
+  assert.equal(lead.head.at(-1), "airPhoto2009");
+
+  const findings = readFileSync(at("findings.md"), "utf8");
+  for (const h of ["### Counts from the shores next door", "### How clean the water is", "### Sewage and houses", "### Ways onto the shore", "### Landings over the years", "### Cold", "### Museum records"]) assert.ok(findings.includes(h), h);
+});

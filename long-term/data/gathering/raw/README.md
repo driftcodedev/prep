@@ -83,6 +83,39 @@ box (44.80679 to 44.96911 N, 67.2243 to 66.98437 W) from
 - `clam-counts-by-flat-2022-2024.csv`: typed from the Downeast Institute's 2024 report and its
   2020-23 report. The 2020-23 appendix tables would not read, so only 2023 and the 2022 young are in.
 
+## Added in the fifth pass
+
+- `next-door-counts-new-brunswick.csv` and `urchin-biomass-next-door-1992-1994.csv`: typed from
+  three reports of Canada's fisheries department: the periwinkle stock status report (1998), a
+  report on the Fundy periwinkle fishery of about 1930, and the southwest New Brunswick urchin
+  stock status report (2000). Figures are as given, in metric.
+- `water-bacteria-by-station-2021-2026.csv`, `water-bacteria-by-month-2021-2026.csv` and
+  `water-bacteria-rain-and-dry-2021-2026.csv`: summed in the browser from the same 1,974 samples
+  as the salt files (the CFU_100mL and Adversity fields). The usual level is the geometric mean,
+  with 1.9 standing for "under 2"; p90 is 10 to the power of (mean of logs + 1.28 x their spread).
+  A sample counts as after rain when Adversity has P (rain that day or in the day before).
+  Checked against a checksum taken in the browser.
+- `sewage-plants.csv`: places and zone acres from the state's layer of treatment plant dilution
+  zones (four in the bay box); flows, treatment and closed acres from the state's two sanitary
+  surveys and the EPA permits. Which zone is which plant is our matching, by place.
+- `pollution-sources-named-by-the-state.csv`: typed from the state's sanitary survey of Growing
+  Area ET (Lubec to Perry). The file is named 2021; its text is a 2015 draft.
+- `public-shore-access-sites-2026.csv`: the 38 sites in the bay box from the state's April 2026
+  coastal public access layer, with what the list says is at each. Notes are in our words; staff
+  notes naming people were left out.
+- `wildlife-area-access-points.csv`: the 8 points in the bay box from the wildlife department's
+  layer.
+- `soft-clam-landings-by-town-2007-2025.csv`: from the state's landings by port (2007 to 2021,
+  pulled March 2022) and its 2026 report (2021 to 2025). Where the two give 2021, the later is kept.
+- `periwinkle-landings-maine-1950-2025.csv`: the state's historical table, whole pounds and value.
+- `air-and-water-temperature-eastport-2023-2025.csv`: worked out in the browser from NOAA's hourly
+  readings at Eastport (station 8410140), three years, local standard time.
+- `museum-records-gbif.csv`: from GBIF, the four foods in the bay box, leaving out iNaturalist,
+  the NaGISA samples and two Canadian camera surveys. 172 records in 117 rows; like records are
+  joined and counted. Three place notes cut short by the pull were filled in from the full
+  records. Checked against a checksum taken in the browser.
+- The overboard discharge layer was counted, not kept: 696 in Maine, none in the bay box.
+
 ## Not kept
 
 - Fish farm leases: already in `../places.json`.

@@ -1,0 +1,118 @@
+food,year,lat,lon,placedWithinM,depthM,collection,place,records
+clams,1868,44.9133,-67.0146,4810,,YPM,Eastport,1
+clams,1872,44.9062,-66.9900,,,USNM,Eastport,1
+clams,1946,44.9229,-67.0055,,,UF,Eastport,1
+clams,1953,44.9229,-67.0055,,,UF,Eastport,2
+clams,1969,44.8362,-67.0382,8431,,YPM,Crow's Neck,1
+clams,1969,44.8362,-67.0382,8431,,YPM,Quoddy Head State Park,1
+clams,2008,44.8706,-67.1494,,0,ARC,Birch Island Cobscook Bay,2
+clams,2008,44.8706,-67.1497,,10,ARC,Birch Island Cobscook Bay,1
+clams,2008,44.8708,-67.1486,,0,ARC,Birch Island Cobscook Bay,1
+clams,2008,44.8708,-67.1489,,0,ARC,Birch Island Cobscook Bay,3
+clams,2008,44.8711,-67.1492,,0,ARC,Birch Island Cobscook Bay,1
+clams,2009,44.8711,-67.1494,,1,ARC,Cobscook Bay,2
+clams,2009,44.8711,-67.1497,,0,ARC,Cobscook ME,1
+clams,2011,44.8708,-67.1492,,5,ARC,Cobscook ME,1
+clams,,44.9062,-66.9900,1682,,MCZ,Clay bank near Eastport,1
+clams,,44.9062,-66.9900,6069,,UMMZ,Eastport,1
+clams,,44.9095,-67.0555,,,CBI,Cobscook Bay,1
+clams,,44.9133,-67.0146,4810,,YPM,Eastport,1
+clams,,44.9183,-67.0190,3723,,MCZ,Eastport,1
+clams,,44.9219,-67.0122,3646,,CHAS,Eastport,1
+clams,,44.9229,-67.0055,,,UF,Eastport,1
+clams,,44.9661,-67.1479,,,BMSM,Sipp Brook [mudflats],1
+mussels,1851,44.9183,-67.0190,3723,,MCZ,Eastport,1
+mussels,1859,44.9183,-67.0190,3723,,MCZ,Eastport,1
+mussels,1868,44.9133,-67.0146,4810,,YPM,Eastport,1
+mussels,1872,44.9062,-66.9900,,,USNM,Eastport,1
+mussels,1905,44.9575,-67.0383,,,SBMNH,Knox County Maine USA,1
+mussels,1946,44.9229,-67.0055,,,UF,Eastport,1
+mussels,1947,44.8563,-66.9957,1300,,MCZ,Lubec,1
+mussels,1953,44.9229,-67.0055,,,UF,Eastport,1
+mussels,1969,44.8362,-67.0382,8431,,YPM,Crow's Neck,1
+mussels,1969,44.9537,-67.1619,2120,,YPM,Pembroke. North Shore of Crow Neck,1
+mussels,1969,44.9537,-67.1619,301,,YPM,Pembroke. 100 feet north of Loc. 7 at extreme NW tip of island,1
+mussels,1969,44.9537,-67.1619,301,,YPM,Pembroke. Shells from NW tip of island (Loc.8) or (Loc. 10),1
+mussels,1972,44.8779,-67.1249,342,,MCZ,Trescott Cobscook Bay West of Race Point Crow Neck [collected alive at low tide at or below low water mark among rocks and algae],2
+mussels,2008,44.8703,-67.1489,,0,ARC,Birch Island Cobscook Bay,1
+mussels,2008,44.8703,-67.1492,,0,ARC,Birch Island Cobscook Bay,1
+mussels,2008,44.8706,-67.1492,,0,ARC,Birch Island Cobscook Bay,3
+mussels,2008,44.8706,-67.1494,,0,ARC,Birch Island Cobscook Bay,5
+mussels,2008,44.8706,-67.1497,,10,ARC,Birch Island Cobscook Bay,2
+mussels,2008,44.8708,-67.1486,,0,ARC,Birch Island Cobscook Bay,1
+mussels,2008,44.8708,-67.1489,,0,ARC,Birch Island Cobscook Bay,4
+mussels,2008,44.8708,-67.1492,,0,ARC,Birch Island Cobscook Bay,1
+mussels,2008,44.8711,-67.1492,,0,ARC,Birch Island Cobscook Bay,2
+mussels,2009,44.8706,-67.1494,,10,ARC,Cobscook Bay ME,2
+mussels,2009,44.8708,-67.1492,,5,ARC,Cobscook ME,1
+mussels,2009,44.8708,-67.1494,,0,ARC,Cobscook Bay,1
+mussels,2009,44.8711,-67.1494,,10,ARC,Cobscook ME,1
+mussels,2009,44.8711,-67.1494,,1,ARC,Cobscook Bay,4
+mussels,2009,44.8711,-67.1497,,0,ARC,Cobscook Bay,2
+mussels,2009,44.8711,-67.1497,,0,ARC,Cobscook Bay ME,1
+mussels,2009,44.8711,-67.1497,,0,ARC,Cobscook ME,3
+mussels,2009,44.8711,-67.1497,,1,ARC,Cobscook ME,1
+mussels,2009,44.8711,-67.1500,,0,ARC,Cobscook ME,1
+mussels,2009,44.8714,-67.1500,,0,ARC,Cobscook Bay,1
+mussels,2009,44.8717,-67.1497,,0,ARC,Cobscook Bay,1
+mussels,2011,44.8708,-67.1492,,5,ARC,Cobscook ME,2
+mussels,2012,44.9500,-67.0100,,,CBG,Deer Island offshore,1
+mussels,2012,44.9555,-67.0147,,,CMN,Bay of Fundy off Deer Island,3
+mussels,2012,44.9600,-67.0100,,,INSDC,New Brunswick Deer Island offshore,1
+mussels,,44.8711,-67.1500,,0,ARC,Cobscook Bay ME,1
+mussels,,44.8714,-67.1497,,10,ARC,Cobscook ME,1
+mussels,,44.9062,-66.9900,1200,,CM,Eastport,1
+mussels,,44.9095,-67.0555,,,CBI,Cobscook Bay,1
+mussels,,44.9133,-67.0146,4810,,YPM,Eastport,1
+mussels,,44.9183,-67.0190,3723,,MCZ,Eastport,2
+mussels,,44.9219,-67.0122,3646,,CHAS,Eastport,1
+periwinkles,1891,44.9183,-67.0190,3723,,MCZ,Eastport,2
+periwinkles,1906,44.9005,-67.0092,800,,CM,Broad Cove Eastport(near),1
+periwinkles,1946,44.9229,-67.0055,,,UF,Eastport,1
+periwinkles,1963,44.8780,-67.1240,187,,MCZ,North Trescott Crowe Neck,1
+periwinkles,1969,44.8362,-67.0382,8431,0,YPM,Crow's Neck (off Route 189 Crow's Neck Road),2
+periwinkles,1969,44.8362,-67.0382,8431,,YPM,West Quoddy Head,1
+periwinkles,1970,44.8437,-67.1494,113,,MCZ,N. Side Mouth of Broad Cove Cobscook Bay St. PK. Dennysville ME.,1
+periwinkles,1970,44.8475,-67.1458,,,UF,Cobscook Park Whiting Bay,1
+periwinkles,1970,44.9133,-67.0146,4810,,YPM,Kendall Head and Johnson Cove off Route 190. Glacial till & rock ledges on Kendall point; muddy bay at Johnson cove. Substrate: mud gravel rock. Cobble-shingle bottom off tip of Point,1
+periwinkles,1972,44.8779,-67.1249,342,,MCZ,Trescott Cobscook Bay West of Race Point Crow Neck [collected alive at low tide at or below low water mark among rocks and algae],1
+periwinkles,1973,44.8779,-67.1249,342,,MCZ,Trescott Cobscook Bay West of Race Point Crow Neck [collected alive at low tide under rocks on algae at or below low water mark],10
+periwinkles,2006,44.9288,-66.9878,,,NBM,Kankat Beach Deer Island [intertidal],1
+periwinkles,2008,44.8703,-67.1489,,0,ARC,Birch Island Cobscook Bay,1
+periwinkles,2008,44.8703,-67.1492,,0,ARC,Birch Island Cobscook Bay,1
+periwinkles,2008,44.8706,-67.1492,,0,ARC,Birch Island Cobscook Bay,3
+periwinkles,2008,44.8706,-67.1494,,0,ARC,Birch Island Cobscook Bay,1
+periwinkles,2008,44.8706,-67.1497,,10,ARC,Birch Island Cobscook Bay,1
+periwinkles,2009,44.8711,-67.1494,,1,ARC,Cobscook Bay,1
+periwinkles,2009,44.8711,-67.1497,,0,ARC,Cobscook Bay,1
+periwinkles,2009,44.8711,-67.1497,,0,ARC,Cobscook ME,4
+periwinkles,2009,44.8711,-67.1500,,0,ARC,Cobscook ME,1
+periwinkles,2009,44.8714,-67.1500,,0,ARC,Cobscook ME,1
+periwinkles,2009,44.8717,-67.1497,,0,ARC,Cobscook ME,1
+periwinkles,,44.8380,-67.1480,,,UF,Cobscook Bay,1
+periwinkles,,44.8711,-67.1500,,0,ARC,Cobscook Bay ME,1
+periwinkles,,44.8714,-67.1497,,0,ARC,Cobscook ME,1
+periwinkles,,44.9095,-67.0555,,,CBI,Cobscook Bay,1
+periwinkles,,44.9183,-67.0190,3723,,MCZ,Eastport,1
+urchins,1864,44.9133,-67.0146,4810,,YPM,Eastport,1
+urchins,1870,44.9133,-67.0146,4810,,YPM,Eastport,1
+urchins,1872,44.9133,-67.0146,4810,,YPM,Eastport,1
+urchins,1918,44.9076,-66.9934,3000,,MCZ,Eastport,2
+urchins,1946,44.9198,-67.0137,4293,,YPM,,1
+urchins,1969,44.8362,-67.0382,8431,,YPM,Crow's Neck,1
+urchins,1969,44.8362,-67.0382,8431,,YPM,West Quoddy Head (below parking lot in Quoddy Head Park),1
+urchins,1970,44.8362,-67.0382,8431,1,YPM,North Trescott. Crow Neck. Substrate: rock sand gravel mud,1
+urchins,1970,44.8362,-67.0382,8431,,YPM,Quoddy Head. Rocky intertidal. Substrate: rock,1
+urchins,1970,44.9133,-67.0146,4810,,YPM,Kendall Head and Johnson Cove off Route 190. Glacial till & rock ledges on Kendall point; muddy bay at Johnson cove. Substrate: mud gravel rock. Cobble-shingle bottom off tip of Point,1
+urchins,1973,44.9667,-67.0000,,,CMN,Fairhaven Harbour LOCNM: Deer Island,1
+urchins,2006,44.9288,-66.9878,,,NBM,Kankat Beach NTS map 21B15,1
+urchins,2008,44.8708,-67.1492,,0,ARC,Birch Island Cobscook Bay,1
+urchins,2008,44.8711,-67.1492,,0,ARC,Birch Island Cobscook Bay,1
+urchins,2009,44.8708,-67.1494,,0,ARC,Cobscook Bay,1
+urchins,2009,44.8711,-67.1494,,10,ARC,Cobscook Bay,1
+urchins,2009,44.8711,-67.1497,,0,ARC,Cobscook ME,1
+urchins,2017,44.8940,-67.1231,,,OGL,Cobscook Bay Maine,3
+urchins,,44.9076,-66.9934,3000,,MCZ,Eastport,9
+urchins,,44.9095,-67.0555,,,CBI,Cobscook Bay,1
+urchins,,44.9133,-67.0146,4810,183,YPM,Eastport,1
+urchins,,44.9133,-67.0146,4810,,YPM,Eastport,1

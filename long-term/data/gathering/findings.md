@@ -31,6 +31,13 @@ what the ground is, not what lives on it.
 - **Reach:** 89% of the clam A ground is within 2,000 ft of a road. Section 7 has this and more.
 - **Salt:** most of the bay is as salty as the open sea, but the heads of the arms go fresh at
   times. Urchin ground there is the weakest.
+- **Counts next door:** on Grand Manan periwinkles ran 1.4 to 3.3 to the square foot near the
+  low-tide line. On the islands across the border three quarters of the urchins were in water
+  under 33 ft.
+- **Clean water:** most of the bay tests clean. Rain triples the share of high tests, and the
+  heads of the arms are the worst.
+- **People:** three shore blocks in four have no home within 1,000 ft. 38 public ways lead onto
+  the shore.
 
 ## 2. What the ground is
 
@@ -294,7 +301,7 @@ At Eastport, in feet against the chart's zero (`low-tides-daylight.json`).
 
 ## 7. More to go on
 
-Added in two further looks on Dec 5, 2026. Rules and licenses are left out on purpose, at Brett's
+Added in three further looks on Dec 5, 2026. Rules and licenses are left out on purpose, at Brett's
 word: they could change. Pollution and red tide stay in as health facts.
 
 ### One place sampled by height: Birch Island
@@ -471,6 +478,134 @@ Worked out from the depth map already held (`ground-summary.json`, `openWaterAnd
 them: acres, road, conserved land, how far out the ground lies, current, salt, open water,
 steepness, sightings, dive sites, and a link to the state's 2009 air photo of each block.
 
+### Counts from the shores next door
+
+No one has counted periwinkles or urchins in Cobscook's shallows. The nearest counts are across the
+border, from Canada's fisheries department (`counts-next-door.json`). Campobello lies across Lubec
+Narrows, Deer Island across from Eastport, and Grand Manan about 20 miles south.
+
+- **Periwinkles, Grand Manan, 1975:** 1.4 to 3.3 to the square foot in the 30 ft band above the
+  low-tide mark. Cracks, pools and storm-cast weed held over 80 to the square foot. Under rockweed
+  near mid-tide there were 0.3 to 0.8.
+- Sites with about 3 or more to the square foot were worth picking. Two of eleven sites, with under
+  1.4, were not.
+- **Where on the shore.** Thickest near the low-tide line, or where the weed is thin. In fall and
+  winter they move down to the low-tide line or below it. In the Bay of Fundy they live up to 10
+  to 13 ft above low water.
+- **Fresh water.** They stand water down to 13 parts per thousand of salt, so the fresher heads of
+  the arms do not rule them out.
+- **What a picker gets:** 60 to 80 lb a tide for an average adult and over 110 lb for the best,
+  mostly on the lowest tides. About 1930, one person filled two or three 250 lb barrels in a tide.
+- **Our arithmetic.** At Grand Manan's numbers, 100 ft of shore holds 4,100 to 9,800 periwinkles
+  in that band, about 27 to 65 lb. A picker's tide is then 100 to 300 ft of shore. Our periwinkle
+  A ground in the lowest drying band is 318 acres. If it held as many, that is 19 to 45 million
+  periwinkles, or 124,000 to 298,000 lb. It is a guide to scale, not a count.
+- **Urchins, 1992 to 1994, before most of the fishing:** about three quarters were in water under
+  33 ft: 79% at Campobello and 73% at Deer Island.
+- **Urchins grow slowly here.** A 2 inch urchin is 12 to 15 years old in most of the region, though
+  only 4 or 5 in Lubec Narrows. A picked spot comes back slowly.
+- **Keeping periwinkles alive.** Fishermen kept them in sacks set between the tide lines, one for
+  up to a month. Left in the air, a periwinkle has lived 23 days.
+
+### How clean the water is
+
+The state's water tests again, this time for sewage and manure bacteria: 1,974 samples at 57
+stations, 2021 to 2026 (`water-bacteria.json`). It bears on clams and mussels, which strain the
+water. A test is called high here when it is over 31 colonies in 100 mL, the line public health
+uses.
+
+- **Most of the bay tests clean.** The usual level is 3, against a line of 14. Six tests in 100
+  were high.
+- **Rain is the switch.** After rain 12% of tests were high; in dry weather 4%.
+- **By season.** January to April: 1 to 3% high. June to August: 9 to 12%. October to December
+  had few samples, and 12 to 23% of them were high.
+- **Where it is worst.** The Dennys River (20% of tests high, 36% after rain), upper Dennys Bay,
+  Pirates Creek in Lubec, above the head of East Bay and the head of Whiting Bay.
+- **Clam A ground by its nearest station** (within a mile): 922 acres where under 5% of tests are
+  high, 1,242 where 5 to 10% are and 247 where over 10% are. Another 366 acres have no station
+  near. Each block carries its station's figures.
+- **Our reading.** With no one testing, the cautious course for clams and mussels is the cold
+  months, dry spells, and shores away from stream mouths and houses.
+
+### Sewage and houses
+
+Where the sewage is and where people live (`sewage-and-homes.json`).
+
+- **Four sewage plants, all on the outer side.** Lubec's sends 166,000 gallons a day into Lubec
+  Narrows. Eastport's main plant (820,000), Quoddy Village (50,000) and Sipayik (150,000) send
+  theirs into the Passamaquoddy Bay side. Lubec's and Eastport's give first-stage treatment only.
+- **The inner bay has no plant,** and no house with a licensed pipe to the water. The state lists
+  696 of those in Maine and none here.
+- **Septic tanks:** the state counted 747 on the Cobscook shore.
+- **Sources the state names:** Pirates Creek in Lubec (stream samples up to 7,200), Timber Cove
+  stream in Trescott, East Stream at the head of Whiting Bay, Sipp Stream in Perry, a cow pasture
+  in Pembroke, a cattle farm in Edmunds, and beaver and geese up the Dennys River, Hobart Stream
+  and Crane Mill Brook.
+- **Homes near the shore.** 718 homes stand within 1,000 ft of the shore ground. Three blocks in
+  four (1,578 of 2,154) have none. Of the clam A ground, 1,842 acres have no home within 1,000 ft,
+  623 have 1 to 5 and 101 have over 20, nearly all on the Eastport and Perry shores of "Bar
+  Harbor".
+- **With the power off (our reading).** The plants need pumps and chlorine. Lubec village,
+  downtown Eastport, Quoddy Village and Sipayik would send raw sewage to the shore beside them.
+  Most septic tanks need no power, so the inner bay's risk stays what it is now: streams after
+  rain, a few farms and houses close to the shore.
+
+### Ways onto the shore
+
+The state's April 2026 list has 38 public shore access sites round the bay, and the wildlife
+department lists 8 access points to its land (`shore-access.json`). Each is a way down with
+somewhere to leave a car.
+
+- 32 of the 38 have a tidal flat, 24 rocky shore, 13 a hand launch and 5 a trailer launch.
+- Lubec has 17, Eastport 8, Pembroke 3, Edmunds 3, Trescott 2, Sipayik 2, Dennysville 2, Perry 1.
+- **Share of A ground within half a mile of one:** clams 44%, periwinkles 32%, mussels 28%,
+  urchins 25%. Within a mile: 82%, 72%, 81% and 71%.
+- **Farthest from any:** the Perry shore of East Bay, about 2 miles, and much of Dennys Bay.
+- Each block carries its distance and the name of the nearest.
+
+### Landings over the years
+
+What the flats have given up (`landings-history.json`).
+
+| Clams landed, lb a year | 2008 to 2012 | 2013 to 2017 | 2021 to 2025 |
+|---|---|---|---|
+| Lubec | 131,000 | 375,000 | 357,000 |
+| Pembroke | 47,000 | 181,000 | 41,000 |
+| Perry | 67,000 | 212,000 | 124,000 |
+| Whiting | 37,000 | 19,000 | 32,000 |
+
+- These average the years the state reports. It keeps back years with fewer than three diggers.
+- Pembroke fell from about 200,000 lb a year in 2013 to 2015 to under 30,000 in 2023 and 2024.
+- A digger lands about 105 lb of clams in a trip, across Maine.
+- **Periwinkles, all Maine:** near a million pounds a year from 2009 to 2013, and about 430,000 a
+  year from 2020 to 2024. The state gives no town figures.
+
+### Cold
+
+NOAA's Eastport station, 2023 to 2025 (`air-and-water-temperature.json`).
+
+| | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Open-bay water, F | 42 | 38 | 38 | 40 | 44 | 48 | 51 | 54 | 55 | 54 | 50 | 45 |
+| Air, usual low and high, F | 22, 33 | 21, 33 | 30, 41 | 37, 48 | 44, 56 | 50, 63 | 55, 68 | 56, 68 | 55, 65 | 48, 57 | 36, 46 | 25, 37 |
+| Hours below freezing | 66% | 68% | 23% | 4% | 0 | 0 | 0 | 0 | 0 | 0 | 9% | 53% |
+
+- The open bay never warms past the mid 50s. Wading is cold-water work in every month.
+- In January and February four days in ten never thaw.
+
+### Museum records
+
+Museums hold 172 records of the four foods in the bay box, 1851 to 2017 (`museum-records.csv`).
+Most are placed only as "Eastport", or are the Birch Island samples again. A few say more.
+
+- **Periwinkles and mussels, 1972 and 1973,** west of Race Point on Crow Neck in Trescott: taken
+  alive at low tide under rocks and weed, at or below the low-water mark. Ten lots in 1973.
+- **Urchins and periwinkles, 1970,** at Kendall Head and Johnson Cove in Eastport: glacial till and
+  rock ledges on the point, a muddy bay in the cove.
+- **Urchins, 2017:** three, placed on ledge in the lowest drying band (0 to 3 ft above low tide)
+  on the Pembroke shore, about a mile north-east of Reversing Falls. It is our urchin B ground.
+- Old pins are loose. Several sit on a town's middle, not on the shore.
+
 ### Closures, further
 
 - **Red tide before now.** In summer 1998 Cobscook's clams were closed for 12 days from June 27.
@@ -501,7 +636,7 @@ Ours, from the facts above. They are in `ground-summary.json` and in the last fo
 ## 9. What does not exist, as far as we found
 
 - Counts of periwinkles anywhere in Cobscook. Birch Island gives frames with periwinkles in them,
-  not numbers.
+  not numbers. The nearest counts are Grand Manan's, from 1975 (section 7).
 - Counts of urchins in water under 3 ft, or between the tide lines.
 - A survey of the mussel beds, or anything newer than the 2010 sketches.
 - Clam counts flat by flat. Only four flats in or beside the bay were sampled, in 2024.
@@ -578,3 +713,21 @@ what the ground is made of.
 - [2020-23 clam monitoring results (Downeast Institute, kept by the Town of Brunswick)](https://www.brunswickme.gov/DocumentCenter/View/9806)
 - [Maine Conserved Lands](https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Conserved_Lands_All/FeatureServer/0)
 - [Coastal air photos, Down East coast, 2009 (State of Maine)](https://gis.maine.gov/image/rest/services/Coastal/orthoCoastalDownEastCoast2009/ImageServer)
+
+**Added in the last look**
+- [Periwinkle, stock status report C3-46, 1998 (Fisheries and Oceans Canada)](https://waves-vagues.dfo-mpo.gc.ca/Library/221507.pdf)
+- [The periwinkle fishery of the Fundy area, about 1930 (Bayne, kept by Fisheries and Oceans Canada)](https://waves-vagues.dfo-mpo.gc.ca/Library/338084.pdf)
+- [Southwestern New Brunswick green sea urchin, stock status report C3-49, 2000 (Fisheries and Oceans Canada)](https://waves-vagues.dfo-mpo.gc.ca/Library/249133.pdf)
+- [Growing Area ET sanitary survey, Lubec to Perry (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/ET%20Triennial%202021.pdf)
+- [Growing Area EU sanitary survey, Calais to Eastport, 2022 (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/EU%20Sanitary%20Survey%202022.pdf)
+- [Wastewater treatment plant dilution zones (Maine DMR)](https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/300_to_1_Wastewater_Treatment_Plant_Dilution_Zone/FeatureServer/1)
+- [Active overboard discharges (Maine DEP)](https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_DEP_Active_Overboard_Discharges/FeatureServer/0)
+- [Lubec wastewater permit, 2024 draft (US EPA)](https://origin-awswest-www.epa.gov/system/files/documents/2024-10/draftme0102016permit-2024.pdf)
+- [Eastport main plant wastewater permit, 2024 draft (US EPA)](https://origin-awswest-www.epa.gov/system/files/documents/2024-10/draftme0100200permit-2024.pdf)
+- [Maine coastal public access sites, April 2026 (Maine Coastal Program)](https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Coastal_Public_Access_Sites_April_2026/FeatureServer/74)
+- [Wildlife management area access points (Maine IFW)](https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/WMA_AccessPoints/FeatureServer/0)
+- [Soft-shell clam landings by port, 2007 to 2021 (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/SoftClamByPort.pdf)
+- [Historical Maine periwinkle landings (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/periwinkles_table.pdf)
+- [NOAA station 8410140, Eastport: air and water temperature](https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140)
+- [GBIF occurrence records](https://api.gbif.org/v1/occurrence/search)
+- [Maine and New Hampshire ESI, 2016 (NOAA), looked at and not used](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Maine_and_New_Hampshire_ESI_2016/FeatureServer)

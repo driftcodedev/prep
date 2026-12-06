@@ -1,0 +1,303 @@
+{
+ "what": "Counts of periwinkles and urchins on the shores next to Cobscook, in southwest New Brunswick: Grand Manan, Campobello and Deer Island. No one has counted either in Cobscook's shallows, so these are the nearest numbers there are. Not used by the site.",
+ "pulled": "2026-12-05",
+ "note": "From Canada's fisheries department. Campobello lies across Lubec Narrows from Lubec; Deer Island across Western Passage from Eastport; Grand Manan about 20 miles south. The urchin dives were in 1992 to 1994, before most of the fishing.",
+ "facts": {
+  "columns": [
+   "food",
+   "what",
+   "low",
+   "high",
+   "unit",
+   "where",
+   "when",
+   "source"
+  ],
+  "rows": [
+   [
+    "periwinkles",
+    "usual number",
+    20,
+    35,
+    "per square metre",
+    "Maritime shores",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "number in a 30 ft band above the low-tide mark",
+    14.6,
+    35,
+    "per square metre",
+    "Grand Manan",
+    "fall and winter 1975",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "number in crevices and tide pools and on storm-cast weed",
+    900,
+    null,
+    "per square metre (over)",
+    "Maritime shores",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "number under rockweed near mid-tide",
+    3,
+    9,
+    "per square metre",
+    "southern New Brunswick",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "number at sites worth picking",
+    30,
+    null,
+    "per square metre (over)",
+    "Grand Manan (11 sites)",
+    "not said",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "number at the two sites not worth picking",
+    null,
+    15,
+    "per square metre (under)",
+    "Grand Manan (11 sites)",
+    "not said",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "highest ground they live on",
+    3,
+    4,
+    "metres above mean low water",
+    "Bay of Fundy",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "freshest water they stand",
+    13,
+    null,
+    "parts per thousand of salt",
+    "Maritimes",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "picked in one tide by an average adult",
+    27,
+    36,
+    "kg",
+    "Maritimes",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "picked in one tide by the best pickers",
+    50,
+    null,
+    "kg (over)",
+    "Maritimes",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "picked in one tide by a schoolchild",
+    null,
+    20,
+    "kg (up to)",
+    "Maritimes",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "picked in one low tide by one person",
+    2,
+    3,
+    "barrels of 250 lb",
+    "Back Bay Charlotte County",
+    "about 1930",
+    "Bayne about 1930"
+   ],
+   [
+    "periwinkles",
+    "usual life",
+    3,
+    5,
+    "years",
+    "Maritimes",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "periwinkles",
+    "shell height when females first breed",
+    14,
+    null,
+    "mm",
+    "Maritimes",
+    "reported 1998",
+    "DFO 1998"
+   ],
+   [
+    "urchins",
+    "age of a 2 inch urchin",
+    12,
+    15,
+    "years",
+    "most of southwest New Brunswick",
+    "reported 2000",
+    "DFO 2000"
+   ],
+   [
+    "urchins",
+    "age of a 2 inch urchin where they grow fast",
+    4,
+    5,
+    "years",
+    "Lubec Narrows and Nantucket Island",
+    "reported 2000",
+    "DFO 2000"
+   ],
+   [
+    "urchins",
+    "legal-size urchins in water under 33 ft",
+    200,
+    400,
+    "tonnes per square km",
+    "southwest New Brunswick",
+    "1992 to 1994",
+    "DFO 2000"
+   ],
+   [
+    "urchins",
+    "taken by one diver in a day",
+    500,
+    1000,
+    "kg",
+    "southwest New Brunswick mainland and islands",
+    "1991 to 2000",
+    "DFO 2000"
+   ]
+  ]
+ },
+ "urchinsByDepth": {
+  "note": "Tonnes of urchins from dive surveys, in water under 33 ft (10 m) and deeper. Legal size there is 2 inches across.",
+  "columns": [
+   "area",
+   "diveSurveyYears",
+   "under33ftAllTonnes",
+   "under33ftLegalSizeTonnes",
+   "over33ftAllTonnes",
+   "over33ftLegalSizeTonnes",
+   "pctOfAllInWaterUnder33ft_ourArithmetic"
+  ],
+  "rows": [
+   [
+    "Campobello Island",
+    "1992-1993",
+    4110,
+    1736,
+    1070,
+    197,
+    79
+   ],
+   [
+    "Deer Island",
+    "1992-1993",
+    12660,
+    4265,
+    4574,
+    991,
+    73
+   ],
+   [
+    "Letete to Maces Bay",
+    "1993-1994",
+    10189,
+    5237,
+    1897,
+    819,
+    84
+   ],
+   [
+    "Grand Manan",
+    "1992-1994",
+    26815,
+    23350,
+    10433,
+    6529,
+    72
+   ]
+  ]
+ },
+ "periwinkles_ourArithmetic": {
+  "note": "Grand Manan's 1975 count, 14.6 to 35 to the square metre in the 30 ft band above the low-tide mark, turned into our units. The weights use 3 g a periwinkle, as the report does. This is what a like shore would hold, not a count of Cobscook.",
+  "perSquareFoot": [
+   1.4,
+   3.3
+  ],
+  "perAcre": [
+   59000,
+   142000
+  ],
+  "per100FtOfShoreInThe30FtBand": [
+   4100,
+   9800
+  ],
+  "poundsPer100FtOfShore": [
+   27,
+   65
+  ],
+  "anAverageAdultPicksPerTideLb": [
+   60,
+   79
+  ],
+  "ourPeriwinkleAGroundInTheLowestDryingBandAcres": 318,
+  "ifThatGroundHeldAsManyMillions": [
+   19,
+   45
+  ],
+  "ifThatGroundHeldAsManyPounds": [
+   124000,
+   298000
+  ]
+ },
+ "whatItMeans_ourReading": [
+  "Periwinkles: 1 to 3 to the square foot is the usual run on a picked Fundy shore near the low-tide line, with far more in cracks and pools. Under thick rockweed at mid-tide there are fewer.",
+  "They are thickest near the low-tide line, and in fall and winter they move down to it or below it. The lowest tides give the best picking.",
+  "They stand water as fresh as 13 parts per thousand, so the fresher heads of the arms do not rule them out.",
+  "Urchins: on the islands next door about three quarters of the urchins were in water under 33 ft. In Cobscook, the state's dives found the shallowest band thinned by about nine tenths since 2001 to 2005.",
+  "Urchins grow slowly here: a 2 inch urchin is 12 to 15 years old, though only 4 or 5 in Lubec Narrows. A picked spot comes back slowly."
+ ],
+ "keepingPeriwinkles": "About 1930, Fundy fishermen kept picked periwinkles alive in sacks set between the tide lines, one for up to a month; one turned the sacks daily and washed them weekly. A periwinkle shut away from the air dies; left in the air it has lived 23 days.",
+ "sources": [
+  [
+   "Periwinkle (Littorina littorea), stock status report C3-46, 1998 (Fisheries and Oceans Canada)",
+   "https://waves-vagues.dfo-mpo.gc.ca/Library/221507.pdf"
+  ],
+  [
+   "The periwinkle fishery of the Fundy area, about 1930 (Bayne, kept by Fisheries and Oceans Canada)",
+   "https://waves-vagues.dfo-mpo.gc.ca/Library/338084.pdf"
+  ],
+  [
+   "Southwestern New Brunswick green sea urchin, stock status report C3-49, 2000 (Fisheries and Oceans Canada)",
+   "https://waves-vagues.dfo-mpo.gc.ca/Library/249133.pdf"
+  ]
+ ]
+}
