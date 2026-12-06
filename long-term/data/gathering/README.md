@@ -72,6 +72,15 @@ Brett wants to find the best spots to gather three foods on ground he can work o
   - Rough bottom for urchins: 190 of the 331 urchin acres are rough on the laser survey. The
     leading urchin blocks change.
   - A and B were not changed.
+- **Dec 6, 2026, eighth pass, at Brett's word ("any other good data ... to best pick the best
+  spots"):** a look from above.
+  - No air photo newer than 2009 caught the bay at low tide; every summer flight to 2021 was checked.
+  - The Sentinel-2 satellite at four low tides in 2026, read at every shore point. In November and
+    December the clam flats were still bare and the periwinkle shores still weedy. Mussel beds are
+    too small for it to see.
+  - In February the Pennamaquan's flats were iced at low tide and the rest of the bay's low shore
+    was mostly open.
+  - A and B were not changed.
 - **Rules are left out, at Brett's word (Dec 5, 2026).** Licenses, limits and seasons could change if
   the grid were down, so they are not looked up and not used in A or B. Pollution and red tide stay
   in as health facts. Who may walk on conserved land is recorded as listed and not used.
@@ -89,7 +98,7 @@ data. `findings.md` and this README are kept by hand.
 
 - `findings.md`: the write-up. Where each of the three could be, what is known about numbers,
   closures, tides, what does not exist, and every source.
-- `ground-at-shore-points.csv` (3.7 MB): one row for each of the 33,973 shore-depth points. Its
+- `ground-at-shore-points.csv` (5.6 MB): one row for each of the 33,973 shore-depth points. Its
   band, what the ground is, the seafloor, whether it is in a 2010 clam area or mussel bed, the water
   class and any closed area, eelgrass, worm flat, town, stretch of shore, and A or B for each of
   clams, mussels, periwinkles and urchins. This is the base for any shading.
@@ -166,6 +175,13 @@ data. `findings.md` and this README are kept by hand.
   our mussel ground within half a mile of each.
 - `urchin-rough-ground.json`: urchin A ground that is rough, by stretch and by salt, checked
   against the by-eye reading, and the 20 blocks that lead on rough ground.
+- `satellite-2026.json`: the check for newer low-tide air photos, the four satellite days, the
+  water line by band, how the 2026 look lines up with the maps, each food's A ground by its 2026
+  look, the periwinkle blocks that lead on seaweed in 2026, and ice in February by stretch.
+- Added to the tables in the eighth pass: `ground-at-shore-points.csv` has `look2026` and
+  `icedFeb2026`; `ground-by-block.csv` has `seaweed2026Pct`, `barePale2026Pct`,
+  `underWater2026Pct`, `periwinklesASeaweed2026Acres`, `icedFeb2026Pct` and
+  `clamsAIcedFeb2026Acres`; `leading-blocks.csv` has `seaweed2026Pct` and `icedFeb2026Pct`.
 - Added to the tables in the seventh pass: `ground-by-block.csv` has `urchinsARoughAcres`,
   `townClamFlat`, `townSaysOfClamFlat` and `musselBed1943`; `leading-blocks.csv` has
   `aRoughAcres` (urchins), `townClamFlat` (clams) and `musselBed1943` (mussels).
@@ -282,7 +298,8 @@ mussel beds at every point, the urchin dive sites and counts, and daylight low t
 - **Red tide test results by station.** We found none published. A University of Maine at
   Machias map server that may hold closure history refused the connection.
 - **Newer low-tide air photos.** The state's photo catalog shows nothing newer than 2009 for the
-  middle of the bay. The 2009 photos were read in the sixth pass.
+  middle of the bay. The 2009 photos were read in the sixth pass. The federal farm photos were
+  checked in the eighth: none caught the bay low.
 - **The full 3 ft laser survey, for roughness.** Its files are not in this chat's workspace, and
   they are big. The depth map's own chat has them.
 - **Red tide by part of the bay.** A 2014 University of Maine thesis ranks the bay's stations, but
@@ -300,6 +317,13 @@ mussel beds at every point, the urchin dive sites and counts, and daylight low t
 - **Lubec's, Whiting's, and Pembroke and Perry's shellfish plans.** They name no flats.
 - **Parts 2 and 3 of the 1949 mussel report.** Part 1 holds the Cobscook table; the rest was not read.
 
+### Looked at in the eighth pass and not pulled
+
+- **The 1950s Passamaquoddy tidal-power studies, for clam counts by flat.** The board's summary
+  report gives none for Cobscook, and its full report is out of print.
+- **Sentinel-2 days that were not at low tide, or were cloudy.** Only the four used were both.
+  The service keeps about 14 months, so earlier winters could not be checked.
+
 ## Cautions
 
 - A named flat is one pin for a whole cove, and the ground "near" it is everything within half a
@@ -307,6 +331,9 @@ mussel beds at every point, the urchin dive sites and counts, and daylight low t
 - The mussel survey is from 1943. Three of its seven places are pinned by guess and one is not
   pinned.
 - Rough bottom means rock is likely. It says nothing of whether urchins are there.
+- The satellite's pixels are 33 ft and each point is read over about 100 ft, so a point near the
+  high-water line takes in some land. Its readings are before any correction for the air.
+- February ice is from one winter, at two low tides.
 
 - The counts next door are from other shores, and old: periwinkles 1975, urchins 1992 to 1994.
   Our arithmetic from them is a guide to scale, not a count of Cobscook.

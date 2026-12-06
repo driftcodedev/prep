@@ -695,6 +695,9 @@ Lobster and green crabs are left out, as are all the fish.
   - Seventh pass (Dec 6): the clam flats the towns name, a 1943 survey of the mussel beds, and
     rough bottom for urchins. Eastport's named flats sit on our leading clam blocks; mussels were
     few even in 1943; the leading urchin blocks change.
+  - Eighth pass (Dec 6): no newer low-tide air photos exist; the Sentinel-2 satellite at four low
+    tides in 2026 shows the clam flats still bare and the periwinkle shores still weedy, and the
+    Pennamaquan iced in February while the rest of the low shore stayed open.
   - Brett said to collect first and build later. Nothing from it is on the map or the site. He
     has in mind shading the spots, better ground over worse, with filters for the three.
 - There's no "Clear targets" button, since that clears every species' targets.

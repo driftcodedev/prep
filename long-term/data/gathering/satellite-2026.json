@@ -1,0 +1,653 @@
+{
+ "what": "Two checks from above. First, whether any air photos newer than 2009 caught the bay at low tide: none did. Second, the European Sentinel-2 satellite's pictures of the bay at four low tides in 2026, read at every shore point: two in November and December for what the shore looks like now, with a true infrared band that tells seaweed from bare ground, and two in February for ice. Not used by the site, and A and B are unchanged.",
+ "pulled": "2026-12-06",
+ "newerAirPhotos": {
+  "note": "The federal farm photos (NAIP) are flown every two or three years in summer around midday, and the newer ones carry a true infrared band. Each flight over the bay was checked against the tide that day. None caught it low.",
+  "columns": [
+   "year",
+   "flownOn",
+   "eastportTideThatDay",
+   "whatThePhotosShow"
+  ],
+  "rows": [
+   [
+    "2006 to 2009",
+    "summer",
+    "not checked",
+    "no infrared; the one stretch looked at shows the bays full"
+   ],
+   [
+    "2011",
+    "Aug 31; Sep 12; Sep 17",
+    "morning lows at 7:01 am; 5:33 am; 8:40 am",
+    "no infrared in the state's copy, which would not draw close up"
+   ],
+   [
+    "2013",
+    "Aug 21; Sep 9; Sep 20",
+    "high water near midday on Aug 21 and Sep 20",
+    "the bays full"
+   ],
+   [
+    "2015",
+    "Jul 3",
+    "high water at 12:31 pm",
+    "the bays full"
+   ],
+   [
+    "2018",
+    "Jul 12; Jul 20",
+    "Jul 12: high water at 10:39 am; Jul 20: low water at 11:51 am",
+    "read by infrared against the depth map: the water stood about 8 to 12 ft above low tide in every frame, the Jul 20 ones included"
+   ],
+   [
+    "2021",
+    "Jul 11",
+    "high water at 12:47 pm",
+    "the bays full"
+   ]
+  ],
+  "verdict": "The 2009 photos remain the only air photos of the bay at low tide."
+ },
+ "scenes": {
+  "columns": [
+   "date",
+   "timeUtc",
+   "minutesAfterEastportLow",
+   "eastportLowFt",
+   "cloudOverTheTile"
+  ],
+  "rows": [
+   [
+    "2026-11-01",
+    "15:30",
+    63,
+    1.8,
+    0.01
+   ],
+   [
+    "2026-12-01",
+    "15:30",
+    15,
+    1.5,
+    0.0
+   ],
+   [
+    "2026-02-09",
+    "15:30",
+    10,
+    2.3,
+    0.08
+   ],
+   [
+    "2026-02-24",
+    "15:30",
+    30,
+    0.6,
+    0.03
+   ]
+  ],
+  "note": "Low tide comes up to 77 minutes later in the inner bay, so the inner bay was at or near low water in each. Heights are above the chart's zero at Eastport."
+ },
+ "how": "Each point is read as the average of the 3 by 3 pixels round it (pixels are 33 ft; the 3 by 3 is about 100 ft across). Short-wave infrared under 200 on both November and December days is water; over 250 on both is bare of water. On the bare ground, greenness (infrared against red) of 0.40 or more is seaweed, under 0.30 is bare, pale if bright and dark if dim. In February, ground bright in green and dark in short-wave infrared is snow or ice. Values are the satellite's reflectance times 10,000, before any correction for the air.",
+ "underWaterByBand": {
+  "columns": [
+   "band",
+   "underWaterPct",
+   "inBetweenPct"
+  ],
+  "rows": [
+   [
+    "2-3",
+    92,
+    5
+   ],
+   [
+    "1-2",
+    88,
+    7
+   ],
+   [
+    "0-1",
+    78,
+    16
+   ],
+   [
+    "dries 0-3",
+    34,
+    44
+   ],
+   [
+    "dries 3-6",
+    3,
+    30
+   ],
+   [
+    "dries 6-10",
+    1,
+    29
+   ],
+   [
+    "dries 10-15",
+    1,
+    29
+   ],
+   [
+    "dries 15+",
+    1,
+    35
+   ]
+  ]
+ },
+ "againstTheMaps": {
+  "note": "Drying ground from 0 to 10 ft above low tide: the share of each kind that showed as seaweed, and as bare pale ground, in 2026.",
+  "columns": [
+   "kind",
+   "points",
+   "seaweedPct",
+   "barePalePct"
+  ],
+  "rows": [
+   [
+    "wetlands map: seaweed bed",
+    6281,
+    50,
+    13
+   ],
+   [
+    "wetlands map: mud",
+    5124,
+    8,
+    51
+   ],
+   [
+    "shore map: ledge",
+    3730,
+    52,
+    7
+   ],
+   [
+    "shore map: boulder ramp",
+    614,
+    62,
+    3
+   ],
+   [
+    "shore map: mud flat",
+    4498,
+    17,
+    37
+   ],
+   [
+    "shore map: algal flat",
+    7321,
+    10,
+    44
+   ],
+   [
+    "2009 photo: dark or rough",
+    8478,
+    34,
+    20
+   ],
+   [
+    "2009 photo: pale and smooth",
+    7041,
+    14,
+    38
+   ]
+  ]
+ },
+ "aGroundBy2026LookPct": {
+  "clams": {
+   "seaweed": 16,
+   "bare and pale": 42,
+   "bare and dark": 2,
+   "in between": 35,
+   "under water": 5
+  },
+  "mussels": {
+   "seaweed": 8,
+   "bare and pale": 7,
+   "bare and dark": 2,
+   "in between": 27,
+   "under water": 56
+  },
+  "periwinkles": {
+   "seaweed": 54,
+   "bare and pale": 6,
+   "bare and dark": 2,
+   "in between": 29,
+   "under water": 9
+  },
+  "urchins": {
+   "seaweed": 10,
+   "bare and pale": 0,
+   "bare and dark": 1,
+   "in between": 17,
+   "under water": 72
+  }
+ },
+ "leadingBlocksBy2026LookPct": {
+  "note": "A ground in the 25 leading blocks for each food, grouped by what the 2009 photo showed by eye.",
+  "clams": {
+   "fits": {
+    "seaweed": 5,
+    "bare and pale": 60,
+    "bare and dark": 3,
+    "in between": 30,
+    "under water": 2
+   },
+   "cannot tell": {
+    "seaweed": 2,
+    "bare and pale": 43,
+    "bare and dark": 0,
+    "in between": 35,
+    "under water": 21
+   },
+   "not looked at": {
+    "seaweed": 0,
+    "bare and pale": 65,
+    "bare and dark": 0,
+    "in between": 35,
+    "under water": 0
+   }
+  },
+  "mussels": {
+   "doubtful": {
+    "seaweed": 1,
+    "bare and pale": 8,
+    "bare and dark": 1,
+    "in between": 48,
+    "under water": 43
+   },
+   "cannot tell": {
+    "seaweed": 2,
+    "bare and pale": 3,
+    "bare and dark": 0,
+    "in between": 15,
+    "under water": 79
+   },
+   "possible": {
+    "seaweed": 6,
+    "bare and pale": 5,
+    "bare and dark": 1,
+    "in between": 22,
+    "under water": 66
+   },
+   "not looked at": {
+    "seaweed": 5,
+    "bare and pale": 0,
+    "bare and dark": 10,
+    "in between": 14,
+    "under water": 71
+   }
+  },
+  "periwinkles": {
+   "fits": {
+    "seaweed": 51,
+    "bare and pale": 4,
+    "bare and dark": 2,
+    "in between": 33,
+    "under water": 10
+   },
+   "not looked at": {
+    "seaweed": 50,
+    "bare and pale": 0,
+    "bare and dark": 0,
+    "in between": 42,
+    "under water": 8
+   }
+  },
+  "urchins": {
+   "doubtful": {
+    "seaweed": 1,
+    "bare and pale": 0,
+    "bare and dark": 0,
+    "in between": 9,
+    "under water": 90
+   },
+   "cannot tell": {
+    "seaweed": 0,
+    "bare and pale": 0,
+    "bare and dark": 0,
+    "in between": 6,
+    "under water": 94
+   },
+   "fits": {
+    "seaweed": 0,
+    "bare and pale": 0,
+    "bare and dark": 0,
+    "in between": 13,
+    "under water": 87
+   },
+   "possible": {
+    "seaweed": 0,
+    "bare and pale": 0,
+    "bare and dark": 0,
+    "in between": 7,
+    "under water": 93
+   },
+   "not looked at": {
+    "seaweed": 0,
+    "bare and pale": 0,
+    "bare and dark": 0,
+    "in between": 0,
+    "under water": 100
+   }
+  }
+ },
+ "periwinkleLeadersBySeaweedIn2026": {
+  "note": "The 15 blocks with the most periwinkle A ground that showed as seaweed in 2026. rankByAAcres is where each stood before.",
+  "columns": [
+   "row",
+   "col",
+   "lat",
+   "lon",
+   "town",
+   "area",
+   "periwinkleAAcres",
+   "seaweed2026Acres",
+   "rankByAAcres"
+  ],
+  "rows": [
+   [
+    "20",
+    "75",
+    44.9405,
+    -67.02896,
+    "Eastport",
+    "",
+    5.1,
+    4.25,
+    3
+   ],
+   [
+    "49",
+    "46",
+    44.8841,
+    -67.10862,
+    "Lubec",
+    "The Falls",
+    4.82,
+    3.68,
+    6
+   ],
+   [
+    "7",
+    "68",
+    44.96577,
+    -67.04818,
+    "Perry",
+    "",
+    3.68,
+    3.68,
+    17
+   ],
+   [
+    "49",
+    "25",
+    44.8841,
+    -67.16629,
+    "Edmunds Twp",
+    "Dennys Bay",
+    5.1,
+    3.4,
+    5
+   ],
+   [
+    "49",
+    "66",
+    44.8841,
+    -67.05368,
+    "Lubec",
+    "South Bay",
+    4.82,
+    3.4,
+    7
+   ],
+   [
+    "16",
+    "72",
+    44.94828,
+    -67.0372,
+    "Eastport",
+    "",
+    3.68,
+    3.4,
+    18
+   ],
+   [
+    "28",
+    "66",
+    44.92494,
+    -67.05368,
+    "Perry",
+    "Bar Harbor",
+    3.4,
+    3.4,
+    27
+   ],
+   [
+    "51",
+    "22",
+    44.8802,
+    -67.17453,
+    "Edmunds Twp",
+    "Dennys Bay",
+    4.53,
+    3.12,
+    8
+   ],
+   [
+    "28",
+    "64",
+    44.92494,
+    -67.05918,
+    "Perry",
+    "Bar Harbor",
+    3.97,
+    3.12,
+    15
+   ],
+   [
+    "44",
+    "76",
+    44.89382,
+    -67.02622,
+    "Lubec",
+    "Johnson Bay",
+    3.12,
+    3.12,
+    45
+   ],
+   [
+    "46",
+    "40",
+    44.88993,
+    -67.12509,
+    "Pembroke",
+    "The Falls",
+    4.25,
+    2.83,
+    12
+   ],
+   [
+    "54",
+    "30",
+    44.87436,
+    -67.15256,
+    "Edmunds Twp",
+    "Whiting Bay",
+    3.4,
+    2.83,
+    37
+   ],
+   [
+    "30",
+    "35",
+    44.92105,
+    -67.13882,
+    "Pembroke",
+    "Pennamaquan",
+    3.12,
+    2.83,
+    42
+   ],
+   [
+    "31",
+    "71",
+    44.91911,
+    -67.03995,
+    "Eastport",
+    "Bar Harbor",
+    3.12,
+    2.83,
+    43
+   ],
+   [
+    "19",
+    "74",
+    44.94245,
+    -67.03171,
+    "Eastport",
+    "",
+    2.83,
+    2.83,
+    50
+   ]
+  ]
+ },
+ "iceFebruary2026": {
+  "note": "Drying ground from 0 to 10 ft above low tide, at the low tides of Feb 9 and Feb 24, 2026: the share that was snow or ice. Land all round was under snow on both days.",
+  "byStretch": {
+   "columns": [
+    "stretch",
+    "points",
+    "feb09Pct",
+    "feb24Pct",
+    "eitherDayPct"
+   ],
+   "rows": [
+    [
+     "Pennamaquan",
+     1185,
+     53,
+     66,
+     69
+    ],
+    [
+     "Whiting Bay",
+     2484,
+     15,
+     1,
+     16
+    ],
+    [
+     "Dennys Bay",
+     4329,
+     9,
+     2,
+     10
+    ],
+    [
+     "East Bay",
+     1365,
+     7,
+     1,
+     8
+    ],
+    [
+     "South Bay",
+     2024,
+     7,
+     1,
+     7
+    ],
+    [
+     "Perry",
+     207,
+     3,
+     0,
+     3
+    ],
+    [
+     "Cobscook Bay State Park",
+     446,
+     2,
+     0,
+     2
+    ],
+    [
+     "Johnson Bay",
+     967,
+     2,
+     0,
+     2
+    ],
+    [
+     "The Falls",
+     3730,
+     2,
+     1,
+     2
+    ],
+    [
+     "Bar Harbor",
+     3756,
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  "byBandEitherDayPct": {
+   "2-3": 4,
+   "1-2": 6,
+   "0-1": 6,
+   "dries 0-3": 7,
+   "dries 3-6": 9,
+   "dries 6-10": 13,
+   "dries 10-15": 24,
+   "dries 15+": 43
+  },
+  "aAcresIcedEitherDay": {
+   "clams": 404.7,
+   "mussels": 18.1,
+   "periwinkles": 68.9,
+   "urchins": 7.7
+  },
+  "pennamaquanClamA": {
+   "acres": 219.6,
+   "icedAcres": 186.8
+  }
+ },
+ "whatItMeans_ourReading": [
+  "No newer air photo shows the bay at low tide. The 2009 photos stay the best close look, and the satellite is the only look since.",
+  "The clam flats are still bare flats. In 2026 42% of the clam A ground showed as bare pale ground and 16% as seaweed.",
+  "The periwinkle shores are still weedy. 54% of the periwinkle A ground showed as seaweed, against 16% of the clam ground.",
+  "Mussel beds cannot be told apart at 33 ft a pixel. Dark bare ground, which is how a bed would show, is rare: 2.3% of the lowest drying ground inside the 2010 beds and 1.5% outside them. Half the mussel A ground was under water at these lows, which were not the lowest.",
+  "Urchin ground is under water, as it should be: 72% of it.",
+  "Ice in February 2026 kept to the top of the shore and to the Pennamaquan. Across the bay the low and middle shore was mostly bare of ice at low tide; in the Pennamaquan stretch 53% and 66% of it was iced on the two days. Whiting Bay was 15% iced on Feb 9.",
+  "So in a cold winter, count on the outer flats. 186.8 of the Pennamaquan's 219.6 acres of clam A ground was iced on one day or both; across the bay 404.7 acres of clam A were.",
+  "One winter only. A colder one would freeze more."
+ ],
+ "sources": [
+  [
+   "Sentinel-2 Level-1C, through Esri's Sentinel-2 image service (Copernicus data, European Space Agency)",
+   "https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer"
+  ],
+  [
+   "NAIP air photos, as kept by the state",
+   "https://gis.maine.gov/image/rest/services/NAIP"
+  ],
+  [
+   "NAIP 2021 air photos (US Geological Survey)",
+   "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer"
+  ],
+  [
+   "Tide predictions, Eastport 8410140 (NOAA)",
+   "https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140"
+  ]
+ ]
+}

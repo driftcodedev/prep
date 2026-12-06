@@ -110,7 +110,7 @@ test("gathering data: the raw pulls are whole", () => {
 
 test("gathering data: every shore point has its ground and an A or B for each food", () => {
   const { head, rows } = csvRows("ground-at-shore-points.csv");
-  assert.deepEqual(head, ["lat", "lon", "band", "lowTideFt", "measuredBy", "ground", "groundCode", "seafloor", "clamArea2010", "musselBed2010", "scallopGround2010", "waterClass", "closedArea", "eelgrass1997", "eelgrass2010", "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins", "chartLedge", "fromHighWaterFt", "photoLook", "roughnessFt", "streamSqMi", "streamName", "wetlandsMap"]);
+  assert.deepEqual(head, ["lat", "lon", "band", "lowTideFt", "measuredBy", "ground", "groundCode", "seafloor", "clamArea2010", "musselBed2010", "scallopGround2010", "waterClass", "closedArea", "eelgrass1997", "eelgrass2010", "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins", "chartLedge", "fromHighWaterFt", "photoLook", "roughnessFt", "streamSqMi", "streamName", "wetlandsMap", "look2026", "icedFeb2026"]);
   assert.equal(rows.length, 33973);
   const col = (name) => head.indexOf(name);
   const classes = new Set(rows.map((r) => r[col("waterClass")]));
@@ -469,4 +469,61 @@ test("gathering data: the seventh pass: the flats the towns name, the 1943 musse
 
   const findings = readFileSync(at("findings.md"), "utf8");
   for (const h of ["### The flats the towns name", "### Where mussel beds were found in 1943", "### Rough bottom for urchins"]) assert.ok(findings.includes(h), h);
+});
+
+test("gathering data: the eighth pass: newer low-tide pictures, the shore from a satellite in 2026, ice in February", () => {
+  const foods = json("ground-summary.json").foods;
+  const raw = csvRows("raw/sentinel2-2026-at-shore-points.csv");
+  assert.equal(raw.rows.length, 33973);
+  assert.equal(raw.head.length, 18);
+  assert.ok(raw.rows.every((r) => r.every((v) => v !== "")));
+
+  const pts = csvRows("ground-at-shore-points.csv");
+  const pc = (n) => pts.head.indexOf(n);
+  assert.ok(pc("look2026") > 0 && pc("icedFeb2026") > 0);
+  assert.deepEqual([...new Set(pts.rows.map((r) => r[pc("look2026")]))].sort(), ["bare and dark", "bare and pale", "in between", "seaweed", "under water"]);
+  assert.deepEqual([...new Set(pts.rows.map((r) => r[pc("icedFeb2026")]))].sort(), ["", "both days", "one day"]);
+  assert.ok(pts.rows.every((r, i) => r[0] === raw.rows[i][0] && r[1] === raw.rows[i][1]));  // same points, same order
+
+  const sat = json("satellite-2026.json");
+  assert.match(sat.what, /A and B are unchanged/);
+  assert.equal(sat.scenes.rows.length, 4);
+  assert.match(sat.newerAirPhotos.verdict, /only air photos of the bay at low tide/);
+  const under = Object.fromEntries(sat.underWaterByBand.rows.map((r) => [r[0], r[1]]));
+  assert.ok(under["2-3"] > 85 && under["dries 3-6"] < 10);  // the water line sits where the depth map says
+  const maps = Object.fromEntries(sat.againstTheMaps.rows.map((r) => [r[0], r]));
+  assert.ok(maps["wetlands map: seaweed bed"][2] > 4 * maps["wetlands map: mud"][2]);
+  assert.ok(maps["shore map: ledge"][2] > 2 * maps["shore map: mud flat"][2]);
+  const look = sat.aGroundBy2026LookPct;
+  assert.ok(look.clams["bare and pale"] > look.clams.seaweed);
+  assert.ok(look.periwinkles.seaweed > 2 * look.clams.seaweed);
+  assert.ok(look.urchins["under water"] > 60);
+  for (const f of ["clams", "mussels", "periwinkles", "urchins"]) {
+    const t = Object.values(look[f]).reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(t - 100) <= 2, f);
+  }
+  assert.equal(sat.periwinkleLeadersBySeaweedIn2026.rows.length, 15);
+
+  const ice = sat.iceFebruary2026;
+  const st = Object.fromEntries(ice.byStretch.rows.map((r) => [r[0], r]));
+  assert.equal(ice.byStretch.rows[0][0], "Pennamaquan");               // the stretch that froze
+  assert.ok(st.Pennamaquan[4] > 50 && st["Bar Harbor"][4] < 5);
+  assert.ok(ice.byBandEitherDayPct["dries 15+"] > 3 * ice.byBandEitherDayPct["dries 0-3"]);
+  assert.ok(ice.pennamaquanClamA.icedAcres <= ice.pennamaquanClamA.acres);
+  assert.ok(ice.aAcresIcedEitherDay.clams < foods.clams.aAcres / 4);
+
+  const blocks = csvRows("ground-by-block.csv");
+  const col = (name) => blocks.head.indexOf(name);
+  for (const c of ["seaweed2026Pct", "barePale2026Pct", "underWater2026Pct", "periwinklesASeaweed2026Acres", "icedFeb2026Pct", "clamsAIcedFeb2026Acres"]) assert.ok(col(c) > 0, c);
+  assert.ok(blocks.rows.every((r) => Number(r[col("periwinklesASeaweed2026Acres")]) <= Number(r[col("periwinklesAAcres")]) + 1e-9));
+  assert.ok(blocks.rows.every((r) => Number(r[col("clamsAIcedFeb2026Acres")]) <= Number(r[col("clamsAAcres")]) + 1e-9));
+  const icedSum = blocks.rows.reduce((n, r) => n + Number(r[col("clamsAIcedFeb2026Acres")]), 0);
+  assert.ok(Math.abs(icedSum - ice.aAcresIcedEitherDay.clams) < 1);
+
+  const lead = csvRows("leading-blocks.csv");
+  for (const c of ["seaweed2026Pct", "icedFeb2026Pct"]) assert.ok(lead.head.indexOf(c) > 0, c);
+  assert.equal(lead.head.at(-1), "airPhoto2009");
+
+  const findings = readFileSync(at("findings.md"), "utf8");
+  for (const h of ["### The shore from a satellite in 2026", "### Ice in February"]) assert.ok(findings.includes(h), h);
 });

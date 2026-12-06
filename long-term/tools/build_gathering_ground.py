@@ -216,6 +216,38 @@ def main():
             return "pale and smooth"
         return "in between"
 
+    # ---------- the eighth pass, per point: the shore at low tide in 2026, and ice in February 2026 (Sentinel-2) ----------
+    sat = rows(os.path.join(RAW, "sentinel2-2026-at-shore-points.csv"))
+    assert len(sat) == len(grid)
+    SAT_WET, SAT_DRY, WEED_NDVI, BARE_NDVI = 200, 250, 0.40, 0.30
+
+    def look_2026(s):
+        # two low tides, Nov 1 and Dec 1, 2026; under water only if under on both, bare only if bare on both
+        sw = (int(s["nov01Swir"]), int(s["dec01Swir"]))
+        if max(sw) < SAT_WET:
+            return "under water"
+        if min(sw) <= SAT_DRY:
+            return "in between"
+        g = (int(s["nov01Green"]) + int(s["dec01Green"])) / 2
+        r = (int(s["nov01Red"]) + int(s["dec01Red"])) / 2
+        nir = (int(s["nov01Nir"]) + int(s["dec01Nir"])) / 2
+        green_ness, bright = (nir - r) / (nir + r), (g + r) / 2
+        if green_ness >= WEED_NDVI:
+            return "seaweed"
+        if green_ness < BARE_NDVI and bright >= 850:
+            return "bare and pale"
+        if green_ness < BARE_NDVI and bright < 800:
+            return "bare and dark"
+        return "in between"
+
+    def iced_2026(s):
+        # snow or ice: bright in green and dark in short-wave infrared (the usual snow index over 0.4)
+        n = 0
+        for d in ("feb09", "feb24"):
+            g, sw = int(s[d + "Green"]), int(s[d + "Swir"])
+            n += 1 if g > 2000 and (g - sw) / (g + sw) > 0.4 else 0
+        return {0: "", 1: "one day", 2: "both days"}[n]
+
     _yy, _xx = np.mgrid[-2:3, -2:3]
     _x, _y = _xx.ravel().astype(float), _yy.ravel().astype(float)
     _A = np.c_[np.ones(25), _x, _y, _x * _x, _x * _y, _y * _y]
@@ -294,6 +326,8 @@ def main():
     for n_pt, (g, t, ph, wm) in enumerate(zip(grid, tags, photo, wet_map)):
         assert g["lat"] == wm["lat"] and g["lon"] == wm["lon"]
         assert g["lat"] == ph["lat"] and g["lon"] == ph["lon"]
+        st = sat[n_pt]
+        assert g["lat"] == st["lat"] and g["lon"] == st["lon"]
         assert g["lat"] == t["lat"] and g["lon"] == t["lon"]
         unit = t["shoreUnit"]
         group = GROUP[unit]
@@ -314,18 +348,21 @@ def main():
             "photoLook": photo_look(ph), "roughnessFt": roughness_ft(float(g["lat"]), float(g["lon"])),
             "streamSqMi": (round(stream_at[n_pt][0], 2 if stream_at[n_pt][0] < 1 else 1) if stream_at[n_pt][0] else ""), "streamName": stream_at[n_pt][1],
             "wetlandsMap": wetlands_kind(wm["wetlandsCode"]),
+            "look2026": look_2026(st), "icedFeb2026": iced_2026(st),
         })
     yn = lambda b: "yes" if b else ""
     write_csv("ground-at-shore-points.csv",
               ["lat", "lon", "band", "lowTideFt", "measuredBy", "ground", "groundCode", "seafloor", "clamArea2010",
                "musselBed2010", "scallopGround2010", "waterClass", "closedArea", "eelgrass1997", "eelgrass2010",
                "wormFlat", "town", "area", "rockweedSector", "clams", "mussels", "periwinkles", "urchins",
-               "chartLedge", "fromHighWaterFt", "photoLook", "roughnessFt", "streamSqMi", "streamName", "wetlandsMap"],
+               "chartLedge", "fromHighWaterFt", "photoLook", "roughnessFt", "streamSqMi", "streamName", "wetlandsMap",
+               "look2026", "icedFeb2026"],
               [[p["lat"], p["lon"], p["band"], p["lowTideFt"], p["measuredBy"], p["ground"], p["unit"], p["seafloor"],
                 yn(p["clam"]), yn(p["mussel"]), yn(p["scallop"]), p["cls"], p["closed"],
                 p["eel1997"] if p["eel1997"] != "0" else "", p["eel2010"] if p["eel2010"] != "0" else "",
                 p["worm"], p["town"], p["area"], p["sector"], p["clams"], p["mussels"], p["periwinkles"], p["urchins"],
-                yn(p["chartLedge"]), p["fromHighWaterFt"], p["photoLook"], p["roughnessFt"], p["streamSqMi"], p["streamName"], p["wetlandsMap"]]
+                yn(p["chartLedge"]), p["fromHighWaterFt"], p["photoLook"], p["roughnessFt"], p["streamSqMi"], p["streamName"], p["wetlandsMap"],
+                p["look2026"], p["icedFeb2026"]]
                for p in points])
 
     # ---------- urchin survey sites ----------
@@ -473,7 +510,8 @@ def main():
             "musselsALooksBareAcres", "periwinklesALooksBareAcres", "urchinsALooksBareAcres", "roughnessFt",
             "streamSqMi", "streamName", "pctOfPointsInAStreamsPath", "nearestOldLeadMineMi", "seaweedBedAcres",
             "periwinklesAOnSeaweedBedAcres", "seaweedBedOutsidePeriwinkleGroundAcres", "clamsAOnSeaweedBedAcres",
-            "urchinsARoughAcres", "townClamFlat", "townSaysOfClamFlat", "musselBed1943", "guessPct"]
+            "urchinsARoughAcres", "townClamFlat", "townSaysOfClamFlat", "musselBed1943",
+            "seaweed2026Pct", "barePale2026Pct", "underWater2026Pct", "periwinklesASeaweed2026Acres", "icedFeb2026Pct", "clamsAIcedFeb2026Acres", "guessPct"]
     body = []
     block_rows = []
     for k, b in by_sw.items():
@@ -561,8 +599,15 @@ def main():
         rec["townClamFlat"], rec["townSaysOfClamFlat"] = (tf["flat"], tf["tags"]) if tf else ("", "")
         mb = named_near(clat, clon, beds_1943, "place")
         rec["musselBed1943"] = mb["place"] if mb else ""
+        l26 = Counter(p["look2026"] for p in ps)
+        for key, name in (("seaweed2026Pct", "seaweed"), ("barePale2026Pct", "bare and pale"), ("underWater2026Pct", "under water")):
+            rec[key] = round(100 * l26[name] / len(ps)) if ps else ""
+        rec["periwinklesASeaweed2026Acres"] = n(lambda p: p["periwinkles"] == "A" and p["look2026"] == "seaweed")
+        drying = [p for p in ps if p["band"].startswith("dries")]
+        rec["icedFeb2026Pct"] = round(100 * sum(1 for p in drying if p["icedFeb2026"]) / len(drying)) if drying else ""
+        rec["clamsAIcedFeb2026Acres"] = n(lambda p: p["clams"] == "A" and p["icedFeb2026"] != "")
         rec["guessPct"] = b["guessPct"]
-        rec["_lat"], rec["_lon"] = round(clat, 5), round(clon, 5)
+        rec["_lat"], rec["_lon"], rec["_ps"] = round(clat, 5), round(clon, 5), ps
         block_rows.append(rec)
         body.append([rec[h] for h in head])
     write_csv("ground-by-block.csv", head, body)
@@ -1055,7 +1100,8 @@ def main():
                  "nearestRoadFt", "nearestConservedLandFt", "farthestFromHighWaterFt", "peakCurrentKnots", "saltLowTenth",
                  "longestOpenWaterMi", "steepnessFtPer100Ft", "chartLedgeDriesAcres", "sightingsOfIt", "urchinSurveySitesWithin1000ft",
                  "homesWithin1000ft", "nearestWayOntoShoreFt", "bacteriaPctOver31", "aLooksBareAcres", "streamSqMi",
-                 "aOnSeaweedBedAcres", "aRoughAcres", "townClamFlat", "musselBed1943", "photoByEye", "whatThePhotoShows", "airPhoto2009"]
+                 "aOnSeaweedBedAcres", "aRoughAcres", "townClamFlat", "musselBed1943", "seaweed2026Pct", "icedFeb2026Pct",
+                 "photoByEye", "whatThePhotoShows", "airPhoto2009"]
     by_eye = {(r["food"], r["row"], r["col"]): r for r in rows(os.path.join(RAW, "photo-look-at-leading-blocks.csv"))}
     lead_body = []
     for food, short in (("clams", "clam"), ("mussels", "mussel"), ("periwinkles", "periwinkle"), ("urchins", "urchin")):
@@ -1068,7 +1114,7 @@ def main():
                               r["nearestWayOntoShoreFt"], r["bacteriaPctOver31"] if r["saltStationFt"] <= 5280 else "",
                               r.get(f"{food}ALooksBareAcres", ""), r["streamSqMi"], r.get(f"{food}AOnSeaweedBedAcres", ""),
                               r["urchinsARoughAcres"] if food == "urchins" else "", r["townClamFlat"] if food == "clams" else "",
-                              r["musselBed1943"] if food == "mussels" else "",
+                              r["musselBed1943"] if food == "mussels" else "", r["seaweed2026Pct"], r["icedFeb2026Pct"],
                               by_eye.get((food, r["row"], r["col"]), {}).get("byEye", "not looked at"),
                               by_eye.get((food, r["row"], r["col"]), {}).get("whatThePhotoShows", ""), photo_url(r["_lat"], r["_lon"], span_m=300).replace(",", "%2C")])
     write_csv("leading-blocks.csv", lead_head, lead_body)
@@ -1653,6 +1699,118 @@ def main():
             "Salt cuts it further, since urchins do badly in freshened water. " + (lambda v: f"Of the rough ground, {v[SALT_BANDS[0]]} acres lie where the water stays salty, {v[SALT_BANDS[1]]} where it dips and {v[SALT_BANDS[2]]} where it goes fresh at times. The rest has no station within a mile.")({b: round(sum(r["urchinsARoughAcres"] for r in block_rows if salt_band(r) == b), 1) for b in SALT_BANDS}) + " The leading Dennys Bay blocks sit in water that dips to 25.",
             "Rough means rock is likely. It does not mean urchins are there. Only the state's dive counts or a look in the water can say that.",
         ],
+    })
+
+    # ---------- the eighth pass: newer low-tide pictures, the shore at low tide in 2026, ice in February 2026 ----------
+    PULLED8 = "2026-12-06"
+    D010 = ("dries 0-3", "dries 3-6", "dries 6-10")
+    ALL_BANDS = ("2-3", "1-2", "0-1", "dries 0-3", "dries 3-6", "dries 6-10", "dries 10-15", "dries 15+")
+    LOOKS26 = ("seaweed", "bare and pale", "bare and dark", "in between", "under water")
+    pct = lambda part, whole: round(100 * part / whole) if whole else None
+
+    def look_shares(sel):
+        c = Counter(q["look2026"] for q in points if sel(q)); tot = sum(c.values())
+        return {k: pct(c[k], tot) for k in LOOKS26}
+
+    lead_vs = {}
+    for food in ("clams", "mussels", "periwinkles", "urchins"):
+        top = sorted((r for r in block_rows if r[f"{food}AAcres"] > 0), key=lambda r: -r[f"{food}AAcres"])[:25]
+        groups = defaultdict(Counter)
+        for r in top:
+            v = by_eye.get((food, r["row"], r["col"]), {}).get("byEye", "not looked at")
+            groups[v].update(q["look2026"] for q in r["_ps"] if q[food] == "A")
+        lead_vs[food] = {v: {k: pct(c[k], sum(c.values())) for k in LOOKS26} for v, c in groups.items()}
+
+    peri_rank = {(r["row"], r["col"]): i for i, r in enumerate(sorted((r for r in block_rows if r["periwinklesAAcres"] > 0), key=lambda r: -r["periwinklesAAcres"]), 1)}
+    peri_top = sorted((r for r in block_rows if r["periwinklesASeaweed2026Acres"] > 0), key=lambda r: (-r["periwinklesASeaweed2026Acres"], peri_rank[(r["row"], r["col"])]))[:15]
+
+    def white(q, day):
+        return q["icedFeb2026"] == "both days" or (q["icedFeb2026"] == "one day" and day == "either")
+    by_day = {}
+    for d in ("feb09", "feb24"):
+        by_day[d] = []
+        for q, st in zip(points, sat):
+            g, sw = int(st[d + "Green"]), int(st[d + "Swir"])
+            by_day[d].append(g > 2000 and (g - sw) / (g + sw) > 0.4)
+    stretch_ice = []
+    for k in sorted({q["area"] or q["town"] for q in points}):
+        idx = [i for i, q in enumerate(points) if (q["area"] or q["town"]) == k and q["band"] in D010]
+        if len(idx) >= 200:
+            stretch_ice.append([k, len(idx), pct(sum(by_day["feb09"][i] for i in idx), len(idx)), pct(sum(by_day["feb24"][i] for i in idx), len(idx)),
+                                pct(sum(1 for i in idx if points[i]["icedFeb2026"]), len(idx))])
+    stretch_ice.sort(key=lambda r: -r[4])
+    ice_by_band = [[b, pct(sum(1 for q in points if q["band"] == b and q["icedFeb2026"]), sum(1 for q in points if q["band"] == b))] for b in ALL_BANDS]
+    iced_a = {f: acres(sum(1 for q in points if q[f] == "A" and q["icedFeb2026"])) for f in ("clams", "mussels", "periwinkles", "urchins")}
+    pen_clam = acres(sum(1 for q in points if q["clams"] == "A" and q["icedFeb2026"] and q["area"] == "Pennamaquan"))
+    pen_clam_all = acres(sum(1 for q in points if q["clams"] == "A" and q["area"] == "Pennamaquan"))
+    s_ice = {r[0]: r for r in stretch_ice}
+    shares = {f: look_shares(lambda q, f=f: q[f] == "A") for f in ("clams", "mussels", "periwinkles", "urchins")}
+    low2 = [q for q in points if q["band"] in ("dries 0-3", "dries 3-6")]
+    dark_in = [q["look2026"] == "bare and dark" for q in low2 if q["mussel"]]
+    dark_out = [q["look2026"] == "bare and dark" for q in low2 if not q["mussel"]]
+    dark_in_pct, dark_out_pct = round(100 * sum(dark_in) / len(dark_in), 1), round(100 * sum(dark_out) / len(dark_out), 1)
+    write_json("satellite-2026.json", {
+        "what": "Two checks from above. First, whether any air photos newer than 2009 caught the bay at low tide: none did. Second, the European Sentinel-2 satellite's pictures of the bay at four low tides in 2026, read at every shore point: two in November and December for what the shore looks like now, with a true infrared band that tells seaweed from bare ground, and two in February for ice. Not used by the site, and A and B are unchanged.",
+        "pulled": PULLED8,
+        "newerAirPhotos": {
+            "note": "The federal farm photos (NAIP) are flown every two or three years in summer around midday, and the newer ones carry a true infrared band. Each flight over the bay was checked against the tide that day. None caught it low.",
+            "columns": ["year", "flownOn", "eastportTideThatDay", "whatThePhotosShow"],
+            "rows": [
+                ["2006 to 2009", "summer", "not checked", "no infrared; the one stretch looked at shows the bays full"],
+                ["2011", "Aug 31; Sep 12; Sep 17", "morning lows at 7:01 am; 5:33 am; 8:40 am", "no infrared in the state's copy, which would not draw close up"],
+                ["2013", "Aug 21; Sep 9; Sep 20", "high water near midday on Aug 21 and Sep 20", "the bays full"],
+                ["2015", "Jul 3", "high water at 12:31 pm", "the bays full"],
+                ["2018", "Jul 12; Jul 20", "Jul 12: high water at 10:39 am; Jul 20: low water at 11:51 am", "read by infrared against the depth map: the water stood about 8 to 12 ft above low tide in every frame, the Jul 20 ones included"],
+                ["2021", "Jul 11", "high water at 12:47 pm", "the bays full"],
+            ],
+            "verdict": "The 2009 photos remain the only air photos of the bay at low tide.",
+        },
+        "scenes": {
+            "columns": ["date", "timeUtc", "minutesAfterEastportLow", "eastportLowFt", "cloudOverTheTile"],
+            "rows": [["2026-11-01", "15:30", 63, 1.8, 0.01], ["2026-12-01", "15:30", 15, 1.5, 0.0],
+                     ["2026-02-09", "15:30", 10, 2.3, 0.08], ["2026-02-24", "15:30", 30, 0.6, 0.03]],
+            "note": "Low tide comes up to 77 minutes later in the inner bay, so the inner bay was at or near low water in each. Heights are above the chart's zero at Eastport.",
+        },
+        "how": "Each point is read as the average of the 3 by 3 pixels round it (pixels are 33 ft; the 3 by 3 is about 100 ft across). Short-wave infrared under 200 on both November and December days is water; over 250 on both is bare of water. On the bare ground, greenness (infrared against red) of 0.40 or more is seaweed, under 0.30 is bare, pale if bright and dark if dim. In February, ground bright in green and dark in short-wave infrared is snow or ice. Values are the satellite's reflectance times 10,000, before any correction for the air.",
+        "underWaterByBand": {"columns": ["band", "underWaterPct", "inBetweenPct"],
+                             "rows": [[b, pct(sum(1 for q in points if q["band"] == b and q["look2026"] == "under water"), sum(1 for q in points if q["band"] == b)),
+                                       pct(sum(1 for q in points if q["band"] == b and q["look2026"] == "in between"), sum(1 for q in points if q["band"] == b))] for b in ALL_BANDS]},
+        "againstTheMaps": {
+            "note": "Drying ground from 0 to 10 ft above low tide: the share of each kind that showed as seaweed, and as bare pale ground, in 2026.",
+            "columns": ["kind", "points", "seaweedPct", "barePalePct"],
+            "rows": [[label, len(sel), pct(sum(1 for q in sel if q["look2026"] == "seaweed"), len(sel)), pct(sum(1 for q in sel if q["look2026"] == "bare and pale"), len(sel))]
+                     for label, sel in [(lab, [q for q in points if q["band"] in D010 and test(q)]) for lab, test in (
+                         ("wetlands map: seaweed bed", lambda q: q["wetlandsMap"] == "seaweed bed"), ("wetlands map: mud", lambda q: q["wetlandsMap"] == "mud"),
+                         ("shore map: ledge", lambda q: q["ground"] == "ledge"), ("shore map: boulder ramp", lambda q: q["ground"] == "boulder ramp"),
+                         ("shore map: mud flat", lambda q: q["ground"] == "mud flat"), ("shore map: algal flat", lambda q: q["ground"] == "algal flat"),
+                         ("2009 photo: dark or rough", lambda q: q["photoLook"] == "dark or rough"), ("2009 photo: pale and smooth", lambda q: q["photoLook"] == "pale and smooth"))]]},
+        "aGroundBy2026LookPct": shares,
+        "leadingBlocksBy2026LookPct": {"note": "A ground in the 25 leading blocks for each food, grouped by what the 2009 photo showed by eye.", **lead_vs},
+        "periwinkleLeadersBySeaweedIn2026": {
+            "note": "The 15 blocks with the most periwinkle A ground that showed as seaweed in 2026. rankByAAcres is where each stood before.",
+            "columns": ["row", "col", "lat", "lon", "town", "area", "periwinkleAAcres", "seaweed2026Acres", "rankByAAcres"],
+            "rows": [[r["row"], r["col"], r["_lat"], r["_lon"], r["town"], r["area"], r["periwinklesAAcres"], r["periwinklesASeaweed2026Acres"], peri_rank[(r["row"], r["col"])]] for r in peri_top]},
+        "iceFebruary2026": {
+            "note": "Drying ground from 0 to 10 ft above low tide, at the low tides of Feb 9 and Feb 24, 2026: the share that was snow or ice. Land all round was under snow on both days.",
+            "byStretch": {"columns": ["stretch", "points", "feb09Pct", "feb24Pct", "eitherDayPct"], "rows": stretch_ice},
+            "byBandEitherDayPct": dict(ice_by_band),
+            "aAcresIcedEitherDay": iced_a,
+            "pennamaquanClamA": {"acres": pen_clam_all, "icedAcres": pen_clam},
+        },
+        "whatItMeans_ourReading": [
+            "No newer air photo shows the bay at low tide. The 2009 photos stay the best close look, and the satellite is the only look since.",
+            f"The clam flats are still bare flats. In 2026 {shares['clams']['bare and pale']}% of the clam A ground showed as bare pale ground and {shares['clams']['seaweed']}% as seaweed.",
+            f"The periwinkle shores are still weedy. {shares['periwinkles']['seaweed']}% of the periwinkle A ground showed as seaweed, against {shares['clams']['seaweed']}% of the clam ground.",
+            f"Mussel beds cannot be told apart at 33 ft a pixel. Dark bare ground, which is how a bed would show, is rare: {dark_in_pct}% of the lowest drying ground inside the 2010 beds and {dark_out_pct}% outside them. Half the mussel A ground was under water at these lows, which were not the lowest.",
+            f"Urchin ground is under water, as it should be: {shares['urchins']['under water']}% of it.",
+            f"Ice in February 2026 kept to the top of the shore and to the Pennamaquan. Across the bay the low and middle shore was mostly bare of ice at low tide; in the Pennamaquan stretch {s_ice['Pennamaquan'][2]}% and {s_ice['Pennamaquan'][3]}% of it was iced on the two days. Whiting Bay was {s_ice['Whiting Bay'][2]}% iced on Feb 9.",
+            f"So in a cold winter, count on the outer flats. {pen_clam} of the Pennamaquan's {pen_clam_all} acres of clam A ground was iced on one day or both; across the bay {iced_a['clams']} acres of clam A were.",
+            "One winter only. A colder one would freeze more.",
+        ],
+        "sources": [["Sentinel-2 Level-1C, through Esri's Sentinel-2 image service (Copernicus data, European Space Agency)", "https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer"],
+                    ["NAIP air photos, as kept by the state", "https://gis.maine.gov/image/rest/services/NAIP"],
+                    ["NAIP 2021 air photos (US Geological Survey)", "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer"],
+                    ["Tide predictions, Eastport 8410140 (NOAA)", "https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140"]],
     })
 
     print("points", len(points), "blocks", len(body), "points outside any block", missed)

@@ -48,6 +48,10 @@ what the ground is, not what lives on it.
   shore where the 2010 map has none. Expect patches, not beds.
 - **Rough bottom:** 190 of the 331 urchin acres are rough. Dennys Bay, Whiting Bay, East Bay and
   The Falls are mostly rough; South Bay and Johnson Bay mostly are not.
+- **2026 from a satellite:** at two low tides in late 2026 the clam flats were still bare flat and
+  the periwinkle shores still weedy. No newer air photo caught the bay at low tide.
+- **Ice:** in February 2026 the Pennamaquan's flats were iced at low tide; the rest of the bay's
+  low and middle shore was mostly open. In a cold winter, count on the outer flats.
 
 ## 2. What the ground is
 
@@ -311,7 +315,7 @@ At Eastport, in feet against the chart's zero (`low-tides-daylight.json`).
 
 ## 7. More to go on
 
-Added in five further looks on Dec 5 and 6, 2026. Rules and licenses are left out on purpose, at Brett's
+Added in six further looks on Dec 5 and 6, 2026. Rules and licenses are left out on purpose, at Brett's
 word: they could change. Pollution and red tide stay in as health facts.
 
 ### One place sampled by height: Birch Island
@@ -774,6 +778,49 @@ photo does not show bare pale flat.
   leading Dennys Bay blocks sit in water that dips to 25.
 - Rough means rock is likely. It does not say urchins are there.
 
+### The shore from a satellite in 2026
+
+Two checks from above (`satellite-2026.json`).
+
+- **No newer low-tide air photos.** The federal farm photos (NAIP) are flown in summer around
+  midday; the copies served carry a true infrared band from 2015 on. Each flight from 2011 to
+  2021 was checked against the tide that day, and none caught the bay low; the older ones look
+  full too. Even the 2018 frames from a day with an 11:51 am low show water 8 to 12 ft up the
+  shore. The 2009 photos are still the only air photos of the bay at low tide.
+- **The satellite did catch it low.** Europe's Sentinel-2 passes at about 10:30 in the morning.
+  On Nov 1 and Dec 1, 2026 it passed an hour or less after low water at Eastport, under clear
+  sky. Its pixels are 33 ft, far coarser than the photos, but it has a true infrared band that
+  tells seaweed from bare ground. Each shore point was read on both days.
+- **The water line checks out.** Ground under 1 to 3 ft of water at low tide showed as water at
+  88% to 92% of points. Ground 3 to 6 ft above low tide showed as water at 3%.
+- **It agrees with the maps.** On the low and middle shore, the wetlands map's seaweed beds
+  showed as seaweed at half their points, and its mud at 8%. Ledge showed as seaweed at 52% and
+  mud flat at 17%.
+- **The clam flats are still bare flats.** 42% of the clam A ground showed as bare pale ground
+  and 16% as seaweed. In the leading clam blocks it was close to 60% bare.
+- **The periwinkle shores are still weedy.** 54% of the periwinkle A ground showed as seaweed.
+- **Mussel beds can't be seen at this size.** Dark bare ground, which is how a bed would show,
+  is 2% of the lowest drying ground inside the 2010 beds and 1.5% outside them. Half the mussel
+  A ground was under water on those days; neither was a very low tide.
+- **Urchin ground was under water**, as it should be: 72% of it.
+
+### Ice in February
+
+The same satellite caught the bay at low tide on Feb 9 and Feb 24, 2026, with snow on the land
+all round. Snow and ice show bright in green and dark in short-wave infrared.
+
+- **Most of the bay's flats were open.** On the low and middle shore, 1% to 3% was iced in
+  "Bar Harbor", The Falls, Johnson Bay and Perry, and 7% to 10% in South Bay, East Bay and
+  Dennys Bay.
+- **The Pennamaquan froze.** 53% of its low and middle shore was iced on Feb 9 and 66% on Feb 24.
+  187 of its 220 acres of clam A ground were iced on one day or both.
+- **Whiting Bay** was 15% iced on Feb 9 and 1% on Feb 24.
+- **Ice keeps to the top of the shore.** 7% of the lowest drying ground was iced on one day or
+  both, against 43% of the ground 15 ft and more above low tide.
+- Across the bay, 405 acres of clam A ground were iced on one day or both, and 69 of periwinkle A.
+- So in a cold winter, count on the outer flats and the lower shore. One winter only; a colder
+  one would freeze more.
+
 ### Closures, further
 
 - **Red tide before now.** In summer 1998 Cobscook's clams were closed for 12 days from June 27.
@@ -916,3 +963,8 @@ what the ground is made of.
 - [The mussel resources of the North Atlantic region, part 1 (Commercial Fisheries Review, September 1949)](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr1191.pdf)
 - [Place names (US Geological Survey, Geographic Names Information System)](https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer)
 - [Road names: OpenStreetMap contributors, through Nominatim](https://nominatim.openstreetmap.org/)
+
+**Added in the eighth look**
+- [Sentinel-2, through Esri's Sentinel-2 image service (Copernicus data, European Space Agency)](https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer)
+- [NAIP air photos, as kept by the state](https://gis.maine.gov/image/rest/services/NAIP)
+- [NAIP 2021 air photos (US Geological Survey)](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer)

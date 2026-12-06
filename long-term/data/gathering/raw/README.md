@@ -152,6 +152,16 @@ box (44.80679 to 44.96911 N, 67.2243 to 66.98437 W) from
 - Rough bottom for urchins is worked out in the build from columns already here; nothing was
   pulled for it.
 
+## Added in the eighth pass
+
+- `sentinel2-2026-at-shore-points.csv`: one row for each shore point, in the same order: green,
+  red, near-infrared and short-wave infrared from Sentinel-2 Level-1C (bands 3, 4, 8 and 11) on
+  four days at low tide: Nov 1 and Dec 1, 2026 (scenes 20261101T153039 and 20261201T153041,
+  tile 19TFK) and Feb 9 and Feb 24, 2026 (20260209T153039 and 20260224T153036). Each value is
+  the average of the 3 by 3 pixels round the point (pixels 33 ft), as reflectance times 10,000
+  with the satellite's offset of 1,000 taken off. Pulled through Esri's Sentinel-2 image service,
+  one raster at a time; checked against a checksum taken in the browser.
+
 ## Not kept
 
 - Fish farm leases: already in `../places.json`.
