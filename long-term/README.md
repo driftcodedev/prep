@@ -782,14 +782,36 @@ Term tab at all (rule 5), and that the fill-in buttons be cut down to just Brett
   equations and a baby's typical length (`BABY_LENGTH`) are all in `data/diet.js`. The Short Term
   calculator uses some of the same published formulas, so the two tabs agree today, but neither
   reads the other.
+- **Every calculation, by hand** (`dietGuide()`): the whole method, always on the page and the same
+  whatever is typed in the form. Brett asked for this on Dec 5, 2026: the by-hand sums had shown
+  only for the person entered, so the sums for a woman, for heavy work or for a child appeared only
+  after changing the form, and with the grid down there is no form. It is nine numbered steps
+  (`STEPS` in `data/diet.js`: kilograms and centimeters, calories, protein, fat, carbohydrate,
+  water, salt, vitamins and minerals, healthy weight). Each step gives every formula for every case
+  (men and women; to survive and light, moderate and heavy work; age 18 and up, ages 3 to 17, under
+  3 and babies), with a table wherever the sum changes with sex, work or age. Then two tables with
+  no number: each need at a glance, and the six examples' finished lists.
+  - **Six example people** (`EXAMPLE_PEOPLE`: a man, a woman, a boy, a girl, a toddler and a baby
+    whose length wasn't measured) are worked under the steps. `EXAMPLES_IN` says which ones each
+    step shows: all six under calories, where each grown-up and child is worked for light, moderate
+    and heavy work (`energyLinesEveryWork()`), then one for each way a sum goes. Their lines come
+    from the same `stepLines()` that writes one person's sums, so the examples can't drift from
+    the calculator, and the tests work every sum in them again.
+  - **Don't fold it away.** Nothing in the method sits behind a tap or a choice in the form (the
+    test checks the page has one `<details>`, the sources, and that the method's HTML is identical
+    for any input). A row of buttons jumps to a step; they're buttons, not `#` links, because the
+    frame reads any hash as the Short Term tab.
+  - **One person's sums** (`byHandSections()`, under the list) carry the same nine step numbers and
+    names, so they line up with the method below.
 - **The page:** `renderDiet(input)` draws the form (one card), then the list, healthy
-  weight and the by-hand steps (`resultsHtml()`, redrawn on every change), then the formulas
-  (`FORMULAS`), the tables (`dietGuide()`, collapsed) and the sources. On a phone each need is a
-  block: its name, the two amounts side by side with their labels, then the note.
+  weight and that person's sums (`resultsHtml()`, redrawn on every change), then every step of the
+  method as a card and the sources. On a phone each need is a block: its name, the two amounts side
+  by side with their labels, then the note.
 - **Paper copy:** `dietBlocks()` gives the "Diet: what a person needs each day" part, after
-  Salting: the formulas, every table (calories, protein and shares, the healthy amounts by age, the
-  survival figures, healthy weight for children and babies), two worked examples (a man and a baby
-  girl), a fill-in worksheet and the sources. About 8 pages.
+  Salting: the nine steps exactly as on the page (formulas, tables, examples), each need at a
+  glance, the six examples' finished lists, three blank worksheets (`worksheets()`: age 18 and up,
+  ages 3 to 17, under 3) and the sources. About 12 pages. An example is a `p` block that also
+  carries `ex`, `lead` and `lines` for the screen; `dietBlocks()` drops those and prints its runs.
 - **Units:** water is also given in cups and salt in teaspoons (Brett's rule: amounts people can
   measure). Protein, fat, carbohydrate, vitamins and minerals stay in grams, mg and mcg, the units
   food tables list them in; no cup or spoon measures a nutrient.
@@ -884,7 +906,7 @@ the tab (the bottom one in a `.report-foot` with "Keep a paper copy"). Both give
 tab, whichever view is open: a cover with contents, then each part on new pages: Why Cobscook Bay,
 the map (with tidal currents, flats and water depth), houses for sale, Solar panels, Off-grid checklist,
 fishing by season, Salting fish and game, Diet, Nov–Dec food shortage, Species extinction and Pumping gas
-out of a car. About 55
+out of a car. About 59
 letter pages.
 
 - **One content list:** `buildReport()` in `js/report.js` returns plain blocks (headings,

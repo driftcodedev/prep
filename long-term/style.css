@@ -886,14 +886,34 @@
 #lt-root .ltd-weight .ltd-hint { font-size: 0.85rem; }
 #lt-root .ltd-use { margin-top: 0.75rem; }
 #lt-root .ltd-hand-h { margin: 0.9rem 0 0.3rem; font-size: 0.95rem; line-height: 1.3; }
-#lt-root .ltd-out-h + .ltd-hand-h { margin-top: 0; }
+#lt-root .ltd-hand-hint { margin: -0.2rem 0 0; }
 #lt-root .ltd-lines { margin: 0; padding-left: 1.25rem; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
 #lt-root .ltd-lines li + li { margin-top: 0.3rem; }
 
+/* Every calculation, by hand: nine numbered steps, each a card. Formulas in bold, a table where
+   the sum changes with sex, work or age, then the example people set apart on a tinted strip. */
 #lt-root .ltd-hand { margin-top: 2rem; }
-#lt-root .ltd-hand .ltd-hint { margin-top: -0.4rem; }
-#lt-root .ltd-formulas { max-width: 70ch; margin: 0.75rem 0 0; padding-left: 1.9rem; }
-#lt-root .ltd-formulas li + li { margin-top: 0.5rem; }
+#lt-root .ltd-hand > .ltd-hint { margin-top: -0.4rem; }
+#lt-root .ltd-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+#lt-root .ltd-jump-btn { min-height: 2.25rem; padding: 0.25rem 0.75rem; font: inherit; font-size: 0.88rem; font-weight: 700; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; }
+#lt-root .ltd-jump-btn:hover { border-color: var(--lid); color: var(--lid-dark); }
+#lt-root .ltd-jump-btn:focus-visible { outline: 3px solid var(--lid-dark); outline-offset: 2px; }
+#lt-root .ltd-jump-n { color: var(--lid); }
+#lt-root .ltd-guide { display: grid; gap: 1rem; margin-top: 1rem; }
+#lt-root .ltd-step-h { scroll-margin-top: 1rem; }
+#lt-root .ltd-step-h:focus { outline: none; }
+#lt-root .ltd-step-h:focus-visible { outline: 3px solid var(--lid-dark); outline-offset: 4px; }
+#lt-root .ltd-step { min-width: 0; }
+#lt-root .ltd-step-h { margin: 0 0 0.7rem; font-family: var(--display); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
+#lt-root .ltd-step-n { display: inline-block; margin-right: 0.3rem; padding: 0 0.55rem; font-family: var(--body); font-size: 0.8rem; font-weight: 700; line-height: 1.6; color: var(--lid-dark); background: var(--lid-tint); border-radius: 999px; vertical-align: 0.2em; white-space: nowrap; }
+#lt-root .ltd-hand-h .ltd-step-n { vertical-align: 0.05em; }
+#lt-root .ltd-step > p { max-width: 75ch; margin: 0.8rem 0 0; font-size: 0.95rem; }
+#lt-root .ltd-step > .ltd-step-h + p { margin-top: 0; }
+#lt-root .ltd-step > .table-scroll { margin: 0.5rem 0 0; }
+#lt-root .ltd-ex { margin: 0.6rem 0 0; padding: 0.5rem 0.75rem; background: var(--paper); border-left: 3px solid var(--lid); border-radius: 0 var(--radius) var(--radius) 0; }
+#lt-root .ltd-ex-who { margin: 0; font-size: 0.85rem; font-weight: 700; }
+#lt-root .ltd-ex ul { margin: 0.25rem 0 0; padding-left: 1.1rem; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+#lt-root .ltd-ex li + li { margin-top: 0.2rem; }
 #lt-root .ltd-sections { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
 #lt-root .ltd-sec.ltm-notes { margin-top: 0; }
 #lt-root .ltd-sec summary { font-size: 1.02rem; }
@@ -901,7 +921,6 @@
 #lt-root .ltd-sec p { margin: 0.7rem 0 0; }
 #lt-root .ltd-sec ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
 #lt-root .ltd-sec li + li { margin-top: 0.4rem; }
-#lt-root .ltd-sec .table-scroll { margin: 0.75rem 0 0.25rem; }
 #lt-root .ltd-table { font-size: 0.88rem; }
 #lt-root .ltd-table th[scope="row"] { min-width: 7rem; }
 #lt-root .ltd-table td { min-width: 4.5rem; }

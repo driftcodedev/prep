@@ -43,8 +43,46 @@ export const DIET_PAGE = {
   weightHeading: "Healthy weight",
   weightHint: "The needs above use the weight you typed. To plan for the healthy weight instead, type it in.",
   byHandHeading: "Work it out by hand",
-  paperHeading: "The formulas, for paper",
-  paperHint: "The same steps as the calculator. They're in the printed report too, with every table and a fill-in worksheet.",
+  byHandHint: "This person's sums. The step numbers match the steps under Every calculation, by hand, further down.",
+  guideHeading: "Every calculation, by hand",
+  jumpLabel: "Jump to a step",
+  guideHint: "The whole method for anyone: man or woman, any age, light, moderate or heavy work. It stays the same whatever is in the boxes above. All of it is in the printed report and the PDF, with blank worksheets, so print a copy before you need it.",
+  roundingNote: "Round as you go: kilograms and centimeters to one decimal (kilograms to two under 44 lb), calories and grams to whole numbers. Carry the rounded number into the next sum and your answers will match the calculator's.",
+};
+
+// The steps of the by-hand method, in the order you'd work them. The same numbers and titles head
+// one person's sums under the list, the full method below it, and the paper copy.
+export const STEPS = [
+  { id: "units", title: "Kilograms and centimeters" },
+  { id: "energy", title: "Calories" },
+  { id: "protein", title: "Protein" },
+  { id: "fat", title: "Fat" },
+  { id: "carb", title: "Carbohydrate" },
+  { id: "water", title: "Water" },
+  { id: "salt", title: "Salt" },
+  { id: "vitamins", title: "Vitamins and minerals" },
+  { id: "weight", title: "Healthy weight" },
+];
+
+// Six made-up people, one for each way the sums go, worked through under the steps. step: which
+// steps each one is shown in (calories shows all six, for every kind of work).
+export const EXAMPLE_PEOPLE = [
+  { id: "man", label: "The man", input: { sex: "male", years: 35, months: 0, ft: 5, inch: 9, lb: 170, work: "moderate" } },
+  { id: "woman", label: "The woman", input: { sex: "female", years: 30, months: 0, ft: 5, inch: 4, lb: 135, work: "light" } },
+  { id: "boy", label: "The boy", input: { sex: "male", years: 10, months: 0, ft: 4, inch: 7, lb: 70, work: "heavy" } },
+  { id: "girl", label: "The girl", input: { sex: "female", years: 15, months: 0, ft: 5, inch: 3, lb: 115, work: "moderate" } },
+  { id: "toddler", label: "The toddler", input: { sex: "female", years: 1, months: 6, ft: 2, inch: 8, lb: 23, work: "moderate" } },
+  { id: "baby", label: "The baby", input: { sex: "male", years: 0, months: 4, ft: null, inch: null, lb: 15, work: "moderate" } },
+];
+export const EXAMPLES_IN = {
+  energy: ["man", "woman", "boy", "girl", "toddler", "baby"],
+  protein: ["man", "girl", "toddler", "baby"],
+  fat: ["man", "boy", "toddler", "baby"],
+  carb: ["man", "toddler", "baby"],
+  water: ["man", "woman", "boy", "toddler", "baby"],
+  salt: ["man", "boy", "baby"],
+  vitamins: ["man", "boy", "baby"],
+  weight: ["man", "girl", "toddler", "baby"],
 };
 
 // The tab's own saved people: one tap fills the form. Brett asked on Dec 5, 2026 for just himself,
@@ -219,7 +257,7 @@ export const GROUPS = [
 ];
 
 export const NEEDS = [
-  { id: "water", group: "base", name: "Water", rule: "Adults: 2.5 to 3 liters. Ages 1 to 18: by weight (step 9).", note: "Counts every drink and the water in food. Heat and hard work need more." },
+  { id: "water", group: "base", name: "Water", rule: "Adults: 2.5 to 3 liters. Ages 1 to 18: by weight (step 6).", note: "Counts every drink and the water in food. Heat and hard work need more." },
   { id: "energy", group: "base", name: "Calories", rule: "Resting calories × 1.27. Children: the not-active row.", note: "The survival figure covers resting and moving about a little: no work, no cooking. It isn't safe for long.", childNote: "For a child the survival figure is the calories of a child who isn't active. It still covers growing.", babyNote: "Under 3 years the formula gives one figure, so both columns show it." },
   { id: "protein", group: "macro", name: "Protein", rule: "Weight in kg × the survive number for the age.", note: "The survival figure is the average need: enough for half of people, short for the rest.", babyNote: "From breast milk or formula." },
   { id: "proteinTop", group: "macro", name: "Protein, at most", rule: "Calories × 0.35 ÷ 4 (0.30 for ages 4 to 18, 0.20 for ages 1 to 3).", note: "Past this comes rabbit starvation: nausea, diarrhea and, if it goes on, death. Eating only lean fish or lean meat does it, so eat fat or carbohydrate with them." },

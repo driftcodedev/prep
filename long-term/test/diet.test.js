@@ -7,11 +7,12 @@ import { readFileSync, readdirSync } from "node:fs";
 import {
   DIET_PAGE, LIMITS, WORK, ENERGY, PROTEIN_PER_KG, SHARES, SURVIVE_FAT_SHARE, CARB_G, WATER, SALT, STAGES, DRI,
   SURVIVE, GROUPS, NEEDS, ADULT_BMI, BMI_FOR_AGE, KG_FOR_AGE, DIET_SOURCES, DIET_CHECKED, DIET_PEOPLE, BABY_LENGTH,
+  STEPS, EXAMPLE_PEOPLE, EXAMPLES_IN,
 } from "../data/diet.js";
 import {
   dietPlan, cleanInput, dietPeople, restingCalories, typicalLengthIn, driFor, stageIndex, fluidSteps, healthyWeight,
-  needRows, byHandSections, fmt, halves, cupsText, tspText, ageText, heightText, FORMULAS, dietGuide, blocksHtml,
-  renderDiet, resultsHtml, dietBlocks, EXAMPLES, DEFAULT_INPUT, STORE,
+  needRows, byHandSections, fmt, halves, cupsText, tspText, ageText, heightText, dietGuide, blocksHtml,
+  renderDiet, resultsHtml, dietBlocks, exampleCast, energyLinesEveryWork, worksheets, DEFAULT_INPUT, STORE,
 } from "../js/diet.js";
 import { render } from "../app.js";
 import { PAGE } from "../data/plan.js";
@@ -151,7 +152,7 @@ test("a man of 35, 5 ft 9 in, 170 lb, moderate work", () => {
   assert.deepEqual([p.water.surviveL, p.water.healthyL], [[2.5, 3], 3.7]);
   // A woman's healthy figure (2.7 liters) is under the top of the survival range, so the range stops there.
   assert.deepEqual(dietPlan(woman).water.surviveL, [2.5, 2.7]);
-  assert.match(byHandSections(dietPlan(woman))[2].lines[0], /^Water to survive: 2\.5 to 3 liters for any adult\. No more than the healthy figure, so 2\.5 to 2\.7\. In cups: × 4\.2 = 10½ to 11½\.$/);
+  assert.match(byHandSections(dietPlan(woman))[5].lines[0], /^Water to survive: 2\.5 to 3 liters for any adult\. No more than the healthy figure, so 2\.5 to 2\.7\. In cups: × 4\.2 = 10½ to 11½\.$/);
   // At 18 water still goes by weight: the adult figures start at 19.
   assert.deepEqual([dietPlan(PEOPLE[9]).water.flat, dietPlan(PEOPLE[9]).water.surviveL, dietPlan({ ...man, years: 19 }).water.flat], [false, 2.4, true]);
   assert.deepEqual([p.thiamin.survive, p.niacin.survive, p.sodium.survive, p.sodium.healthy], [0.71, 9.5, 500, 1500]);
@@ -207,7 +208,7 @@ test("under 3: one calorie figure, with the growing allowance by month", () => {
   assert.ok(n.ok && n.lengthAssumed);
   assert.equal(n.inches, 19.6);
   assert.equal(n.who, "For a newborn boy, about 19.6 in long (typical; none entered), 7.5 lb.");
-  assert.match(byHandSections(n)[0].lines[1], /none entered, so the typical length at birth is used/);
+  assert.equal(byHandSections(n)[0].lines[1], "Length: none entered, so use the typical length at birth, 19.6 in. 19.6 in × 2.54 = 49.8 cm.");
   // 7 to 12 months: protein has both figures, fat and carbohydrate the second table row.
   const older = dietPlan(PEOPLE[11]);
   assert.deepEqual([older.protein.perKgSurvive, older.protein.perKgHealthy, older.fat.table, older.carb.table, older.water.healthyL], [1.0, 1.2, 30, 95, 0.8]);
@@ -377,49 +378,68 @@ function checkSums(line) {
   return n;
 }
 
+const linesOf = (person, id) => byHandSections(dietPlan(person)).find((x) => x.id === id).lines;
+const cellOf = (c) => (typeof c === "string" ? c : c.text);
+// A block of the method as plain text: a table's rows read "a | b | c".
+const blockText = (b) => (b.t === "table" ? [b.head.join(" | "), ...b.rows.map((r) => r.map(cellOf).join(" | "))].join("\n") : typeof b.runs === "string" ? b.runs : b.runs.map((r) => r.text).join(""));
+
 test("every by-hand line checks out on a calculator, for every kind of person", () => {
   assert.equal(checkSums("Low end: 18.5 × 4,761 ÷ 703 = 125 lb. Middle: (125 + 169) ÷ 2 = 147 lb."), 2);
   assert.throws(() => checkSums("Wrong: 2 × 3 = 7."));
+  assert.deepEqual(STEPS.map((x) => x.title), ["Kilograms and centimeters", "Calories", "Protein", "Fat", "Carbohydrate", "Water", "Salt", "Vitamins and minerals", "Healthy weight"]);
   let sums = 0;
   for (const person of PEOPLE) {
-    const plan = dietPlan(person);
-    const sections = byHandSections(plan);
-    assert.deepEqual(sections.map((s) => s.title), ["Calories", "Protein, fat and carbohydrate", "Water and salt", "Vitamins and minerals", "Healthy weight"]);
-    for (const s of sections) for (const line of s.lines) {
-      sums += checkSums(line);
-      assert.ok(!/NaN|undefined|null|Infinity/.test(line), line);
+    const sections = byHandSections(dietPlan(person));
+    // One person's sums carry the same step numbers and names as the full method.
+    assert.deepEqual(sections.map((x) => [x.n, x.id, x.title]), STEPS.map((x, k) => [k + 1, x.id, x.title]));
+    for (const x of sections) {
+      assert.ok(x.lines.length >= 1, `${x.id} has a line`);
+      for (const line of x.lines) {
+        sums += checkSums(line);
+        assert.ok(!/NaN|undefined|null|Infinity/.test(line), line);
+      }
     }
   }
-  assert.ok(sums > 120, `${sums} sums checked`);
+  assert.ok(sums > 150, `${sums} sums checked`);
   assert.deepEqual(byHandSections(dietPlan({})), []);
 });
 
 test("the by-hand lines show the same numbers as the list", () => {
   const p = dietPlan(man);
-  const text = byHandSections(p).flatMap((s) => s.lines).join("\n");
+  const text = byHandSections(p).flatMap((x) => x.lines).join("\n");
   for (const bit of [
-    "Weight: 170 lb × 0.4536 = 77.1 kg.", "Height: 69 in × 2.54 = 175.3 cm.",
+    "Weight: 170 lb × 0.4536 = 77.1 kg.", "Height: 5 × 12 + 9 = 69 in. 69 in × 2.54 = 175.3 cm.",
     "Resting calories: 10 × 77.1 + 6.25 × 175.3 − 5 × 35 + 5 = 1,697.",
     "To survive: 1,697 × 1.27 = 2,155 calories.", "Healthy, moderate work: 1,697 × 1.55 = 2,630 calories.",
     "Protein to survive: 77.1 kg × 0.66 = 51 g. Healthy: 77.1 × 0.8 = 62 g.",
     "2,630 × 0.35 ÷ 4 = 230 g on healthy calories", "Fat to survive: 2,155 × 0.17 ÷ 9 = 41 g.",
-    "2,630 × 0.65 ÷ 9 = at least 190 g", "2,630 × 0.45 ÷ 4 = 296 g", "2.5 to 3 liters for any adult",
+    "2,630 × 0.65 ÷ 9 = at least 190 g", "Carbohydrate to survive: none", "2,630 × 0.45 ÷ 4 = 296 g", "2.5 to 3 liters for any adult",
     "3.7 liters from the table for the age × 4.2 = 15½ cups", "500 mg of sodium ÷ 2,300 = about ¼ teaspoon of salt",
     "Thiamine to survive: 2,155 ÷ 1,000 × 0.33 = 0.71 mg.", "Niacin to survive: 2,155 ÷ 1,000 × 4.4 = 9.5 mg.",
     "Height times itself: 69 × 69 = 4,761.", "Low end: 18.5 × 4,761 ÷ 703 = 125 lb. High end: 24.9 × 4,761 ÷ 703 = 169 lb.",
     "Middle: (125 + 169) ÷ 2 = 147 lb.", "BMI now: 703 × 170 ÷ 4,761 = 25.1.",
   ]) assert.ok(text.includes(bit), `missing: ${bit}`);
-  assert.match(byHandSections(dietPlan(woman))[0].lines[2], /− 5 × 30 − 161 = 1,317\./);
-  const kid = byHandSections(dietPlan(boy)).flatMap((s) => s.lines).join("\n");
+  assert.match(linesOf(woman, "energy")[0], /− 5 × 30 − 161 = 1,317\./);
+  // Feet and inches, feet alone, inches alone.
+  assert.equal(linesOf({ ...man, ft: 6, inch: 0 }, "units")[1], "Height: 6 × 12 = 72 in. 72 in × 2.54 = 182.9 cm.");
+  assert.equal(linesOf({ ...man, ft: 0, inch: 70 }, "units")[1], "Height: 70 in × 2.54 = 177.8 cm.");
+  const kid = byHandSections(dietPlan(boy)).flatMap((x) => x.lines).join("\n");
   assert.ok(kid.includes("Not active: −447.51 + 3.68 × 10 + 13.01 × 139.7 + 13.15 × 31.8 + 25 for growing = 1,850 calories."));
   assert.ok(kid.includes("10 kg × 100 + 10 kg × 50 + 11.8 kg × 20 = 1,736 mL, or 1.7 liters"));
   assert.ok(kid.includes("Healthy BMI for a boy of 10 (table): 14.38 to 19.79, typical 16.92."));
+  assert.ok(kid.includes("No survival figure is set for a child."));
   // A girl's age number is negative, and reads with a minus sign.
-  assert.match(byHandSections(dietPlan(girl))[0].lines[2], /^Not active: 55\.59 − 22\.25 × 15 \+ 8\.43 × /);
-  const baby = byHandSections(dietPlan(babyGirl)).flatMap((s) => s.lines).join("\n");
+  assert.match(linesOf(girl, "energy")[0], /^Not active: 55\.59 − 22\.25 × 15 \+ 8\.43 × /);
+  const baby = byHandSections(dietPlan(babyGirl)).flatMap((x) => x.lines).join("\n");
+  assert.ok(baby.includes("Length: 24.5 in × 2.54 = 62.2 cm."));
   assert.ok(baby.includes("Calories: −69.15 + 80 × 0.33 + 2.65 × 62.2 + 54.15 × 6.35 + 60 for growing = 526."));
   assert.ok(baby.includes("Read the weight table at 4 months, girls: 5.1 to 8.1 kg, typical 6.4."));
   assert.ok(baby.includes("all as breast milk or formula"));
+  assert.ok(baby.includes("Most protein: no limit is set under 1 year."));
+  assert.ok(baby.includes("Fat: 31 g a day, read from the table for the age.") && baby.includes("Carbohydrate: 60 g a day, read from the table for the age."));
+  // A baby whose length wasn't measured: the typical length, shown as a sum.
+  assert.equal(linesOf({ ...newborn, months: 4 }, "units")[1], "Length: none entered, so use the typical length at 4 months: 19.6 + 1.5 × 3 + 0.8 × 1 = 24.9 in. 24.9 in × 2.54 = 63.2 cm.");
+  assert.match(linesOf({ ...newborn, months: 9, lb: 19 }, "units")[1], /at 9 months: 19\.6 \+ 1\.5 × 3 \+ 0\.8 × 3 \+ 0\.53 × 3 = 28\.1 in\./);
 });
 
 test("numbers read plainly", () => {
@@ -433,7 +453,7 @@ test("numbers read plainly", () => {
 
 // ---------- the page ----------
 
-test("the page: the form, the list, healthy weight, the by-hand steps, the formulas, tables and sources", () => {
+test("the page: the form, the list, healthy weight, this person's sums, every step of the method and the sources", () => {
   const html = renderDiet();
   assert.match(html, /<h2 id="ltd-heading" class="section-title">Diet<\/h2>/);
   assert.match(html, /data-diet-form/);
@@ -446,8 +466,19 @@ test("the page: the form, the list, healthy weight, the by-hand steps, the formu
   assert.match(html, /id="ltd-lb"[^>]*value="170"/);
   assert.match(html, /data-diet-out aria-live="polite"/);
   assert.equal((html.match(/<tr data-need="/g) || []).length, NEEDS.length);
-  assert.equal((html.match(/<ol class="ltd-formulas">[\s\S]*?<\/ol>/)[0].match(/<li>/g) || []).length, FORMULAS.length);
-  for (const s of dietGuide()) assert.ok(html.includes(`id="ltd-sec-${s.id}"`), s.id);
+  // The whole method is on the page whatever is typed: every step open, nothing folded away but the sources.
+  assert.match(html, /<h3 id="ltd-hand-heading" class="ltd-h3">Every calculation, by hand<\/h3>/);
+  for (const g of dietGuide()) assert.ok(html.includes(`<section class="ltd-step ltd-card" id="ltd-step-${g.id}"`), g.id);
+  assert.equal((html.match(/<span class="ltd-step-n">Step \d<\/span>/g) || []).length, 18, "nine steps in the method, the same nine in this person's sums");
+  assert.equal((html.match(/data-diet-goto="/g) || []).length, 11);
+  assert.equal((html.match(/<div class="ltd-ex">/g) || []).length, Object.values(EXAMPLES_IN).flat().length);
+  assert.equal((html.match(/<details/g) || []).length, 1);
+  assert.match(html, /<details class="ltm-notes ltd-sec" id="ltd-sec-sources">/);
+  assert.doesNotMatch(html, /href="#/, "the frame treats any hash as the Short Term tab");
+  // The method doesn't change with the form: a woman doing heavy work, a baby, the same steps.
+  const method = (h) => h.slice(h.indexOf('<section class="ltd-hand"'));
+  assert.equal(method(renderDiet(woman)), method(html));
+  assert.equal(method(renderDiet(babyGirl)), method(html));
   for (const [title, url] of DIET_SOURCES) assert.ok(html.includes(`<a href="${url}" target="_blank" rel="noopener">${title.replace(/&/g, "&amp;").replace(/'/g, "&#39;")}</a>`), title);
   assert.match(html, /Checked Dec 5, 2026\./);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
@@ -470,7 +501,9 @@ test("the results: who it's for, both columns, healthy weight and its button, th
   assert.match(html, /At 170 lb the BMI is 25\.1, which the CDC calls overweight\./);
   assert.match(html, /data-diet-use="147">Use 147 lb as the weight<\/button>/);
   assert.ok(html.includes(DIET_PAGE.weightHint) && html.includes(DIET_PAGE.noFigureHint) && html.includes(DIET_PAGE.notCovered));
-  assert.equal((html.match(/<h5 class="ltd-hand-h">/g) || []).length, 5);
+  assert.equal((html.match(/<h5 class="ltd-hand-h">/g) || []).length, 9);
+  assert.match(html, /<h5 class="ltd-hand-h"><span class="ltd-step-n">Step 2<\/span> Calories<\/h5>\s*<ul class="ltd-lines"><li>Resting calories: /);
+  assert.ok(html.includes(DIET_PAGE.byHandHint.replace(/'/g, "&#39;")));
   // In the healthy range: no button. The needs never switch to the healthy weight on their own.
   const ok = resultsHtml(dietPlan(woman));
   assert.ok(!ok.includes("data-diet-use"));
@@ -503,69 +536,162 @@ test("Diet has its own panel on the tab, and its styles stay inside #lt-root", (
   }
 });
 
-// ---------- the paper copy ----------
+// ---------- every calculation, by hand ----------
 
-test("the formulas and tables: every table full, the same numbers as the data", () => {
-  assert.equal(FORMULAS.length, 12);
-  for (const f of FORMULAS) assert.ok(f[0].b && f[0].text.length > 20);
-  const text = FORMULAS.map((f) => f.map((r) => r.text).join("")).join("\n");
-  for (const bit of ["pounds × 0.4536", "inches × 2.54", "10 × kg + 6.25 × cm − 5 × age", "resting × 1.27", "1.375 for light work, 1.55 for moderate, 1.725 for heavy", "−716.45 − 1 × age + 17.82 × cm + 15.06 × kg", "−69.15 + 80 × age + 2.65 × cm + 54.15 × kg", "0.66 to survive, 0.8 healthy", "calories × 0.35 ÷ 4", "survival calories × 0.17 ÷ 9", "calories × 0.65 ÷ 9", "130 g or more", "no more than 2,400 mL", "1 liter = 4.2 cups", "÷ 1,000 × 0.33", "÷ 1,000 × 4.4", "sodium ÷ 2,300", "× 18.5 for the low end and × 24.9 for the high end", "703 × pounds ÷ inches ÷ inches"]) assert.ok(text.includes(bit), `missing: ${bit}`);
+test("the method spells out every case: men and women, each kind of work, every age", () => {
   const guide = dietGuide();
-  assert.deepEqual(guide.map((s) => s.id), ["calories", "macros", "amounts", "weight"]);
-  const tables = guide.flatMap((s) => s.blocks).filter((b) => b.t === "table");
-  assert.equal(tables.length, 11);
+  assert.deepEqual(guide.map((g) => [g.n, g.id, g.title]), [...STEPS.map((x, k) => [k + 1, x.id, x.title]), [null, "glance", "Each need at a glance"], [null, "answers", "The six examples, finished"]]);
+  const step = (id) => guide.find((g) => g.id === id).blocks.filter((b) => !b.ex).map(blockText).join("\n");
+  const has = (id, bits) => { const text = step(id); for (const bit of bits) assert.ok(text.includes(bit), `${id} is missing: ${bit}`); };
+  has("units", ["Kilograms = pounds × 0.4536. Centimeters = inches × 2.54.", "Height in inches = feet × 12", DIET_PAGE.roundingNote, "19.6 in at birth, plus 1.5 in for each month up to 3, 0.8 in for each month from 3 to 6, and 0.53 in for each month after that."]);
+  has("energy", [
+    "Men | 10 × kg + 6.25 × cm − 5 × age + 5", "Women | 10 × kg + 6.25 × cm − 5 × age − 161",
+    "To survive | 1.27 | ", "Healthy, light work | 1.375 | ", "Healthy, moderate work | 1.55 | ", "Healthy, heavy work | 1.725 | ",
+    "Boys, not active (to survive) | −447.51 + 3.68 × age + 13.01 × cm + 13.15 × kg", "Boys, light work | 19.12 + 3.68 × age + 8.62 × cm + 20.28 × kg",
+    "Boys, moderate work | −388.19 + 3.68 × age + 12.66 × cm + 20.46 × kg", "Boys, heavy work | −671.75 + 3.68 × age + 15.38 × cm + 23.25 × kg",
+    "Girls, not active (to survive) | 55.59 − 22.25 × age + 8.43 × cm + 17.07 × kg", "Girls, light work | −297.54 − 22.25 × age + 12.77 × cm + 14.73 × kg",
+    "Girls, moderate work | −189.55 − 22.25 × age + 11.74 × cm + 18.34 × kg", "Girls, heavy work | −709.59 − 22.25 × age + 18.22 × cm + 14.25 × kg",
+    "3 years | 20 | 15", "4 to 8 years | 15 | 15", "9 to 13 years | 25 | 30", "14 to 18 years | 20 | 20",
+    "Boys | −716.45 − 1 × age + 17.82 × cm + 15.06 × kg", "Girls | −69.15 + 80 × age + 2.65 × cm + 54.15 × kg", "Age in years = months ÷ 12",
+    "Under 3 months | 200 | 180", "3 to 5 months | 50 | 60", "6 to 11 months | 20 | 20", "1 and 2 years | 20 | 15",
+  ]);
+  has("protein", ["0 to 6 months | 1.52 | 1.52", "7 to 12 months | 1 | 1.2", "1 to 3 years | 0.87 | 1.05", "4 to 13 years | 0.76 | 0.95", "14 to 18 years | 0.73 boys, 0.71 girls | 0.85", "19 and older | 0.66 | 0.8",
+    "Under 1 year | No limit set.", "1 to 3 years | calories × 0.20 ÷ 4", "4 to 18 years | calories × 0.30 ÷ 4", "19 and older | calories × 0.35 ÷ 4", "rabbit starvation"]);
+  has("fat", ["survival calories × 0.17 ÷ 9", "Under 1 year | 31 g a day to 6 months, 30 g from 7 to 12 months | From breast milk or formula",
+    "1 to 3 years | calories × 0.30 ÷ 9, up to calories × 0.40 ÷ 9 | calories × 0.80 ÷ 9", "4 to 18 years | calories × 0.25 ÷ 9, up to calories × 0.35 ÷ 9 | calories × 0.70 ÷ 9",
+    "19 and older | calories × 0.20 ÷ 9, up to calories × 0.35 ÷ 9 | calories × 0.65 ÷ 9", "only meat and fish"]);
+  has("carb", ["To survive: none, if protein and fat fill the calories.", "130 g or more.", "calories × 0.45 ÷ 4, up to calories × 0.65 ÷ 4", "60 g a day to 6 months, 95 g from 7 to 12 months"]);
+  has("water", ["age 19 and up: 2.5 to 3 liters,", "ages 1 to 18, by weight:", "100 mL for each of the first 10 kg, plus 50 mL for each of the next 10 kg, plus 20 mL for each kg after that. No more than 2,400 mL",
+    "No plain water under 6 months.", "1 liter = 4.2 cups = 33.8 fl oz.", "0 to 6 months | 0.7 | 0.7", "9 to 13 years | 2.4 | 2.1", "14 to 18 years | 3.3 | 2.3", "19 to 30 years | 3.7 | 2.7", "Over 70 | 3.7 | 2.7"]);
+  has("salt", ["Teaspoons of salt = milligrams of sodium ÷ 2,300.", "age 18 and up: about 500 mg of sodium, about ¼ teaspoon of salt.", "0 to 6 months | 110 | From breast milk or formula", "1 to 3 years | 800 | ⅓ teaspoon", "9 to 13 years | 1,200 | ½ teaspoon", "19 to 30 years | 1,500 | ⅔ teaspoon"]);
+  has("vitamins", ["Vitamin C | 10 mg", "Thiamine (vitamin B1) | survival calories ÷ 1,000 × 0.33 mg", "Niacin (vitamin B3) | survival calories ÷ 1,000 × 4.4 mg", "Iodine | more than 20 mcg", "Vitamins A, D and B12, folate, iron, calcium | No set figure.",
+    "0 to 6 months | 40 | 0.2 | 2 | 400 | 10", "19 to 30 years | 90 / 75 | 1.2 / 1.1 | 16 / 14 | 900 / 700 | 15", "Over 70 | 90 / 75 | 1.2 / 1.1 | 16 / 14 | 900 / 700 | 20",
+    "0 to 6 months | 0.4 | 65 | 0.27 | 200 | 110", "31 to 50 years | 2.4 | 400 | 8 / 18 | 1,000 | 150", "51 to 70 years | 2.4 | 400 | 8 | 1,000 / 1,200 | 150", "1 mcg = 40 IU", DIET_PAGE.notCovered]);
+  has("weight", ["Low end = 18.5 × inches × inches ÷ 703. High end = 24.9 × inches × inches ÷ 703. Middle = (low + high) ÷ 2.", "BMI = 703 × pounds ÷ inches ÷ inches.",
+    "Under 18.5 is underweight, 18.5 to under 25 a healthy weight, 25 to under 30 overweight, and 30 or more obesity.", "weight in pounds = BMI × inches × inches ÷ 703",
+    "10 | 14.38 | 16.92 | 19.79 | 14.21 | 17.16 | 20.43", "19 | 18.94 | 22.78 | 26.72 | 17.81 | 21.65 | 26.3", "0 | 5.5 | 7.3 | 9.5 | 5.3 | 7.1 | 9.3", "24 | 21.6 | 26.9 | 33.3 | 20.3 | 25.4 | 32.2", "kilograms × 2.2046"]);
+  // The tables are whole: every row as wide as its head, nothing empty.
+  const tables = guide.flatMap((g) => g.blocks).filter((b) => b.t === "table");
+  assert.equal(tables.length, 20);
   for (const t of tables) {
     assert.equal(t.widths.length, t.head.length);
     for (const r of t.rows) {
       assert.equal(r.length, t.head.length);
-      for (const c of r) assert.ok(String(typeof c === "string" ? c : c.text).trim() && !/NaN|undefined|null/.test(typeof c === "string" ? c : c.text));
+      for (const c of r) assert.ok(String(cellOf(c)).trim() && !/NaN|undefined|null/.test(cellOf(c)), JSON.stringify(r));
     }
   }
-  const [work, child, grow3, growBaby, perKg, shares, driA, driB, least, bmiTable, lbTable] = tables;
-  assert.deepEqual(work.rows.map((r) => r[2]), ["1.27", "1.375", "1.55", "1.725"]);
-  assert.equal(child.rows.length, 8);
-  assert.deepEqual(child.rows[0].slice(1), ["−447.51", "3.68", "13.01", "13.15"]);
-  assert.deepEqual(child.rows[4].slice(1), ["55.59", "−22.25", "8.43", "17.07"]);
-  assert.deepEqual(grow3.rows.map((r) => [r[1], r[2]]), [["20", "15"], ["15", "15"], ["25", "30"], ["20", "20"]]);
-  assert.deepEqual(growBaby.rows.map((r) => [r[1], r[2]]), [["200", "180"], ["50", "60"], ["20", "20"], ["20", "15"]]);
-  assert.deepEqual(perKg.rows.map((r) => [r[1], r[2]]), [["1.52", "1.52"], ["1", "1.2"], ["0.87", "1.05"], ["0.76", "0.95"], ["0.73 boys, 0.71 girls", "0.85"], ["0.66", "0.8"]]);
-  assert.deepEqual(shares.rows[2].slice(1), ["20 to 35%", "45 to 65%", "10 to 35%", "35%"]);
-  assert.equal(driA.rows.length, 10);
-  assert.deepEqual(driA.rows[6].slice(1), ["3.7 / 2.7", "1,500", "90 / 75", "1.2 / 1.1", "16 / 14", "900 / 700"]);
-  assert.deepEqual(driB.rows[7].slice(1), ["15", "2.4", "400", "8 / 18", "1,000", "150"]);
-  assert.deepEqual(driB.rows[0].slice(1), ["10", "0.4", "65", "0.27", "200", "110"]);
-  assert.equal(least.rows.length, NEEDS.length);
-  assert.equal(bmiTable.rows.length, 18);
-  assert.deepEqual(bmiTable.rows[8].map((c) => c.text ?? c), ["10", "14.38", "16.92", "19.79", "14.21", "17.16", "20.43"]);
-  assert.equal(lbTable.rows.length, 25);
-  assert.deepEqual(lbTable.rows[0].map((c) => c.text ?? c), ["0", "5.5", "7.3", "9.5", "5.3", "7.1", "9.3"]);
-  // On screen the same blocks draw as tables.
-  assert.match(blocksHtml(guide[0].blocks), /<table class="data ltd-table"><thead><tr><th scope="col">Adults \(18 and up\)<\/th>/);
-  assert.match(blocksHtml([{ t: "p", runs: "<x>" }, { t: "note", runs: [{ text: "a&b", b: true }] }]), /<p>&lt;x&gt;<\/p><p class="ltd-note"><b>a&amp;b<\/b><\/p>/);
+  const rows = (id) => guide.find((g) => g.id === id).blocks.filter((b) => b.t === "table").map((t) => t.rows.length);
+  assert.deepEqual(rows("energy"), [2, 4, 8, 4, 2, 4]);
+  assert.deepEqual(rows("weight"), [18, 25]);
+  assert.deepEqual(rows("vitamins"), [5, 10, 10]);
+  assert.deepEqual([rows("units"), rows("protein"), rows("fat"), rows("water"), rows("salt")], [[6], [6, 4], [4], [10], [10]]);
+  // Each need at a glance, and the six examples' finished lists (the same numbers the calculator gives).
+  const glance = guide.find((g) => g.id === "glance").blocks[0];
+  assert.deepEqual(glance.rows.map((r) => [cellOf(r[0]), r[1]]), NEEDS.map((n) => [n.name, n.rule]));
+  const [survive, healthy] = guide.find((g) => g.id === "answers").blocks.filter((b) => b.t === "table");
+  assert.deepEqual(survive.head, ["Each day", "The man", "The woman", "The boy", "The girl", "The toddler", "The baby"]);
+  assert.deepEqual(survive.rows[1].map(cellOf), ["Calories", "2,155 calories", "1,673 calories", "1,850 calories", "1,982 calories", "846 calories", "562 calories"]);
+  assert.deepEqual(healthy.rows[1].map(cellOf), ["Calories", "2,630 calories", "1,811 calories", "2,278 calories", "2,332 calories", "846 calories", "562 calories"]);
+  assert.deepEqual(survive.rows[3].map(cellOf), ["Protein, at most", "189 g", "146 g", "139 g", "149 g", "42 g", "No limit set"]);
+  assert.equal(survive.rows.length, NEEDS.length);
+  const cast = exampleCast();
+  cast.forEach((c, k) => NEEDS.forEach((n, r) => {
+    const row = c.plan.rows.find((x) => x.id === n.id);
+    if (row) assert.deepEqual([cellOf(survive.rows[r][k + 1]), cellOf(healthy.rows[r][k + 1])], [row.survive.main, row.healthy.main]);
+  }));
+  // On screen the same blocks draw as tables, and an example as a titled list.
+  assert.match(blocksHtml(guide[1].blocks), /<table class="data ltd-table"><thead><tr><th scope="col">Resting calories<\/th><th scope="col">Sum<\/th><\/tr><\/thead><tbody><tr><th scope="row">Men<\/th><td>10 × kg \+ 6\.25 × cm − 5 × age \+ 5<\/td><\/tr>/);
+  assert.match(blocksHtml(guide[1].blocks), /<div class="ltd-ex"><p class="ltd-ex-who">The man<\/p><ul><li>Resting calories: 10 × 77\.1 \+ 6\.25 × 175\.3 − 5 × 35 \+ 5 = 1,697\.<\/li>/);
+  assert.match(blocksHtml([{ t: "p", runs: "<x>" }, { t: "note", runs: [{ text: "a&b", b: true }] }, { t: "ul", items: ["<y>"] }]), /<p>&lt;x&gt;<\/p><p class="ltd-note"><b>a&amp;b<\/b><\/p><ul><li>&lt;y&gt;<\/li><\/ul>/);
 });
 
-test("the paper copy: formulas, every table, two worked examples, a worksheet and the sources", () => {
+test("six examples are worked under the steps, for every kind of work, and every sum checks out", () => {
+  const cast = exampleCast();
+  assert.deepEqual(cast.map((c) => [c.id, c.label, c.plan.kind, c.plan.baby]), [["man", "The man", "adult", false], ["woman", "The woman", "adult", false], ["boy", "The boy", "child", false], ["girl", "The girl", "child", false], ["toddler", "The toddler", "under3", false], ["baby", "The baby", "under3", true]]);
+  assert.deepEqual(cast.map((c) => c.about), ["35 years, 5 ft 9 in, 170 lb, moderate work", "30 years, 5 ft 4 in, 135 lb, light work", "10 years, 4 ft 7 in, 70 lb, heavy work", "15 years, 5 ft 3 in, 115 lb, moderate work", "1 year 6 months, 2 ft 8 in, 23 lb", "4 months, length not measured, 15 lb"]);
+  assert.equal(EXAMPLE_PEOPLE.length, 6);
+  assert.ok(cast[5].plan.lengthAssumed && cast.every((c) => c.plan.ok));
+  // Which examples each step shows: all six for calories, then one for each way the sum goes.
+  assert.deepEqual(Object.keys(EXAMPLES_IN), STEPS.slice(1).map((x) => x.id));
+  const guide = dietGuide();
+  for (const [id, who] of Object.entries(EXAMPLES_IN)) {
+    const shown = guide.find((g) => g.id === id).blocks.filter((b) => b.ex);
+    assert.deepEqual(shown.map((b) => b.lead), who.map((w) => cast.find((c) => c.id === w).label), id);
+    for (const b of shown) {
+      assert.equal(b.t, "p");
+      assert.deepEqual(b.runs, [{ text: `${b.lead}. `, b: true }, { text: b.lines.join(" ") }]);
+    }
+  }
+  assert.deepEqual(EXAMPLES_IN.energy, ["man", "woman", "boy", "girl", "toddler", "baby"]);
+  // Step 1 lists the six, with their pounds and inches turned into kilograms and centimeters.
+  const first = guide[0].blocks.find((b) => b.t === "table");
+  assert.deepEqual(first.rows[0].map(cellOf), ["The man: 35 years, 5 ft 9 in, 170 lb, moderate work", "170 lb × 0.4536 = 77.1 kg.", "5 × 12 + 9 = 69 in. 69 in × 2.54 = 175.3 cm."]);
+  assert.deepEqual(first.rows[5].map(cellOf), ["The baby: 4 months, length not measured, 15 lb", "15 lb × 0.4536 = 6.8 kg.", "None entered, so use the typical length at 4 months: 19.6 + 1.5 × 3 + 0.8 × 1 = 24.9 in. 24.9 in × 2.54 = 63.2 cm."]);
+  // Calories: light, moderate and heavy work for each grown-up and each child, not only the one picked.
+  assert.deepEqual(energyLinesEveryWork(man), [
+    "Resting calories: 10 × 77.1 + 6.25 × 175.3 − 5 × 35 + 5 = 1,697.", "To survive: 1,697 × 1.27 = 2,155 calories.",
+    "Healthy, light work: 1,697 × 1.375 = 2,333 calories.", "Healthy, moderate work: 1,697 × 1.55 = 2,630 calories.", "Healthy, heavy work: 1,697 × 1.725 = 2,927 calories.",
+  ]);
+  assert.deepEqual(energyLinesEveryWork({ ...man, work: "heavy" }), energyLinesEveryWork(man), "the same whichever work is picked");
+  assert.deepEqual(energyLinesEveryWork(woman).slice(0, 3), ["Resting calories: 10 × 61.2 + 6.25 × 162.6 − 5 × 30 − 161 = 1,317.", "To survive: 1,317 × 1.27 = 1,673 calories.", "Healthy, light work: 1,317 × 1.375 = 1,811 calories."]);
+  assert.deepEqual(energyLinesEveryWork(boy), [
+    "Not active (to survive): −447.51 + 3.68 × 10 + 13.01 × 139.7 + 13.15 × 31.8 + 25 for growing = 1,850 calories.",
+    "Healthy, light work: 19.12 + 3.68 × 10 + 8.62 × 139.7 + 20.28 × 31.8 + 25 for growing = 1,930 calories.",
+    "Healthy, moderate work: −388.19 + 3.68 × 10 + 12.66 × 139.7 + 20.46 × 31.8 + 25 for growing = 2,093 calories.",
+    "Healthy, heavy work: −671.75 + 3.68 × 10 + 15.38 × 139.7 + 23.25 × 31.8 + 25 for growing = 2,278 calories.",
+  ]);
+  assert.equal(energyLinesEveryWork(EXAMPLE_PEOPLE[3].input).length, 4);
+  assert.deepEqual(energyLinesEveryWork(toddler), linesOf(toddler, "energy"));
+  // Every sum in the method, examples and tables alike, worked again.
+  let sums = 0;
+  for (const g of guide) for (const b of g.blocks) {
+    const texts = b.ex ? b.lines : b.t === "table" ? b.rows.flat().map(cellOf) : [blockText(b)];
+    for (const t of texts) {
+      sums += checkSums(t);
+      assert.ok(!/NaN|undefined|null|Infinity|[{}]/.test(t), t);
+    }
+  }
+  assert.ok(sums > 75, `${sums} sums checked`);
+});
+
+// ---------- the paper copy ----------
+
+test("the paper copy: the nine steps with every table and example, three worksheets and the sources", () => {
   const blocks = dietBlocks();
   assert.deepEqual(blocks[0], { t: "part", text: "Diet: what a person needs each day" });
   assert.equal(blocks.filter((b) => b.t === "part").length, 1);
-  const h3 = blocks.filter((b) => b.t === "h3").map((b) => b.text);
-  assert.deepEqual(h3, ["Work it out by hand", "Calories", "Protein, fat and carbohydrate", "Water, salt, vitamins and minerals by age", "Healthy weight", "Example: a man of 35 years, 5 ft 9 in, 170 lb, moderate work", "Example: a baby girl of 4 months, 24.5 in long, 14 lb", "Worksheet, age 18 and up", "Sources"]);
-  assert.deepEqual(blocks.find((b) => b.t === "ol").items, FORMULAS);
-  assert.equal(EXAMPLES.length, 2);
+  assert.deepEqual(blocks.filter((b) => b.t === "h3").map((b) => b.text), [
+    ...STEPS.map((x, k) => `Step ${k + 1}. ${x.title}`), "Each need at a glance", "The six examples, finished",
+    "Worksheet: age 18 and up", "Worksheet: ages 3 to 17", "Worksheet: under 3", "Sources",
+  ]);
+  // Only the report's own block shapes: the screen-only parts of an example are dropped.
+  for (const b of blocks) {
+    assert.ok(["part", "h3", "p", "note", "ul", "table"].includes(b.t), b.t);
+    if (b.t === "p") assert.deepEqual(Object.keys(b), ["t", "runs"]);
+  }
+  const guide = dietGuide();
   const tables = blocks.filter((b) => b.t === "table");
-  assert.equal(tables.length, 11 + 2 + 1);
-  const example = tables.find((t) => t.head[0] === "Each day");
-  assert.deepEqual(example.rows[1], [{ text: "Calories", b: true }, "2,155 calories", "2,630 calories (Moderate work)"]);
-  assert.deepEqual(example.rows[0], [{ text: "Water", b: true }, "2.5 to 3 liters (10½ to 12½ cups)", "3.7 liters (15½ cups)"]);
-  const sheet = tables.find((t) => t.head[0] === "Step");
-  assert.equal(sheet.rows.length, 15);
-  assert.ok(sheet.rows.every((r) => r[1].includes("________")));
+  assert.equal(tables.length, guide.flatMap((g) => g.blocks).filter((b) => b.t === "table").length + 3);
+  assert.equal(blocks.filter((b) => b.t === "p").length, 1 + guide.flatMap((g) => g.blocks).filter((b) => b.t === "p").length);
+  // Three blank worksheets, one for each way the sums go, numbered by step.
+  const sheets = worksheets();
+  assert.deepEqual(sheets.map((w) => [w.title, w.rows.length]), [["Worksheet: age 18 and up", 16], ["Worksheet: ages 3 to 17", 13], ["Worksheet: under 3", 12]]);
+  sheets.forEach((w, k) => {
+    for (const r of w.rows) assert.equal(r.length, 3);
+    assert.ok(w.rows.filter((r) => r[2].includes("________")).length >= w.rows.length - 1);
+    const printed = tables[tables.length - 3 + k];
+    assert.deepEqual([printed.head, printed.rows], [["Step", "Sum", "Your numbers"], w.rows]);
+  });
+  const adult = sheets[0].rows.map((r) => r[1]).join("\n");
+  for (const bit of ["Pounds × 0.4536 = kilograms", "10 × kg + 6.25 × cm − 5 × age + 5 for a man, or − 161 instead of + 5 for a woman = resting calories", "Resting × 1.27 = calories to survive", "Resting × 1.375 (light work), 1.55 (moderate) or 1.725 (heavy) = healthy calories", "kg × 0.66 = protein to survive. kg × 0.8 = healthy protein", "Healthy calories × 0.35 ÷ 4 = the most protein", "Survival calories × 0.17 ÷ 9 = fat to survive", "Healthy calories × 0.65 ÷ 9 = the least fat with no carbohydrate", "× 18.5, and × 24.9 = healthy weight"]) assert.ok(adult.includes(bit), `missing: ${bit}`);
+  const child = sheets[1].rows.map((r) => r[1]).join("\n");
+  for (const bit of ["The not-active sum for the sex, plus growing = calories to survive", "Healthy calories × 0.30 ÷ 4 = the most protein (age 3: × 0.20)", "× 0.25 ÷ 9, and × 0.35 ÷ 9 = healthy fat (age 3: × 0.30 and × 0.40)", "First 10 kg × 100 + next 10 kg × 50 + the rest × 20 = water to survive, in mL (2,400 at most)"]) assert.ok(child.includes(bit), `missing: ${bit}`);
   const sources = blocks.filter((b) => b.t === "ul").pop();
   assert.equal(sources.items.length, DIET_SOURCES.length);
   assert.deepEqual(sources.items[0][0], { text: DIET_SOURCES[0][0], link: DIET_SOURCES[0][1] });
   const all = JSON.stringify(blocks);
   assert.ok(!/NaN|undefined|\{fat/.test(all));
-  assert.ok(all.includes("1,697 × 1.27 = 2,155 calories"), "the example shows its steps");
+  for (const bit of ["1,697 × 1.27 = 2,155 calories", "Healthy, heavy work: 1,697 × 1.725 = 2,927 calories.", "Women", "Girls, heavy work", "Under 3 months"]) assert.ok(all.includes(bit), `the paper has: ${bit}`);
 });
 
 test("the sources: each one linked once, and the date they were checked", () => {

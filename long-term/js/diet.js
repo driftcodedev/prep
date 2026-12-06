@@ -4,6 +4,12 @@
 // healthy weight for the height, and every step written out with the person's own numbers, so it
 // can be redone on paper. Words, tables and sources are in data/diet.js.
 //
+// Below that, always on the page and the same whatever is typed: "Every calculation, by hand"
+// (dietGuide()), the whole method in nine numbered steps, with every formula for men and women, for
+// each kind of work and for every age, and six example people worked under the steps. Brett's rule
+// (Dec 5, 2026): no by-hand sum may sit behind a choice in the form, because with the grid down
+// there is no form. Keep it all open, and keep it in the paper copy.
+//
 // dietPlan() and the HTML helpers are pure, so the tests run them in Node; createDiet() wires up
 // the form in the browser. dietBlocks() gives the paper copy.
 //
@@ -20,7 +26,8 @@
 import {
   DIET_PAGE, DIET_CHECKED, LIMITS, WORK, ENERGY, PROTEIN_PER_KG, SHARES, KCAL_PER_G, SURVIVE_FAT_SHARE,
   CARB_G, BABY_FAT_G, BABY_CARB_G, WATER, SALT, STAGES, DRI, IU_PER_MCG_D, SURVIVE, GROUPS, NEEDS,
-  ADULT_BMI, BMI_FOR_AGE, KG_FOR_AGE, LB_PER_KG, DIET_SOURCES, DIET_PEOPLE, BABY_LENGTH,
+  ADULT_BMI, BMI_FOR_AGE, KG_FOR_AGE, LB_PER_KG, DIET_SOURCES, DIET_PEOPLE, BABY_LENGTH, STEPS,
+  EXAMPLE_PEOPLE, EXAMPLES_IN,
 } from "../data/diet.js";
 import { esc, niceDate } from "./geo.js";
 
@@ -353,67 +360,97 @@ export function needRows(plan, page = DIET_PAGE) {
   return rows;
 }
 
-// ---------- the steps, with the person's own numbers ----------
+// ---------- the steps, with a person's own numbers ----------
 
 const signed = (c) => `${c < 0 ? "−" : "+"} ${fmt(Math.abs(c))}`;
 const eqText = (row, age, cm, kg, growth) => `${fmt(row[0])} ${signed(row[1])} × ${fmt(age)} ${signed(row[2])} × ${fmt(cm)} ${signed(row[3])} × ${fmt(kg)} + ${fmt(growth)} for growing`;
+// The same sum with the words left in, for the method: "−447.51 + 3.68 × age + 13.01 × cm + 13.15 × kg".
+const eqWords = (row) => `${fmt(row[0])} ${signed(row[1])} × age ${signed(row[2])} × cm ${signed(row[3])} × kg`;
 const asShare = (pct) => (pct / 100).toFixed(2);
+const restingWords = (sex, eq = ENERGY.adult) => `${eq.kg} × kg + ${eq.cm} × cm − ${eq.age} × age ${sex === "male" ? `+ ${eq.male}` : `− ${Math.abs(eq.female)}`}`;
 
-// [{ title, lines }]: the same sums the calculator did, in the order you'd do them on paper.
-export function byHandSections(plan) {
-  if (!plan.ok) return [];
-  const { sex, lb, kg, cm, inches, energy, protein, fat, carb, water, sodium, thiamin, niacin, weight, baby } = plan;
-  const out = [];
-
-  // Calories
-  const cal = [`Weight: ${fmt(lb)} lb × ${ENERGY.kgPerLb} = ${fmt(kg)} kg.`];
-  if (plan.lengthAssumed) cal.push(`Length: none entered, so the typical length at ${plan.months === 0 ? "birth" : plural(plan.months, "month", "months")} is used: about ${fmt(inches)} in × ${ENERGY.cmPerIn} = ${fmt(cm)} cm.`);
-  else cal.push(`${baby ? "Length" : "Height"}: ${fmt(inches)} in × ${ENERGY.cmPerIn} = ${fmt(cm)} cm.`);
-  if (plan.kind === "adult") {
-    cal.push(`Resting calories: 10 × ${fmt(kg)} + 6.25 × ${fmt(cm)} − 5 × ${plan.years} ${sex === "male" ? "+ 5" : "− 161"} = ${fmt(energy.resting)}.`);
-    cal.push(`To survive: ${fmt(energy.resting)} × ${ENERGY.surviveFactor} = ${fmt(energy.survive)} calories.`);
-    cal.push(`Healthy, ${plan.work.name.toLowerCase()} work: ${fmt(energy.resting)} × ${energy.factor} = ${fmt(energy.healthy)} calories.`);
-  } else if (plan.kind === "child") {
-    cal.push(`Not active: ${eqText(energy.rowInactive, plan.years, cm, kg, energy.growth)} = ${fmt(energy.inactive)} calories.`);
-    cal.push(`Healthy, ${plan.work.name.toLowerCase()} work: ${eqText(energy.rowHealthy, plan.years, cm, kg, energy.growth)} = ${fmt(energy.healthy)} calories.`);
-    cal.push(energy.inactive > energy.healthy
-      ? `To survive: the not-active sum came out higher, so use the healthy figure, ${fmt(energy.survive)} calories.`
-      : `To survive: the not-active figure, ${fmt(energy.survive)} calories.`);
-  } else {
-    cal.push(`Age in years: ${plan.months} months ÷ 12 = ${fmt(energy.ageYears)}.`);
-    cal.push(`Calories: ${eqText(energy.row, energy.ageYears, cm, kg, energy.growth)} = ${fmt(energy.healthy)}. One figure for both columns.`);
+// A baby's typical length as a sum: "19.6 + 1.5 × 3 + 0.8 × 1".
+function typicalLengthSum(months, table = BABY_LENGTH) {
+  const parts = [fmt(table.birthIn)];
+  let from = 0;
+  for (const [to, gain] of table.gains) {
+    const n = within(months - from, 0, to - from);
+    if (n > 0) parts.push(`${fmt(gain)} × ${fmt(n)}`);
+    from = to;
   }
-  out.push({ title: "Calories", lines: cal });
+  return parts.join(" + ");
+}
 
-  // Protein, fat and carbohydrate
-  const mac = [];
-  if (protein.survive === protein.healthy) mac.push(`Protein: ${fmt(kg)} kg × ${protein.perKgHealthy} = ${fmt(protein.healthy)} g.`);
-  else mac.push(`Protein to survive: ${fmt(kg)} kg × ${protein.perKgSurvive} = ${fmt(protein.survive)} g. Healthy: ${fmt(kg)} × ${protein.perKgHealthy} = ${fmt(protein.healthy)} g.`);
+const workWord = (p) => p.work.name.toLowerCase();
+const calorieLine = {
+  resting: (p) => `Resting calories: ${ENERGY.adult.kg} × ${fmt(p.kg)} + ${ENERGY.adult.cm} × ${fmt(p.cm)} − ${ENERGY.adult.age} × ${p.years} ${p.sex === "male" ? `+ ${ENERGY.adult.male}` : `− ${Math.abs(ENERGY.adult.female)}`} = ${fmt(p.energy.resting)}.`,
+  survive: (p) => `To survive: ${fmt(p.energy.resting)} × ${ENERGY.surviveFactor} = ${fmt(p.energy.survive)} calories.`,
+  healthy: (p) => (p.kind === "adult"
+    ? `Healthy, ${workWord(p)} work: ${fmt(p.energy.resting)} × ${p.energy.factor} = ${fmt(p.energy.healthy)} calories.`
+    : `Healthy, ${workWord(p)} work: ${eqText(p.energy.rowHealthy, p.years, p.cm, p.kg, p.energy.growth)} = ${fmt(p.energy.healthy)} calories.`),
+  inactive: (p) => `Not active: ${eqText(p.energy.rowInactive, p.years, p.cm, p.kg, p.energy.growth)} = ${fmt(p.energy.inactive)} calories.`,
+};
+
+// One person's sums for every step: { units: [lines], energy: [...], ... }, keyed like STEPS.
+function stepLines(plan) {
+  const { sex, lb, kg, cm, inches, input, energy, protein, fat, carb, water, sodium, thiamin, niacin, weight, baby } = plan;
+  const L = {};
+
+  L.units = [`Weight: ${fmt(lb)} lb × ${ENERGY.kgPerLb} = ${fmt(kg)} kg.`];
+  if (plan.lengthAssumed) {
+    L.units.push(plan.months === 0
+      ? `Length: none entered, so use the typical length at birth, ${fmt(inches)} in. ${fmt(inches)} in × ${ENERGY.cmPerIn} = ${fmt(cm)} cm.`
+      : `Length: none entered, so use the typical length at ${plural(plan.months, "month", "months")}: ${typicalLengthSum(plan.months)} = ${fmt(inches)} in. ${fmt(inches)} in × ${ENERGY.cmPerIn} = ${fmt(cm)} cm.`);
+  } else {
+    const ft = input.ft || 0, inch = input.inch || 0;
+    const toInches = ft && inch ? `${ft} × 12 + ${fmt(inch)} = ${fmt(inches)} in. ` : ft ? `${ft} × 12 = ${fmt(inches)} in. ` : "";
+    L.units.push(`${baby ? "Length" : "Height"}: ${toInches}${fmt(inches)} in × ${ENERGY.cmPerIn} = ${fmt(cm)} cm.`);
+  }
+
+  if (plan.kind === "adult") L.energy = [calorieLine.resting(plan), calorieLine.survive(plan), calorieLine.healthy(plan)];
+  else if (plan.kind === "child") {
+    L.energy = [calorieLine.inactive(plan), calorieLine.healthy(plan), energy.inactive > energy.healthy
+      ? `To survive: the not-active sum came out higher, so use the healthy figure, ${fmt(energy.survive)} calories.`
+      : `To survive: the not-active figure, ${fmt(energy.survive)} calories.`];
+  } else {
+    L.energy = [`Age in years: ${plan.months} months ÷ 12 = ${fmt(energy.ageYears)}.`, `Calories: ${eqText(energy.row, energy.ageYears, cm, kg, energy.growth)} = ${fmt(energy.healthy)}. One figure for both columns.`];
+  }
+
+  L.protein = [protein.survive === protein.healthy
+    ? `Protein: ${fmt(kg)} kg × ${protein.perKgHealthy} = ${fmt(protein.healthy)} g.`
+    : `Protein to survive: ${fmt(kg)} kg × ${protein.perKgSurvive} = ${fmt(protein.survive)} g. Healthy: ${fmt(kg)} × ${protein.perKgHealthy} = ${fmt(protein.healthy)} g.`];
   if (protein.top) {
     const s = asShare(protein.top.pct);
-    mac.push(energy.survive === energy.healthy
+    L.protein.push(energy.survive === energy.healthy
       ? `Most protein: ${fmt(energy.healthy)} × ${s} ÷ 4 = ${fmt(protein.top.healthy)} g.`
       : `Most protein: ${fmt(energy.survive)} × ${s} ÷ 4 = ${fmt(protein.top.survive)} g on survival calories, ${fmt(energy.healthy)} × ${s} ÷ 4 = ${fmt(protein.top.healthy)} g on healthy calories.`);
-  }
-  if (fat.table) {
-    mac.push(`Fat and carbohydrate: read from the table for the age: ${fmt(fat.table)} g of fat and ${fmt(carb.table)} g of carbohydrate, the same for every baby.`);
   } else {
-    mac.push(`Fat to survive: ${fmt(energy.survive)} × ${asShare(SURVIVE_FAT_SHARE)} ÷ 9 = ${fmt(fat.survive)} g. Healthy: ${fmt(energy.healthy)} × ${asShare(fat.pct[0])} ÷ 9 = ${fmt(fat.healthy[0])} g, up to ${fmt(energy.healthy)} × ${asShare(fat.pct[1])} ÷ 9 = ${fmt(fat.healthy[1])} g.`);
-    mac.push(`Fat with no carbohydrate at all: ${fmt(energy.healthy)} × ${asShare(fat.floorPct)} ÷ 9 = at least ${fmt(fat.floor)} g.`);
-    mac.push(`Carbohydrate, healthy: ${carb.least} g or more. ${fmt(energy.healthy)} × ${asShare(carb.pct[0])} ÷ 4 = ${fmt(carb.range[0])} g, up to ${fmt(energy.healthy)} × ${asShare(carb.pct[1])} ÷ 4 = ${fmt(carb.range[1])} g.`);
+    L.protein.push("Most protein: no limit is set under 1 year. Breast milk or formula sets the amount.");
   }
-  out.push({ title: "Protein, fat and carbohydrate", lines: mac });
 
-  // Water and salt
-  const wat = [];
-  if (baby) {
-    wat.push(`Water: ${liters(water.healthyL)} from the table for the age (× ${WATER.flOzPerL} = ${flOzText(water.healthyL)}), ${plan.age < 0.5 ? "all as breast milk or formula" : "from breast milk or formula, other drinks and food"}.`);
-    wat.push(`Salt: ${fmt(sodium.healthy)} mg of sodium from the table, from breast milk or formula. Add none.`);
+  if (fat.table) {
+    L.fat = [`Fat: ${fmt(fat.table)} g a day, read from the table for the age. The same for every baby.`];
+    L.carb = [`Carbohydrate: ${fmt(carb.table)} g a day, read from the table for the age. The same for every baby.`];
   } else {
+    L.fat = [
+      `Fat to survive: ${fmt(energy.survive)} × ${asShare(SURVIVE_FAT_SHARE)} ÷ 9 = ${fmt(fat.survive)} g. Healthy: ${fmt(energy.healthy)} × ${asShare(fat.pct[0])} ÷ 9 = ${fmt(fat.healthy[0])} g, up to ${fmt(energy.healthy)} × ${asShare(fat.pct[1])} ÷ 9 = ${fmt(fat.healthy[1])} g.`,
+      `Fat with no carbohydrate at all: ${fmt(energy.healthy)} × ${asShare(fat.floorPct)} ÷ 9 = at least ${fmt(fat.floor)} g.`,
+    ];
+    L.carb = [
+      "Carbohydrate to survive: none, if protein and fat fill the calories.",
+      `Carbohydrate, healthy: ${carb.least} g or more. ${fmt(energy.healthy)} × ${asShare(carb.pct[0])} ÷ 4 = ${fmt(carb.range[0])} g, up to ${fmt(energy.healthy)} × ${asShare(carb.pct[1])} ÷ 4 = ${fmt(carb.range[1])} g.`,
+    ];
+  }
+
+  if (baby) {
+    L.water = [`Water: ${liters(water.healthyL)} from the table for the age (× ${WATER.flOzPerL} = ${flOzText(water.healthyL)}), ${plan.age < 0.5 ? "all as breast milk or formula" : "from breast milk or formula, other drinks and food"}.`];
+    L.salt = [`Salt: ${fmt(sodium.healthy)} mg of sodium from the table, from breast milk or formula. Add none.`];
+  } else {
+    L.water = [];
     if (water.flat) {
       const [lo, hi] = WATER.surviveAdultL;
       const held = water.surviveL[1] < hi ? ` No more than the healthy figure, so ${fmt(water.surviveL[0])} to ${fmt(water.surviveL[1])}.` : "";
-      wat.push(`Water to survive: ${fmt(lo)} to ${liters(hi)} for any adult.${held} In cups: × ${WATER.cupsPerL} = ${halves(water.surviveL[0] * WATER.cupsPerL)} to ${halves(water.surviveL[1] * WATER.cupsPerL)}.`);
+      L.water.push(`Water to survive: ${fmt(lo)} to ${liters(hi)} for any adult.${held} In cups: × ${WATER.cupsPerL} = ${halves(water.surviveL[0] * WATER.cupsPerL)} to ${halves(water.surviveL[1] * WATER.cupsPerL)}.`);
     } else {
       const f = water.fluid;
       const sum = f.steps.map(([part, per]) => `${fmt(part)} kg × ${per}`).join(" + ");
@@ -421,66 +458,68 @@ export function byHandSections(plan) {
       if (f.sum > f.ml) line += `, held to the most the rule allows, ${fmt(f.ml)} mL`;
       line += `, or ${liters(water.byRuleL)}`;
       if (water.byRuleL > water.surviveL) line += `. That's over the healthy figure, so use ${liters(water.surviveL)}`;
-      wat.push(`${line}. In cups: × ${WATER.cupsPerL} = ${halves(water.surviveL * WATER.cupsPerL)}.`);
+      L.water.push(`${line}. In cups: × ${WATER.cupsPerL} = ${halves(water.surviveL * WATER.cupsPerL)}.`);
     }
-    wat.push(`Healthy water: ${liters(water.healthyL)} from the table for the age × ${WATER.cupsPerL} = ${cupsText(water.healthyL)}.`);
-    wat.push(sodium.survive
+    L.water.push(`Healthy water: ${liters(water.healthyL)} from the table for the age × ${WATER.cupsPerL} = ${cupsText(water.healthyL)}.`);
+    L.salt = [sodium.survive
       ? `Salt to survive: ${fmt(sodium.survive)} mg of sodium ÷ ${fmt(SALT.mgPerTsp)} = ${tspText(sodium.survive)}. Healthy: ${fmt(sodium.healthy)} ÷ ${fmt(SALT.mgPerTsp)} = ${tspText(sodium.healthy)}.`
-      : `Salt, healthy: ${fmt(sodium.healthy)} mg of sodium from the table ÷ ${fmt(SALT.mgPerTsp)} = ${tspText(sodium.healthy)}.`);
+      : `Salt, healthy: ${fmt(sodium.healthy)} mg of sodium from the table ÷ ${fmt(SALT.mgPerTsp)} = ${tspText(sodium.healthy)}. No survival figure is set for a child.`];
   }
-  out.push({ title: "Water and salt", lines: wat });
 
-  // Vitamins and minerals
-  const vit = [];
-  if (!baby) {
+  if (baby) L.vitamins = ["Every vitamin and mineral is read from the table for the age."];
+  else {
     const capNote = (v) => (v.byRule > v.survive ? ` That's over the healthy figure, so use ${fmt(v.survive)} mg.` : "");
-    vit.push(`Thiamine to survive: ${fmt(energy.survive)} ÷ 1,000 × ${SURVIVE.thiaminPer1000} = ${fmt(thiamin.byRule)} mg.${capNote(thiamin)}`);
-    vit.push(`Niacin to survive: ${fmt(energy.survive)} ÷ 1,000 × ${SURVIVE.niacinPer1000} = ${fmt(niacin.byRule)} mg.${capNote(niacin)}`);
-    vit.push(`Vitamin C to survive is ${SURVIVE.vitCMg} mg and iodine more than ${SURVIVE.iodineMcg} mcg, whatever the size. The healthy amounts are read from the table for the age.`);
-  } else {
-    vit.push("Every vitamin and mineral is read from the table for the age.");
+    L.vitamins = [
+      `Thiamine to survive: ${fmt(energy.survive)} ÷ 1,000 × ${SURVIVE.thiaminPer1000} = ${fmt(thiamin.byRule)} mg.${capNote(thiamin)}`,
+      `Niacin to survive: ${fmt(energy.survive)} ÷ 1,000 × ${SURVIVE.niacinPer1000} = ${fmt(niacin.byRule)} mg.${capNote(niacin)}`,
+      `Vitamin C to survive is ${SURVIVE.vitCMg} mg and iodine more than ${SURVIVE.iodineMcg} mcg, whatever the size. The healthy amounts are read from the table for the age.`,
+    ];
   }
-  out.push({ title: "Vitamins and minerals", lines: vit });
 
-  // Healthy weight
-  const w = [];
   if (weight.kind === "baby") {
-    w.push(`Read the weight table at ${plural(weight.months, "month", "months")}, ${sex === "male" ? "boys" : "girls"}: ${fmt(weight.kg[0])} to ${fmt(weight.kg[2])} kg, typical ${fmt(weight.kg[1])}.`);
-    w.push(`In pounds (× ${LB_PER_KG}): ${fmt(weight.lo)} to ${fmt(weight.hi)} lb, typical ${fmt(weight.mid)}.`);
+    L.weight = [
+      `Read the weight table at ${plural(weight.months, "month", "months")}, ${sex === "male" ? "boys" : "girls"}: ${fmt(weight.kg[0])} to ${fmt(weight.kg[2])} kg, typical ${fmt(weight.kg[1])}.`,
+      `In pounds (× ${LB_PER_KG}): ${fmt(weight.lo)} to ${fmt(weight.hi)} lb, typical ${fmt(weight.mid)}.`,
+    ];
   } else {
-    w.push(`Height times itself: ${fmt(inches)} × ${fmt(inches)} = ${fmt(weight.sq)}.`);
-    if (weight.kind === "child") w.push(`Healthy BMI for a ${sex === "male" ? "boy" : "girl"} of ${plan.years} (table): ${weight.bmiLow} to ${weight.bmiHigh}, typical ${weight.bmiMid}.`);
-    w.push(`Low end: ${weight.bmiLow} × ${fmt(weight.sq)} ÷ 703 = ${fmt(weight.lo)} lb. High end: ${weight.bmiHigh} × ${fmt(weight.sq)} ÷ 703 = ${fmt(weight.hi)} lb.`);
-    w.push(weight.kind === "child"
+    L.weight = [`Height times itself: ${fmt(inches)} × ${fmt(inches)} = ${fmt(weight.sq)}.`];
+    if (weight.kind === "child") L.weight.push(`Healthy BMI for a ${sex === "male" ? "boy" : "girl"} of ${plan.years} (table): ${weight.bmiLow} to ${weight.bmiHigh}, typical ${weight.bmiMid}.`);
+    L.weight.push(`Low end: ${weight.bmiLow} × ${fmt(weight.sq)} ÷ 703 = ${fmt(weight.lo)} lb. High end: ${weight.bmiHigh} × ${fmt(weight.sq)} ÷ 703 = ${fmt(weight.hi)} lb.`);
+    L.weight.push(weight.kind === "child"
       ? `Typical: ${weight.bmiMid} × ${fmt(weight.sq)} ÷ 703 = ${fmt(weight.mid)} lb.`
       : `Middle: (${fmt(weight.lo)} + ${fmt(weight.hi)}) ÷ 2 = ${fmt(weight.mid)} lb.`);
-    w.push(`BMI now: 703 × ${fmt(lb)} ÷ ${fmt(weight.sq)} = ${fmt(weight.bmi, 1)}.`);
+    L.weight.push(`BMI now: 703 × ${fmt(lb)} ÷ ${fmt(weight.sq)} = ${fmt(weight.bmi, 1)}.`);
   }
-  out.push({ title: "Healthy weight", lines: w });
-  return out;
+  return L;
 }
 
-// ---------- the formulas and tables, for the screen and the paper copy ----------
-// Blocks use the report's shapes (js/report.js): { t: "p" | "note", runs }, { t: "ol", items },
-// { t: "table", head, rows, widths, size }. runs: a string, or [{ text, b }].
+// [{ id, n, title, lines }]: one person's sums, step by step, numbered like the full method.
+export function byHandSections(plan) {
+  if (!plan.ok) return [];
+  const L = stepLines(plan);
+  return STEPS.map((s, i) => ({ id: s.id, n: i + 1, title: s.title, lines: L[s.id] }));
+}
+
+// For the examples in the full method: the calories for every kind of work, not only the one picked.
+export function energyLinesEveryWork(input) {
+  const plans = WORK.map((w) => dietPlan({ ...input, work: w.id }));
+  const p = plans[0];
+  if (p.kind === "under3") return stepLines(p).energy;
+  if (p.kind === "adult") return [calorieLine.resting(p), calorieLine.survive(p), ...plans.map(calorieLine.healthy)];
+  return [calorieLine.inactive(p).replace("Not active:", "Not active (to survive):"), ...plans.map(calorieLine.healthy)];
+}
+
+// ---------- the full method, for the screen and the paper copy ----------
+// Every formula for every case (men and women, each kind of work, every age), in the order of STEPS,
+// with the six example people worked under each step. Blocks use the report's shapes (js/report.js):
+// { t: "p" | "note", runs }, { t: "table", head, rows, widths, size }. runs: a string, or
+// [{ text, b }]. An example is a "p" block that also carries { ex: true, lead, lines } so the screen
+// can set it apart and list its lines; the paper copy prints its runs.
 
 const factorOf = (id) => WORK.find((w) => w.id === id).factor;
-
-export const FORMULAS = [
-  [{ text: "Kilograms = pounds × 0.4536. Centimeters = inches × 2.54.", b: true }, { text: " Every formula below uses these." }],
-  [{ text: "Resting calories, age 18 and up = 10 × kg + 6.25 × cm − 5 × age,", b: true }, { text: " then + 5 for a man or −\u00a0161 for a woman." }],
-  [{ text: `Calories to survive = resting × ${ENERGY.surviveFactor}.`, b: true }, { text: ` Healthy calories = resting × ${factorOf("light")} for light work, ${factorOf("moderate")} for moderate, ${factorOf("heavy")} for heavy.` }],
-  [{ text: "Ages 3 to 17: calories = start + age × its number + cm × its number + kg × its number + growing,", b: true }, { text: " all from the children's table. The not-active row is the survival figure; the row for the work is the healthy one." }],
-  [{ text: "Under 3: boys −716.45 − 1 × age + 17.82 × cm + 15.06 × kg; girls −69.15 + 80 × age + 2.65 × cm + 54.15 × kg,", b: true }, { text: " with age in years (months ÷ 12), then add for growing from the table. One figure for both columns." }],
-  [{ text: "Protein (grams) = kg × the number for the age.", b: true }, { text: " Adults: 0.66 to survive, 0.8 healthy. The most protein = calories × 0.35 ÷ 4 (0.30 for ages 4 to 18, 0.20 for ages 1 to 3)." }],
-  [{ text: `Fat (grams) to survive = survival calories × ${asShare(SURVIVE_FAT_SHARE)} ÷ 9.`, b: true }, { text: " Healthy = healthy calories × 0.20 ÷ 9, up to × 0.35 ÷ 9 (children's shares are in the table). Eating only meat and fish: fat is at least calories × 0.65 ÷ 9, or protein goes past its limit." }],
-  [{ text: `Carbohydrate: none needed to survive if protein and fat fill the calories. Healthy: ${CARB_G} g or more,`, b: true }, { text: " and calories × 0.45 ÷ 4 up to × 0.65 ÷ 4." }],
-  [{ text: "Water to survive: adults 2.5 to 3 liters. Ages 1 to 18, by weight: 100 mL for each of the first 10 kg, 50 mL for each of the next 10, 20 mL for each kg after that, and no more than 2,400 mL.", b: true }, { text: ` Healthy water is in the table. 1 liter = ${WATER.cupsPerL} cups.` }],
-  [{ text: `Thiamine (mg) to survive = survival calories ÷ 1,000 × ${SURVIVE.thiaminPer1000}. Niacin (mg) = survival calories ÷ 1,000 × ${SURVIVE.niacinPer1000}.`, b: true }, { text: " Neither goes above the healthy amount in the table." }],
-  [{ text: `Teaspoons of salt = milligrams of sodium ÷ ${fmt(SALT.mgPerTsp)}.`, b: true }, { text: ` Adults need about ${SALT.surviveAdultMg} mg to survive: about ¼ teaspoon.` }],
-  [{ text: `Healthy weight, age 20 and up: inches × inches ÷ 703, then × ${ADULT_BMI.low} for the low end and × ${ADULT_BMI.high} for the high end.`, b: true }, { text: " BMI = 703 × pounds ÷ inches ÷ inches. Ages 2 to 19: the same sum with the low and high BMI for the age from the table. Under 2: read the weight table." }],
-];
-
+const bold = (text) => ({ text, b: true });
+const lead = (strong, text = "") => ({ t: "p", runs: text ? [bold(strong), { text: ` ${text}` }] : [bold(strong)] });
+const para = (text) => ({ t: "p", runs: text });
 const stageCell = (key, i) => {
   const d = DRI[key];
   if (i < 4) return fmt(d.young[i]);
@@ -489,66 +528,143 @@ const stageCell = (key, i) => {
 };
 const perKgText = (v) => (v === null ? "" : typeof v === "object" ? `${v.male} boys, ${v.female} girls` : String(v));
 const growthLabels = { child: ["3 years", "4 to 8 years", "9 to 13 years", "14 to 18 years"], toddler: ["Under 3 months", "3 to 5 months", "6 to 11 months", "1 and 2 years"] };
-const bold = (text) => ({ text, b: true });
 
-// The guide: one section per table group. Each: { id, title, blocks }.
+// The six example people with their plans: [{ id, label, input, plan, about }].
+export function exampleCast(list = EXAMPLE_PEOPLE) {
+  return list.map((e) => {
+    const plan = dietPlan(e.input);
+    const size = plan.baby && plan.lengthAssumed ? "length not measured" : plan.baby ? `${fmt(plan.inches)} in long` : heightText(plan.inches);
+    return { ...e, plan, about: `${ageText(plan)}, ${size}, ${fmt(plan.lb)} lb${plan.under3 ? "" : `, ${workWord(plan)} work`}` };
+  });
+}
+
+// The method: [{ id, n, title, blocks }], the nine numbered steps and then two tables with no number
+// (each need at a glance, and the six examples' finished lists).
 export function dietGuide() {
-  const eqRow = (label, row) => [bold(label), fmt(row[0]), fmt(row[1]), fmt(row[2]), fmt(row[3])];
+  const cast = exampleCast();
+  const lines = Object.fromEntries(cast.map((c) => [c.id, stepLines(c.plan)]));
+  const examples = (stepId) => EXAMPLES_IN[stepId].map((id) => {
+    const c = cast.find((x) => x.id === id);
+    const ls = stepId === "energy" ? energyLinesEveryWork(c.input) : lines[id][stepId];
+    return { t: "p", ex: true, lead: c.label, lines: ls, runs: [bold(`${c.label}. `), { text: ls.join(" ") }] };
+  });
+  const table = (head, rows, widths, size = "s") => ({ t: "table", head, rows, widths, size });
+  const dTable = (keys, heads) => table(["Age", ...heads], STAGES.map((s, i) => [bold(s.label), ...keys.map((k) => stageCell(k, i))]), [86, ...keys.map(() => "*")]);
+  const lb = (kg) => fmt(r1(kg * LB_PER_KG), 1);
+  const [g3, g6] = BABY_LENGTH.gains;
+  const gRest = BABY_LENGTH.gains[2];
   const childRows = [];
   for (const [sex, word] of [["male", "Boys"], ["female", "Girls"]]) {
-    childRows.push(eqRow(`${word}, not active (to survive)`, ENERGY.child[sex].inactive));
-    for (const w of WORK) childRows.push(eqRow(`${word}, ${w.name.toLowerCase()} work`, ENERGY.child[sex][w.child]));
+    childRows.push([bold(`${word}, not active (to survive)`), eqWords(ENERGY.child[sex].inactive)]);
+    for (const w of WORK) childRows.push([bold(`${word}, ${w.name.toLowerCase()} work`), eqWords(ENERGY.child[sex][w.child])]);
   }
-  const dTable = (keys, heads) => ({
-    t: "table",
-    head: ["Age", ...heads],
-    rows: STAGES.map((s, i) => [bold(s.label), ...keys.map((k) => stageCell(k, i))]),
-    widths: [86, ...keys.map(() => "*")],
-    size: "s",
-  });
-  const lb = (kg) => fmt(r1(kg * LB_PER_KG), 1);
+  const shareRows = (fn, babies) => [[bold("Under 1 year"), ...babies], ...SHARES.map((s) => [bold(s.label), ...fn(s)])];
+  const top = SURVIVE_FAT_SHARE;
+
+  const blocks = {
+    units: [
+      lead(`Kilograms = pounds × ${ENERGY.kgPerLb}. Centimeters = inches × ${ENERGY.cmPerIn}.`, "Height in inches = feet × 12, plus the inches left over."),
+      para(DIET_PAGE.roundingNote),
+      lead("A baby's length, if it can't be measured:", `${BABY_LENGTH.birthIn} in at birth, plus ${g3[1]} in for each month up to ${g3[0]}, ${g6[1]} in for each month from ${g3[0]} to ${g6[0]}, and ${gRest[1]} in for each month after that.`),
+      para("Six made-up people are worked through under every step, one for each way the sums go:"),
+      table(["The six examples", "Kilograms", "Centimeters"], cast.map((c) => [bold(`${c.label}: ${c.about}`), lines[c.id].units[0].replace(/^Weight: /, ""), lines[c.id].units[1].replace(/^(Height|Length): /, "").replace(/^n/, "N")]), [150, 130, "*"]),
+    ],
+    energy: [
+      lead("Age 18 and up.", "First the resting calories, then multiply."),
+      table(["Resting calories", "Sum"], [[bold("Men"), restingWords("male")], [bold("Women"), restingWords("female")]], [100, "*"]),
+      table(["Then, for", "Resting calories ×", "What it means"], [[bold("To survive"), String(ENERGY.surviveFactor), "Resting and moving about a little: no work, no cooking. Not safe for long."], ...WORK.map((w) => [bold(`Healthy, ${w.name.toLowerCase()} work`), String(w.factor), w.hint])], [130, 90, "*"]),
+      ...examples("energy").slice(0, 2),
+      lead("Ages 3 to 17.", "Work the sum for the child's sex and work, then add the calories for growing. The not-active sum is the survival figure. If it comes out higher than the work sum, use the work sum for both. Age is in whole years."),
+      table(["Ages 3 to 17", "Sum, before growing"], childRows, [170, "*"]),
+      table(["Then add for growing", "Boys", "Girls"], ENERGY.childGrowth.map((g, i) => [bold(growthLabels.child[i]), String(g[1]), String(g[2])]), [170, "*", "*"]),
+      ...examples("energy").slice(2, 4),
+      lead("Under 3 years.", "One sum whatever the child does, used in both columns. Age in years = months ÷ 12."),
+      table(["Under 3", "Sum, before growing"], [[bold("Boys"), eqWords(ENERGY.toddler.male)], [bold("Girls"), eqWords(ENERGY.toddler.female)]], [100, "*"]),
+      table(["Then add for growing", "Boys", "Girls"], ENERGY.toddlerGrowth.map((g, i) => [bold(growthLabels.toddler[i]), String(g[1]), String(g[2])]), [170, "*", "*"]),
+      ...examples("energy").slice(4),
+    ],
+    protein: [
+      lead("Grams of protein = kilograms × the number for the age.", "To survive is the average need, enough for half of people. Healthy is enough for nearly everyone."),
+      table(["Age", "To survive, g per kg", "Healthy, g per kg"], PROTEIN_PER_KG.map((p) => [bold(p.label), perKgText(p.survive === null ? p.healthy : p.survive), String(p.healthy)]), [110, "*", "*"]),
+      lead("The most protein in a day = calories × the share ÷ 4.", "Work it on the survival calories and again on the healthy calories. Past it comes rabbit starvation: nausea, diarrhea and, if it goes on, death."),
+      table(["Age", "The most protein, grams"], shareRows((s) => [`calories × ${asShare(s.protein[1])} ÷ 4`], ["No limit set. Breast milk or formula sets the amount."]), [110, "*"]),
+      ...examples("protein"),
+    ],
+    fat: [
+      lead(`To survive, from age 1 = survival calories × ${asShare(top)} ÷ 9.`, "Relief rations are planned to this share."),
+      lead("Healthy = healthy calories × the low share ÷ 9, up to × the high share ÷ 9."),
+      table(["Age", "Healthy fat, grams", "With no carbohydrate, at least"], shareRows((s) => [`calories × ${asShare(s.fat[0])} ÷ 9, up to calories × ${asShare(s.fat[1])} ÷ 9`, `calories × ${asShare(100 - s.protein[1])} ÷ 9`], [`${BABY_FAT_G[0]} g a day to 6 months, ${BABY_FAT_G[1]} g from 7 to 12 months`, "From breast milk or formula"]), [110, "*", 150]),
+      para("The last column is for eating only meat and fish: fat has to supply every calorie that protein isn't allowed to."),
+      ...examples("fat"),
+    ],
+    carb: [
+      lead("To survive: none,", "if protein and fat fill the calories."),
+      lead(`Healthy, from age 1: ${CARB_G} g or more.`, `The healthy share is calories × ${asShare(SHARES[0].carb[0])} ÷ 4, up to calories × ${asShare(SHARES[0].carb[1])} ÷ 4, at every age.`),
+      lead("Under 1 year:", `${BABY_CARB_G[0]} g a day to 6 months, ${BABY_CARB_G[1]} g from 7 to 12 months, from breast milk or formula.`),
+      ...examples("carb"),
+    ],
+    water: [
+      lead(`To survive, age ${WATER.adultFrom} and up: ${WATER.surviveAdultL[0]} to ${WATER.surviveAdultL[1]} liters,`, "whatever the size, and never more than the healthy figure."),
+      lead(`To survive, ages 1 to ${WATER.adultFrom - 1}, by weight:`, `100 mL for each of the first 10 kg, plus 50 mL for each of the next 10 kg, plus 20 mL for each kg after that. No more than ${fmt(WATER.childMaxMl)} mL, and never more than the healthy figure. 1,000 mL = 1 liter.`),
+      lead("Under 1 year:", "the healthy figure in both columns, as breast milk or formula. No plain water under 6 months."),
+      lead("Healthy:", `read from the table. 1 liter = ${WATER.cupsPerL} cups = ${WATER.flOzPerL} fl oz.`),
+      table(["Age", "Males, liters", "Females, liters"], STAGES.map((s, i) => [bold(s.label), fmt(i < 4 ? DRI.water.young[i] : DRI.water.male[i - 4]), fmt(i < 4 ? DRI.water.young[i] : DRI.water.female[i - 4])]), [110, "*", "*"]),
+      ...examples("water"),
+    ],
+    salt: [
+      lead(`Teaspoons of salt = milligrams of sodium ÷ ${fmt(SALT.mgPerTsp)}.`),
+      lead(`To survive, age ${ENERGY.adultFrom} and up: about ${SALT.surviveAdultMg} mg of sodium,`, `${tspText(SALT.surviveAdultMg)}. No figure is set for children. Hard sweating loses more.`),
+      lead("Healthy:", "read from the table. Under 1 year it comes from breast milk or formula: add none."),
+      table(["Age", "Sodium, mg", "About this much salt"], STAGES.map((s, i) => { const mg = i < 4 ? DRI.sodium.young[i] : DRI.sodium.male[i - 4]; return [bold(s.label), fmt(mg), i < 2 ? "From breast milk or formula" : tspText(mg).replace(/^about /, "").replace(/ of salt$/, "")]; }), [110, "*", "*"]),
+      ...examples("salt"),
+    ],
+    vitamins: [
+      lead("To survive, from age 1,", "and never more than the healthy amount:"),
+      table(["Need", "To survive"], [
+        [bold("Vitamin C"), `${SURVIVE.vitCMg} mg`],
+        [bold("Thiamine (vitamin B1)"), `survival calories ÷ 1,000 × ${SURVIVE.thiaminPer1000} mg`],
+        [bold("Niacin (vitamin B3)"), `survival calories ÷ 1,000 × ${SURVIVE.niacinPer1000} mg`],
+        [bold("Iodine"), `more than ${SURVIVE.iodineMcg} mcg`],
+        [bold("Vitamins A, D and B12, folate, iron, calcium"), "No set figure. Aim for the healthy amount when you can."],
+      ], [190, "*"]),
+      lead("Healthy, and both columns under 1 year:", "read from the tables. Where there are two numbers, the first is for males and the second for females."),
+      dTable(["vitC", "thiamin", "niacin", "vitA", "vitD"], ["Vitamin C, mg", "Thiamine, mg", "Niacin, mg", "Vitamin A, mcg", "Vitamin D, mcg"]),
+      dTable(["b12", "folate", "iron", "calcium", "iodine"], ["B12, mcg", "Folate, mcg", "Iron, mg", "Calcium, mg", "Iodine, mcg"]),
+      para(`Vitamin D: 1 mcg = ${IU_PER_MCG_D} IU. ${DIET_PAGE.notCovered}`),
+      ...examples("vitamins"),
+    ],
+    weight: [
+      lead(`Age ${ADULT_BMI.from} and up, men and women alike.`, `Low end = ${ADULT_BMI.low} × inches × inches ÷ 703. High end = ${ADULT_BMI.high} × inches × inches ÷ 703. Middle = (low + high) ÷ 2.`),
+      lead("BMI = 703 × pounds ÷ inches ÷ inches.", `Under ${ADULT_BMI.low} is underweight, ${ADULT_BMI.low} to under ${ADULT_BMI.overweight} a healthy weight, ${ADULT_BMI.overweight} to under ${ADULT_BMI.obesity} overweight, and ${ADULT_BMI.obesity} or more obesity.`),
+      lead(`Ages 2 to ${ADULT_BMI.from - 1}.`, "The same sum with the low and high BMI for the age and sex: weight in pounds = BMI × inches × inches ÷ 703. Low to high is the range the CDC growth charts count as a healthy weight."),
+      table(["Age", "Boys: low BMI", "Typical", "High", "Girls: low BMI", "Typical", "High"], BMI_FOR_AGE.male.map((m, i) => { const f = BMI_FOR_AGE.female[i]; return [bold(String(m[0])), String(m[1]), String(m[2]), String(m[3]), String(f[1]), String(f[2]), String(f[3])]; }), [40, "*", "*", "*", "*", "*", "*"]),
+      lead("Under 2.", `Read the weight for the age in months. The chart goes by age, not length. Nearly all healthy babies (94 in 100) fall between low and high. The chart is in kilograms; the pounds here are kilograms × ${LB_PER_KG}.`),
+      table(["Age in months", "Boys: low, lb", "Typical", "High", "Girls: low, lb", "Typical", "High"], KG_FOR_AGE.male.map((m, i) => { const f = KG_FOR_AGE.female[i]; return [bold(String(i)), lb(m[0]), lb(m[1]), lb(m[2]), lb(f[0]), lb(f[1]), lb(f[2])]; }), [70, "*", "*", "*", "*", "*", "*"]),
+      ...examples("weight"),
+    ],
+  };
+
+  const finished = (col) => table(["Each day", ...cast.map((c) => c.label)], NEEDS.map((n) => [bold(n.name), ...cast.map((c) => { const r = c.plan.rows.find((x) => x.id === n.id); return r ? r[col].main : "No limit set"; })]), [84, ...cast.map(() => "*")], "xs");
   return [
+    ...STEPS.map((s, i) => ({ id: s.id, n: i + 1, title: s.title, blocks: blocks[s.id] })),
     {
-      id: "calories",
-      title: "Tables: calories",
+      id: "glance",
+      n: null,
+      title: "Each need at a glance",
       blocks: [
-        { t: "table", head: ["Adults (18 and up)", "What it means", "Resting calories ×"], rows: [[bold("To survive"), "Resting and moving about a little: no work, no cooking", String(ENERGY.surviveFactor)], ...WORK.map((w) => [bold(`${w.name} work`), w.hint, String(factorOf(w.id))])], widths: [100, "*", 90], size: "s" },
-        { t: "table", head: ["Ages 3 to 17", "Start", "× age", "× height in cm", "× weight in kg"], rows: childRows, widths: [150, "*", "*", "*", "*"], size: "s" },
-        { t: "table", head: ["Add for growing, ages 3 to 17", "Boys", "Girls"], rows: ENERGY.childGrowth.map((g, i) => [bold(growthLabels.child[i]), String(g[1]), String(g[2])]), widths: [170, "*", "*"], size: "s" },
-        { t: "table", head: ["Add for growing, under 3", "Boys", "Girls"], rows: ENERGY.toddlerGrowth.map((g, i) => [bold(growthLabels.toddler[i]), String(g[1]), String(g[2])]), widths: [170, "*", "*"], size: "s" },
-        { t: "note", runs: "The survival figure for adults is for a short crisis only. It leaves nothing for work, and for a child we use the not-active row, which still covers growing." },
-      ],
-    },
-    {
-      id: "macros",
-      title: "Tables: protein, fat and carbohydrate",
-      blocks: [
-        { t: "table", head: ["Age", "Protein to survive, g per kg", "Healthy, g per kg"], rows: PROTEIN_PER_KG.map((p) => [bold(p.label), perKgText(p.survive === null ? p.healthy : p.survive), String(p.healthy)]), widths: [110, "*", "*"], size: "s" },
-        { t: "table", head: ["Healthy share of calories", "Fat", "Carbohydrate", "Protein", "Protein limit"], rows: SHARES.map((s) => [bold(s.label), `${s.fat[0]} to ${s.fat[1]}%`, `${s.carb[0]} to ${s.carb[1]}%`, `${s.protein[0]} to ${s.protein[1]}%`, `${s.protein[1]}%`]), widths: [130, "*", "*", "*", "*"], size: "s" },
-        { t: "p", runs: `Grams = calories × the share ÷ 4 for protein and carbohydrate, ÷ 9 for fat. Babies have no shares: ${BABY_FAT_G[0]} g of fat and ${BABY_CARB_G[0]} g of carbohydrate a day to 6 months, ${BABY_FAT_G[1]} g and ${BABY_CARB_G[1]} g from 7 to 12 months, all from breast milk or formula.` },
-      ],
-    },
-    {
-      id: "amounts",
-      title: "Tables: water, salt, vitamins and minerals by age",
-      blocks: [
-        { t: "p", runs: "The healthy amount a day. Where there are two numbers, the first is for males and the second for females." },
-        dTable(["water", "sodium", "vitC", "thiamin", "niacin", "vitA"], ["Water, liters", "Sodium, mg", "Vitamin C, mg", "Thiamine, mg", "Niacin, mg", "Vitamin A, mcg"]),
-        dTable(["vitD", "b12", "folate", "iron", "calcium", "iodine"], ["Vitamin D, mcg", "B12, mcg", "Folate, mcg", "Iron, mg", "Calcium, mg", "Iodine, mcg"]),
-        { t: "p", runs: `Vitamin D: 1 mcg = ${IU_PER_MCG_D} IU. ${DIET_PAGE.notCovered}` },
-        { t: "table", head: ["Need", "To survive", "Why it matters"], rows: NEEDS.map((n) => [bold(n.name), n.rule, n.note]), widths: [86, 130, "*"], size: "s" },
+        table(["Need", "To survive", "Why it matters"], NEEDS.map((n) => [bold(n.name), n.rule, n.note]), [86, 130, "*"]),
         { t: "note", runs: `${DIET_PAGE.noFigureHint} ${DIET_PAGE.babyLine}` },
       ],
     },
     {
-      id: "weight",
-      title: "Tables: healthy weight",
+      id: "answers",
+      n: null,
+      title: "The six examples, finished",
       blocks: [
-        { t: "p", runs: `Age 20 and up, men and women alike: a BMI of ${ADULT_BMI.low} to ${ADULT_BMI.high} is a healthy weight, under ${ADULT_BMI.low} is underweight, ${ADULT_BMI.overweight} to under ${ADULT_BMI.obesity} is overweight, and ${ADULT_BMI.obesity} or more is obesity.` },
-        { t: "table", head: ["Age", "Boys: low BMI", "Typical", "High", "Girls: low BMI", "Typical", "High"], rows: BMI_FOR_AGE.male.map((m, i) => { const f = BMI_FOR_AGE.female[i]; return [bold(String(m[0])), String(m[1]), String(m[2]), String(m[3]), String(f[1]), String(f[2]), String(f[3])]; }), widths: [40, "*", "*", "*", "*", "*", "*"], size: "s" },
-        { t: "p", runs: "Ages 2 to 19: weight in pounds = BMI × inches × inches ÷ 703. Low to high is the range the CDC growth charts count as a healthy weight for the age." },
-        { t: "table", head: ["Age in months", "Boys: low, lb", "Typical", "High", "Girls: low, lb", "Typical", "High"], rows: KG_FOR_AGE.male.map((m, i) => { const f = KG_FOR_AGE.female[i]; return [bold(String(i)), lb(m[0]), lb(m[1]), lb(m[2]), lb(f[0]), lb(f[1]), lb(f[2])]; }), widths: [70, "*", "*", "*", "*", "*", "*"], size: "s" },
-        { t: "p", runs: `Under 2 the chart goes by age, not length. Nearly all healthy babies (94 in 100) fall between low and high. The chart is in kilograms; the pounds here are kilograms × ${LB_PER_KG}.` },
+        para("Work an example yourself, then check it here. To survive:"),
+        finished("survive"),
+        para("Healthy:"),
+        finished("healthy"),
       ],
     },
   ];
@@ -565,9 +681,11 @@ const cellText = (c) => (typeof c === "string" ? esc(c) : runsHtml([c]));
 export function blocksHtml(blocks) {
   return blocks.map((bk) => {
     switch (bk.t) {
-      case "p": return `<p>${runsHtml(bk.runs)}</p>`;
+      case "p":
+        if (bk.ex) return `<div class="ltd-ex"><p class="ltd-ex-who">${esc(bk.lead)}</p><ul>${bk.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
+        return `<p>${runsHtml(bk.runs)}</p>`;
       case "note": return `<p class="ltd-note">${runsHtml(bk.runs)}</p>`;
-      case "ol": return `<ol>${bk.items.map((it) => `<li>${runsHtml(it)}</li>`).join("")}</ol>`;
+      case "ul": case "ol": return `<${bk.t}>${bk.items.map((it) => `<li>${runsHtml(it)}</li>`).join("")}</${bk.t}>`;
       case "table":
         return `<div class="table-scroll"><table class="data ltd-table"><thead><tr>${bk.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${bk.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${cellText(c).replace(/<\/?b>/g, "")}</th>` : `<td>${cellText(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
       default: return "";
@@ -620,8 +738,8 @@ export function resultsHtml(plan, page = DIET_PAGE) {
           </tr>`).join("");
   }
   const hand = byHandSections(plan).map((s) => `
-      <h5 class="ltd-hand-h">${esc(s.title)}</h5>
-      <ol class="ltd-lines">${s.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>`).join("");
+        <h5 class="ltd-hand-h"><span class="ltd-step-n">Step ${s.n}</span> ${esc(s.title)}</h5>
+        <ul class="ltd-lines">${s.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`).join("");
   return `
     <p class="ltd-for">${esc(plan.who)}</p>
     <div class="ltd-card">
@@ -636,7 +754,8 @@ export function resultsHtml(plan, page = DIET_PAGE) {
     <div class="ltd-below">
       ${weightHtml(plan, page)}
       <div class="ltd-card ltd-steps">
-        <h4 class="ltd-out-h">${esc(page.byHandHeading)}</h4>${hand}
+        <h4 class="ltd-out-h">${esc(page.byHandHeading)}</h4>
+        <p class="ltd-hint ltd-hand-hint">${esc(page.byHandHint)}</p>${hand}
       </div>
     </div>`;
 }
@@ -656,11 +775,13 @@ export function renderDiet(input = DEFAULT_INPUT, page = DIET_PAGE) {
             <span class="field-label" id="ltd-fill-label">${esc(page.fillLabel)}</span>
             <div class="ltd-chips">${people.map((p, i) => `<button type="button" class="ltd-chip" data-diet-person="${i}">${esc(p.name)}</button>`).join("")}</div>
           </div>` : "";
-  const sections = dietGuide().map((s) => `
-      <details class="ltm-notes ltd-sec" id="ltd-sec-${esc(s.id)}">
-        <summary>${esc(s.title)}</summary>
-        ${blocksHtml(s.blocks)}
-      </details>`).join("");
+  const guide = dietGuide().map((s) => `
+        <section class="ltd-step ltd-card" id="ltd-step-${esc(s.id)}" aria-labelledby="ltd-step-${esc(s.id)}-h">
+          <h4 class="ltd-step-h" id="ltd-step-${esc(s.id)}-h" tabindex="-1">${s.n ? `<span class="ltd-step-n">Step ${s.n}</span> ` : ""}${esc(s.title)}</h4>
+          ${blocksHtml(s.blocks)}
+        </section>`).join("");
+  // No "#" links here (the page frame reads any hash as the Short Term tab), so the jump row is buttons.
+  const jump = dietGuide().map((s) => `<button type="button" class="ltd-jump-btn" data-diet-goto="${esc(s.id)}">${s.n ? `<span class="ltd-jump-n">${s.n}</span> ` : ""}${esc(s.title)}</button>`).join("");
   return `
     <section class="ltd" aria-labelledby="ltd-heading">
       <h2 id="ltd-heading" class="section-title">${esc(page.heading)}</h2>
@@ -698,12 +819,14 @@ export function renderDiet(input = DEFAULT_INPUT, page = DIET_PAGE) {
       <div class="ltd-out" data-diet-out aria-live="polite">${resultsHtml(plan, page)}</div>
 
       <section class="ltd-hand" aria-labelledby="ltd-hand-heading">
-        <h3 id="ltd-hand-heading" class="ltd-h3">${esc(page.paperHeading)}</h3>
-        <p class="ltd-hint">${esc(page.paperHint)}</p>
-        <ol class="ltd-formulas">${FORMULAS.map((f) => `<li>${runsHtml(f)}</li>`).join("")}</ol>
+        <h3 id="ltd-hand-heading" class="ltd-h3">${esc(page.guideHeading)}</h3>
+        <p class="ltd-hint">${esc(page.guideHint)}</p>
+        <div class="ltd-jump" role="group" aria-label="${esc(page.jumpLabel)}">${jump}</div>
+        <div class="ltd-guide">${guide}
+        </div>
       </section>
 
-      <div class="ltd-sections">${sections}
+      <div class="ltd-sections">
         <details class="ltm-notes ltd-sec" id="ltd-sec-sources">
           <summary>Sources</summary>
           <ul class="ltd-sources">${DIET_SOURCES.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
@@ -715,67 +838,87 @@ export function renderDiet(input = DEFAULT_INPUT, page = DIET_PAGE) {
 
 // ---------- paper copy ----------
 
-// Two worked examples for the paper copy: a grown man and a baby girl.
-export const EXAMPLES = [
-  DEFAULT_INPUT,
-  { sex: "female", years: 0, months: 4, ft: null, inch: 24.5, lb: 14, work: "moderate" },
-];
+// Blank worksheets for the paper copy, one for each way the sums go: [{ title, rows: [[step, sum, blanks]] }].
+export function worksheets() {
+  const b = "________";
+  const kg = ["1", `Pounds × ${ENERGY.kgPerLb} = kilograms`, `${b} kg`];
+  const cm = ["1", `Feet × 12 + inches = inches. Inches × ${ENERGY.cmPerIn} = centimeters`, `${b} in   ${b} cm`];
+  const vit = (cal) => ["8", `${cal} ÷ 1,000 × ${SURVIVE.thiaminPer1000} = thiamine to survive. ${cal} ÷ 1,000 × ${SURVIVE.niacinPer1000} = niacin to survive`, `${b} mg   ${b} mg`];
+  const fatSurvive = asShare(SURVIVE_FAT_SHARE);
+  const [toddler, child, adult] = SHARES;
+  return [
+    {
+      title: `Worksheet: age ${ENERGY.adultFrom} and up`,
+      rows: [
+        kg, cm,
+        ["2", `${restingWords("male")} for a man, or ${restingWords("female").replace(/^.* − 161$/, "− 161 instead of + 5")} for a woman = resting calories`, b],
+        ["2", `Resting × ${ENERGY.surviveFactor} = calories to survive`, b],
+        ["2", `Resting × ${factorOf("light")} (light work), ${factorOf("moderate")} (moderate) or ${factorOf("heavy")} (heavy) = healthy calories`, b],
+        ["3", "kg × 0.66 = protein to survive. kg × 0.8 = healthy protein", `${b} g   ${b} g`],
+        ["3", `Healthy calories × ${asShare(adult.protein[1])} ÷ 4 = the most protein`, `${b} g`],
+        ["4", `Survival calories × ${fatSurvive} ÷ 9 = fat to survive`, `${b} g`],
+        ["4", `Healthy calories × ${asShare(adult.fat[0])} ÷ 9, and × ${asShare(adult.fat[1])} ÷ 9 = healthy fat`, `${b} to ${b} g`],
+        ["4", `Healthy calories × ${asShare(100 - adult.protein[1])} ÷ 9 = the least fat with no carbohydrate`, `${b} g`],
+        ["5", `Healthy calories × ${asShare(adult.carb[0])} ÷ 4, and × ${asShare(adult.carb[1])} ÷ 4 = healthy carbohydrate`, `${b} to ${b} g`],
+        ["6", `Water to survive: ${WATER.surviveAdultL[0]} to ${WATER.surviveAdultL[1]} liters. Healthy: from the table`, `${b} liters`],
+        ["7", `Healthy sodium from the table ÷ ${fmt(SALT.mgPerTsp)} = teaspoons of salt`, `${b} tsp`],
+        vit("Survival calories"),
+        ["9", "Inches × inches ÷ 703 = (keep this number)", b],
+        ["9", `That number × ${ADULT_BMI.low}, and × ${ADULT_BMI.high} = healthy weight (to age 19, use the BMI table)`, `${b} to ${b} lb`],
+      ],
+    },
+    {
+      title: `Worksheet: ages 3 to ${ENERGY.adultFrom - 1}`,
+      rows: [
+        kg, cm,
+        ["2", "The not-active sum for the sex, plus growing = calories to survive", b],
+        ["2", "The sum for the sex and the work, plus growing = healthy calories", b],
+        ["3", "kg × the survive number for the age. kg × the healthy number for the age", `${b} g   ${b} g`],
+        ["3", `Healthy calories × ${asShare(child.protein[1])} ÷ 4 = the most protein (age 3: × ${asShare(toddler.protein[1])})`, `${b} g`],
+        ["4", `Survival calories × ${fatSurvive} ÷ 9 = fat to survive`, `${b} g`],
+        ["4", `Healthy calories × ${asShare(child.fat[0])} ÷ 9, and × ${asShare(child.fat[1])} ÷ 9 = healthy fat (age 3: × ${asShare(toddler.fat[0])} and × ${asShare(toddler.fat[1])})`, `${b} to ${b} g`],
+        ["5", `Healthy calories × ${asShare(child.carb[0])} ÷ 4, and × ${asShare(child.carb[1])} ÷ 4 = healthy carbohydrate`, `${b} to ${b} g`],
+        ["6", `First 10 kg × 100 + next 10 kg × 50 + the rest × 20 = water to survive, in mL (${fmt(WATER.childMaxMl)} at most)`, `${b} mL`],
+        ["7", `Healthy sodium from the table ÷ ${fmt(SALT.mgPerTsp)} = teaspoons of salt`, `${b} tsp`],
+        vit("Survival calories"),
+        ["9", "Low BMI for the age × inches × inches ÷ 703, then the same with the high BMI = healthy weight", `${b} to ${b} lb`],
+      ],
+    },
+    {
+      title: "Worksheet: under 3",
+      rows: [
+        kg,
+        ["1", `Inches × ${ENERGY.cmPerIn} = centimeters (under 1 year, the typical length if it can't be measured)`, `${b} cm`],
+        ["2", "Months ÷ 12 = age in years", b],
+        ["2", "The sum for the sex, plus growing = calories, for both columns", b],
+        ["3", "kg × the number for the age = protein (two numbers from 7 months)", `${b} g   ${b} g`],
+        ["3", `From 1 year: calories × ${asShare(toddler.protein[1])} ÷ 4 = the most protein`, `${b} g`],
+        ["4", `From 1 year: calories × ${fatSurvive} ÷ 9 = fat to survive. Calories × ${asShare(toddler.fat[0])} ÷ 9, and × ${asShare(toddler.fat[1])} ÷ 9 = healthy fat`, `${b} g   ${b} to ${b} g`],
+        ["5", `From 1 year: calories × ${asShare(toddler.carb[0])} ÷ 4, and × ${asShare(toddler.carb[1])} ÷ 4 = healthy carbohydrate`, `${b} to ${b} g`],
+        ["6", "From 1 year: first 10 kg × 100 + the rest × 50 = water to survive, in mL", `${b} mL`],
+        vit("From 1 year: calories"),
+        ["9", "Under 2: read the weight table. From 2: BMI for the age × inches × inches ÷ 703", `${b} to ${b} lb`],
+        ["", "Under 1 year: fat, carbohydrate, water, salt, vitamins and minerals are read straight from the tables.", ""],
+      ],
+    },
+  ];
+}
 
 export function dietBlocks() {
-  const part = (text) => ({ t: "part", text });
   const h3 = (text) => ({ t: "h3", text });
-  const p = (runs) => ({ t: "p", runs });
-  const out = [part("Diet: what a person needs each day")];
-  out.push(p("The least to stay alive and the healthy amount of water, calories, protein, fat, carbohydrate, salt and the vitamins and minerals that matter most, for anyone from a newborn up. The formulas and tables below are the ones the website's calculator uses, so you can work out anyone's needs without a phone."));
-
-  out.push(h3("Work it out by hand"));
-  out.push({ t: "ol", items: FORMULAS });
+  const out = [{ t: "part", text: "Diet: what a person needs each day" }];
+  out.push({ t: "p", runs: "The least to stay alive and the healthy amount of water, calories, protein, fat, carbohydrate, salt and the vitamins and minerals that matter most, for anyone from a newborn up. The nine steps below are the whole method: every formula for men and women, for light, moderate and heavy work, and for every age, with six worked examples and blank worksheets at the end. They are what the website's calculator does, so you can work out anyone's needs without it." });
 
   for (const s of dietGuide()) {
-    out.push(h3(s.title.replace(/^Tables: /, "").replace(/^./, (c) => c.toUpperCase())));
-    out.push(...s.blocks);
+    out.push(h3(s.n ? `Step ${s.n}. ${s.title}` : s.title));
+    // The paper copy prints an example's runs; the screen-only fields are dropped.
+    out.push(...s.blocks.map((bk) => (bk.ex ? { t: "p", runs: bk.runs } : bk)));
   }
 
-  for (const ex of EXAMPLES) {
-    const plan = dietPlan(ex);
-    out.push(h3(`Example: ${plan.who.replace(/^For /, "").replace(/\.$/, "")}`));
-    out.push({
-      t: "table",
-      head: ["Each day", DIET_PAGE.surviveHead, DIET_PAGE.healthyHead],
-      rows: plan.rows.map((r) => [{ text: r.name, b: true }, [r.survive.main, r.survive.sub].filter(Boolean).join(" (") + (r.survive.sub ? ")" : ""), [r.healthy.main, r.healthy.sub].filter(Boolean).join(" (") + (r.healthy.sub ? ")" : "")]),
-      widths: [120, "*", "*"],
-      size: "s",
-    });
-    for (const sec of byHandSections(plan)) {
-      out.push(p([{ text: `${sec.title}. `, b: true }, { text: sec.lines.join(" ") }]));
-    }
+  for (const w of worksheets()) {
+    out.push(h3(w.title));
+    out.push({ t: "table", head: ["Step", "Sum", "Your numbers"], rows: w.rows, widths: [28, "*", 150], size: "s" });
   }
-
-  out.push(h3("Worksheet, age 18 and up"));
-  const blank = "________";
-  out.push({
-    t: "table",
-    head: ["Step", "Your numbers"],
-    rows: [
-      ["Pounds × 0.4536 = kilograms", `${blank} kg`],
-      ["Inches × 2.54 = centimeters", `${blank} cm`],
-      ["10 × kg + 6.25 × cm − 5 × age, then + 5 (man) or − 161 (woman) = resting calories", `${blank}`],
-      [`Resting × ${ENERGY.surviveFactor} = calories to survive`, `${blank}`],
-      [`Resting × ${factorOf("light")}, ${factorOf("moderate")} or ${factorOf("heavy")} = healthy calories`, `${blank}`],
-      ["kg × 0.66 = protein to survive; kg × 0.8 = healthy protein", `${blank} g   ${blank} g`],
-      ["Healthy calories × 0.35 ÷ 4 = the most protein", `${blank} g`],
-      [`Survival calories × ${asShare(SURVIVE_FAT_SHARE)} ÷ 9 = fat to survive`, `${blank} g`],
-      ["Healthy calories × 0.20 ÷ 9, and × 0.35 ÷ 9 = healthy fat", `${blank} to ${blank} g`],
-      ["Healthy calories × 0.65 ÷ 9 = the least fat on meat and fish alone", `${blank} g`],
-      ["Healthy calories × 0.45 ÷ 4, and × 0.65 ÷ 4 = healthy carbohydrate", `${blank} to ${blank} g`],
-      [`Survival calories ÷ 1,000 × ${SURVIVE.thiaminPer1000} = thiamine to survive`, `${blank} mg`],
-      [`Survival calories ÷ 1,000 × ${SURVIVE.niacinPer1000} = niacin to survive`, `${blank} mg`],
-      ["Inches × inches ÷ 703 = (keep this number)", `${blank}`],
-      [`That number × ${ADULT_BMI.low}, and × ${ADULT_BMI.high} = healthy weight`, `${blank} to ${blank} lb`],
-    ],
-    widths: [330, "*"],
-    size: "m",
-  });
 
   out.push(h3("Sources"));
   out.push({ t: "ul", items: DIET_SOURCES.map(([title, url]) => [{ text: title, link: url }, { text: ` (${url})` }]) });
@@ -834,6 +977,14 @@ export function createDiet(panel) {
       form.elements.lb.value = use.dataset.dietUse;
       draw();
       form.elements.lb.focus();
+      return;
+    }
+    // Jump to a step of the full method: scroll its card to the top and put focus on its heading.
+    const go = e.target.closest("[data-diet-goto]");
+    const head = go && panel.querySelector(`#ltd-step-${go.dataset.dietGoto}-h`);
+    if (head) {
+      head.scrollIntoView({ block: "start" });
+      head.focus({ preventScroll: true });
     }
   };
 
