@@ -1,0 +1,136 @@
+{
+ "what": "Where a federal survey found mussel beds in and beside Cobscook Bay in October 1943, set against our mussel ground. The only survey of the bay's mussels done on foot that we found. Not used by the site, and A and B are unchanged.",
+ "pulled": "2026-12-06",
+ "survey": {
+  "when": "October 1943",
+  "printed": "Commercial Fisheries Review, September 1949 (US Fish and Wildlife Service)",
+  "how": "Beds near the low-tide line were walked at low tide or rowed round, their area measured off a chart, and samples washed and measured. Mussels 2 inches long and over counted as market size.",
+  "found": "Mussel beds were not abundant. Five places had small patches; the largest bed was in Lubec Narrows; a seventh place is in the table with no word on its size. The whole Eastport and Lubec section held under 26 acres of mussel flats, and mussels over 2 inches were so scarce that no bed was worth working.",
+  "acresOfMusselFlatInTheSection": "under 26",
+  "bushelsCounted": "none: every bed is marked as too short of market-size mussels to estimate",
+  "nextDoor": "From Jonesboro to Lubec the survey was not carried through, because wardens and fishermen said mussels there were too few for a fishery."
+ },
+ "how": "Each place is pinned to its name on the federal list of place names where it has one. Jim Island is not on today's maps; the survey's own map draws it just south of Spectacle Island, where Goose Island is. Leadurny Point is not on today's maps either. The ground within half a mile of each pin is added up.",
+ "columns": [
+  "place",
+  "todaysName",
+  "lat",
+  "lon",
+  "placedBy",
+  "whatTheSurveyFound",
+  "musselAAcresWithinHalfMile",
+  "in2010MusselBedLowOnShoreAcres",
+  "musselALooksBareIn2009PhotoAcres",
+  "rockOrCoarseGroundLowOnShoreAcres"
+ ],
+ "places": [
+  [
+   "Moose Island Bridge",
+   "the crossing onto Moose Island",
+   44.92788,
+   -67.03651,
+   "Toll Bridge Road on OpenStreetMap; loose",
+   "A bed; too few mussels over 2 inches to count.",
+   0.9,
+   0.9,
+   0.0,
+   8.8
+  ],
+  [
+   "Spectacle Island",
+   "Spectacle Island",
+   44.92064,
+   -67.04081,
+   "name on the federal names list",
+   "A small patch; too few over 2 inches to count.",
+   0.3,
+   0.3,
+   0.0,
+   31.7
+  ],
+  [
+   "Jim Island",
+   "Goose Island",
+   44.9137,
+   -67.04109,
+   "the island the survey's own map draws just south of Spectacle Island; loose",
+   "A small patch; too few over 2 inches to count.",
+   0.0,
+   0.0,
+   0.0,
+   20.4
+  ],
+  [
+   "Leadurny Point",
+   "a point in Lubec Narrows; the name is not on today's maps",
+   44.85926,
+   -66.9797,
+   "Lubec Narrows on the federal names list; loose; outside the shore data",
+   "The largest bed in the section; too few over 2 inches to count.",
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "Long Island",
+   "Long Island",
+   44.85759,
+   -67.04887,
+   "name on the federal names list",
+   "A small patch; too few over 2 inches to count.",
+   47.6,
+   47.6,
+   16.7,
+   12.5
+  ],
+  [
+   "Scrub Island",
+   "Scrub Island",
+   44.84564,
+   -67.04387,
+   "name on the federal names list",
+   "A small patch; too few over 2 inches to count.",
+   111.9,
+   108.5,
+   70.8,
+   17.3
+  ],
+  [
+   "Pennamaquan River near West Pembroke",
+   "the tidal Pennamaquan River",
+   null,
+   null,
+   "not placed",
+   "A small patch; too few over 2 inches to count.",
+   null,
+   null,
+   null,
+   null
+  ]
+ ],
+ "ourMusselGround": {
+  "aAcres": 674.8,
+  "aAcresWithinHalfMileOfA1943Bed": 153.6,
+  "aAcresInThePennamaquanStretch": 26.1,
+  "blocksNearA1943Bed": 137
+ },
+ "whatItMeans_ourReading": [
+  "Mussels were scarce here even in 1943: under 26 acres of beds, few mussels over 2 inches. Our mussel A ground is 674.8 acres, because the 2010 sketches take in whole bays. Expect patches, not beds.",
+  "Two of the 1943 patches, Long Island and Scrub Island, lie inside the South Bay mussel area drawn in 2010 (111.9 acres of A within half a mile of Scrub Island, 47.6 of Long Island). The leading mussel blocks round Scrub Island showed bare flat in the 2009 photos. So the patches are small: look along the two islands' own shores, not across the flat.",
+  "Three of the 1943 beds lie off the west side of Eastport: by the bridge onto Moose Island, Spectacle Island and Goose Island. The 2010 map has next to no mussel bed there, so our table has about 1 acre of mussel ground there. The ground low on the shore is boulders and coarse flat.",
+  "The largest bed in 1943 was in Lubec Narrows, just outside the shore data.",
+  "A small patch was on the Pennamaquan River near West Pembroke; the 2010 map has mussel ground on that stretch too.",
+  "It is 83 years old, and beds come and go. Read it as where mussels have held on, and how few there were."
+ ],
+ "sources": [
+  [
+   "The mussel resources of the North Atlantic region, part 1 (Commercial Fisheries Review, September 1949)",
+   "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr1191.pdf"
+  ],
+  [
+   "Place names (US Geological Survey, Geographic Names Information System)",
+   "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer"
+  ]
+ ]
+}

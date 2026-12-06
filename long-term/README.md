@@ -692,6 +692,9 @@ Lobster and green crabs are left out, as are all the fish.
   - Sixth pass: the 2009 low-tide air photos read at every shore point and by eye for the leading
     blocks, the federal wetlands map, streams, roughness and old lead mines. The photos back the
     clam and periwinkle ground and cast doubt on the leading mussel and urchin blocks.
+  - Seventh pass (Dec 6): the clam flats the towns name, a 1943 survey of the mussel beds, and
+    rough bottom for urchins. Eastport's named flats sit on our leading clam blocks; mussels were
+    few even in 1943; the leading urchin blocks change.
   - Brett said to collect first and build later. Nothing from it is on the map or the site. He
     has in mind shading the spots, better ground over worse, with filters for the three.
 - There's no "Clear targets" button, since that clears every species' targets.

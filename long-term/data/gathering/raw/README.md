@@ -136,6 +136,22 @@ box (44.80679 to 44.96911 N, 67.2243 to 66.98437 W) from
 - `old-lead-mines.csv`: two sites typed from a mine index and the state's access list.
 - Roughness is worked out in the build from the depth map's own grid; nothing was pulled for it.
 
+## Added in the seventh pass
+
+- `clam-flats-the-towns-name.csv`: twenty flats typed from Eastport's 2023 shellfish plan, the
+  state's letters approving the flats the township (May 2022) and Pembroke (June 2019) shut, the
+  Pembroke and Perry closure map, and Lubec's closure map. `tags` are ours: main digging ground,
+  thick with seed, easy to reach, rested by the town, dug on set days, named by the town. `lat`
+  and `lon` are the place's name on the federal names list (USGS, read Dec 6, 2026) or a road on
+  OpenStreetMap; `placedBy` says which, and "loose" marks a best guess. Private people's names
+  in the letters are left out.
+- `mussel-beds-1943-survey.csv`: the seven places in the Eastport and Lubec section of table 1 of
+  "The mussel resources of the North Atlantic region, part 1" (Commercial Fisheries Review,
+  September 1949), read off the page, with the text's word on each. The table gives no acres or
+  bushels for any of them. Pinned the same way; Jim Island is placed from the report's own map.
+- Rough bottom for urchins is worked out in the build from columns already here; nothing was
+  pulled for it.
+
 ## Not kept
 
 - Fish farm leases: already in `../places.json`.

@@ -412,3 +412,61 @@ test("gathering data: the sixth pass: low-tide photos, the wetlands map, streams
   const findings = readFileSync(at("findings.md"), "utf8");
   for (const h of ["### What the low-tide photos show", "### A third map of the ground", "### Streams", "### Old lead mines"]) assert.ok(findings.includes(h), h);
 });
+
+test("gathering data: the seventh pass: the flats the towns name, the 1943 mussel survey, rough bottom for urchins", () => {
+  const foods = json("ground-summary.json").foods;
+  assert.equal(csvRows("raw/clam-flats-the-towns-name.csv").rows.length, 20);
+  assert.equal(csvRows("raw/mussel-beds-1943-survey.csv").rows.length, 7);
+
+  const flats = json("clam-flats-the-towns-name.json");
+  assert.match(flats.what, /not as rules/);
+  assert.match(flats.what, /A and B are unchanged/);
+  assert.equal(flats.flats.length, 20);
+  assert.equal(flats.placed + flats.notPlaced, 20);
+  assert.equal(flats.notPlaced, 6);
+  const flat = Object.fromEntries(flats.flats.map((r) => [r[0], Object.fromEntries(flats.columns.map((c, i) => [c, r[i]]))]));
+  assert.ok(flat["Carrying Place Cove"].clamAAcresWithinHalfMile > 200);
+  assert.equal(flat["Broad Cove"].clamAAcresWithinHalfMile, 0);     // worked hard, yet outside the 2010 clam areas
+  assert.ok(flat["Broad Cove"].clamBAcresWithinHalfMile > 20);
+  assert.equal(flat["Harris Cove"].clamAAcresWithinHalfMile, null);  // outside the shore data
+  assert.ok(flat["Williams Island"].fall2024ClamsPerSqFt < 1);
+  assert.equal(flats.flatsByTag["main digging ground"], 4);
+  assert.equal(flats.flatsByTag["thick with seed"], 5);
+
+  const beds = json("mussel-beds-1943.json");
+  assert.equal(beds.places.length, 7);
+  assert.equal(beds.survey.acresOfMusselFlatInTheSection, "under 26");
+  const bed = Object.fromEntries(beds.places.map((r) => [r[0], r]));
+  assert.ok(bed["Scrub Island"][6] > 100 && bed["Long Island"][6] > 40);  // inside the 2010 South Bay mussel area
+  assert.ok(bed["Spectacle Island"][6] < 1 && bed["Jim Island"][6] < 1);  // the 2010 map has no bed off Eastport
+  assert.equal(beds.ourMusselGround.aAcres, foods.mussels.aAcres);
+  assert.ok(beds.ourMusselGround.aAcresWithinHalfMileOfA1943Bed < foods.mussels.aAcres / 3);
+
+  const rough = json("urchin-rough-ground.json");
+  assert.equal(rough.urchinAAcres, foods.urchins.aAcres);
+  assert.ok(rough.roughAcres > foods.urchins.aAcres / 2 && rough.roughAcres < foods.urchins.aAcres * 0.65);
+  assert.ok(rough.againstTheEye.fits.usualShareRoughPct > 3 * rough.againstTheEye.doubtful.usualShareRoughPct);
+  assert.equal(rough.leadersByRoughGround.rows.length, 20);
+  const stretch = Object.fromEntries(rough.byStretch.rows.map((r) => [r[0], r[3]]));
+  assert.ok(stretch["Dennys Bay"] > 2 * stretch["South Bay"]);
+
+  const blocks = csvRows("ground-by-block.csv");
+  const col = (name) => blocks.head.indexOf(name);
+  for (const c of ["urchinsARoughAcres", "townClamFlat", "townSaysOfClamFlat", "musselBed1943"]) assert.ok(col(c) > 0, c);
+  assert.ok(blocks.rows.every((r) => Number(r[col("urchinsARoughAcres")]) <= Number(r[col("urchinsAAcres")]) + 1e-9));
+  const roughSum = blocks.rows.reduce((n, r) => n + Number(r[col("urchinsARoughAcres")]), 0);
+  assert.ok(Math.abs(roughSum - rough.roughAcres) < 1);
+  assert.equal(blocks.rows.filter((r) => r[col("townClamFlat")]).length, flats.blocksNearANamedFlat);
+  assert.equal(blocks.rows.filter((r) => r[col("musselBed1943")]).length, beds.ourMusselGround.blocksNearA1943Bed);
+
+  const lead = csvRows("leading-blocks.csv");
+  const lc = (name) => lead.head.indexOf(name);
+  for (const c of ["aRoughAcres", "townClamFlat", "musselBed1943"]) assert.ok(lc(c) > 0, c);
+  assert.equal(lead.head.at(-1), "airPhoto2009");
+  assert.equal(lead.rows[0][lc("food")], "clams");
+  assert.equal(lead.rows[0][lc("townClamFlat")], "Carrying Place Cove");   // the leading clam block is a flat Eastport names
+  assert.ok(lead.rows.filter((r) => r[lc("food")] !== "urchins").every((r) => r[lc("aRoughAcres")] === ""));
+
+  const findings = readFileSync(at("findings.md"), "utf8");
+  for (const h of ["### The flats the towns name", "### Where mussel beds were found in 1943", "### Rough bottom for urchins"]) assert.ok(findings.includes(h), h);
+});

@@ -64,6 +64,14 @@ Brett wants to find the best spots to gather three foods on ground he can work o
   - Every stream that reaches the shore ground, and the points in each one's path.
   - Roughness from the laser survey as held, and two old lead mines on the Lubec shore.
   - A and B were not changed. The new columns say how far to trust them.
+- **Dec 6, 2026, seventh pass, at Brett's word ("that would make a big difference in where we
+  choose"):** three things that move the leading spots.
+  - The clam flats the towns name: the ones Eastport's diggers work hardest and the ones thick
+    with seed, and the flats the township and Pembroke shut to rest. Twenty flats, fourteen pinned.
+  - A federal survey of the bay's mussel beds, walked in October 1943. Seven places, few mussels.
+  - Rough bottom for urchins: 190 of the 331 urchin acres are rough on the laser survey. The
+    leading urchin blocks change.
+  - A and B were not changed.
 - **Rules are left out, at Brett's word (Dec 5, 2026).** Licenses, limits and seasons could change if
   the grid were down, so they are not looked up and not used in A or B. Pollution and red tide stay
   in as health facts. Who may walk on conserved land is recorded as listed and not used.
@@ -151,6 +159,16 @@ data. `findings.md` and this README are kept by hand.
   shares, A acres that look bare, roughness, the stream, the old lead mines and seaweed bed;
   `leading-blocks.csv` has `photoByEye` and `whatThePhotoShows`; `sewage-and-homes.json` has
   `oldLeadMines`.
+- `clam-flats-the-towns-name.json`: the twenty flats the towns single out, what each town says
+  of them, where each is pinned, the clam ground within half a mile, and the 2024 counts where
+  there are any.
+- `mussel-beds-1943.json`: the seven places the 1943 survey found mussel beds, what it found, and
+  our mussel ground within half a mile of each.
+- `urchin-rough-ground.json`: urchin A ground that is rough, by stretch and by salt, checked
+  against the by-eye reading, and the 20 blocks that lead on rough ground.
+- Added to the tables in the seventh pass: `ground-by-block.csv` has `urchinsARoughAcres`,
+  `townClamFlat`, `townSaysOfClamFlat` and `musselBed1943`; `leading-blocks.csv` has
+  `aRoughAcres` (urchins), `townClamFlat` (clams) and `musselBed1943` (mussels).
 - `raw/`: what was pulled, as pulled. Its README says where each file came from. The build machine
   cannot reach those servers, so these files are the record.
 
@@ -241,9 +259,11 @@ Looked for on Dec 5, 2026 and not found. `findings.md` section 8 has the list.
    (`counts-next-door.json`).
 2. **Urchin counts in water under 3 ft**, or between the tide lines. The state's shallowest dive
    band runs to 16 ft.
-3. **A survey of the mussel beds**, or anything newer than the 2010 sketches. The 2009 photos
-   show the leading South Bay blocks as bare flat (`photo-check.json`).
-4. **Clam counts flat by flat.** Four flats in or beside the bay were sampled in 2024.
+3. **A survey of the mussel beds newer than 1943**, or a map newer than the 2010 sketches. The
+   2009 photos show the leading South Bay blocks as bare flat (`photo-check.json`); the 1943
+   survey found only small patches (`mussel-beds-1943.json`).
+4. **Clam counts flat by flat.** Four flats in or beside the bay were sampled in 2024. Eastport's
+   plan says which of its flats carry clams, without counts (`clam-flats-the-towns-name.json`).
 5. **Which heights on the shore clams favor here.** Only southern Maine has been studied.
 6. **Rockweed figures** for fifteen of the 36 sectors, The Falls and Dennys Bay among them. The
    wetlands map now gives acres of seaweed bed for every sector, though not tons.
@@ -270,7 +290,23 @@ mussel beds at every point, the urchin dive sites and counts, and daylight low t
 - **Flat-by-flat clam counts from the Cobscook clam restoration work.** Nothing found online.
 - **Canada's clam report for the Quoddy shore (1996).** The file would not open.
 
+### Looked at in the seventh pass and not pulled
+
+- **The depth map's source tiles, for finer roughness.** They have 13 ft cells against the 22 ft
+  held. They told rock from flat no better (0.80 against 0.79, where 1 is perfect and 0.5 a coin
+  toss), and they hold no survey under 60% of South Bay's points. Not added.
+- **NOAA's coastal elevation model (2021).** It was built before the 2022 laser survey that the
+  depth map rests on. Not read.
+- **Lubec's, Whiting's, and Pembroke and Perry's shellfish plans.** They name no flats.
+- **Parts 2 and 3 of the 1949 mussel report.** Part 1 holds the Cobscook table; the rest was not read.
+
 ## Cautions
+
+- A named flat is one pin for a whole cove, and the ground "near" it is everything within half a
+  mile. Four pins are best guesses, and six flats could not be pinned.
+- The mussel survey is from 1943. Three of its seven places are pinned by guess and one is not
+  pinned.
+- Rough bottom means rock is likely. It says nothing of whether urchins are there.
 
 - The counts next door are from other shores, and old: periwinkles 1975, urchins 1992 to 1994.
   Our arithmetic from them is a guide to scale, not a count of Cobscook.

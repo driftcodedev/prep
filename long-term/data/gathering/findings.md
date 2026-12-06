@@ -1,6 +1,6 @@
 # Where to gather: findings
 
-Dec 5, 2026. For clams and mussels, periwinkles and green sea urchins on Cobscook Bay, on ground that
+Dec 5 and 6, 2026. For clams and mussels, periwinkles and green sea urchins on Cobscook Bay, on ground that
 dries or is under 3 ft of water at low tide. Nothing here is on the site or the map yet.
 
 **How to read this.** "Acres" are counted from the shore-depth points (one every 34 m, 0.28 acres
@@ -13,9 +13,9 @@ what the ground is, not what lives on it.
 | | Where the maps point | A acres | What was found about numbers |
 |---|---|---|---|
 | **Clams** | Mud and algal flats inside the clam areas harvesters drew in 2010. Most in Lubec, Pembroke, Perry and Eastport. | 2,778 | Lubec landed 403,088 lb in 2025, fourth in Maine. Counts on four flats in or beside the bay in 2024 were low: 0 to 3.8 clams a square foot, nearly all tiny. |
-| **Mussels** | The 2010 mussel beds, in the lowest drying band and the first 3 ft of water. Three quarters is in Lubec, mostly South Bay. | 675 | No survey of the beds. In 2002 mussels were in 60% and 95% of sample squares at two inner-bay points at the low-tide line. |
+| **Mussels** | The 2010 mussel beds, in the lowest drying band and the first 3 ft of water. Three quarters is in Lubec, mostly South Bay. | 675 | A 1943 survey on foot found under 26 acres of beds in the whole Eastport and Lubec section, with few mussels over 2 inches. In 2002 mussels were in 60% and 95% of sample squares at two inner-bay points at the low-tide line. |
 | **Periwinkles** | Ledge and boulders from the low-tide line to 10 ft above it. All around the bay. | 1,231 | No counts exist for the bay. They were in every sample line at all five places studied in 2002. |
-| **Urchins** | Hard bottom under 0 to 3 ft of water. Small and scattered. | 331 | The state's divers count them every spring. The shallowest band holds the most, but counts are down about 90% since 2001-05. |
+| **Urchins** | Hard bottom under 0 to 3 ft of water. Small and scattered. About 190 acres of it is rough on the laser survey, as rock would be. | 331 | The state's divers count them every spring. The shallowest band holds the most, but counts are down about 90% since 2001-05. |
 
 - **Closed to clams and mussels for pollution:** 375 acres of the shore ground, in eleven places
   (section 5). About 72 acres of the clam A ground is inside them.
@@ -42,6 +42,12 @@ what the ground is, not what lives on it.
   leading mussel blocks in South Bay show bare flat, and about half the leading urchin blocks
   show sand or mud.
 - **Streams:** Mays Brook runs through the leading mussel and urchin blocks in South Bay.
+- **Named flats:** Eastport's plan names the flats that carry its clams. Eleven of our 25 leading
+  clam blocks lie beside one. Broad Cove is worked hard but is only B in our table.
+- **Mussels in 1943:** a survey on foot found seven small beds, three of them off Eastport's west
+  shore where the 2010 map has none. Expect patches, not beds.
+- **Rough bottom:** 190 of the 331 urchin acres are rough. Dennys Bay, Whiting Bay, East Bay and
+  The Falls are mostly rough; South Bay and Johnson Bay mostly are not.
 
 ## 2. What the ground is
 
@@ -151,7 +157,7 @@ town. "The Falls" is one big sector around Falls Island, in Lubec, Trescott and 
 
 ### Mussels: how many
 
-- No survey of Cobscook's mussel beds was found.
+- One survey of Cobscook's mussel beds was found, from October 1943 (section 7). It found few.
 - In 2002 a study sampled the low-tide fringe at five places. Mussels were in 95% of the sample
   squares at Wilbur Neck and 60% at Crow Neck, both in the inner bay, and in 23% to 47% at Outer
   Birch Island, Gleason Point and West Quoddy Head. Cobscook's beds are a mix of the blue mussel, a
@@ -305,7 +311,7 @@ At Eastport, in feet against the chart's zero (`low-tides-daylight.json`).
 
 ## 7. More to go on
 
-Added in four further looks on Dec 5, 2026. Rules and licenses are left out on purpose, at Brett's
+Added in five further looks on Dec 5 and 6, 2026. Rules and licenses are left out on purpose, at Brett's
 word: they could change. Pollution and red tide stay in as health facts.
 
 ### One place sampled by height: Birch Island
@@ -644,6 +650,7 @@ shore point, and by eye for the 24 leading blocks of each food. A and B are unch
 - **Roughness.** On the laser survey as held, in 22 ft cells, rock is rougher than flat, but
   loosely: 84% of rock is over 0.28 ft, and so is 36% of flat. It is in the tables as a weak
   second opinion. The full 3 ft survey would do better; its files are not in this chat.
+  The depth map's source tiles (13 ft cells) were tried in the seventh look and did no better.
 
 ### A third map of the ground
 
@@ -688,6 +695,85 @@ Where streams reach the shore ground, from the federal stream map (`streams.json
 - 109 acres of clam A ground and 72 of mussel A lie within half a mile of one. The three
   "possible" mussel blocks in the Mays Brook creek are beside the South Bay mine.
 
+### The flats the towns name
+
+The towns' shellfish plans and the letters for flats they shut, read for which flats they single
+out (`clam-flats-the-towns-name.json`). Kept as facts about the flats, not as rules. Each flat is
+pinned to its name on the federal list of place names and the clam ground within half a mile is
+added up, so the acres are rough.
+
+- **Eastport says where its clams are.** Its 2023 plan names four flats that take most of the
+  digging: Mathews Island, Toll Bridge, Carrying Place Cove and Broad Cove. It calls five thick
+  with seed clams: Carrying Place Cove, Broad Cove, Half Moon Cove, Harris Point Cove and a sand
+  bar reached only by boat.
+- **Our map agrees.** Those flats ring the west side of Moose Island. 378 of Eastport's 395 acres
+  of clam A ground lie within half a mile of one. Eleven of our 25 leading clam blocks are beside
+  Carrying Place Cove, Half Moon Cove or Hersey Cove.
+- **Broad Cove is the gap.** The town works it hard, but nobody drew it in 2010, so our table has
+  no A ground there and 24 acres of B. Read it as A.
+- **Few diggers.** Six to ten commercial diggers live in Eastport and no more than three dig full
+  time. The plan blames green crabs and moon snails, and says seed grows slowly on the island.
+- **The township's flats** (Edmunds and Trescott). From June 2022 to June 2025 it shut Burnt
+  Cove, Marion's Cove, the inside beach of Williams Island and 400 ft of Suffolk University
+  Beach. Before that, Big Beach and McGregors Cove by Bar Island. Most of this ground is B in
+  our table: Williams Island has 10 acres of A and 58 of B within half a mile. It is dug all the
+  same.
+- **Two years shut, still few clams.** Three of those flats are the ones with counts: Williams
+  Island, Marion's Cove and Burnt Cove. In 2024, two years after they were shut, they held 0 to
+  3 clams a square foot.
+- **Pembroke** named Hersey Cove (dug three days a week from 2019), Varney Cove and Lewis Cove.
+  Hersey Cove has 86 acres of clam A within half a mile and Varney Cove 65.
+- **The other plans name no flats:** Lubec's, Whiting's, and Pembroke and Perry's. Lubec lands
+  the most clams by far, and nothing found says which flats they come from.
+- Six of the twenty flats could not be found on a map, Marion's Cove among them, and four pins
+  are best guesses. Harris Cove is on the Passamaquoddy side, outside the shore data.
+
+### Where mussel beds were found in 1943
+
+A federal survey of mussel beds, walked or rowed round at low tide in October 1943 and printed in
+1949 (`mussel-beds-1943.json`). The only survey of the bay's mussels on foot that we found.
+
+- **Mussels were scarce then too.** The whole Eastport and Lubec section held under 26 acres of
+  mussel flats. Mussels over 2 inches were so few that no bed was worth working, and the survey
+  gave no bushel figure for any of them. Our mussel A ground is 675 acres.
+- **Seven places are in its table:** the bridge onto Moose Island, Spectacle Island, Jim Island,
+  Long Island, Scrub Island, the Pennamaquan River near West Pembroke, and Leadurny Point in
+  Lubec Narrows. Five were small patches. The largest bed was at Leadurny Point.
+- **Two are in South Bay.** Long Island and Scrub Island lie inside the big mussel area drawn in
+  2010: 112 acres of mussel A within half a mile of Scrub Island and 48 of Long Island. The
+  leading mussel blocks round Scrub Island showed bare flat in the 2009 photos. So the patches
+  are small. Look along the two islands' own shores, not across the flat.
+- **Three are off Eastport's west shore,** where the 2010 map has next to no mussel bed and our
+  table has about 1 acre of mussel ground. The ground low on the shore there is boulders and
+  coarse flat: 32 acres round Spectacle Island and 20 round Goose Island.
+- **Two names are not on today's maps.** The survey's own map draws Jim Island just south of
+  Spectacle Island, where Goose Island is. Leadurny Point could not be found, and Lubec Narrows
+  is just outside the shore data.
+- West of here, from Lubec to Jonesboro, the survey was not carried through: wardens and
+  fishermen said mussels were too few to be worth it.
+- It is 83 years old and beds come and go. Read it as where mussels have held on.
+
+### Rough bottom for urchins
+
+Urchins want rock. A third of the urchin A ground was under water in the 2009 photos, so the
+photos could not say what it is. How rough the bed is can (`urchin-rough-ground.json`). Rough
+means the height varies by more than 0.28 ft inside a 110 ft patch on the laser survey, and the
+photo does not show bare pale flat.
+
+- **190 of the 331 acres are rough.** The rest is smooth or shows as bare flat: more likely sand
+  or mud than rock.
+- **It agrees with the eye.** In the leading blocks that showed rock in the photos, 61% of the
+  urchin ground is rough. In the ones that showed sand or mud, 13%.
+- **By stretch:** Dennys Bay 45 of 56 acres, The Falls 35 of 47, "Bar Harbor" 24 of 50, Whiting
+  Bay 19 of 23, South Bay 19 of 55, Johnson Bay 19 of 45, East Bay 14 of 18, Pennamaquan 10 of 28.
+- **The leaders change.** By rough acres the leading blocks are two in Dennys Bay off Pembroke,
+  one in Johnson Bay and two at The Falls, each with about 2 acres. The three blocks that led on
+  acres, two in South Bay and one in the Pennamaquan, have next to no rough ground.
+- **Salt cuts it further.** Of the rough ground, 78 acres lie where the water stays salty, 48
+  where it dips and 14 where it goes fresh at times. The rest has no station within a mile. The
+  leading Dennys Bay blocks sit in water that dips to 25.
+- Rough means rock is likely. It does not say urchins are there.
+
 ### Closures, further
 
 - **Red tide before now.** In summer 1998 Cobscook's clams were closed for 12 days from June 27.
@@ -720,8 +806,9 @@ Ours, from the facts above. They are in `ground-summary.json` and in the last fo
 - Counts of periwinkles anywhere in Cobscook. Birch Island gives frames with periwinkles in them,
   not numbers. The nearest counts are Grand Manan's, from 1975 (section 7).
 - Counts of urchins in water under 3 ft, or between the tide lines.
-- A survey of the mussel beds, or anything newer than the 2010 sketches.
-- Clam counts flat by flat. Only four flats in or beside the bay were sampled, in 2024.
+- A survey of the mussel beds newer than 1943, or a map of them newer than the 2010 sketches.
+- Clam counts flat by flat. Only four flats in or beside the bay were sampled, in 2024. Eastport's
+  plan says which flats carry its clams but gives no counts.
 - Which height on Cobscook's shore holds the most clams.
 - Rockweed figures for fifteen of the 36 sectors.
 - A map of what lies under the 0 to 3 ft water newer than the seafloor map. Between the tide
@@ -820,3 +907,12 @@ what the ground is made of.
 - [Lubec Lead Mine (mine index)](https://mineralresourcemap.com/detail/10100522)
 - [Lead mines, Lubec, about 1904 (Maine Memory Network)](https://mainememory.net/record/41730)
 - [History of metal mining in Maine (Maine Geological Survey)](https://www.maine.gov/DACF/mgs/explore/mining/minehist.htm)
+
+**Added in the seventh look**
+- [Eastport shellfish management plan, 2023 (kept by Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/Eastport%20Shellfish%20Management%20Plan%202023.pdf)
+- [Washington County unorganized territory, conservation closures, May 2022 (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/WashCtyUT%20Conservation%20Closure.pdf)
+- [Pembroke conservation closures, June 2019 (Maine DMR)](https://www11.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/Pembroke-PerryCCapprovalletter7-1-19.pdf)
+- [Pembroke and Perry conservation closure map, June 2019 (Maine DMR)](https://www.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/PembPerryConservationClosureMap06-20-19.pdf)
+- [The mussel resources of the North Atlantic region, part 1 (Commercial Fisheries Review, September 1949)](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr1191.pdf)
+- [Place names (US Geological Survey, Geographic Names Information System)](https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer)
+- [Road names: OpenStreetMap contributors, through Nominatim](https://nominatim.openstreetmap.org/)

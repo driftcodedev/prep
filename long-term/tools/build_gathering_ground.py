@@ -362,6 +362,24 @@ def main():
     FT_PER_DEG = 6371000 * math.pi / 180 * 3.28084
     COSLAT = math.cos(math.radians(44.89))
     mines = rows(os.path.join(RAW, "old-lead-mines.csv"))
+    # the seventh pass: the clam flats the towns name, where a 1943 survey found mussel beds, and rough bottom for urchins
+    town_flats = rows(os.path.join(RAW, "clam-flats-the-towns-name.csv"))
+    beds_1943 = rows(os.path.join(RAW, "mussel-beds-1943-survey.csv"))
+    HALF_MILE_FT = 2640
+    ROUGH_FT = 0.28
+
+    def named_near(lat, lon, places, name):
+        # the nearest placed name within half a mile; names pinned to the same spot are joined
+        near = sorted((haversine_ft(lat, lon, float(r["lat"]), float(r["lon"])), i) for i, r in enumerate(places) if r["lat"])
+        if not near or near[0][0] > HALF_MILE_FT:
+            return None
+        first = places[near[0][1]]
+        same = [r[name] for r in places if r["lat"] == first["lat"] and r["lon"] == first["lon"]]
+        return {**first, name: " and ".join(same)}
+
+    def rough_urchin(q):
+        # urchin A ground whose bed is rough on the laser survey and does not show as bare pale flat in the 2009 photo
+        return q["urchins"] == "A" and q["roughnessFt"] != "" and q["roughnessFt"] > ROUGH_FT and q["photoLook"] != "pale and smooth"
 
     def within_ft(house_ll, pts_ll, limit):
         # how many of the houses lie within limit feet of any of the points
@@ -454,7 +472,8 @@ def main():
             "bacteriaAfterRainPctOver31", "photoUnderWaterPct", "photoPaleSmoothPct", "photoDarkOrRoughPct",
             "musselsALooksBareAcres", "periwinklesALooksBareAcres", "urchinsALooksBareAcres", "roughnessFt",
             "streamSqMi", "streamName", "pctOfPointsInAStreamsPath", "nearestOldLeadMineMi", "seaweedBedAcres",
-            "periwinklesAOnSeaweedBedAcres", "seaweedBedOutsidePeriwinkleGroundAcres", "clamsAOnSeaweedBedAcres", "guessPct"]
+            "periwinklesAOnSeaweedBedAcres", "seaweedBedOutsidePeriwinkleGroundAcres", "clamsAOnSeaweedBedAcres",
+            "urchinsARoughAcres", "townClamFlat", "townSaysOfClamFlat", "musselBed1943", "guessPct"]
     body = []
     block_rows = []
     for k, b in by_sw.items():
@@ -537,6 +556,11 @@ def main():
         rec["seaweedBedOutsidePeriwinkleGroundAcres"] = n(lambda p: on_weed(p) and p["periwinkles"] == "" and p["band"] in ("dries 0-3", "dries 3-6", "dries 6-10"))
         rec["clamsAOnSeaweedBedAcres"] = n(lambda p: on_weed(p) and p["clams"] == "A")
         rec["nearestOldLeadMineMi"] = round(min(haversine_ft(clat, clon, float(r["lat"]), float(r["lon"])) for r in mines) / 5280, 1)
+        rec["urchinsARoughAcres"] = n(rough_urchin)
+        tf = named_near(clat, clon, town_flats, "flat")
+        rec["townClamFlat"], rec["townSaysOfClamFlat"] = (tf["flat"], tf["tags"]) if tf else ("", "")
+        mb = named_near(clat, clon, beds_1943, "place")
+        rec["musselBed1943"] = mb["place"] if mb else ""
         rec["guessPct"] = b["guessPct"]
         rec["_lat"], rec["_lon"] = round(clat, 5), round(clon, 5)
         block_rows.append(rec)
@@ -1031,7 +1055,7 @@ def main():
                  "nearestRoadFt", "nearestConservedLandFt", "farthestFromHighWaterFt", "peakCurrentKnots", "saltLowTenth",
                  "longestOpenWaterMi", "steepnessFtPer100Ft", "chartLedgeDriesAcres", "sightingsOfIt", "urchinSurveySitesWithin1000ft",
                  "homesWithin1000ft", "nearestWayOntoShoreFt", "bacteriaPctOver31", "aLooksBareAcres", "streamSqMi",
-                 "aOnSeaweedBedAcres", "photoByEye", "whatThePhotoShows", "airPhoto2009"]
+                 "aOnSeaweedBedAcres", "aRoughAcres", "townClamFlat", "musselBed1943", "photoByEye", "whatThePhotoShows", "airPhoto2009"]
     by_eye = {(r["food"], r["row"], r["col"]): r for r in rows(os.path.join(RAW, "photo-look-at-leading-blocks.csv"))}
     lead_body = []
     for food, short in (("clams", "clam"), ("mussels", "mussel"), ("periwinkles", "periwinkle"), ("urchins", "urchin")):
@@ -1043,6 +1067,8 @@ def main():
                               r[f"{short}Sightings"], r["urchinSurveySitesWithin1000ft"], r["homesWithin1000ft"],
                               r["nearestWayOntoShoreFt"], r["bacteriaPctOver31"] if r["saltStationFt"] <= 5280 else "",
                               r.get(f"{food}ALooksBareAcres", ""), r["streamSqMi"], r.get(f"{food}AOnSeaweedBedAcres", ""),
+                              r["urchinsARoughAcres"] if food == "urchins" else "", r["townClamFlat"] if food == "clams" else "",
+                              r["musselBed1943"] if food == "mussels" else "",
                               by_eye.get((food, r["row"], r["col"]), {}).get("byEye", "not looked at"),
                               by_eye.get((food, r["row"], r["col"]), {}).get("whatThePhotoShows", ""), photo_url(r["_lat"], r["_lon"], span_m=300).replace(",", "%2C")])
     write_csv("leading-blocks.csv", lead_head, lead_body)
@@ -1483,6 +1509,151 @@ def main():
         "blocksWithOpenWaterFigure": len(ow_rows),
     }
     write_json("ground-summary.json", summary)
+
+    # ---------- the seventh pass: the flats the towns name, the 1943 mussel survey, rough bottom for urchins ----------
+    PULLED7 = "2026-12-06"
+    pt_ll = [(float(q["lat"]), float(q["lon"])) for q in points]
+
+    def near_pts(r):
+        return [q for q, (la, lo) in zip(points, pt_ll) if haversine_ft(float(r["lat"]), float(r["lon"]), la, lo) <= HALF_MILE_FT]
+
+    latest = {}
+    for r in counts:
+        if r["year"] == "2024":
+            latest[r["flat"]] = [num(r["springClamsPerSqFt"]), num(r["fallClamsPerSqFt"]), num(r["newClamsPerSqFt"])]
+    COUNTED_AS = {"Half Moon Cove": "Half Moon Cove", "Williams Island": "Williams (Hallowell) Island", "Marion's Cove": "Marion Cove",
+                  "Burnt Cove": "Burnt Cove", "Gleason Cove": "Gleason Cove"}
+    flat_rows, eastport_near = [], set()
+    for r in town_flats:
+        near = near_pts(r) if r["lat"] else []
+        if r["town"] == "Eastport":
+            eastport_near.update(id(q) for q in near)
+        c = latest.get(COUNTED_AS.get(r["flat"], ""), [None, None, None])
+        flat_rows.append([r["flat"], r["town"], num(r["lat"]), num(r["lon"]), r["placedBy"], r["tags"], r["whatTheTownSays"], int(r["year"]),
+                          acres(sum(1 for q in near if q["clams"] == "A")) if near else None,
+                          acres(sum(1 for q in near if q["clams"] == "B")) if near else None] + c)
+    tag_count = Counter(t for r in town_flats for t in r["tags"].split("; "))
+    by_name = {r[0]: r for r in flat_rows}
+    write_json("clam-flats-the-towns-name.json", {
+        "what": "The clam flats the bay's towns single out by name: the ones their diggers work hardest, the ones thick with seed clams, and the ones a town has shut for a spell to rest. The nearest thing found to a flat-by-flat account of where the clams are. Kept as facts about the flats, not as rules. Not used by the site, and A and B are unchanged.",
+        "pulled": PULLED7,
+        "how": "Each flat is pinned to its name on the federal list of place names, or to a road on OpenStreetMap, and the clam ground within half a mile of the pin is added up. One pin stands for a whole cove, so the acres are rough. A pin marked loose is a best guess. Six flats could not be pinned at all and one lies outside the shore data.",
+        "columns": ["flat", "town", "lat", "lon", "placedBy", "tags", "whatTheTownSays", "year", "clamAAcresWithinHalfMile", "clamBAcresWithinHalfMile",
+                    "spring2024ClamsPerSqFt", "fall2024ClamsPerSqFt", "newClams2024PerSqFt"],
+        "flats": flat_rows,
+        "flatsByTag": dict(tag_count.most_common()),
+        "placed": sum(1 for r in town_flats if r["lat"]), "notPlaced": sum(1 for r in town_flats if not r["lat"]),
+        "eastport": {
+            "note": "Eastport's 2023 plan is the only one that says which flats carry the clams. Its pins lie close together round the west side of Moose Island; the acres are the clam ground within half a mile of any of them, counted once.",
+            "clamAAcres": acres(sum(1 for q in points if id(q) in eastport_near and q["clams"] == "A")),
+            "clamBAcres": acres(sum(1 for q in points if id(q) in eastport_near and q["clams"] == "B")),
+            "commercialDiggers": "six to ten who live in the town; no more than three full time",
+            "predators": "green crabs and moon snails",
+            "seed": "Seed clams grow slowly on the island. The town means to move seed from high on the beach to lower down.",
+        },
+        "blocksNearANamedFlat": sum(1 for r in block_rows if r["townClamFlat"]),
+        "whatItMeans_ourReading": [
+            f"Eastport says where its clams are. Four flats take most of the digging: Mathews Island, Toll Bridge, Carrying Place Cove and Broad Cove. Five are thick with seed: Carrying Place Cove, Broad Cove, Half Moon Cove, Harris Point Cove and a sand bar reached by boat.",
+            f"Broad Cove is worked hard, yet it lies outside the clam areas drawn in 2010, so our table has only B ground there ({by_name['Broad Cove'][9]} acres within half a mile). Read it as A.",
+            f"The township's flats in Dennys Bay and Whiting Bay are mostly B in our table for the same reason: nobody drew them in 2010. Williams Island has {by_name['Williams Island'][8]} acres of A and {by_name['Williams Island'][9]} of B within half a mile. They are dug: the township shut them to rest them.",
+            "The flats with counts are flats the township shut. Williams Island, Marion's Cove and Burnt Cove were closed to digging from June 2022, and in 2024, two years on, they held 0 to 3 clams a square foot.",
+            "Lubec, Pembroke, Perry and Whiting name no flats in their plans. Lubec lands the most clams by far, and nothing found says which of its flats they come from.",
+        ],
+        "sources": [["Eastport shellfish management plan, 2023", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/Eastport%20Shellfish%20Management%20Plan%202023.pdf"],
+                    ["Washington County unorganized territory, conservation closures, May 2022", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/WashCtyUT%20Conservation%20Closure.pdf"],
+                    ["Pembroke conservation closures, June 2019", "https://www11.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/Pembroke-PerryCCapprovalletter7-1-19.pdf"],
+                    ["Pembroke and Perry conservation closure map, June 2019", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/ordinances/PembPerryConservationClosureMap06-20-19.pdf"],
+                    ["Lubec conservation closure map", "https://www.maine.gov/dmr/sites/maine.gov.dmr/files/inline-files/Lubec%20CC%20Map.pdf"],
+                    ["Place names (US Geological Survey, Geographic Names Information System)", "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer"],
+                    ["Roads: OpenStreetMap contributors, through Nominatim", "https://nominatim.openstreetmap.org/"]],
+    })
+
+    low_hard = lambda q: q["band"] in LOW and (q["group"] in HARD or q["group"] in COARSE)
+    bed_rows, bed_near = [], set()
+    for r in beds_1943:
+        near = near_pts(r) if r["lat"] else []
+        bed_near.update(id(q) for q in near)
+        ma = [q for q in near if q["mussels"] == "A"]
+        bed_rows.append([r["place"], r["todaysName"], num(r["lat"]), num(r["lon"]), r["placedBy"], r["whatTheSurveyFound"]] +
+                        ([acres(len(ma)), acres(sum(1 for q in near if q["mussel"] and q["band"] in LOW)),
+                          acres(sum(1 for q in ma if q["photoLook"] == "pale and smooth")), acres(sum(1 for q in near if low_hard(q)))] if near else [None] * 4))
+    bed = {r[0]: r for r in bed_rows}
+    mussel_a = [q for q in points if q["mussels"] == "A"]
+    pen = [q for q in points if q["area"] == "Pennamaquan"]
+    write_json("mussel-beds-1943.json", {
+        "what": "Where a federal survey found mussel beds in and beside Cobscook Bay in October 1943, set against our mussel ground. The only survey of the bay's mussels done on foot that we found. Not used by the site, and A and B are unchanged.",
+        "pulled": PULLED7,
+        "survey": {
+            "when": "October 1943",
+            "printed": "Commercial Fisheries Review, September 1949 (US Fish and Wildlife Service)",
+            "how": "Beds near the low-tide line were walked at low tide or rowed round, their area measured off a chart, and samples washed and measured. Mussels 2 inches long and over counted as market size.",
+            "found": "Mussel beds were not abundant. Five places had small patches; the largest bed was in Lubec Narrows; a seventh place is in the table with no word on its size. The whole Eastport and Lubec section held under 26 acres of mussel flats, and mussels over 2 inches were so scarce that no bed was worth working.",
+            "acresOfMusselFlatInTheSection": "under 26",
+            "bushelsCounted": "none: every bed is marked as too short of market-size mussels to estimate",
+            "nextDoor": "From Jonesboro to Lubec the survey was not carried through, because wardens and fishermen said mussels there were too few for a fishery.",
+        },
+        "how": "Each place is pinned to its name on the federal list of place names where it has one. Jim Island is not on today's maps; the survey's own map draws it just south of Spectacle Island, where Goose Island is. Leadurny Point is not on today's maps either. The ground within half a mile of each pin is added up.",
+        "columns": ["place", "todaysName", "lat", "lon", "placedBy", "whatTheSurveyFound", "musselAAcresWithinHalfMile", "in2010MusselBedLowOnShoreAcres",
+                    "musselALooksBareIn2009PhotoAcres", "rockOrCoarseGroundLowOnShoreAcres"],
+        "places": bed_rows,
+        "ourMusselGround": {
+            "aAcres": acres(len(mussel_a)),
+            "aAcresWithinHalfMileOfA1943Bed": acres(sum(1 for q in mussel_a if id(q) in bed_near)),
+            "aAcresInThePennamaquanStretch": acres(sum(1 for q in pen if q["mussels"] == "A")),
+            "blocksNearA1943Bed": sum(1 for r in block_rows if r["musselBed1943"]),
+        },
+        "whatItMeans_ourReading": [
+            f"Mussels were scarce here even in 1943: under 26 acres of beds, few mussels over 2 inches. Our mussel A ground is {acres(len(mussel_a))} acres, because the 2010 sketches take in whole bays. Expect patches, not beds.",
+            f"Two of the 1943 patches, Long Island and Scrub Island, lie inside the South Bay mussel area drawn in 2010 ({bed['Scrub Island'][6]} acres of A within half a mile of Scrub Island, {bed['Long Island'][6]} of Long Island). The leading mussel blocks round Scrub Island showed bare flat in the 2009 photos. So the patches are small: look along the two islands' own shores, not across the flat.",
+            "Three of the 1943 beds lie off the west side of Eastport: by the bridge onto Moose Island, Spectacle Island and Goose Island. The 2010 map has next to no mussel bed there, so our table has about 1 acre of mussel ground there. The ground low on the shore is boulders and coarse flat.",
+            "The largest bed in 1943 was in Lubec Narrows, just outside the shore data.",
+            "A small patch was on the Pennamaquan River near West Pembroke; the 2010 map has mussel ground on that stretch too.",
+            "It is 83 years old, and beds come and go. Read it as where mussels have held on, and how few there were.",
+        ],
+        "sources": [["The mussel resources of the North Atlantic region, part 1 (Commercial Fisheries Review, September 1949)", "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr1191.pdf"],
+                    ["Place names (US Geological Survey, Geographic Names Information System)", "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer"]],
+    })
+
+    urchin_a = [q for q in points if q["urchins"] == "A"]
+    stretch = defaultdict(lambda: [0, 0])
+    for q in urchin_a:
+        k = q["area"] or q["town"]
+        stretch[k][0] += 1
+        stretch[k][1] += 1 if rough_urchin(q) else 0
+    eye_rough = {}
+    for verdict in ("fits", "possible", "doubtful", "cannot tell"):
+        v = [blk[(e["row"], e["col"])] for e in eye_rows if e["food"] == "urchins" and e["byEye"] == verdict]
+        if v:
+            eye_rough[verdict] = {"blocks": len(v), "usualShareRoughPct": round(100 * sum(r["urchinsARoughAcres"] / r["urchinsAAcres"] for r in v) / len(v))}
+    old_rank = {(r["row"], r["col"]): i for i, r in enumerate(sorted((r for r in block_rows if r["urchinsAAcres"] > 0), key=lambda r: -r["urchinsAAcres"]), 1)}
+    rough_top = sorted((r for r in block_rows if r["urchinsARoughAcres"] > 0), key=lambda r: (-r["urchinsARoughAcres"], old_rank[(r["row"], r["col"])]))[:20]
+    under = [q for q in urchin_a if q["photoLook"] == "under water" and q["roughnessFt"] != ""]
+    write_json("urchin-rough-ground.json", {
+        "what": "Urchin A ground sorted by how rough the bed is. Urchins want rock; much of the urchin ground was under water in the 2009 photos, so the photos could not say what it is. Roughness on the laser survey can. Not used by the site, and A and B are unchanged.",
+        "pulled": PULLED7,
+        "how": f"Rough means the bed's height varies by more than {ROUGH_FT} ft inside a 110 ft patch once a smooth curve is taken out, on the 2022 laser survey as held (22 ft cells), and the 2009 photo does not show bare pale flat there. Worked out from data already held (ourArithmetic).",
+        "urchinAAcres": acres(len(urchin_a)),
+        "roughAcres": acres(sum(1 for q in urchin_a if rough_urchin(q))),
+        "underWaterInThePhoto": {"acres": acres(len(under)), "pctRough": round(100 * sum(1 for q in under if q["roughnessFt"] > ROUGH_FT) / len(under))},
+        "againstTheEye": {"note": "The 24 leading urchin blocks, by what the 2009 photo showed by eye, and the share of each block's urchin ground that is rough. The two agree: blocks that showed rock are rough, blocks that showed pale sand or mud are not.", **eye_rough},
+        "roughAcresBySaltAtTheNearestStation": {b: round(sum(r["urchinsARoughAcres"] for r in block_rows if salt_band(r) == b), 1) for b in SALT_BANDS},
+        "byStretch": {"columns": ["stretch", "urchinAAcres", "roughAcres", "pctRough"],
+                      "rows": [[k, acres(v[0]), acres(v[1]), round(100 * v[1] / v[0])] for k, v in sorted(stretch.items(), key=lambda kv: -kv[1][1])]},
+        "leadersByRoughGround": {
+            "note": "The 20 blocks with the most rough urchin ground. rankByAAcres is where the block stood before.",
+            "columns": ["row", "col", "lat", "lon", "town", "area", "urchinAAcres", "roughAcres", "rankByAAcres", "byEye", "saltLowTenth", "peakCurrentKnots"],
+            "rows": [[r["row"], r["col"], r["_lat"], r["_lon"], r["town"], r["area"], r["urchinsAAcres"], r["urchinsARoughAcres"], old_rank[(r["row"], r["col"])],
+                      by_eye.get(("urchins", r["row"], r["col"]), {}).get("byEye", "not looked at"), r["saltLowTenth"], r["peakCurrentKnots"]] for r in rough_top],
+        },
+        "finerSurveyTilesTried": "The depth map's source tiles have 13 ft cells. Roughness from them told rock from flat about as well as the 22 ft figure (0.80 against 0.79 on a score where 1 is perfect and 0.5 a coin toss), and they hold no survey at all under 60% of South Bay's points. So they were not added. The 3 ft survey itself is still the one that would do better.",
+        "whatItMeans_ourReading": [
+            "A little over half the urchin A ground is rough. The rest is smooth, or shows as bare pale flat: more likely sand or mud than rock.",
+            "Dennys Bay, Whiting Bay, East Bay and The Falls are mostly rough. South Bay, Johnson Bay and the Pennamaquan are mostly not.",
+            "The leading blocks change. Blocks in Dennys Bay, Johnson Bay and at The Falls lead on rough acres. The three that led on acres, two in South Bay and one in the Pennamaquan, have next to no rough ground.",
+            "Salt cuts it further, since urchins do badly in freshened water. " + (lambda v: f"Of the rough ground, {v[SALT_BANDS[0]]} acres lie where the water stays salty, {v[SALT_BANDS[1]]} where it dips and {v[SALT_BANDS[2]]} where it goes fresh at times. The rest has no station within a mile.")({b: round(sum(r["urchinsARoughAcres"] for r in block_rows if salt_band(r) == b), 1) for b in SALT_BANDS}) + " The leading Dennys Bay blocks sit in water that dips to 25.",
+            "Rough means rock is likely. It does not mean urchins are there. Only the state's dive counts or a look in the water can say that.",
+        ],
+    })
 
     print("points", len(points), "blocks", len(body), "points outside any block", missed)
     for food, v in foods.items():
