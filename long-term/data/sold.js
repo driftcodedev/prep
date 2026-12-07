@@ -30,10 +30,35 @@
 //   listing, with the sale as a line in its history.
 // - Nothing is dropped for age. Keep the newest sale first.
 
-export const SOLD_CHECKED = "2026-12-05";
+export const SOLD_CHECKED = "2026-12-06";
 export const SOLD_SINCE = "2026-06-05";
 
 export const SOLD = [
+  {
+    id: "robbinston-22-seaview-lane",
+    address: "22 Seaview Lane",
+    town: "Robbinston",
+    price: 595000,
+    status: "sold",
+    sold: "2026-12-03",
+    soldPrice: 590000,
+    beds: 2,
+    baths: 3,
+    sqft: 2000,
+    acres: 2,
+    year: 1999,
+    mls: "1669508",
+    office: "Berkshire Hathaway HomeServices Northeast Real Estate",
+    listed: "2026-06-29",
+    lat: 45.061561,
+    lon: -67.108245,
+    power: "backup",
+    facts: ["Generator and generator hookup", "About 200 ft on Passamaquoddy Bay with a level shoreline", "The adjoining waterfront acreage is also for sale"],
+    heat: "Oil hot-water baseboard",
+    listing: "https://www.century21.com/homes/detail/me/robbinston/22-sea-view-ln/lid-P00800000HDKewo2iFvEDHDsOUk8huwult67EME1",
+    compass: "https://www.compass.com/homedetails/22-Sea-View-Ln-Robbinston-ME-04671/2A4XCB_pid/",
+    soldPage: "https://www.coldwellbankerhomes.com/me/robbinston/22-seaview-ln/pid_72249784/",
+  },
   {
     id: "robbinston-484-steam-mill-road",
     address: "484 Steam Mill Road",
@@ -783,6 +808,27 @@ export const SOLD = [
     facts: ["Generator (listing)"],
     heat: "Oil, forced air",
     listing: "https://www.coldwellbankerhomes.com/me/perry/1-daggett-rd/pid_64882122/",
+  },
+  {
+    id: "lubec-24-water-street",
+    address: "24 Water Street",
+    town: "Lubec",
+    price: 578000,
+    status: "sold",
+    sold: "2026-09-01",
+    soldPrice: 425000,
+    beds: 2,
+    baths: 2,
+    sqft: 1236,
+    mls: "1669684",
+    office: "Bold Coast Properties",
+    history: [["2026-08-04", "Under contract", 578000], ["2026-09-01", "Sold (public record)", 425000], ["2026-09-02", "Listing withdrawn", 578000]],
+    lat: 44.861346,
+    lon: -66.983425,
+    power: "none",
+    heat: "Forced air, oil",
+    listing: "https://www.century21.com/homes/detail/me/lubec/24-water-st/lid-P00800000HDNzofuX0s6fS65btWff6YeBtCKAAao",
+    soldPage: "https://www.compass.com/homedetails/24-Water-St-Lubec-ME-04652/555KM_pid/",
   },
   {
     id: "eastport-2-dresner-street",
