@@ -30,10 +30,34 @@
 //   listing, with the sale as a line in its history.
 // - Nothing is dropped for age. Keep the newest sale first.
 
-export const SOLD_CHECKED = "2026-12-06";
+export const SOLD_CHECKED = "2026-12-13";
 export const SOLD_SINCE = "2026-06-05";
 
 export const SOLD = [
+  {
+    id: "eastport-17-water-street",
+    address: "17 Water Street",
+    town: "Eastport",
+    price: 259000,
+    status: "sold",
+    sold: "2026-12-08",
+    soldPrice: 258000,
+    beds: 3,
+    baths: 2,
+    sqft: 1166,
+    acres: 0.41,
+    year: 2005,
+    mls: "1686908",
+    office: "Due East Real Estate",
+    listed: "2026-11-04",
+    lat: 44.902088,
+    lon: -66.986162,
+    power: "none",
+    facts: ["A single-wide mobile home built in 2005, on 0.41 acres"],
+    heat: "Forced air, kerosene, oil",
+    listing: "https://www.century21.com/homes/detail/me/eastport/17-water-st/lid-P00800000HJxA0Uenv3sVAiShrMmKsXqsBtCMRTa",
+    soldPage: "https://www.coldwellbankerhomes.com/me/eastport/17-water-st/pid_74611644/",
+  },
   {
     id: "robbinston-22-seaview-lane",
     address: "22 Seaview Lane",
@@ -1372,6 +1396,28 @@ export const SOLD = [
     power: "none",
     heat: "Electric, oil, baseboard",
     listing: "https://www.coldwellbankerhomes.com/me/eastport/74-water-st/pid_71590062/",
+  },
+  {
+    id: "eastport-14-hawkes-avenue",
+    address: "14 Hawkes Avenue",
+    town: "Eastport",
+    price: 259000,
+    status: "sold",
+    sold: "2026-07-15",
+    soldPrice: 198000,
+    beds: 3,
+    baths: 2,
+    sqft: 1676,
+    mls: "1641558",
+    office: "Due East Real Estate",
+    listed: "2025-10-22",
+    history: [["2025-10-22", "Listed", 349000], ["2025-11-24", "Price cut", 339000], ["2026-01-28", "Price cut", 329000], ["2026-02-16", "Price cut", 299000], ["2026-03-31", "Price cut", 279000], ["2026-04-07", "Price cut", 259000]],
+    lat: 44.901717,
+    lon: -66.991944,
+    power: "none",
+    heat: "Hot water, radiator, wood stove (in the listing's description)",
+    listing: "https://www.century21.com/homes/detail/me/eastport/14-hawkes-ave/lid-P00800000H0NI9L7l65lAtIsK08NINTF4XtHsjR7",
+    soldPage: "https://www.zillow.com/homedetails/14-Hawkes-Ave-Eastport-ME-04631/112703475_zpid",
   },
   {
     id: "charlotte-1237-ayers-junction-road",
