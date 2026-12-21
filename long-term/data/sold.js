@@ -30,10 +30,53 @@
 //   listing, with the sale as a line in its history.
 // - Nothing is dropped for age. Keep the newest sale first.
 
-export const SOLD_CHECKED = "2026-12-13";
+export const SOLD_CHECKED = "2026-12-20";
 export const SOLD_SINCE = "2026-06-05";
 
 export const SOLD = [
+  {
+    id: "eastport-45-high-street",
+    address: "45 High Street",
+    town: "Eastport",
+    price: 219900,
+    status: "sold",
+    sold: "2026-12-18",
+    soldPrice: 219000,
+    beds: 3,
+    baths: 2,
+    sqft: 2146,
+    acres: 0.27,
+    year: 1847,
+    mls: "1668847",
+    office: "Realty of Maine",
+    listed: "2026-06-25",
+    lat: 44.904532,
+    lon: -66.989518,
+    power: "none",
+    heat: "Hot water, oil, propane",
+    listing: "https://www.century21.com/homes/detail/me/eastport/45-high-st/lid-P00800000HD6OKUBqZMHzfnyvz4TttGXnBr0yw0s",
+    soldPage: "https://www.homes.com/eastport-me/sold",
+  },
+  {
+    id: "eastport-14-mitchell-street",
+    address: "14 Mitchell Street",
+    town: "Eastport",
+    price: 298500,
+    status: "sold",
+    sold: "2026-12-14",
+    soldPrice: 298500,
+    beds: 2,
+    baths: 2,
+    sqft: 1200,
+    mls: "1675902",
+    office: "Due East Real Estate",
+    lat: 44.908769,
+    lon: -66.987463,
+    power: "none",
+    heat: "Direct-vent heater, heat pump, propane, radiant",
+    listing: "https://www.century21.com/homes/detail/me/eastport/14-mitchell-st/lid-P00800000HFapzFTeld3bGwlMfWsROnAOOyAhsjq",
+    soldPage: "https://www.homes.com/eastport-me/sold",
+  },
   {
     id: "eastport-17-water-street",
     address: "17 Water Street",

@@ -37,7 +37,7 @@
 //   solar     for off-grid solar houses: what the listing says about the system (null = not listed)
 //   listing   the MLS listing page; compass: the page the coordinates came from
 
-export const HOUSES_CHECKED = "2026-12-13";
+export const HOUSES_CHECKED = "2026-12-20";
 
 // What the last weekly check changed, shown under the map.
 //   previous  date of the check before this one (null until there is one)
@@ -49,13 +49,11 @@ export const HOUSES_CHECKED = "2026-12-13";
 // Keep an off-grid solar house whose listing expired unsold with status "expired", since the owners
 // may still sell.
 export const HOUSES_CHANGES = {
-  previous: "2026-12-06",
-  added: ["eastport-90-high-street"],
+  previous: "2026-12-13",
+  added: [],
   removed: [
-    { address: "17 Water Street", town: "Eastport", price: 259000, reason: "sold" },
-    { address: "14 Hawkes Avenue", town: "Eastport", price: 259000, reason: "sold in July 2026" },
-    { address: "53 Washington Street", town: "Lubec", price: 349000, reason: "listing expired" },
-    { address: "167 Sweeney Road", town: "Robbinston", price: 200000, reason: "listing expired" },
+    { address: "45 High Street", town: "Eastport", price: 219900, reason: "sold" },
+    { address: "14 Mitchell Street", town: "Eastport", price: 298500, reason: "sold" },
   ],
 };
 
@@ -808,7 +806,7 @@ export const HOUSES = [
     id: "eastport-8-michenor-street",
     address: "8 Michenor Street",
     town: "Eastport",
-    price: 215000,
+    price: 190000,
     status: "active",
     beds: 1,
     baths: 1,
@@ -816,6 +814,7 @@ export const HOUSES = [
     mls: "1680330",
     office: "Due East Real Estate",
     listed: "2026-09-12",
+    history: [["2026-12-20", "Price cut from $215,000 (seen on this check; the listing doesn't give the day)", 190000]],
     lat: 44.91232,
     lon: -66.98569,
     power: "none",
@@ -828,7 +827,7 @@ export const HOUSES = [
     address: "19 Lincoln Street",
     town: "Eastport",
     price: 205000,
-    status: "active",
+    status: "under-contract",
     beds: 3,
     baths: 1,
     sqft: 1040,
@@ -1109,40 +1108,6 @@ export const HOUSES = [
     heat: "",
     listing: "https://www.century21.com/homes/detail/me/eastport/5-burns-pl/lid-P00800000GYoS1H7IjJaobCOS49DYO7OKknrmWYl",
     compass: "https://www.compass.com/homedetails/5-Burns-Pl-Eastport-ME-04631/59VOZ_pid/",
-  },
-  {
-    id: "eastport-14-mitchell-street",
-    address: "14 Mitchell Street",
-    town: "Eastport",
-    price: 298500,
-    status: "pending",
-    beds: 2,
-    baths: 2,
-    sqft: 1200,
-    mls: "1675902",
-    office: "Due East Real Estate",
-    lat: 44.908769,
-    lon: -66.987463,
-    power: "none",
-    heat: "Direct-vent heater, heat pump, propane, radiant",
-    listing: "https://www.century21.com/homes/detail/me/eastport/14-mitchell-st/lid-P00800000HFapzFTeld3bGwlMfWsROnAOOyAhsjq",
-  },
-  {
-    id: "eastport-45-high-street",
-    address: "45 High Street",
-    town: "Eastport",
-    price: 219900,
-    status: "under-contract",
-    beds: 3,
-    baths: 2,
-    sqft: 2146,
-    mls: "1668847",
-    office: "Realty of Maine",
-    lat: 44.904532,
-    lon: -66.989518,
-    power: "none",
-    heat: "Hot water, oil, propane",
-    listing: "https://www.century21.com/homes/detail/me/eastport/45-high-st/lid-P00800000HD6OKUBqZMHzfnyvz4TttGXnBr0yw0s",
   },
   {
     id: "eastport-17-key-street",
@@ -1642,7 +1607,7 @@ export const HOUSES = [
     address: "957 US Route 1",
     town: "Whiting",
     price: 65000,
-    status: "active",
+    status: "under-contract",
     beds: 3,
     baths: 2,
     sqft: 1800,
