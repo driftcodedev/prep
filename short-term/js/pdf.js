@@ -15,6 +15,11 @@ const t = (s) => String(s ?? "").replace(/[\uE000\uE001]/g, "").replace(/⅓/g, 
 const h2 = (text, opts = {}) => ({ text: t(text), style: "h2", headlineLevel: 1, ...opts });
 const para = (text, opts = {}) => ({ text: typeof text === "string" ? t(text) : text, style: "p", ...opts });
 const bullets = (items, opts = {}) => ({ ul: items.map((x) => (typeof x === "string" ? t(x) : x)), style: "p", markerColor: C.lid, ...opts });
+// A section that stays on one page: if it would run onto the next one, it starts there instead (see
+// pageBreakBefore in buildPdf). One too long for any page starts on a fresh page and runs on; a
+// keep() inside it then says where it may split.
+const KEEP = 2;
+const keep = (...parts) => ({ stack: parts.flat().filter(Boolean), headlineLevel: KEEP });
 const sourcesPara = (label, list) => para([{ text: label, bold: true }, ...list.flatMap(([name, url], i) => [
   { text: t(name), link: url, color: C.lid, decoration: "underline" }, i < list.length - 1 ? ", " : ".",
 ])], { fontSize: 8.5 });
@@ -103,38 +108,46 @@ function cooking(hh) {
   const share = d ? new Map(d.rows) : null;
   const head = d ? [...c.head, "Or all in one pot"] : c.head;
   return [
-    h2("Cooking"),
-    para([{ text: "Each day, cook " }, { text: t(c.rice), bold: true }, " and ", { text: t(c.beans), bold: true }, ` ${t(c.rest)}`]),
-    dataTable(head, [...c.rows, c.total].map((r, i, all) => {
-      const bold = i === all.length - 1;
-      const amount = (x) => ({ text: [{ text: t(x.cooked), bold }, x.dry ? { text: `\n${t(x.dry)}`, fontSize: 7.5, color: C.ink2, bold } : ""] });
-      const row = [{ text: t(r.name), bold: true }, amount(r.rice), amount(r.beans), { text: t(r.oats), bold }];
-      if (d) row.push({ text: t(bold ? d.total[1] : share.get(r.name) || "none"), bold });
-      return row;
-    }), d ? [80, "*", "*", 60, 80] : [90, "*", "*", "*"]),
-    c.milk ? para(c.milk) : null,
-    { text: "Cooking over a fire", style: "h3", margin: [0, 4, 0, 3], headlineLevel: 1 },
-    para(c.fireLead),
-    bullets(c.water.map((w) => ({ text: [{ text: `${t(w.label)}: `, bold: true }, t(w.text)] }))),
-    para(c.waterTotal),
+    keep(
+      h2("Cooking"),
+      para([{ text: "Each day, cook " }, { text: t(c.rice), bold: true }, " and ", { text: t(c.beans), bold: true }, ` ${t(c.rest)}`]),
+      dataTable(head, [...c.rows, c.total].map((r, i, all) => {
+        const bold = i === all.length - 1;
+        const amount = (x) => ({ text: [{ text: t(x.cooked), bold }, x.dry ? { text: `\n${t(x.dry)}`, fontSize: 7.5, color: C.ink2, bold } : ""] });
+        const row = [{ text: t(r.name), bold: true }, amount(r.rice), amount(r.beans), { text: t(r.oats), bold }];
+        if (d) row.push({ text: t(bold ? d.total[1] : share.get(r.name) || "none"), bold });
+        return row;
+      }), d ? [80, "*", "*", 60, 80] : [90, "*", "*", "*"]),
+      c.milk ? para(c.milk) : null,
+    ),
+    keep(
+      { text: "Cooking over a fire", style: "h3", margin: [0, 4, 0, 3] },
+      para(c.fireLead),
+      bullets(c.water.map((w) => ({ text: [{ text: `${t(w.label)}: `, bold: true }, t(w.text)] }))),
+      para(c.waterTotal),
+    ),
     ...onePot(d),
-    { stack: [{ text: "Eating it every day", style: "h3", margin: [0, 4, 0, 3] }, leadBullets(COOK_HABITS)], unbreakable: true, headlineLevel: 1 },
-    para(COOK_NOTE, { color: C.ink2 }),
-  ].filter(Boolean);
+    keep(
+      { text: "Eating it every day", style: "h3", margin: [0, 4, 0, 3] },
+      leadBullets(COOK_HABITS),
+      para(COOK_NOTE, { color: C.ink2 }),
+    ),
+  ];
 }
 
 function onePot(d) {
   if (!d) return [];
-  return [
-    { stack: [{ text: "Or all in one pot", style: "h3", margin: [0, 4, 0, 3] }, para(d.lead)], unbreakable: true, headlineLevel: 1 },
+  return [keep(
+    { text: "Or all in one pot", style: "h3", margin: [0, 4, 0, 3] },
+    para(d.lead),
     { ol: d.steps.map((st) => ({ text: t(st), margin: [0, 0, 0, 2] })), margin: [0, 0, 0, 6] },
     para(d.servingLeadTable),
     para(d.note),
-  ];
+  )];
 }
 
 function shopping(hh) {
-  const out = [
+  const top = [
     {
       columns: [
         { text: "Shopping List Grand Total", decoration: "underline" },
@@ -148,10 +161,10 @@ function shopping(hh) {
     hh.ownedItems && hh.ownedItems.length
       ? para([{ text: "Left off because you already have them: ", bold: true }, t(hh.ownedItems.join(", ")), "."], { color: C.ink2 })
       : null,
-  ].filter(Boolean);
-  for (const g of storeGroups({ ...hh, lines: hh.shopLines || hh.lines })) {
-    out.push({ columns: [{ text: t(g.title), style: "h3", decoration: "underline" }, { text: money(g.total), style: "h3", alignment: "right", width: 80 }], margin: [0, 8, 0, 2], headlineLevel: 1 });
-    out.push(dataTable(
+  ];
+  const stores = storeGroups({ ...hh, lines: hh.shopLines || hh.lines }).map((g) => [
+    { columns: [{ text: t(g.title), style: "h3", decoration: "underline" }, { text: money(g.total), style: "h3", alignment: "right", width: 80 }], margin: [0, 8, 0, 2] },
+    dataTable(
       ["Item", "Buy", "How many", "Covers", "Cost"],
       g.lines.map((l) => [
         { stack: [
@@ -165,40 +178,40 @@ function shopping(hh) {
       ]),
       [118, "*", 42, 92, 62],
       { align: ["left", "left", "right", "left", "right"] },
-    ));
-  }
-  out.push(bullets(shoppingNotes(hh), { margin: [0, 8, 0, 0], color: C.ink2 }));
-  out.push(
-    { stack: [{ text: "Shelf Life", style: "h3", margin: [0, 8, 0, 3] }, para(KEEPS_LEAD)], unbreakable: true, headlineLevel: 1 },
-    ...(keepsTable(hh).length ? [dataTable(["Food on your list", "Keeps, unopened, somewhere cool and dry"], keepsTable(hh).map(([food, keeps]) => [{ text: t(food), bold: true }, t(keeps)]), [170, "*"])] : []),
-    leadBullets(keepsNotes(hh)),
-    sourcesPara("Shelf-life sources: ", KEEPS_SOURCES),
-    { stack: [{ text: "Fridge and freezer food after the grid goes down", style: "h3", margin: [0, 8, 0, 3] }, para(FRIDGE_LEAD)], unbreakable: true, headlineLevel: 1 },
-    leadBullets(FRIDGE_NOTES),
-    sourcesPara("Sources: ", FRIDGE_SOURCES),
-  );
-  return out;
+    ),
+  ]);
+  // The grand total stays with the first store's list, and the notes with the last one.
+  const lists = stores.length ? stores : [[]];
+  lists[0] = [...top, ...lists[0]];
+  lists[lists.length - 1].push(keep(bullets(shoppingNotes(hh), { margin: [0, 8, 0, 0], color: C.ink2 })));
+  return [
+    ...lists.map((x) => keep(x)),
+    keep(
+      { text: "Shelf Life", style: "h3", margin: [0, 8, 0, 3] },
+      para(KEEPS_LEAD),
+      keepsTable(hh).length ? dataTable(["Food on your list", "Keeps, unopened, somewhere cool and dry"], keepsTable(hh).map(([food, keeps]) => [{ text: t(food), bold: true }, t(keeps)]), [170, "*"]) : null,
+      keep(leadBullets(keepsNotes(hh)), sourcesPara("Shelf-life sources: ", KEEPS_SOURCES)),
+    ),
+    keep(
+      { text: "Fridge and freezer food after the grid goes down", style: "h3", margin: [0, 8, 0, 3] },
+      para(FRIDGE_LEAD),
+      leadBullets(FRIDGE_NOTES),
+      sourcesPara("Sources: ", FRIDGE_SOURCES),
+    ),
+  ];
 }
 
 function gear(hh) {
-  const out = [
-    h2("Fire, Water, Cooking And Storage"),
-    para(GEAR_INTRO),
-  ];
+  // The heading and intro stay with the first item.
+  let top = [h2("Fire, Water, Cooking And Storage"), para(GEAR_INTRO)];
+  const out = [];
   for (const it of gearItems(hh)) {
-    // The title, what to buy and the links stay together (and with what follows); the rest may run
-    // onto the next page, so a long card doesn't leave half a page empty.
     const block = [
-      {
-        stack: [
-          { text: t(it.title), style: "h3", margin: [0, 8, 0, 2] },
-          para(it.buy, { bold: true, color: C.lid }),
-          para([it.links.length > 1 ? "On Amazon: " : "", ...it.links.flatMap((l, i) => [
-            { text: t(l.label), link: l.url, color: C.lid, decoration: "underline" }, i < it.links.length - 1 ? ", " : "",
-          ])]),
-        ],
-        unbreakable: true, headlineLevel: 1,
-      },
+      { text: t(it.title), style: "h3", margin: [0, 8, 0, 2] },
+      para(it.buy, { bold: true, color: C.lid }),
+      para([it.links.length > 1 ? "On Amazon: " : "", ...it.links.flatMap((l, i) => [
+        { text: t(l.label), link: l.url, color: C.lid, decoration: "underline" }, i < it.links.length - 1 ? ", " : "",
+      ])]),
       ...(it.notes || []).map((n) => para([{ text: `${n.label}: `, bold: true }, t(n.text)])),
       para([{ text: "How long it lasts: ", bold: true }, t(it.lasts)]),
     ];
@@ -213,20 +226,22 @@ function gear(hh) {
     if (it.drink) block.push(para([{ text: "How much to drink: ", bold: true }, t(it.drink)]));
     block.push(bullets(it.tips));
     if (it.packs) block.push(para(it.packs, { color: C.ink2, fontSize: 8.5 }));
-    out.push(...block);
+    out.push(keep(top, block));
+    top = [];
   }
-  return out;
+  return top.length ? [keep(top)] : out;
 }
 
 function weighIn(hh) {
   const hasAdults = hh.plans.some((pl) => !pl.isChild);
   const hasKids = hh.plans.some((pl) => pl.isChild);
-  return [
-    { stack: [h2("Weekly Weigh-In"), para(WEIGH_INTRO)], unbreakable: true },
+  return [keep(
+    h2("Weekly Weigh-In"),
+    para(WEIGH_INTRO),
     hasAdults ? dataTable(["If you're", "And the scale shows", "Do this"], WEIGH_RULES, [90, "*", "*"]) : null,
     hasKids ? para(WEIGH_KIDS) : null,
     hasAdults ? para([{ text: `${t(WEIGH_MUSCLE.lead)}: `, bold: true }, t(WEIGH_MUSCLE.text)]) : null,
-  ].filter(Boolean);
+  )];
 }
 
 export function buildPdf(hh, { date = "" } = {}) {
@@ -255,12 +270,14 @@ export function buildPdf(hh, { date = "" } = {}) {
     ...shopping(hh),
     ...gear(hh),
     ...weighIn(hh),
-    h2("How The Numbers Are Worked Out"),
-    leadBullets(ABOUT),
-    para([{ text: "Sources: ", bold: true }, ...SOURCES.flatMap(([label, url], i) => [
-      { text: t(label), link: url, color: C.lid, decoration: "underline" }, i < SOURCES.length - 1 ? ", " : ".",
-    ])], { fontSize: 8.5 }),
-    para(DISCLAIMER, { color: C.ink2, fontSize: 8.5 }),
+    keep(
+      h2("How The Numbers Are Worked Out"),
+      leadBullets(ABOUT),
+      para([{ text: "Sources: ", bold: true }, ...SOURCES.flatMap(([label, url], i) => [
+        { text: t(label), link: url, color: C.lid, decoration: "underline" }, i < SOURCES.length - 1 ? ", " : ".",
+      ])], { fontSize: 8.5 }),
+      para(DISCLAIMER, { color: C.ink2, fontSize: 8.5 }),
+    ),
   ];
 
   return {
@@ -270,6 +287,9 @@ export function buildPdf(hh, { date = "" } = {}) {
       // The shopping list starts on a fresh page (easy to take to the store), unless only a few
       // lines of cooking ran onto the page it would start on.
       if (node.id === "shopping-start") return node.startPosition.top > 200;
+      // A section that would run onto the next page starts there instead, unless it's already at
+      // the top of this one.
+      if (node.headlineLevel === KEEP) return node.pageNumbers.length > 1 && node.startPosition.top > 75;
       if (node.headlineLevel !== 1) return false;
       const after = nodeQueries.getFollowingNodesOnPage ? nodeQueries.getFollowingNodesOnPage() : node.followingNodesOnPage;
       return !after || after.length === 0 || (node.startPosition && node.startPosition.top > 680);

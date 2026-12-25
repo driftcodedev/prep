@@ -496,3 +496,22 @@ test("Buckets are counted from the rice and beans actually bought", () => {
     }
   }
 });
+
+test("PDF sections stay whole: each one is a block that moves to the next page instead of splitting", () => {
+  const ana = { name: "Ana", sex: "female", age: 29, heightIn: 65, weightLb: 150, activity: "light", flags: {} };
+  const hh = planHousehold({ months: 6, people: [brett, ana] });
+  const doc = buildPdf(hh, { date: "today" });
+  const blocks = doc.content.filter((n) => n.headlineLevel === 2);
+  const wanted = ["Cooking", "Cooking over a fire", "Or all in one pot", "Eating it every day", "Shopping List Grand Total",
+    "Shelf Life", "Fridge and freezer food after the grid goes down", "Fire, Water, Cooking And Storage", "Weekly Weigh-In",
+    "How The Numbers Are Worked Out", ...storeGroups(hh).map((g) => g.title), ...gearItems(hh).map((it) => it.title)];
+  const headings = blocks.flatMap((b) => b.stack.map((n) => (n.columns ? n.columns[0].text : n.text)));
+  for (const title of wanted) assert.equal(headings.filter((x) => x === title).length, 1, title);
+  // Nothing after the cards sits outside a block, where it could be cut off from its section.
+  const first = doc.content.indexOf(blocks[0]);
+  assert.ok(doc.content.slice(first).every((n) => n.headlineLevel === 2));
+  const at = (pageNumbers, top) => doc.pageBreakBefore({ headlineLevel: 2, pageNumbers, startPosition: { top } }, {});
+  assert.equal(at([3, 4], 400), true);  // would run over: starts on the next page
+  assert.equal(at([3], 400), false);    // fits where it is
+  assert.equal(at([3, 4], 54), false);  // already at the top of a page: too long for one, so it runs on
+});
